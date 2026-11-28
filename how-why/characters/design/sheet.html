@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#E9ECEE;font-family:Inter,'Fira Sans',sans-serif;color:#1F2328}
+svg{display:block}
+</style><script src="../how_why.js"></script></head><body>
+<svg id="s" width="2400" height="1720" viewBox="0 0 2400 1720" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const s=document.getElementById('s'); let out=HowWhy.defs();
+const T=(x,y,t,size=22,w=400,anchor='middle',c='#1F2328')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" text-anchor="${anchor}" fill="${c}" font-family="Inter, sans-serif">${t}</text>`;
+const place=(x,y,k,g)=>`<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`;
+const zoom=(x,y,w,h,vb,g)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">${g}</svg>`;
+out+=`<rect width="2400" height="1720" fill="#E9ECEE"/>`;
+out+=T(40,58,'HOW &amp; WHY · thiết kế ban đầu (để duyệt)',38,700,'start')+T(40,94,'Kênh How It Works &amp; Why It Fails · bán tả thực kỹ thuật · lơ lửng, không chân (đáy cách đất ~25 cm) · ánh sáng chính từ trên bên trái · 1 ô lưới = 10 cm',20,400,'start','#555');
+// Hàng 1: các góc nhìn, tỉ lệ 3 px/cm
+const G=660; out+=`<line x1="40" y1="${G}" x2="1600" y2="${G}" stroke="#9AA0A6" stroke-width="2"/>`;
+for(let c=0;c<=19;c++) out+=`<line x1="40" y1="${G-c*30}" x2="1600" y2="${G-c*30}" stroke="#D3D7DB" stroke-width="1"/>`;
+out+=place(200,G,3,HowWhy.how({needle:.3}))+place(430,G,3,HowWhy.how({view:'side'}))+place(640,G,3,HowWhy.how({view:'back'}));
+out+=place(960,G,3,HowWhy.why({year:1860}))+place(1200,G,3,HowWhy.why({view:'side'}))+place(1420,G,3,HowWhy.why({view:'back'}));
+[[200,'HOW · trước'],[430,'HOW · nghiêng'],[640,'HOW · sau'],[960,'WHY · trước'],[1200,'WHY · nghiêng'],[1420,'WHY · sau']].forEach(([x,t])=>out+=T(x,G+34,t,22,600));
+out+=T(1590,G-360+6,'1,2 m',18,600,'end','#666')+T(1590,G-540+6,'1,8 m',18,600,'end','#666');
+// Bảng vật liệu
+const C=HowWhy.colors; const sw=[['HOW · gang',C.ironL,C.iron,C.ironD],['HOW · thép',C.steelL,C.steel,C.steelD],['HOW · đồng thau',C.brassL,C.brass,C.brassD],['WHY · đồng thau xỉn',C.oldBrassL,C.oldBrass,C.oldBrassD],['WHY · gỗ sẫm',C.woodL,C.wood,C.woodD],['Mặt đồng hồ / đèn mắt',C.dial,C.lamp,'#CFC8B6']];
+out+=T(1660,150,'Vật liệu (sáng · chính · tối)',24,700,'start');
+sw.forEach(([n,a,b,c],i)=>{const y=180+i*62; [a,b,c].forEach((col,j)=>out+=`<rect x="${1660+j*56}" y="${y}" width="50" height="44" rx="6" fill="${col}" stroke="#1F2328" stroke-width="1"/>`); out+=T(1840,y+20,n,20,600,'start')+T(1840,y+42,`${a} · ${b} · ${c}`,15,400,'start','#555');});
+out+=T(1660,580,'Không dùng cam (nóng) và xanh lam (lạnh) làm',18,400,'start','#555')+T(1660,604,'màu thân: đó là màu nghĩa của kênh.',18,400,'start','#555');
+// Hàng 2: biểu cảm
+const R2=760; out+=T(40,R2,'Biểu cảm · HOW: kim đồng hồ và đèn mắt',24,700,'start')+T(1240,R2,'Biểu cảm · WHY: màng chắn sáng, nghiêng đầu, quả lắc',24,700,'start');
+[['bình thường',{needle:.3,lamps:1}],['hào hứng',{needle:.85,lamps:1}],['lo ngại',{needle:.08,lamps:.2}]].forEach(([n,o],i)=>{const x=60+i*370; out+=`<rect x="${x}" y="${R2+20}" width="340" height="300" rx="14" fill="#F4F5F6" stroke="#C9CED3"/>`+zoom(x+20,R2+30,300,260,'-24 -126 48 42',HowWhy.how(o))+T(x+170,R2+305,n,20,600);});
+[['tò mò',{iris:7.6,tilt:-8}],['suy nghĩ',{iris:4.5,tilt:6}],['nghi ngờ',{iris:1.6,tilt:0}]].forEach(([n,o],i)=>{const x=1240+i*370; out+=`<rect x="${x}" y="${R2+20}" width="340" height="300" rx="14" fill="#F4F5F6" stroke="#C9CED3"/>`+zoom(x+20,R2+30,300,260,'-22 -190 44 40',HowWhy.why(o))+T(x+170,R2+305,n,20,600);});
+// Hàng 3: tư thế + tỉ lệ
+const G3=1640; out+=T(40,1150,'Tư thế mẫu',24,700,'start')+T(820,1150,'Tỉ lệ với người và xe con (1,8 px/cm)',24,700,'start');
+out+=`<line x1="40" y1="${G3}" x2="760" y2="${G3}" stroke="#9AA0A6" stroke-width="2"/>`;
+out+=place(185,G3,2.6,HowWhy.how({armR:'point',needle:.55}))+T(185,G3+30,'HOW chỉ vào bộ phận',18,600);
+out+=place(520,G3,2.3,HowWhy.why({armR:'hold',armL:'write',iris:5.5,year:1876}))+T(520,G3+30,'WHY ghi chép',18,600);
+out+=place(700,G3,2.3,HowWhy.why({armR:'raise',armL:'down',iris:7,pendulum:12,year:1897}))+T(700,G3+30,'WHY đặt câu hỏi',18,600);
+const k=1.8; out+=`<line x1="820" y1="${G3}" x2="2360" y2="${G3}" stroke="#9AA0A6" stroke-width="2"/>`;
+for(let m=0;m<=2;m++) out+=`<line x1="830" y1="${G3-m*100*k}" x2="860" y2="${G3-m*100*k}" stroke="#555" stroke-width="2"/>`+T(868,G3-m*100*k+6,m+' m',18,600,'start','#555');
+out+=place(1000,G3,k,HowWhy.how({}));
+const P=(x,h)=>{const u=h*k/170;return `<g fill="#7D848B" stroke="#1F2328" stroke-width="1"><circle cx="${x}" cy="${G3-157*u}" r="${12*u}"/><path d="M${x-20*u} ${G3-140*u} h${40*u} l${6*u} ${62*u} h${-10*u} l${-4*u} ${78*u} h${-12*u} l${-2*u} ${-58*u} l${-2*u} ${58*u} h${-12*u} l${-4*u} ${-78*u} h${-10*u} Z"/></g>`};
+out+=P(1130,170)+T(1130,G3+30,'người 1,7 m',18,600)+T(1000,G3+30,'HOW 1,2 m',18,600);
+out+=place(1250,G3,k,HowWhy.why({}))+T(1250,G3+30,'WHY 1,8 m',18,600);
+const cx=1400,L=450*k,H=145*k; out+=`<path d="M${cx} ${G3-22} q0 ${-H*0.35} ${L*0.12} ${-H*0.42} l${L*0.16} ${-H*0.05} l${L*0.14} ${-H*0.5} h${L*0.3} l${L*0.14} ${H*0.48} l${L*0.1} ${H*0.07} q${L*0.04} ${H*0.2} 0 ${H*0.42} Z" fill="#B7BDC3" stroke="#1F2328" stroke-width="1.5"/><circle cx="${cx+L*0.2}" cy="${G3-22}" r="${34*k*0.6}" fill="#3A3F44" stroke="#1F2328"/><circle cx="${cx+L*0.8}" cy="${G3-22}" r="${34*k*0.6}" fill="#3A3F44" stroke="#1F2328"/>`+T(cx+L/2,G3+30,'xe con cao ~1,45 m',18,600);
+s.innerHTML=out;
+</script></body></html>

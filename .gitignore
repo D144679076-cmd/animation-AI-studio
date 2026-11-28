@@ -1,0 +1,21 @@
+# Video xuất ra
+*.mp4
+*.mov
+*.mkv
+
+# File giọng (chỉ giữ thư mục audio/)
+audio/**/*.mp3
+audio/**/*.wav
+
+# Thư mục render, cache
+out/
+render_cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Rác hệ thống
+.DS_Store
+*.tmp
+*.log

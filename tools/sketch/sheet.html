@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:'Comic Relief';color:#222}
+.seg{padding:24px 28px 30px;border-bottom:3px dashed #bbb;width:max-content}
+.seg h2{margin:0 0 14px;font-size:34px}
+.row{display:flex;gap:22px}
+.panel{width:600px;border:3px solid #222;background:#fff}
+.panel svg{display:block;border-bottom:2px solid #222}
+.cap{padding:10px 14px 14px;font-size:21px;line-height:1.35}
+.cap b{font-size:20px}
+.who{background:#222;color:#fff;padding:1px 8px;border-radius:4px;font-weight:700;font-size:18px}
+.pur{margin-top:8px;padding-top:6px;border-top:1.5px dashed #999;color:#1d4f73}
+.note{font-size:20px;color:#666;padding:0 28px 14px}
+</style><script src="lib.js"></script></head><body><div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search); const only=q.get('seg');
+const sc=document.createElement('script'); sc.src=q.get('panels'); sc.onload=render; document.head.appendChild(sc);
+function render(){
+const root=document.getElementById('root');
+for(const S of SEGS){ if(only && S.seg!==only) continue;
+  const d=document.createElement('div'); d.className='seg'; d.id='seg-'+S.seg; d.innerHTML=`<h2>${S.title}</h2>`; const row=document.createElement('div'); row.className='row'; d.appendChild(row);
+  for(const p of S.panels){ const box=document.createElement('div'); box.className='panel';
+    const svg=document.createElementNS(NS,'svg'); svg.setAttribute('width',600); svg.setAttribute('height',380); svg.setAttribute('viewBox','0 0 600 380');
+    const defs=E(svg,'defs'); const f=E(defs,'filter',{id:'rough'+p.id.replace('.','_')}); E(f,'feTurbulence',{type:'fractalNoise',baseFrequency:'0.035',numOctaves:2,seed:parseInt(p.id.replace('.',''))}); E(f,'feDisplacementMap',{in:'SourceGraphic',scale:3.5});
+    const g=E(svg,'g',{filter:`url(#rough${p.id.replace('.','_')})`}); p.draw(g); box.appendChild(svg);
+    const cap=document.createElement('div'); cap.className='cap'; cap.innerHTML=`<b>${p.id} · ${V[p.view]} · ${T[p.tier]} · câu ${p.sents}</b> · <span class="who">${(p.who||[]).map(w=>w.toUpperCase()).join(' → ')||'<span style="color:#d9542b">THIẾU NGƯỜI NÓI</span>'}</span><br>${p.idea}<div class="pur"><b>Mục đích:</b> ${p.purpose||'<span style="color:#d9542b">THIẾU</span>'}</div>`; box.appendChild(cap); row.appendChild(box); }
+  root.appendChild(d); }
+ document.body.dataset.ready='1'; }
+</script></body></html>

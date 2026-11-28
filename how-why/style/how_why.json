@@ -1,0 +1,29 @@
+{
+  "channel": "how_why",
+  "status": "v1 – lập theo các quyết định đã duyệt (bán tả thực, HOW/WHY), chờ duyệt cùng bản dựng thử",
+  "style": "bán tả thực kỹ thuật",
+  "light": {"direction": "trên bên trái", "shadow": "bóng đổ mềm xuống phải-dưới, một nguồn sáng chính"},
+  "paper": "#E9ECEE",
+  "inks": {"ink": "#1F2328", "orange": "#E0643A", "teal": "#3C8DBC", "ochre": "#B08A3E", "grey": "#8A939B"},
+  "color_roles": {
+    "line":       {"ink": "ink",    "kinds": null},
+    "annotation": {"ink": "ink",    "kinds": null},
+    "hot_gas":    {"ink": "orange", "kinds": ["gas", "flame", "heat", "warning"]},
+    "cool_air":   {"ink": "teal",   "kinds": ["air", "coolant", "mixture"]},
+    "burned":     {"ink": "grey",   "kinds": ["exhaust", "smoke"]},
+    "metal":      {"ink": "ochre",  "kinds": ["metal", "part", "ground", "machine"]},
+    "character":  {"ink": "ochre",  "kinds": ["character"]}
+  },
+  "background_inks": ["ink", "ochre", "grey"],
+  "materials": {
+    "gang": ["#8A939B", "#5B6168", "#33383D"], "thép": ["#D3D9DE", "#9AA3AB", "#5E666D"],
+    "đồng thau": ["#E6C886", "#B08A3E", "#715420"], "đồng thau xỉn": ["#D2B36E", "#9C7B3A", "#5F4720"],
+    "gỗ sẫm": ["#77563D", "#4A3426", "#2A1C13"], "gạch": ["#A88A78", "#8C6E5E", "#5E4A40"], "sơn xe": ["#C9CDD1", "#9EA4AA", "#6B7177"]
+  },
+  "environment": "nền là môi trường thật nhưng bão hoà thấp (xám, be, nâu); không dùng cam hoặc xanh lam bão hoà cho nền, đường đi, mốc thời gian",
+  "fonts": {"label": "Inter", "subtitle": "Inter", "counter": "DejaVu Sans Mono"},
+  "line_width_px": {"outline": 2.5, "leader": 3},
+  "redraw_fps": 12,
+  "motion": "chuyển động phụ (mây, xe xa) ≤ 1/3 tốc độ chuyển động chính; nhân vật nhấp nhô 2–4 cm chu kỳ 2–3 s",
+  "max_detail_share": 0.6
+}

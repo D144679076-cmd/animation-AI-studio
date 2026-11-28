@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style><script src="../how_why.js"></script></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>
+const q=new URLSearchParams(location.search); const who=q.get('who'); const o=JSON.parse(q.get('o')||'{}'); const k=6;
+const w=who==='how'?140:110, h=(who==='how'?130:195);
+const s=document.getElementById('s'); s.setAttribute('width',w*k); s.setAttribute('height',h*k); s.setAttribute('viewBox',`${-w/2} ${-h+4} ${w} ${h}`);
+s.innerHTML=HowWhy.defs()+(who==='how'?HowWhy.how(o):HowWhy.why(o));
+</script></body></html>

@@ -1,0 +1,1932 @@
+{
+ "spec": "specs/ice_engine.json",
+ "lang_timing": "vi",
+ "shots": [
+  {
+   "id": "h1",
+   "seg": "hook",
+   "from": 0,
+   "type": "street_cross",
+   "sketch": "1.1",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:street",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "bg_inks": [
+     "ink",
+     "grey"
+    ],
+    "colors": {
+     "route_arrows": {
+      "role": "annotation",
+      "kind": "route"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "h2",
+   "seg": "hook",
+   "from": 1,
+   "type": "chase_top",
+   "sketch": "1.2",
+   "params": {},
+   "contract": {
+    "view": "top",
+    "bg": "env:street_top",
+    "tier": "setting",
+    "axes": {
+     "x": "mặt đất: hướng đường / bề ngang buồng đốt",
+     "y": "mặt đất: chiều sâu"
+    },
+    "motion": [
+     {
+      "obj": "car",
+      "axis": "x",
+      "meaning": "mặt đất: quay đầu bám theo xe tải"
+     }
+    ],
+    "bg_inks": [
+     "ink",
+     "grey"
+    ],
+    "colors": {
+     "route": {
+      "role": "annotation",
+      "kind": "route"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 1
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "h3",
+   "seg": "hook",
+   "from": 2,
+   "type": "exhibition",
+   "sketch": "1.3",
+   "params": {
+    "ask": true
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:hall",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "h4",
+   "seg": "hook",
+   "from": 3,
+   "type": "cyl_pair",
+   "sketch": "1.4",
+   "params": {
+    "q_at": 4
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 3
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "n1",
+   "seg": "now_cylinder",
+   "from": 0,
+   "type": "car_hood",
+   "sketch": "2.1",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:garage",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "n2",
+   "seg": "now_cylinder",
+   "from": 2,
+   "type": "cyl_run",
+   "sketch": "2.2",
+   "params": {
+    "label": "đốt TRONG",
+    "speed": 0.35
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {
+     "flash": {
+      "role": "hot_gas",
+      "kind": "flame"
+     },
+     "mixture": {
+      "role": "cool_air",
+      "kind": "mixture"
+     },
+     "piston": {
+      "role": "metal",
+      "kind": "part"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "n3",
+   "seg": "now_cylinder",
+   "from": 4,
+   "type": "steam_vs_ice",
+   "sketch": "2.3",
+   "params": {},
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "n4",
+   "seg": "now_cylinder",
+   "from": 6,
+   "type": "crank_focus",
+   "sketch": "2.4",
+   "params": {},
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "n5",
+   "seg": "now_cylinder",
+   "from": 8,
+   "type": "rewind",
+   "sketch": "2.4",
+   "params": {},
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 8
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "l1",
+   "seg": "lenoir",
+   "from": 0,
+   "type": "paris_street",
+   "sketch": "3.1",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:paris",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "l2",
+   "seg": "lenoir",
+   "from": 2,
+   "type": "lenoir_cut",
+   "sketch": "3.2",
+   "params": {
+    "cam": "wide"
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "l2b",
+   "seg": "lenoir",
+   "from": 4,
+   "type": "lenoir_cut",
+   "sketch": "3.2",
+   "params": {
+    "cam": "close"
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "l2c",
+   "seg": "lenoir",
+   "from": 6,
+   "type": "lenoir_cut",
+   "sketch": "3.2",
+   "params": {
+    "cam": "wide",
+    "nocomp": true
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "l3",
+   "seg": "lenoir",
+   "from": 8,
+   "type": "lenoir_uses",
+   "sketch": "3.3",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:workshop",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 8
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "l4",
+   "seg": "lenoir",
+   "from": 9,
+   "type": "lenoir_jacket",
+   "sketch": "3.4",
+   "params": {
+    "thirsty_at": 11
+   },
+   "contract": {
+    "view": "section",
+    "bg": "env:workshop",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 9
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "b1",
+   "seg": "beau_de_rochas",
+   "from": 0,
+   "type": "desk_1862",
+   "sketch": "4.1",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:study",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "b2",
+   "seg": "beau_de_rochas",
+   "from": 2,
+   "type": "checklist",
+   "sketch": "4.2",
+   "params": {
+    "reveal": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "cam": "wide"
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "b2b",
+   "seg": "beau_de_rochas",
+   "from": 5,
+   "type": "checklist",
+   "sketch": "4.2",
+   "params": {
+    "reveal": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "flag4_at": 6,
+    "lenoir": true,
+    "cam": "close"
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 5
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "b3",
+   "seg": "beau_de_rochas",
+   "from": 7,
+   "type": "squeeze_idea",
+   "sketch": "4.3",
+   "params": {},
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 7
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "b4",
+   "seg": "beau_de_rochas",
+   "from": 10,
+   "type": "patent_shelf",
+   "sketch": "4.4",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:study",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 10
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "o1",
+   "seg": "otto_langen",
+   "from": 0,
+   "type": "cologne",
+   "sketch": "5.1",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:street_old",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "o2",
+   "seg": "otto_langen",
+   "from": 2,
+   "type": "otto_langen",
+   "sketch": "5.2",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:workshop",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "o3",
+   "seg": "otto_langen",
+   "from": 4,
+   "type": "paris1867",
+   "sketch": "5.3",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:hall_old",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "o4",
+   "seg": "otto_langen",
+   "from": 6,
+   "type": "checklist",
+   "sketch": "5.4",
+   "params": {
+    "state": [
+     0,
+     0,
+     0,
+     3
+    ],
+    "note": "1862 ✗",
+    "back_arrow": true
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f1",
+   "seg": "four_strokes",
+   "from": 0,
+   "type": "deutz",
+   "sketch": "6.1",
+   "params": {
+    "cam": "wide"
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:factory",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f1b",
+   "seg": "four_strokes",
+   "from": 1,
+   "type": "deutz",
+   "sketch": "6.1",
+   "params": {
+    "cam": "close",
+    "car": true
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:factory",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 1
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f2",
+   "seg": "four_strokes",
+   "from": 2,
+   "type": "stroke",
+   "sketch": "6.2",
+   "params": {
+    "stroke": 1
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {
+     "flash": {
+      "role": "hot_gas",
+      "kind": "flame"
+     },
+     "mixture": {
+      "role": "cool_air",
+      "kind": "mixture"
+     },
+     "exhaust": {
+      "role": "burned",
+      "kind": "exhaust"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f3",
+   "seg": "four_strokes",
+   "from": 4,
+   "type": "stroke",
+   "sketch": "6.2",
+   "params": {
+    "stroke": 2,
+    "close": true
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {
+     "flash": {
+      "role": "hot_gas",
+      "kind": "flame"
+     },
+     "mixture": {
+      "role": "cool_air",
+      "kind": "mixture"
+     },
+     "exhaust": {
+      "role": "burned",
+      "kind": "exhaust"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f3b",
+   "seg": "four_strokes",
+   "from": 6,
+   "type": "stroke",
+   "sketch": "6.2",
+   "params": {
+    "stroke": 2,
+    "ignite": true,
+    "flame_note_at": 7
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {
+     "flash": {
+      "role": "hot_gas",
+      "kind": "flame"
+     },
+     "mixture": {
+      "role": "cool_air",
+      "kind": "mixture"
+     },
+     "exhaust": {
+      "role": "burned",
+      "kind": "exhaust"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f4",
+   "seg": "four_strokes",
+   "from": 9,
+   "type": "stroke",
+   "sketch": "6.3",
+   "params": {
+    "stroke": 3,
+    "power_at": 11
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {
+     "flash": {
+      "role": "hot_gas",
+      "kind": "flame"
+     },
+     "mixture": {
+      "role": "cool_air",
+      "kind": "mixture"
+     },
+     "exhaust": {
+      "role": "burned",
+      "kind": "exhaust"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 9
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f5",
+   "seg": "four_strokes",
+   "from": 12,
+   "type": "stroke",
+   "sketch": "6.3",
+   "params": {
+    "stroke": 4,
+    "close": true
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {
+     "flash": {
+      "role": "hot_gas",
+      "kind": "flame"
+     },
+     "mixture": {
+      "role": "cool_air",
+      "kind": "mixture"
+     },
+     "exhaust": {
+      "role": "burned",
+      "kind": "exhaust"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 12
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "f6",
+   "seg": "four_strokes",
+   "from": 15,
+   "type": "crank_turns",
+   "sketch": "6.4",
+   "params": {
+    "tick_at": 16
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 15
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "w1",
+   "seg": "why_squeeze",
+   "from": 0,
+   "type": "pv_chart",
+   "sketch": "7.1",
+   "params": {
+    "phase": 0
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "w1b",
+   "seg": "why_squeeze",
+   "from": 2,
+   "type": "pv_chart",
+   "sketch": "7.1",
+   "params": {
+    "phase": 1
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "w1c",
+   "seg": "why_squeeze",
+   "from": 4,
+   "type": "pv_chart",
+   "sketch": "7.1",
+   "params": {
+    "phase": 2,
+    "q_at": 5
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "w2",
+   "seg": "why_squeeze",
+   "from": 6,
+   "type": "diesel_1897",
+   "sketch": "7.2",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:factory_old",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "w3",
+   "seg": "why_squeeze",
+   "from": 9,
+   "type": "gauge_era",
+   "sketch": "7.3",
+   "params": {},
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 9
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k1",
+   "seg": "knock",
+   "from": 0,
+   "type": "talk",
+   "sketch": "8.1",
+   "params": {
+    "headline": "BÙM?"
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:studio_floor",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k2",
+   "seg": "knock",
+   "from": 2,
+   "type": "chamber_top",
+   "sketch": "8.1",
+   "params": {
+    "mode": "normal",
+    "watch": true
+   },
+   "contract": {
+    "view": "top",
+    "bg": "paper",
+    "tier": "detail",
+    "axes": {
+     "x": "mặt đất: hướng đường / bề ngang buồng đốt",
+     "y": "mặt đất: chiều sâu"
+    },
+    "colors": {
+     "flame_front": {
+      "role": "hot_gas",
+      "kind": "flame"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k2b",
+   "seg": "knock",
+   "from": 4,
+   "type": "chamber_top",
+   "sketch": "8.1",
+   "params": {
+    "mode": "normal",
+    "cam": "close"
+   },
+   "contract": {
+    "view": "top",
+    "bg": "paper",
+    "tier": "detail",
+    "axes": {
+     "x": "mặt đất: hướng đường / bề ngang buồng đốt",
+     "y": "mặt đất: chiều sâu"
+    },
+    "colors": {
+     "flame_front": {
+      "role": "hot_gas",
+      "kind": "flame"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k3",
+   "seg": "knock",
+   "from": 5,
+   "type": "chamber_top",
+   "sketch": "8.2",
+   "params": {
+    "mode": "knock"
+   },
+   "contract": {
+    "view": "top",
+    "bg": "paper",
+    "tier": "detail",
+    "axes": {
+     "x": "mặt đất: hướng đường / bề ngang buồng đốt",
+     "y": "mặt đất: chiều sâu"
+    },
+    "colors": {
+     "flame_front": {
+      "role": "hot_gas",
+      "kind": "flame"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 5
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k3b",
+   "seg": "knock",
+   "from": 7,
+   "type": "chamber_top",
+   "sketch": "8.2",
+   "params": {
+    "mode": "knock",
+    "cam": "close",
+    "damage": true
+   },
+   "contract": {
+    "view": "top",
+    "bg": "paper",
+    "tier": "detail",
+    "axes": {
+     "x": "mặt đất: hướng đường / bề ngang buồng đốt",
+     "y": "mặt đất: chiều sâu"
+    },
+    "colors": {
+     "flame_front": {
+      "role": "hot_gas",
+      "kind": "flame"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 7
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k4",
+   "seg": "knock",
+   "from": 9,
+   "type": "compression_ceiling",
+   "sketch": "8.3",
+   "params": {
+    "octane_at": 10
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 9
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "k4b",
+   "seg": "knock",
+   "from": 11,
+   "type": "compression_ceiling",
+   "sketch": "8.3",
+   "params": {
+    "octane_at": 0,
+    "heat": true
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 11
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e1",
+   "seg": "heat",
+   "from": 0,
+   "type": "thermo",
+   "sketch": "9.1",
+   "params": {
+    "step": 0
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e1b",
+   "seg": "heat",
+   "from": 2,
+   "type": "thermo",
+   "sketch": "9.1",
+   "params": {
+    "step": 1
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e1c",
+   "seg": "heat",
+   "from": 4,
+   "type": "thermo",
+   "sketch": "9.1",
+   "params": {
+    "step": 2
+   },
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e2",
+   "seg": "heat",
+   "from": 6,
+   "type": "jacket_compare",
+   "sketch": "9.3",
+   "params": {},
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e3",
+   "seg": "heat",
+   "from": 7,
+   "type": "cooling_loop",
+   "sketch": "9.2",
+   "params": {
+    "cam": "wide"
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:bay",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {
+     "coolant": {
+      "role": "cool_air",
+      "kind": "coolant"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 7
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e3b",
+   "seg": "heat",
+   "from": 8,
+   "type": "cooling_loop",
+   "sketch": "9.2",
+   "params": {
+    "cam": "close"
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:bay",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {
+     "coolant": {
+      "role": "cool_air",
+      "kind": "coolant"
+     }
+    },
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 8
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e4",
+   "seg": "heat",
+   "from": 9,
+   "type": "heat_loss",
+   "sketch": "9.4",
+   "params": {},
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 9
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "e4b",
+   "seg": "heat",
+   "from": 10,
+   "type": "checklist",
+   "sketch": "9.4",
+   "params": {
+    "state": [
+     3,
+     0,
+     0,
+     1
+    ]
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 10
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "t1",
+   "seg": "today",
+   "from": 0,
+   "type": "toyota",
+   "sketch": "10.1",
+   "params": {
+    "cam": "wide"
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:studio_floor",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "t1b",
+   "seg": "today",
+   "from": 2,
+   "type": "toyota",
+   "sketch": "10.1",
+   "params": {
+    "cam": "close",
+    "gauge": true
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:studio_floor",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 2
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "t2",
+   "seg": "today",
+   "from": 4,
+   "type": "dyno",
+   "sketch": "10.2",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:lab",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 4
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "t3",
+   "seg": "today",
+   "from": 6,
+   "type": "road_losses",
+   "sketch": "10.3",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:street",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "bg_inks": [
+     "ink",
+     "grey"
+    ],
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "t4",
+   "seg": "today",
+   "from": 8,
+   "type": "eff_scale",
+   "sketch": "10.3",
+   "params": {},
+   "contract": {
+    "view": "chart",
+    "bg": "paper",
+    "axes": {
+     "x": "theo biểu đồ (thể tích, năm hoặc mức)",
+     "y": "theo biểu đồ (áp suất, %, °C)"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 8
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "r1",
+   "seg": "recap",
+   "from": 0,
+   "type": "exhibition",
+   "sketch": "11.1",
+   "params": {
+    "point": true
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:hall",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "r2",
+   "seg": "recap",
+   "from": 3,
+   "type": "compare_mix",
+   "sketch": "11.2",
+   "params": {},
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 3
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "r2b",
+   "seg": "recap",
+   "from": 6,
+   "type": "strokes_loop",
+   "sketch": "11.2",
+   "params": {},
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "r3",
+   "seg": "recap",
+   "from": 8,
+   "type": "checklist",
+   "sketch": "11.3",
+   "params": {
+    "state": [
+     3,
+     0,
+     0,
+     1
+    ]
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 8
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "x1",
+   "seg": "bridge_why",
+   "from": 0,
+   "type": "part_zoom",
+   "sketch": "12.1",
+   "params": {
+    "cam": "wide"
+   },
+   "contract": {
+    "view": "side",
+    "bg": "env:bay",
+    "tier": "context",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 0
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "x1b",
+   "seg": "bridge_why",
+   "from": 1,
+   "type": "part_zoom",
+   "sketch": "12.1",
+   "params": {
+    "cam": "close"
+   },
+   "contract": {
+    "view": "section",
+    "bg": "paper",
+    "tier": "detail",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 1
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "x2",
+   "seg": "bridge_why",
+   "from": 3,
+   "type": "report",
+   "sketch": "12.2",
+   "params": {},
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 3
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "x2b",
+   "seg": "bridge_why",
+   "from": 6,
+   "type": "report",
+   "sketch": "12.2",
+   "params": {
+    "date": true,
+    "cam": "close"
+   },
+   "contract": {
+    "view": "schematic",
+    "bg": "env:studio",
+    "tier": "context",
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 6
+     }
+    ]
+   },
+   "cast": null
+  },
+  {
+   "id": "x3",
+   "seg": "bridge_why",
+   "from": 7,
+   "type": "listen",
+   "sketch": "12.3",
+   "params": {},
+   "contract": {
+    "view": "side",
+    "bg": "env:street",
+    "tier": "setting",
+    "axes": {
+     "x": "khoảng cách ngang (cảnh)",
+     "y": "độ cao so với mặt đất"
+    },
+    "colors": {},
+    "claims": [
+     {
+      "id": "c1",
+      "type": "visible",
+      "obj": "main",
+      "sent": 7
+     }
+    ]
+   },
+   "cast": null
+  }
+ ]
+}

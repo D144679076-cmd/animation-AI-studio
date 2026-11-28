@@ -1,0 +1,13 @@
+{
+  "canvas": {"16x9": [1920, 1080], "9x16": [1080, 1920]},
+  "safe_margin_px": 96,
+  "subtitle": {"y_center": 990, "max_width": 1560, "font_px": 40, "box": "#1F2328 @ 82%", "text": "#F3EFE4", "speaker_chip": {"how": "#5B6168", "why": "#9C7B3A"}},
+  "hud": {
+    "year_counter": {"pos": [96, 70], "note": "bộ đếm năm của WHY khi WHY không có trong khung"},
+    "gauge": {"pos": [1740, 150], "r": 74, "note": "đồng hồ hiệu suất của HOW khi HOW không có trong khung; chỉ ghi số có nguồn, còn lại '?'"},
+    "checklist": {"pos": [96, 140], "note": "bảng bốn điều kiện thu nhỏ"}
+  },
+  "labels": {"font_px": 34, "min_px": 28, "leader_px": 3, "keep_out": "không đặt nhãn trong vùng phụ đề (y > 930)"},
+  "transition": {"crossfade_s": 0.35},
+  "branding": {"where": "cuối video", "max_s": 2}
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+  svg{display:block}
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const P = {
+  A: {name:"Risograph giấy ngà", paper:"#F2EBDD", ink:"#1F2A36", hot:"#E0643A", cool:"#2F8C8A", metal:"#C9A24A",
+      head:"Bitter", body:"Fira Sans", hand:"Comic Relief"},
+  B: {name:"Bản vẽ kỹ thuật", paper:"#E9EEF0", ink:"#14324A", hot:"#D9482B", cool:"#3C8DBC", metal:"#B89B6A",
+      head:"Archivo Black", body:"Inter", hand:"Comic Relief"},
+  C: {name:"Sách cũ sepia", paper:"#EFE4CC", ink:"#3B2A20", hot:"#C8452B", cool:"#4F6D8A", metal:"#B08A3E",
+      head:"Lora", body:"Source Sans 3", hand:"Comic Relief"}
+};
+const k = new URLSearchParams(location.search).get('p') || 'A';
+const c = P[k];
+const off = 4; // in chồng lệch (px)
+const s = document.getElementById('s');
+const lw = 5;
+function el(tag, a, parent=s){ const e=document.createElementNS('http://www.w3.org/2000/svg',tag); for(const x in a) e.setAttribute(x,a[x]); parent.appendChild(e); return e; }
+// nền giấy + chấm halftone thưa (mực nét, mật độ thấp), chừa vùng quanh xi lanh và nhãn
+el('rect',{x:0,y:0,width:1920,height:1080,fill:c.paper});
+const defs = el('defs',{});
+const pat = el('pattern',{id:'ht',width:18,height:18,patternUnits:'userSpaceOnUse'},defs);
+el('circle',{cx:9,cy:9,r:1.6,fill:c.ink,opacity:.18},pat);
+const hatch = el('pattern',{id:'hatch',width:14,height:14,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+el('line',{x1:0,y1:0,x2:0,y2:14,stroke:c.ink,'stroke-width':2.2,opacity:.55},hatch);
+// bối cảnh: dải bàn xưởng dưới cùng (vàng đất) + chấm halftone trên nền xa
+el('rect',{x:0,y:0,width:1920,height:1080,fill:'url(#ht)'});
+el('rect',{x:0,y:930,width:1920,height:150,fill:c.metal,opacity:.35});
+el('line',{x1:0,y1:930,x2:1920,y2:930,stroke:c.ink,'stroke-width':lw});
+// vùng sạch quanh xi lanh
+el('rect',{x:560,y:110,width:700,height:820,fill:c.paper});
+// ==== xi lanh cắt lớp (kỳ nén) ====
+const cx=910, tp=230, bot=880, w=300;
+// áo nước (cool) - lớp màu lệch in chồng
+const fills = (dx,dy)=>{
+  el('rect',{x:cx-w/2-70+dx,y:tp+60+dy,width:50,height:420,fill:c.cool,opacity:.9});
+  el('rect',{x:cx+w/2+20+dx,y:tp+60+dy,width:50,height:420,fill:c.cool,opacity:.9});
+  // hỗn hợp bị nén (khí lạnh, chấm dày)
+  el('rect',{x:cx-w/2+dx,y:tp+40+dy,width:w,height:120,fill:c.cool,opacity:.55});
+  // piston + tay biên (kim loại)
+  el('rect',{x:cx-w/2+8+dx,y:tp+160+dy,width:w-16,height:130,fill:c.metal});
+  el('rect',{x:cx-28+dx,y:tp+290+dy,width:56,height:260,fill:c.metal});
+  el('circle',{cx:cx+dx,cy:bot-40+dy,r:70,fill:c.metal});
+  // tia lửa sắp châm (nóng)
+  el('path',{d:`M${cx-10+dx} ${tp+20+dy} l-14 26 l16 -4 l-10 26`,fill:'none',stroke:c.hot,'stroke-width':8,'stroke-linejoin':'round'});
+};
+fills(off,off);
+// hatch kim loại
+el('rect',{x:cx-w/2+8,y:tp+160,width:w-16,height:130,fill:'url(#hatch)'});
+// nét mực
+const ink = {fill:'none',stroke:c.ink,'stroke-width':lw,'stroke-linejoin':'round','stroke-linecap':'round'};
+el('path',Object.assign({d:`M${cx-w/2} ${tp+40} V${tp+560} M${cx+w/2} ${tp+40} V${tp+560}`},ink));
+el('path',Object.assign({d:`M${cx-w/2-70} ${tp+60} h50 v420 h-50 Z M${cx+w/2+20} ${tp+60} h50 v420 h-50 Z`},ink));
+el('path',Object.assign({d:`M${cx-w/2-90} ${tp+40} H${cx-60} M${cx+60} ${tp+40} H${cx+w/2+90} M${cx-w/2-90} ${tp} H${cx+w/2+90}`},ink));
+// van nạp + van xả (đóng)
+el('path',Object.assign({d:`M${cx-100} ${tp-60} V${tp+30} M${cx-140} ${tp+34} H${cx-60}`},ink));
+el('path',Object.assign({d:`M${cx+100} ${tp-60} V${tp+30} M${cx+60} ${tp+34} H${cx+140}`},ink));
+// bugi
+el('path',Object.assign({d:`M${cx} ${tp-70} V${tp+10} M${cx-18} ${tp-70} h36`},ink));
+el('rect',Object.assign({x:cx-w/2+8,y:tp+160,width:w-16,height:130},ink));
+el('path',Object.assign({d:`M${cx-w/2+8} ${tp+185} h${w-16} M${cx-w/2+8} ${tp+205} h${w-16}`},ink));
+el('rect',Object.assign({x:cx-28,y:tp+290,width:56,height:260},ink));
+el('circle',Object.assign({cx:cx,cy:bot-40,r:70},ink));
+el('circle',{cx:cx,cy:bot-40,r:10,fill:c.ink});
+// mũi tên piston đi lên
+el('path',Object.assign({d:`M${cx+w/2+150} ${tp+300} V${tp+160} M${cx+w/2+130} ${tp+185} l20 -25 l20 25`},ink,{stroke:c.ink}));
+// ==== nhãn song ngữ (chỉ hiện EN ở mẫu) ====
+function tag(x,y,tx,ty,text){
+  el('path',{d:`M${x} ${y} L${tx} ${ty}`,stroke:c.ink,'stroke-width':3,fill:'none'});
+  el('circle',{cx:x,cy:y,r:7,fill:c.ink});
+  const g=el('g',{});
+  const t=el('text',{x:tx+(tx>x?14:-14),y:ty+12,'font-family':c.body,'font-size':40,'font-weight':600,fill:c.ink,'text-anchor':tx>x?'start':'end'},g);
+  t.textContent=text;
+}
+tag(cx+60,tp+110, 1420,330,'Hỗn hợp bị nén');
+tag(cx+w/2+45,tp+300,1420,520,'Áo nước làm mát');
+tag(cx-100,tp-20,420,240,'Van nạp (đóng)');
+tag(cx-w/2+40,tp+230,420,470,'Piston');
+tag(cx-30,bot-40,420,760,'Trục khuỷu');
+// ==== tiêu đề + chú thích viết tay ====
+const h=el('text',{x:80,y:110,'font-family':c.head,'font-size':64,'font-weight':700,fill:c.ink}); h.textContent='Kỳ 2 · Nén';
+const n=el('text',{x:1250,y:640,'font-family':c.hand,'font-size':38,fill:c.hot,transform:'rotate(-3 1250 640)'}); n.textContent='tốn một ít công…';
+const n2=el('text',{x:1250,y:692,'font-family':c.hand,'font-size':38,fill:c.hot,transform:'rotate(-3 1250 692)'}); n2.textContent='…để lấy lại nhiều hơn';
+// bộ đếm năm (trên) + đồng hồ hiệu suất (góc phải dưới)
+const yr=el('text',{x:1840,y:110,'font-family':c.head,'font-size':56,'font-weight':700,fill:c.ink,'text-anchor':'end'}); yr.textContent='1876';
+el('line',{x1:1500,y1:130,x2:1840,y2:130,stroke:c.ink,'stroke-width':3});
+// đồng hồ
+const gx=1720, gy=880, R=100;
+el('path',{d:`M${gx-R} ${gy} A${R} ${R} 0 0 1 ${gx+R} ${gy}`,fill:c.paper,stroke:c.ink,'stroke-width':lw});
+const frac=0.26, ang=Math.PI*(1-frac);
+el('path',{d:`M${gx-R+14} ${gy} A${R-14} ${R-14} 0 0 1 ${gx+(R-14)*Math.cos(ang)} ${gy-(R-14)*Math.sin(ang)}`,fill:'none',stroke:c.hot,'stroke-width':16});
+el('line',{x1:gx,y1:gy,x2:gx+(R-20)*Math.cos(ang),y2:gy-(R-20)*Math.sin(ang),stroke:c.ink,'stroke-width':6,'stroke-linecap':'round'});
+const gv=el('text',{x:gx+40,y:gy-14,'font-family':c.head,'font-size':44,'font-weight':700,fill:c.ink,'text-anchor':'middle'}); gv.textContent='26%';
+const gl=el('text',{x:gx,y:gy-R-18,'font-family':c.body,'font-size':30,fill:c.ink,'text-anchor':'middle'}); gl.textContent='hiệu suất';
+// phụ đề (vùng an toàn dưới)
+el('rect',{x:200,y:955,width:1520,height:80,rx:8,fill:c.ink,opacity:.88});
+const sub=el('text',{x:960,y:1007,'font-family':c.body,'font-size':34,fill:c.paper,'text-anchor':'middle'}); sub.textContent='Cả hai van đóng lại, piston đi lên và dồn hỗn hợp vào một khoảng nhỏ ở đỉnh.';
+// tên bảng màu (chỉ cho ảnh duyệt)
+const nm=el('text',{x:80,y:170,'font-family':c.body,'font-size':30,fill:c.ink,opacity:.7}); nm.textContent=`Mẫu ${k}: ${c.name} · ${c.head} / ${c.body}`;
+</script>
+</body></html>

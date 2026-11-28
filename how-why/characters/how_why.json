@@ -1,0 +1,215 @@
+{
+  "channel": "how_why",
+  "status": "thiết kế ban đầu v2 (bán tả thực, lơ lửng không chân), chờ duyệt",
+  "decided": "2026-11-27: hai giọng chia lời theo vai; hai robot cơ khí; phong cách bán tả thực kỹ thuật; 2026-11-28: lơ lửng thay cho chân",
+  "characters": {
+    "how": {
+      "role": "cách hoạt động: bộ phận, từng bước, vật lý, con số kỹ thuật",
+      "personality": "thợ máy điềm tĩnh, chính xác, nói gọn",
+      "height_m": 1.2,
+      "look": [
+        "thân khối gang, ngực có ô kính thấy piston chạy",
+        "đầu là mặt đồng hồ hiệu suất viền đồng thau, hai đèn báo làm mắt",
+        "tay phải kìm/cờ lê, tay trái ba ngón",
+        "lơ lửng: đáy chóp gang có vòng đồng thau, cách đất ~25 cm"
+      ],
+      "materials": [
+        "gang xám",
+        "thép mài",
+        "ốc đồng thau"
+      ],
+      "device": "dong_ho_hieu_suat",
+      "voice": {
+        "id": null,
+        "hint": "trầm, gọn, nhịp đều"
+      },
+      "height_cm": 120
+    },
+    "why": {
+      "role": "ý nghĩa và lý do: bối cảnh thời kỳ, cái nhưng, so sánh qua các đời, bài học",
+      "personality": "nhà sử học tò mò, chậm rãi",
+      "height_m": 1.8,
+      "look": [
+        "dáng đồng hồ quả lắc đứng",
+        "ngực là bộ đếm năm số lật",
+        "đầu là ống kính tròn có iris",
+        "tay dài cầm bảng ghi và bút chì",
+        "lơ lửng: đáy chóp đồng thau có quả cầu nhỏ, cách đất ~25 cm"
+      ],
+      "materials": [
+        "đồng thau xỉn",
+        "gỗ sẫm",
+        "kính"
+      ],
+      "device": "bo_dem_nam",
+      "voice": {
+        "id": null,
+        "hint": "sáng, chậm, nghỉ trước câu hỏi"
+      },
+      "height_cm": 180
+    }
+  },
+  "rules": {
+    "speaker_field": "who theo từng câu: how | why",
+    "turn_sentences": [
+      1,
+      5
+    ],
+    "no_semantic_colors_as_body": [
+      "hot",
+      "cool"
+    ],
+    "frame_share": "lớn ở bối cảnh, chuyển đoạn, hook, kết; thu nhỏ hoặc ra khung ở cảnh chi tiết",
+    "originality": "không gợi tới robot nổi tiếng hay thương hiệu nào",
+    "movement": "lơ lửng, trôi ngang, nhấp nhô 2–4 cm chu kỳ 2–3 s; không bước đi"
+  },
+  "design": {
+    "library": "characters/how_why.js",
+    "model_sheet": "characters/design/how_why_model_sheet.png",
+    "png": [
+      "characters/png/how_back.png",
+      "characters/png/how_front.png",
+      "characters/png/how_point.png",
+      "characters/png/how_side.png",
+      "characters/png/why_ask.png",
+      "characters/png/why_back.png",
+      "characters/png/why_front.png",
+      "characters/png/why_side.png",
+      "characters/png/why_write.png"
+    ],
+    "units": "cm, gốc ở mặt đất giữa hai chân, y âm hướng lên; ánh sáng chính từ trên bên trái",
+    "pivots": {
+      "how": {
+        "head": [
+          0,
+          -84
+        ],
+        "needle": [
+          0,
+          -98
+        ],
+        "shoulderR": [
+          50,
+          -74
+        ],
+        "shoulderL": [
+          -50,
+          -74
+        ],
+        "piston": [
+          0,
+          -61
+        ]
+      },
+      "why": {
+        "head": [
+          0,
+          -151
+        ],
+        "pendulum": [
+          0,
+          -108
+        ],
+        "shoulderR": [
+          22,
+          -132
+        ],
+        "shoulderL": [
+          -22,
+          -132
+        ],
+        "iris": [
+          0,
+          -166
+        ]
+      }
+    },
+    "params": {
+      "how": {
+        "view": "front|side|back",
+        "needle": "0..1 (hiệu suất/cảm xúc)",
+        "lamps": "0..1 (đèn mắt)",
+        "piston": "0..1",
+        "armR": "down|point|up (cờ lê)",
+        "armL": "down|point|up (ba ngón)",
+        "bob": "cm, nhấp nhô khi lơ lửng"
+      },
+      "why": {
+        "view": "front|side|back",
+        "iris": "1.5..8 (mở = tò mò, khép = nghi ngờ)",
+        "tilt": "độ nghiêng đầu",
+        "pendulum": "độ lệch quả lắc",
+        "year": "số trên bộ đếm",
+        "armR": "hold|write|raise|down",
+        "armL": "hold|write|raise|down",
+        "bob": "cm, nhấp nhô khi lơ lửng"
+      }
+    },
+    "expressions": {
+      "how": {
+        "bình thường": {
+          "needle": 0.3,
+          "lamps": 1
+        },
+        "hào hứng": {
+          "needle": 0.85,
+          "lamps": 1
+        },
+        "lo ngại": {
+          "needle": 0.08,
+          "lamps": 0.2
+        }
+      },
+      "why": {
+        "tò mò": {
+          "iris": 7.6,
+          "tilt": -8
+        },
+        "suy nghĩ": {
+          "iris": 4.5,
+          "tilt": 6
+        },
+        "nghi ngờ": {
+          "iris": 1.6,
+          "tilt": 0
+        }
+      }
+    },
+    "materials": {
+      "how": {
+        "gang": [
+          "#8A939B",
+          "#5B6168",
+          "#33383D"
+        ],
+        "thép": [
+          "#D3D9DE",
+          "#9AA3AB",
+          "#5E666D"
+        ],
+        "đồng thau": [
+          "#E6C886",
+          "#B08A3E",
+          "#715420"
+        ]
+      },
+      "why": {
+        "đồng thau xỉn": [
+          "#D2B36E",
+          "#9C7B3A",
+          "#5F4720"
+        ],
+        "gỗ sẫm": [
+          "#77563D",
+          "#4A3426",
+          "#2A1C13"
+        ]
+      },
+      "chung": {
+        "mặt đồng hồ": "#F3EFE4",
+        "đèn mắt": "#FFF4CF",
+        "viền nét": "#1F2328"
+      }
+    }
+  }
+}

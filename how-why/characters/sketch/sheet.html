@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:'Comic Relief';color:#222;width:2400px}
+h1{font-size:40px;margin:24px 30px 6px} .sub{font-size:22px;margin:0 30px 18px;color:#555}
+.row{display:flex;gap:22px;padding:0 30px 26px}
+.p{border:3px solid #222} .p svg{display:block} .cap{font-size:21px;padding:8px 12px;border-top:2px solid #222;line-height:1.35}
+</style><script src="../../tools/sketch/lib.js"></script></head><body>
+<h1>HOW &amp; WHY · phác thảo thiết kế nhân vật (để duyệt, chưa phải hình cuối)</h1>
+<div class="sub">Bán tả thực kỹ thuật ở bước dựng: HOW gang xám + đồng thau; WHY đồng thau xỉn + gỗ sẫm. Không dùng cam/xanh lam làm màu thân (đó là màu nghĩa nóng/lạnh của kênh).</div>
+<div class="row" id="r1"></div><div class="row" id="r2"></div>
+<script>
+function panel(row,w,h,cap,draw){const d=document.createElement('div');d.className='p';const s=document.createElementNS(NS,'svg');s.setAttribute('width',w);s.setAttribute('height',h);
+const f=E(E(s,'defs'),'filter',{id:'r'+row.children.length+row.id});E(f,'feTurbulence',{type:'fractalNoise',baseFrequency:'0.035',numOctaves:2,seed:5});E(f,'feDisplacementMap',{in:'SourceGraphic',scale:3});
+const g=E(s,'g',{filter:`url(#r${row.children.length}${row.id})`});draw(g);d.appendChild(s);const c=document.createElement('div');c.className='cap';c.innerHTML=cap;d.appendChild(c);row.appendChild(d);}
+const r1=document.getElementById('r1'), r2=document.getElementById('r2');
+panel(r1,560,520,'<b>HOW · mặt trước</b> — đầu là mặt đồng hồ hiệu suất (kim), hai đèn báo làm mắt; ngực có ô kính thấy piston; tay phải kìm/cờ lê, tay trái ba ngón; chân ngắn đế bu lông.',g=>{
+  robotHow(g,280,480,360); txt(g,380,120,'kim = hiệu suất',20,'start'); line(g,375,115,300,160,1.5,GREY); txt(g,380,300,'ô kính: piston',20,'start'); line(g,375,295,300,300,1.5,GREY);});
+panel(r1,420,520,'<b>HOW · mặt nghiêng</b> — thân dày như khối máy đúc; lưng có ống xả nhỏ và quạt làm mát.',g=>{
+  rect(g,150,240,110,140,3); circ(g,205,180,52,3); line(g,205,180,225,160,2.5); circ(g,190,108,8,2); rect(g,260,260,22,70,2.5); for(let i=0;i<4;i++) line(g,262,270+i*15,280,270+i*15,1.5,GREY);
+  line(g,180,380,175,450,4); line(g,230,380,235,450,4); rect(g,150,450,60,16,2.5); rect(g,205,450,60,16,2.5); line(g,165,250,120,330,3.5); });
+panel(r1,560,520,'<b>WHY · mặt trước</b> — dáng đồng hồ quả lắc đứng; ngực là bộ đếm năm số lật; đầu là ống kính có màng chắn sáng (iris); tay dài cầm bảng ghi.',g=>{
+  robotWhy(g,260,500,470); txt(g,360,110,'iris co giãn',20,'start'); line(g,355,105,290,85,1.5,GREY); txt(g,380,250,'bộ đếm năm',20,'start'); line(g,375,245,290,245,1.5,GREY);});
+panel(r1,420,520,'<b>WHY · mặt nghiêng</b> — mỏng; lưng có cửa nhỏ thấy quả lắc đung đưa khi WHY suy nghĩ.',g=>{
+  path(g,'M180 490 V170 Q210 140 240 170 V490 Z',3); circ(g,210,95,40,3); circ(g,228,95,14,2); path(g,'M240 260 h20 v120 h-20',2.5); line(g,250,270,250,340,2,GREY); circ(g,250,350,9,2); line(g,195,180,170,330,3); });
+panel(r2,900,460,'<b>Tỉ lệ</b> — HOW ~1,2 m (ngang nắp capo), WHY ~1,8 m (cao hơn người một chút). Đứng cạnh người và xe con hiện đại.',g=>{
+  line(g,20,420,880,420,2,GREY); for(let m=0;m<=2;m++){line(g,40,420-m*170,60,420-m*170,2);txt(g,70,426-m*170,m+' m',20,'start');}
+  robotHow(g,190,420,204); person(g,300,420,290); robotWhy(g,420,420,306); car(g,560,420,1.15); });
+panel(r2,780,460,'<b>Biểu cảm</b> — HOW: kim nghiêng/rung, đèn mắt sáng tối. WHY: iris mở to (tò mò), khép nhỏ (nghi ngờ), bộ đếm năm lật.',g=>{
+  const hs=[['bình thường',0.3],['hào hứng',0.8],['lo ngại',0.05]]; hs.forEach(([n,f],i)=>{const x=100+i*120; circ(g,x,120,44,3); const a=Math.PI*(1-f); line(g,x,120,x+34*Math.cos(a),120-34*Math.sin(a),3); txt(g,x,200,n,18);});
+  const ws=[['tò mò',16],['suy nghĩ',9],['nghi ngờ',4]]; ws.forEach(([n,r],i)=>{const x=100+i*120+360-360; const X=470+i*110; circ(g,X,120,44,3); circ(g,X,120,r+10,2); circ(g,X,120,r,0,PEN); txt(g,X,200,n,18);});
+  txt(g,200,300,'HOW',30,'middle',PEN,700); txt(g,580,300,'WHY',30,'middle',PEN,700); });
+</script></body></html>

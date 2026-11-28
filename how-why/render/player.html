@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}</style>
+<script src="how_why.js"></script><script src="art.js"></script><script src="scenes.js"></script><script src="timeline.js"></script></head>
+<body><svg id="v" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const DEFS = ART.defs(); const SUB = TL.subs; const SH = TL.shots; const XF = .35;
+function ctxFor(sh, t) {
+  const segSubs = SUB.filter(x => x.seg === sh.seg);
+  let cur = null; for (const x of segSubs) if (x.t0 <= t) cur = x;
+  let si = cur ? cur.si : sh.from, sst = cur ? t - cur.t0 : 0;
+  if (si < sh.from) { si = sh.from; sst = 0; }
+  return { ts: t - sh.t0, d: sh.t1 - sh.t0, tl: t - sh.run_t0, si, sst, p: sh.params || {}, lang: TL.lang };
+}
+function scene(sh, t) { const f = SCENES[sh.type]; if (!f) return `<rect width="1920" height="1080" fill="#f0f"/><text x="960" y="540" font-size="60" text-anchor="middle">THIẾU CẢNH ${sh.type}</text>`; return f(ctxFor(sh, t)); }
+function wrap(text, max) { const w = text.split(' '); const lines = []; let cur = ''; for (const x of w) { if ((cur + ' ' + x).trim().length > max) { lines.push(cur.trim()); cur = x; } else cur += ' ' + x; } if (cur.trim()) lines.push(cur.trim()); return lines; }
+function subtitle(t) {
+  const s = SUB.find(x => t >= x.t0 && t < x.t1 + .3); if (!s) return '';
+  const lines = wrap(s.text, 68), fs = 38, lh = 50, h = lines.length * lh + 30, y = 1040 - h;
+  const chip = s.who === 'how' ? ['#5B6168', 'HOW'] : ['#9C7B3A', 'WHY'];
+  return `<g data-sub="1"><rect x="180" y="${y}" width="1560" height="${h}" rx="14" fill="#1F2328" opacity=".84"/>` +
+    `<rect x="200" y="${y + 18}" width="104" height="44" rx="8" fill="${chip[0]}"/><text x="252" y="${y + 50}" font-family="Inter, sans-serif" font-size="26" font-weight="800" text-anchor="middle" fill="#F3EFE4">${chip[1]}</text>` +
+    lines.map((l, i) => `<text x="1000" y="${y + 50 + i * lh}" font-family="Inter, sans-serif" font-size="${fs}" font-weight="500" text-anchor="middle" fill="#F3EFE4" data-text="1">${l}</text>`).join('') + `</g>`;
+}
+window.draw = function (t) {
+  let i = SH.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SH.length - 1;
+  const sh = SH[i]; let body = scene(sh, t);
+  const a = (t - sh.t0) / XF;
+  if (i > 0 && a < 1 && SH[i - 1].type !== sh.type) body = scene(SH[i - 1], t) + `<g opacity="${a.toFixed(3)}">${body}</g>`;
+  document.getElementById('v').innerHTML = DEFS + body + subtitle(t);
+  return sh.id;
+};
+</script></body></html>
