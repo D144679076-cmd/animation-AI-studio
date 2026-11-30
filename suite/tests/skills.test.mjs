@@ -3,6 +3,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildUnified, rewrite } from "../../scripts/build-unified-skill.mjs";
 import { lintSkills, pathCandidates } from "../../scripts/lint-skills.mjs";
 import { diffTrees, listSuiteSkills } from "../../scripts/sync-skills.mjs";
 
@@ -63,4 +67,26 @@ test("diffTrees báo thiếu, khác và thừa", () => {
     rmSync(root, { recursive: true, force: true });
     rmSync(copy, { recursive: true, force: true });
   }
+});
+
+test("skill thống nhất: dựng sạch, đủ tham chiếu, không còn tên skill rời", () => {
+  const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  const target = mkdtempSync(join(tmpdir(), "unified-test-"));
+  try {
+    assert.deepEqual(buildUnified(projectRoot, target), []);
+    assert.match(readFileSync(join(target, "SKILL.md"), "utf8"), /^name: video-studio$/m);
+    for (const guide of ["script", "assets", "storyboard", "voice", "build", "qa", "release", "long-documentary", "short-9x16"]) {
+      assert.ok(existsSync(join(target, "references", guide, "guide.md")), `thiếu references/${guide}/guide.md`);
+    }
+    assert.ok(existsSync(join(target, "references/script/lich-su-quoc-te.md")));
+  } finally {
+    rmSync(target, { recursive: true, force: true });
+  }
+});
+
+test("viết lại đường dẫn: chéo gói, cùng gói, tên skill rời", () => {
+  const names = new Set(["script", "long-documentary", "short-9x16"]);
+  assert.equal(rewrite("xem `studio-long-documentary/references/style-bible.md`", "qa", names), "xem `references/long-documentary/style-bible.md`");
+  assert.equal(rewrite("đọc `references/lich-su.md`", "script", names), "đọc `references/script/lich-su.md`");
+  assert.equal(rewrite("việc của `studio-short-9x16` và studio-script", "qa", names), "việc của `references/short-9x16/guide.md` và references/script/guide.md");
 });

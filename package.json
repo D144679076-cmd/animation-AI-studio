@@ -19,6 +19,7 @@
     "test": "node --test",
     "pack": "node scripts/pack.mjs",
     "skills:lint": "node scripts/lint-skills.mjs",
+    "skills:unified": "node scripts/build-unified-skill.mjs",
     "status": "node scripts/status.mjs",
     "release": "node scripts/release.mjs",
     "check:script": "node scripts/check-script.mjs",

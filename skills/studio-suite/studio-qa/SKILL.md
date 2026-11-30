@@ -35,7 +35,7 @@ Không có ffprobe/ffmpeg trên máy: ghi vào báo cáo "chưa đo" cho các d�
 - Khung đầu đã có chuyển động trong 0,5 giây; không logo hay thẻ tiêu đề trước giây thứ 10.
 - Kênh có nhân vật: hậu kiểm hợp đồng shot, xem `studio-short-9x16/references/how-why.md`.
 
-**Phim dài:** theo `studio-long-documentary/references/build-pipeline.md` mục 7 và 8 và danh sách kiểm trong `references/style-bible.md` (kiểm nhịp sự kiện mỗi 1,5 đến 3 giây, mỗi lượt tờ bản đồ có đúng thời kỳ, có file credits).
+**Phim dài:** theo `studio-long-documentary/references/build-pipeline.md` mục 7 và 8 và danh sách kiểm trong `studio-long-documentary/references/style-bible.md` (kiểm nhịp sự kiện mỗi 1,5 đến 3 giây, mỗi lượt tờ bản đồ có đúng thời kỳ, có file credits).
 
 ## Sự kiện và giấy phép (chặn giao)
 
