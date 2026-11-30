@@ -25,3 +25,7 @@ node_modules/
 # Sinh ra từ npm install (scripts/sync-skills.mjs), nguồn thật nằm trong skills/
 .claude/skills/
 dist/
+
+# Dự án video đang làm (nội dung riêng, không đưa lên nhánh chính); giữ thư mục bằng .keep
+projects/*
+!projects/.keep
