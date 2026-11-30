@@ -13,9 +13,9 @@ Status: research phase. Market/competitor report goes in `docs/`. Final architec
 
 ### Video work: read the studio skills first (every session)
 - Any task that makes or changes a video (topic research, script, assets, storyboard, voice, build, QA, release, a Short or a long documentary, a series) starts by loading the `studio` skill, then the skill for the stage at hand. Do this at the start of the session, before answering from memory or editing project files. Skipping it is a rule violation, not a shortcut.
-- How to load: call the `studio` skill via the Skill tool. If it is not in the skill list, read `studio/skills/studio-suite/studio/SKILL.md` directly, then the stage skill named in its table (`studio-script`, `studio-assets`, `studio-storyboard`, `studio-voice`, `studio-build`, `studio-qa`, `studio-release`, plus `studio-short-9x16` or `studio-long-documentary` for the format). Read only the stage you are on, but read it fully.
-- Then read the project's `studio/projects/<id>/STATUS.json` and say which stage and gate it is at before doing work. Gates are approved only when the user says so in chat.
-- Source of truth is `studio/skills/studio-suite/`. `studio/.claude/skills/` is generated: edit the source, then run `npm run skills:sync` (in `studio/`); `npm run skills:check` must pass. If the installed copy is missing, run `npm install` or `npm run skills:sync` first.
+- How to load: call the `studio` skill via the Skill tool. If it is not in the skill list, read `skills/studio-suite/studio/SKILL.md` directly, then the stage skill named in its table (`studio-script`, `studio-assets`, `studio-storyboard`, `studio-voice`, `studio-build`, `studio-qa`, `studio-release`, plus `studio-short-9x16` or `studio-long-documentary` for the format). Read only the stage you are on, but read it fully.
+- Then read the project's `projects/<id>/STATUS.json` and say which stage and gate it is at before doing work. Gates are approved only when the user says so in chat.
+- Source of truth is `skills/studio-suite/`. `.claude/skills/` is generated: edit the source, then run `npm run skills:sync`; `npm run skills:check` must pass. If the installed copy is missing, run `npm install` or `npm run skills:sync` first.
 - After changing any skill, rebuild the Claude.ai package with `npm run skills:unified` (output `dist/claude-skills/video-studio.zip`).
 - If a skill and this file disagree, the user's latest instruction wins; then the skill for video work, then this file for code and repo rules.
 
