@@ -26,6 +26,5 @@ node_modules/
 .claude/skills/
 dist/
 
-# Dự án video đang làm (nội dung riêng, không đưa lên nhánh chính); giữ thư mục bằng .keep
-projects/*
-!projects/.keep
+# Dự án video đang làm: bỏ qua toàn bộ thư mục
+projects/
