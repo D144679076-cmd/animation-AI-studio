@@ -3870,6 +3870,110 @@
     "mô phỏng động cơ"
    ],
    "checked": "2026-11-30"
+  },
+  {
+   "id": "core/law/cable_equilibrium",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "cân bằng cáp chịu tải đều",
+    "en": "cable under uniform load"
+   },
+   "summary": {
+    "vi": "Cáp mềm chỉ chịu lực kéo dọc trục nên tự đổi hình để mọi tải chỉ gây kéo. Thành phần ngang H của lực căng không đổi dọc cáp; lực tại điểm bất kỳ T = H/cos θ, lớn nhất ở gần tháp. Dưới tải w phân bố đều theo phương ngang (sàn cầu treo qua dây treo dày), cân bằng d²y/dx² = w/H cho parabol y = w·x²/(2H), và H = w·L²/(8f) với L là nhịp, f là độ võng. H tỉ lệ nghịch với f: giảm nửa độ võng thì H gấp đôi. Phản lực đứng ở mỗi gối V = w·L/2 nên H/V = L/(4f). Parabol đúng khi bỏ qua trọng lượng cáp; cáp nặng thì hình nằm giữa parabol và catenary.",
+    "en": "A flexible cable carries only axial tension, so it takes the shape its load demands. Horizontal tension H is constant along it and T = H/cos θ. Under uniform load w per horizontal length, d²y/dx² = w/H gives a parabola y = wx²/(2H) and H = wL²/(8f); H is inversely proportional to sag f. Support reaction V = wL/2, so H/V = L/(4f). Exact parabola assumes negligible cable weight."
+   },
+   "status": "draft",
+   "facts": [
+    {
+     "key": "tension_only",
+     "value": "phần tử mềm chỉ chịu kéo dọc trục; không chịu nén, cắt, uốn; tự đổi hình để tải chỉ gây kéo",
+     "src": "princeton_cee262_suspension2",
+     "note": "Meriam-Kraige (slide) cũng bỏ sức cản uốn nên lực căng luôn dọc cáp"
+    },
+    {
+     "key": "equation_of_shape",
+     "value": "d²y/dx² = w(x)/H",
+     "src": "umd_ence353_cable_structures_2025",
+     "note": "từ dV/dx = w và V = H·dy/dx; slide Meriam-Kraige (meriam_kraige_statics_58_najah) ra cùng phương trình"
+    },
+    {
+     "key": "H_constant",
+     "value": "H không đổi dọc cáp; T = H/cos θ",
+     "src": "sheppard_tongue_statics_ch3",
+     "note": "tại đỉnh tháp góc đổi đột ngột nên lực cáp nhảy bước; lực lớn nhất gần tháp"
+    },
+    {
+     "key": "parabola",
+     "value": "y = w·x²/(2H), gốc ở điểm thấp nhất, khi w đều theo phương ngang",
+     "src": "umd_ence353_cable_structures_2025",
+     "note": "xác nhận: meriam_kraige_statics_58_najah (eq. 17), princeton_cee262_suspension2"
+    },
+    {
+     "key": "H_formula",
+     "value": "H = w·L²/(8·f)",
+     "unit": "N",
+     "src": "umd_ence353_cable_structures_2025",
+     "note": "eq. 9; tự kiểm bằng cân bằng mô-men nửa cáp: V·L/2 − w(L/2)(L/4) − H·f = 0 với V = wL/2. Slide Meriam-Kraige cho T_H = w·l_A²/(2·h_A), l_A = L/2"
+    },
+    {
+     "key": "H_vs_sag",
+     "value": "H tỉ lệ nghịch với độ võng f: f giảm một nửa thì H gấp đôi",
+     "src": "umd_ence353_cable_structures_2025",
+     "note": "SUY RA từ H = wL²/(8f)"
+    },
+    {
+     "key": "H_over_V",
+     "value": "H/V = L/(4·f)",
+     "src": "umd_ence353_cable_structures_2025",
+     "note": "SUY RA: V = w·L/2 (cùng nguồn) chia vào H"
+    },
+    {
+     "key": "parabola_assumption",
+     "value": "parabola đúng khi bỏ trọng lượng cáp; cáp nặng: hình nằm giữa catenary và parabol",
+     "src": "wikipedia_catenary",
+     "note": "giáo trình Sheppard-Tongue cũng bỏ trọng lượng cáp vì sàn nặng hơn nhiều; hệ số '>7 lần' của giáo trình không khớp bảng của nó (6,8), không dùng"
+    },
+    {
+     "key": "gg_H_over_V",
+     "value": 2.22,
+     "src": "sheppard_tongue_statics_ch3",
+     "note": "SUY RA, riêng nhịp chính: L = 1280 m, f = 144 m, L/(4f) = 2,22. Với w = 165 kN/m mỗi cáp: H ≈ 234,7 MN, V = 105,6 MN; giáo trình tự tính ≈ 237 MN ở giữa nhịp (sai lệch dưới 1%; dùng f = 143 m theo bảng 3.1 thì 236,3 MN)"
+    },
+    {
+     "key": "gwb_H_over_V",
+     "value": 2.69,
+     "src": "princeton_cee262_suspension2",
+     "note": "SUY RA: 221400 k / 82300 k; cầu George Washington, KHÔNG phải Golden Gate; chỉ để thấy xu hướng"
+    }
+   ],
+   "sources": [
+    "umd_ence353_cable_structures_2025",
+    "sheppard_tongue_statics_ch3",
+    "princeton_cee262_suspension2",
+    "meriam_kraige_statics_58_najah",
+    "wikipedia_catenary"
+   ],
+   "related": [
+    "civil/structure/suspension_bridge",
+    "core/law/euler_buckling"
+   ],
+   "tags": [
+    "cầu treo",
+    "cáp",
+    "parabol",
+    "lực kéo ngang",
+    "độ võng",
+    "tải đều",
+    "funicular",
+    "suspension bridge",
+    "cable",
+    "sag",
+    "horizontal tension",
+    "parabola",
+    "catenary"
+   ],
+   "checked": "2026-11-30"
   }
  ]
 }

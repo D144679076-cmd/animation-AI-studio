@@ -1,6 +1,6 @@
 # Danh mục kho kiến thức kỹ thuật
 
-Sinh tự động bởi `tools/kb.py catalog` ngày 2026-11-30. 315 mục, 737 thẻ nguồn.
+Sinh tự động bởi `tools/kb.py catalog` ngày 2026-11-30. 316 mục, 742 thẻ nguồn.
 
 Trạng thái: **verified** có nguồn đã kiểm · draft/estimate đang làm hoặc ước lượng · stub mới có tên và định nghĩa, chưa dùng để vẽ.
 
@@ -45,6 +45,7 @@ Trạng thái: **verified** có nguồn đã kiểm · draft/estimate đang làm
 | `core/law/archimedes` | law | nguyên lý Archimedes | Archimedes' principle | verified |
 | `core/law/basquin_sn` | law | đường cong mỏi S–N (Basquin) | S–N curve (Basquin's law) | verified |
 | `core/law/bernoulli` | law | phương trình Bernoulli | Bernoulli's equation | verified |
+| `core/law/cable_equilibrium` | law | cân bằng cáp chịu tải đều | cable under uniform load | draft |
 | `core/law/carnot_efficiency` | law | hiệu suất Carnot | Carnot efficiency | verified |
 | `core/law/compression_ratio` | law | tỉ số nén | compression ratio | verified |
 | `core/law/conservation_of_energy` | law | bảo toàn năng lượng (định luật 1 nhiệt động) | conservation of energy (first law of thermodynamics) | verified |

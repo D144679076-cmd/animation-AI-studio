@@ -1892,7 +1892,8 @@
     {
      "key": "cable_shape",
      "value": "parabol khi mang mặt cầu đều; dây xích khi chỉ tự trọng",
-     "src": "wikipedia_suspension_bridge"
+     "src": "wikipedia_suspension_bridge",
+     "note": "parabol là xấp xỉ khi bỏ trọng lượng cáp (sàn nặng hơn cáp nhiều); cáp nặng nằm giữa parabol và catenary; phương trình ở core/law/cable_equilibrium (nguồn tier 2: umd_ence353_cable_structures_2025, sheppard_tongue_statics_ch3)"
     },
     {
      "key": "longest_main_span",
@@ -1907,6 +1908,33 @@
      "unit": "in",
      "src": "goldengate_main_cable_stats",
      "note": "36 3/8 in = 36,375 in (0,92 m) kể cả lớp bọc; 27.572 sợi Ø 0,192 in; 61 bó"
+    },
+    {
+     "key": "gg_cable_sag",
+     "value": 144,
+     "unit": "m",
+     "src": "sheppard_tongue_statics_ch3",
+     "note": "= 472 ft; nguồn tier 2 (giáo trình, bảng 3.2); chưa có số tier 1 của goldengate.org. f/L = 0,1125. Một kết quả tìm kiếm khác nói 495 ft (chưa mở)"
+    },
+    {
+     "key": "gg_deck_weight_per_length",
+     "value": 330,
+     "unit": "kN/m",
+     "src": "sheppard_tongue_statics_ch3",
+     "note": "≈ 22,6 kip/ft, tải sàn cho hai cáp (mỗi cáp 165 kN/m)"
+    },
+    {
+     "key": "gg_H_over_V_main_span",
+     "value": 2.22,
+     "src": "sheppard_tongue_statics_ch3",
+     "note": "SUY RA: L/(4f) = 1280/576; xem core/law/cable_equilibrium"
+    },
+    {
+     "key": "beam_bridge_efficient_span",
+     "value": 75,
+     "unit": "m",
+     "src": "sheppard_tongue_statics_ch3",
+     "note": "≈ 246 ft; 'hiệu quả cho nhịp 75 m trở xuống' (giáo trình tr. 49); cầu treo thường 600–2000 m"
     }
    ],
    "proportions": {
@@ -1985,7 +2013,8 @@
    "related": [
     "civil/structure/cable_stayed_bridge",
     "civil/incident/aeroelastic_flutter",
-    "core/material/carbon_steel"
+    "core/material/carbon_steel",
+    "core/law/cable_equilibrium"
    ],
    "failures": [
     "civil/incident/aeroelastic_flutter",
@@ -2003,7 +2032,8 @@
     "fhwa_sbdh_bridge_type",
     "goldengate_design_stats",
     "wikipedia_suspension_bridge",
-    "goldengate_main_cable_stats"
+    "goldengate_main_cable_stats",
+    "sheppard_tongue_statics_ch3"
    ],
    "tags": [
     "cầu treo",
