@@ -32,6 +32,7 @@ Ba điều này nằm trong schema, nên manifest sai bị từ chối ngay khi 
 - **Không đăng đôi.** Khoá mỗi lần đăng là `idempotency_key` trong result, dựng từ `release_id` cộng nền tảng và kênh. Gọi lại với cùng khoá không được đăng thêm.
 - **Ghi đủ kết quả từng đích:** `published` có `post_id`, `url`, `published_at`; `scheduled` có `post_id`, `scheduled_at`; `failed` có `error` kèm cờ `retryable`.
 - **Tôn trọng hạn mức nền tảng** và dùng API chính thức (YouTube Data API, TikTok Content Posting API, Meta Graph API), theo CLAUDE.md của project.
+- **Series (tuỳ chọn).** Manifest có `series` (`id`, `title`, `episode`, `total`) khi video thuộc một series. Skill đăng dùng nó để thêm video vào danh sách phát cùng series và đặt thứ tự tập; không có `series` thì không ghép danh sách phát. Studio chỉ khai báo, việc tạo và gắn danh sách phát là của skill đăng.
 - Đăng lên `private` hoặc `draft` trước khi `public` nếu `requested_targets` ghi vậy.
 
 ## Studio dùng kết quả để

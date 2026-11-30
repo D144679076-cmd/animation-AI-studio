@@ -33,7 +33,7 @@ Mỗi video một thư mục `projects/<id>/` (id: chữ thường, số, `-` ho
 
 ## Việc đầu tiên mỗi lần gọi
 
-1. Chưa có dự án: hỏi một lần (kèm mặc định để người dùng chỉ cần nói "ok"): chủ đề, khổ, ngôn ngữ lời đọc, chế độ giọng (`recorded`, `tts`, `later`, `none`), thị trường chính. Rồi chạy `node scripts/status.mjs init projects/<id> --id <id> --genre <explainer|history_long|history_short> --format <long_16x9|short_9x16> --title "<tên>" --voice <chế độ>`.
+1. Chưa có dự án: hỏi một lần (kèm mặc định để người dùng chỉ cần nói "ok"): chủ đề, khổ, ngôn ngữ lời đọc, chế độ giọng (`recorded`, `tts`, `later`, `none`), thị trường chính. Rồi chạy `node scripts/status.mjs init projects/<id> --id <id> --genre <explainer|history_long|history_short> --format <long_16x9|short_9x16> --title "<tên>" --voice <chế độ>`. Video thuộc một series (xem `studio-script`, mục series) thì thêm `--series <id> --series-title "<tên series>" --episode <số tập> [--series-total <số tập dự kiến>]`; series đi theo manifest để skill đăng ghép danh sách phát.
 2. Có dự án: `node scripts/status.mjs show projects/<id>` rồi đọc `working_on`. Nếu có chữ "đang làm", một lần chạy trước bị ngắt: kiểm kết quả dở rồi làm tiếp, không làm lại từ đầu.
 3. Nói một câu: "<tên> đang ở <giai đoạn>; việc tiếp theo: ...".
 

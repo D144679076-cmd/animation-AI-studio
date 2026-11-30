@@ -44,13 +44,14 @@ function stamp(status, event, at) {
 }
 
 /** Tạo STATUS mới: mọi cổng `pending`, giai đoạn `intake`. */
-export function createStatus({ id, genre, format, title, voice, at = nowIso() }) {
+export function createStatus({ id, genre, format, title, voice, series, at = nowIso() }) {
   const status = {
     schema_version: "1",
     project_id: id,
     genre,
     format,
     title,
+    ...(series ? { series } : {}),
     voice_mode: voice,
     stage: "intake",
     gates: Object.fromEntries(GATES.map((gate) => [gate, { state: "pending" }])),
@@ -176,10 +177,24 @@ function flag(argv, name) {
   return at >= 0 ? argv[at + 1] : undefined;
 }
 
+/** Đọc cờ --series/--series-title/--episode/--series-total; không có --series thì không thuộc series nào. */
+function seriesFromFlags(argv) {
+  const id = flag(argv, "--series");
+  if (!id) return undefined;
+  const total = flag(argv, "--series-total");
+  return {
+    id,
+    title: flag(argv, "--series-title") ?? id,
+    episode: Number(flag(argv, "--episode") ?? 1),
+    ...(total === undefined ? {} : { total: Number(total) }),
+  };
+}
+
 function summary(status) {
   const gates = GATES.map((g) => `${g}:${status.gates[g].state}`).join(" ");
   return [
     `${status.project_id} (${status.genre}, ${status.format}, giọng ${status.voice_mode})`,
+    ...(status.series ? [`series: ${status.series.title}, tập ${status.series.episode}${status.series.total ? `/${status.series.total}` : ""}`] : []),
     `giai đoạn: ${status.stage}`,
     `cổng: ${gates}`,
     `check mở: ${status.counters?.check_flags_open ?? 0}, giấy phép chưa kiểm: ${status.counters?.license_unchecked ?? 0}`,
@@ -202,6 +217,7 @@ function main(argv) {
         format: flag(argv, "--format"),
         title: flag(argv, "--title"),
         voice: flag(argv, "--voice"),
+        series: seriesFromFlags(argv),
       });
       writeStatus(dir, status);
       console.log(summary(status));

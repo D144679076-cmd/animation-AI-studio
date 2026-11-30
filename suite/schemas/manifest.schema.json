@@ -11,6 +11,18 @@
     "release_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{7,63}$", "description": "Khoá chống đăng đôi. Skill đăng ghép thêm nền tảng và kênh để ra khoá từng lần đăng." },
     "video_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
     "genre": { "enum": ["explainer", "history_long", "history_short"] },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "episode"],
+      "description": "Series chứa video này. Skill đăng dùng để ghép danh sách phát và màn hình kết.",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "episode": { "type": "integer", "minimum": 1, "description": "Số tập trong series, từ 1." },
+        "total": { "type": "integer", "minimum": 1, "description": "Số tập dự kiến của series (bỏ nếu chưa chốt)." }
+      }
+    },
     "created_at": { "$ref": "#/$defs/datetime" },
     "outputs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/output" } },
     "thumbnail": { "$ref": "#/$defs/file" },

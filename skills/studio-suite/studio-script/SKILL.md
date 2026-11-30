@@ -21,8 +21,11 @@ Người dùng đưa ý, kịch bản có sẵn, hoặc chỉ gợi ý ngách. T
 | Khổ (`long_16x9` / `short_9x16`) | theo STATUS |
 | Độ dài mục tiêu | dài: hỏi theo bảng ở gói dài; Short: 60 s (~145 từ) |
 | Ngôn ngữ và thị trường chính | tiếng Anh, khán giả Mỹ |
+| Series (nếu có): id, tên, số tập, số tập dự kiến | video lẻ (không series) |
 | Chế độ giọng | theo STATUS |
 | Điều cần tránh, điều nhạy cảm riêng | hỏi nếu chủ đề nhạy cảm |
+
+Nội dung ưu tiên làm theo series (4 tập trở lên, một mạch, cùng thư viện hình): mỗi tập vẫn có kịch bản và phân tích riêng, không dùng khuôn lặp. Khi người dùng chưa có series, đề xuất 2 đến 3 series thay vì một danh sách đề rời. Với series, ghi trong `brief.md` mạch chung, thứ tự tập, hình dùng lại, điểm kéo sang tập sau và tập trước.
 
 Chưa có chủ đề: đưa 10 ý (mỗi dòng: tiêu đề dạng câu hỏi, thời kỳ, vì sao cuốn, có dựng bản đồ/hình dễ không). Kiểm `projects/*/STATUS.json` và, với phim tài liệu, `skills/VintageDossier-Pack/02-videos/_ledger.md` để không lặp đề đã làm. Chưa đo được nhu cầu thì nói rõ là chưa đo.
 

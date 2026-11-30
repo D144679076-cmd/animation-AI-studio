@@ -12,6 +12,18 @@
     "genre": { "enum": ["explainer", "history_long", "history_short"] },
     "format": { "enum": ["long_16x9", "short_9x16"] },
     "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "episode"],
+      "description": "Series chứa video này. Skill đăng dùng để ghép danh sách phát và màn hình kết.",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "episode": { "type": "integer", "minimum": 1, "description": "Số tập trong series, từ 1." },
+        "total": { "type": "integer", "minimum": 1, "description": "Số tập dự kiến của series (bỏ nếu chưa chốt)." }
+      }
+    },
     "voice_mode": { "enum": ["recorded", "tts", "later", "none"], "description": "recorded: người dùng cung cấp giọng. tts: tạo giọng bằng dịch vụ. later: dựng không tiếng, lồng sau. none: không giọng." },
     "stage": { "enum": ["intake", "research", "script", "assets", "storyboard", "voice", "build", "qa", "release", "published"] },
     "gates": {

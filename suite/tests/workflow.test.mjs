@@ -173,6 +173,22 @@ test("khe đăng: build, đăng giả, ingest, đăng lại không đăng đôi"
   }
 });
 
+test("series: STATUS giữ series, manifest mang theo; series sai bị từ chối", async () => {
+  const series = { id: "how-history-moved", title: "How History Moved", episode: 2, total: 6 };
+  const status = createStatus({ id: "demo", genre: "history_long", format: "long_16x9", title: "Demo", voice: "tts", series });
+  assert.deepEqual(status.series, series);
+  assert.throws(() => createStatus({ id: "demo", genre: "history_long", format: "long_16x9", title: "Demo", voice: "tts", series: { ...series, episode: 0 } }), StatusError);
+  assert.throws(() => createStatus({ id: "demo", genre: "history_long", format: "long_16x9", title: "Demo", voice: "tts", series: { ...series, id: "Bad Id" } }), StatusError);
+  const dir = releaseProject();
+  try {
+    writeStatus(dir, { ...readStatus(dir), series });
+    const manifest = await buildManifest(dir, { at: "2026-11-30T10:00:00Z" });
+    assert.deepEqual(manifest.series, series);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("khe đăng: giấy phép chưa kiểm hoặc chưa duyệt đăng thì không dựng manifest", async () => {
   const unchecked = releaseProject({ rights: { ...RIGHTS, assets: [{ ...RIGHTS.assets[0], license_status: "unchecked" }] } });
   try {

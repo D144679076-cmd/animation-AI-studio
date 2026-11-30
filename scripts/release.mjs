@@ -83,6 +83,7 @@ export async function buildManifest(projectDir, { at = nowIso() } = {}) {
     release_id: input.release_id ?? `${status.project_id}-${at.slice(0, 10).replaceAll("-", "")}`,
     video_id: status.project_id,
     genre: status.genre,
+    ...(status.series ? { series: status.series } : {}),
     created_at: at,
     outputs: await Promise.all(input.outputs.map((entry) => withHash(projectDir, entry))),
     ...(input.thumbnail ? { thumbnail: await withHash(projectDir, input.thumbnail) } : {}),
