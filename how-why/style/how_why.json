@@ -1,6 +1,6 @@
 {
   "channel": "how_why",
-  "status": "v1.2 – xanh bản vẽ cho tier detail, có lớp Remotion `blueprint` (30/11/2026); chờ duyệt cùng bản dựng thử",
+  "status": "v1.2 – xanh bản vẽ cho tier detail, có lớp Remotion `blueprint`; người dùng duyệt khung mẫu cầu treo (frame_parabola) ngày 30/11/2026",
   "style": "bán tả thực kỹ thuật",
   "light": {"direction": "trên bên trái", "shadow": "bóng đổ mềm xuống phải-dưới, một nguồn sáng chính"},
   "paper": "#E9ECEE",
