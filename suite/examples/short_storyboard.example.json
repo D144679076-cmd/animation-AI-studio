@@ -30,7 +30,7 @@
           "end": 3.0
         }
       ],
-      "speaker": "why"
+      "speaker": "how"
     },
     {
       "id": "s2",
@@ -116,7 +116,7 @@
           "end": 16.5
         }
       ],
-      "speaker": "why"
+      "speaker": "how"
     },
     {
       "id": "s6",
@@ -154,7 +154,7 @@
           "end": 24.0
         }
       ],
-      "speaker": "why"
+      "speaker": "how"
     }
   ],
   "shots": [
@@ -253,19 +253,15 @@
         "s5"
       ],
       "kind": "characters",
-      "purpose": "WHY đặt câu hỏi.",
+      "purpose": "HOW đặt câu hỏi.",
       "layers": [
         {
           "type": "character",
-          "who": "why",
+          "who": "how",
           "x": 540,
           "y": 1500,
           "height_px": 1100,
           "view": "front",
-          "iris": 6,
-          "tilt": 8,
-          "pendulum": 0.4,
-          "year": 1908,
           "armR": "raise"
         }
       ]

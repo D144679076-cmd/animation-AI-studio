@@ -1,6 +1,6 @@
 {
   "channel": "how_why",
-  "status": "v1 – lập theo các quyết định đã duyệt (bán tả thực, HOW/WHY), chờ duyệt cùng bản dựng thử",
+  "status": "v1.2 – xanh bản vẽ cho tier detail, có lớp Remotion `blueprint` (30/11/2026); chờ duyệt cùng bản dựng thử",
   "style": "bán tả thực kỹ thuật",
   "light": {"direction": "trên bên trái", "shadow": "bóng đổ mềm xuống phải-dưới, một nguồn sáng chính"},
   "paper": "#E9ECEE",
@@ -25,5 +25,76 @@
   "line_width_px": {"outline": 2.5, "leader": 3},
   "redraw_fps": 12,
   "motion": "chuyển động phụ (mây, xe xa) ≤ 1/3 tốc độ chuyển động chính; nhân vật nhấp nhô 2–4 cm chu kỳ 2–3 s",
-  "max_detail_share": 0.6
+  "max_detail_share": 0.6,
+  "tiers": {
+    "setting": {
+      "look": "cận thực hoặc ảnh tư liệu",
+      "bg": "env:<tên>",
+      "note": "nền môi trường bão hoà thấp (xem environment)"
+    },
+    "context": {
+      "look": "bán thực: tô bóng nhẹ, vật liệu 3 tông (materials), một nguồn sáng",
+      "bg": "env:<tên>"
+    },
+    "detail": {
+      "look": "xanh bản vẽ: nét trắng, gạch chéo mặt cắt, đường tâm, kích thước, khung tên",
+      "bg": "blueprint",
+      "note": "giải thích nguyên lý; một hình học dùng chung cho cả ba kiểu vẽ"
+    }
+  },
+  "blueprint": {
+    "bg_gradient": [
+      "#0F5AA3",
+      "#0A3A70"
+    ],
+    "grid": {
+      "minor_px": 20,
+      "major_px": 100,
+      "minor": {
+        "color": "#FFFFFF",
+        "opacity": 0.1,
+        "width": 0.6
+      },
+      "major": {
+        "color": "#FFFFFF",
+        "opacity": 0.22,
+        "width": 1.4
+      }
+    },
+    "line": {
+      "color": "#EAF6FF",
+      "width_px": 2.6,
+      "centerline": "22 6 4 6",
+      "hidden": "6 5"
+    },
+    "section_hatch": {
+      "angle": 45,
+      "color": "#9FE0FF",
+      "opacity": 0.9,
+      "pitch_px": 10,
+      "width_px": 1.6
+    },
+    "text": {
+      "main": "#EAF6FF",
+      "sub": "#8FE0FF"
+    },
+    "role_inks": {
+      "line": "#EAF6FF",
+      "annotation": "#EAF6FF",
+      "hot_gas": "#FFC24A",
+      "cool_air": "#8FE0FF",
+      "burned": "#B7C4D0",
+      "metal": "hatch",
+      "character": "#E6C886"
+    },
+    "rules": [
+      "nền xanh chỉ cho tier detail, sơ đồ, biểu đồ; không dùng cho setting hoặc context",
+      "bộ phận cắt vẽ bằng gạch chéo; vật nằm ngoài mặt cắt vẽ nét trắng, không tô đặc",
+      "khí lạnh/nước dùng cyan #8FE0FF (không dùng xanh lam bão hoà làm màu chất lưu); nóng dùng hổ phách #FFC24A",
+      "mọi cảnh có khung tên nhỏ ở góc dưới (tên máy, tỉ lệ) và nhãn MẶT CẮT khi bỏ vỏ",
+      "màu nhấn phụ đề trên shot blueprint là hổ phách #FFC24A (cam palette chỉ 2,0:1)",
+      "nhân vật HOW trên nền xanh đã dựng thử và đọc rõ; Short chỉ còn HOW"
+    ],
+    "sample": "samples/so_sanh_nen_xanh_ban_ve.png"
+  }
 }

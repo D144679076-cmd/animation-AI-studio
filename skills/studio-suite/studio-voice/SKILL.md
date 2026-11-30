@@ -32,7 +32,7 @@ Quy tắc đã trả giá thật ở kênh How & Why (chi tiết: `skills/Dung v
 4. "Gọi thành công" chưa phải "đã có giọng": kiểm từng take `completed` hay `failed`. Không gọi lại lần tạo đã bắt đầu.
 5. Tải về ngay (link hết hạn sau vài giờ).
 6. Chạm giới hạn: dừng, báo đã xong bao nhiêu và thiếu gì, đưa hai lựa chọn (bản nháp thiếu tiếng hoặc chờ thêm credit). Không lách giới hạn.
-7. API key chỉ để ở máy người dùng (biến môi trường), không đưa vào chat hay file dự án. Voice ID không phải bí mật; Voice ID đã chốt của HOW và WHY nằm ở `how-why/characters/how_why.json`.
+7. API key chỉ để ở máy người dùng (biến môi trường), không đưa vào chat hay file dự án. Voice ID không phải bí mật; Voice ID đã chốt của HOW nằm ở `how-why/characters/how_why.json`.
 8. Công cụ ElevenLabs có thể không nối trong phiên này: kiểm danh sách công cụ; không có thì nói thẳng và đề xuất `recorded` hoặc `later`.
 
 ## Chuẩn bị file và căn mốc

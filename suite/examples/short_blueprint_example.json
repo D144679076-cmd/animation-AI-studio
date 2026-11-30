@@ -1,0 +1,444 @@
+{
+  "schema_version": "1",
+  "id": "blueprint-demo",
+  "lang": "en",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 25.0,
+  "palette": {
+    "background": "#E9ECEE",
+    "ink": "#1F2328",
+    "accent": "#E0643A",
+    "paper": "#F6F1E4"
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "start": 0,
+      "end": 2.5,
+      "text": "Heat moves metal.",
+      "chunks": [
+        {
+          "text": "*Heat* moves metal.",
+          "start": 0,
+          "end": 2.5
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s2",
+      "start": 2.5,
+      "end": 7.5,
+      "text": "In a cutaway, the piston slides while the crank turns.",
+      "chunks": [
+        {
+          "text": "In a cutaway, the piston slides while the crank turns.",
+          "start": 2.5,
+          "end": 7.5
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s3",
+      "start": 7.5,
+      "end": 11,
+      "text": "The crank turns that push into spin.",
+      "chunks": [
+        {
+          "text": "The crank turns that push into spin.",
+          "start": 7.5,
+          "end": 11
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s4",
+      "start": 11,
+      "end": 13.5,
+      "text": "Thousands of turns a minute.",
+      "chunks": [
+        {
+          "text": "Thousands of turns a minute.",
+          "start": 11,
+          "end": 13.5
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s5",
+      "start": 13.5,
+      "end": 18.5,
+      "text": "A turbine does the same job with blades on a wheel.",
+      "chunks": [
+        {
+          "text": "A turbine does the same job with blades on a wheel.",
+          "start": 13.5,
+          "end": 18.5
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s6",
+      "start": 18.5,
+      "end": 22,
+      "text": "Steam pushes. The wheel spins.",
+      "chunks": [
+        {
+          "text": "Steam pushes. The wheel spins.",
+          "start": 18.5,
+          "end": 22
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s7",
+      "start": 22,
+      "end": 25,
+      "text": "Push becomes spin.",
+      "chunks": [
+        {
+          "text": "Push becomes *spin*.",
+          "start": 22,
+          "end": 25
+        }
+      ],
+      "speaker": "how"
+    }
+  ],
+  "shots": [
+    {
+      "id": "sh1",
+      "start": 0,
+      "end": 2.5,
+      "sents": [
+        "s1"
+      ],
+      "kind": "title",
+      "purpose": "Hook: nhiệt làm kim loại chuyển động.",
+      "layers": [
+        {
+          "type": "title",
+          "text": "*Heat* moves metal."
+        }
+      ]
+    },
+    {
+      "id": "sh2",
+      "start": 2.5,
+      "end": 7.5,
+      "sents": [
+        "s2"
+      ],
+      "kind": "blueprint",
+      "purpose": "Mặt cắt động cơ piston: piston trượt, trục khuỷu quay.",
+      "layers": [
+        {
+          "type": "blueprint",
+          "name": "PISTON ENGINE",
+          "scale": "1:4",
+          "section_label": "SECTION A-A",
+          "parts": [
+            {
+              "shape": "rect",
+              "x": 330,
+              "y": 360,
+              "w": 60,
+              "h": 640,
+              "fill": "hatch"
+            },
+            {
+              "shape": "rect",
+              "x": 690,
+              "y": 360,
+              "w": 60,
+              "h": 640,
+              "fill": "hatch"
+            },
+            {
+              "shape": "rect",
+              "x": 330,
+              "y": 300,
+              "w": 420,
+              "h": 60,
+              "fill": "hatch",
+              "label": {
+                "text": "cylinder head",
+                "x": 770,
+                "y": 340
+              }
+            },
+            {
+              "shape": "rect",
+              "x": 390,
+              "y": 360,
+              "w": 300,
+              "h": 140,
+              "fill": "hot",
+              "label": {
+                "text": "hot gas",
+                "x": 770,
+                "y": 440
+              }
+            },
+            {
+              "shape": "rect",
+              "x": 395,
+              "y": 600,
+              "w": 290,
+              "h": 70,
+              "fill": "cool",
+              "motion": {
+                "type": "slide",
+                "dx": 0,
+                "dy": 80,
+                "period_s": 2
+              },
+              "label": {
+                "text": "piston",
+                "x": 770,
+                "y": 640
+              }
+            },
+            {
+              "shape": "line",
+              "x1": 540,
+              "y1": 240,
+              "x2": 540,
+              "y2": 1360,
+              "line": "center"
+            },
+            {
+              "shape": "circle",
+              "cx": 540,
+              "cy": 1150,
+              "r": 160
+            },
+            {
+              "shape": "line",
+              "x1": 540,
+              "y1": 1150,
+              "x2": 700,
+              "y2": 1150,
+              "repeat": {
+                "count": 4,
+                "cx": 540,
+                "cy": 1150
+              },
+              "motion": {
+                "type": "rotate",
+                "cx": 540,
+                "cy": 1150,
+                "deg_per_s": 180
+              }
+            },
+            {
+              "shape": "circle",
+              "cx": 620,
+              "cy": 1150,
+              "r": 18,
+              "fill": "hot",
+              "motion": {
+                "type": "rotate",
+                "cx": 540,
+                "cy": 1150,
+                "deg_per_s": 180
+              },
+              "label": {
+                "text": "crank",
+                "x": 720,
+                "y": 1290
+              }
+            },
+            {
+              "shape": "arc",
+              "cx": 540,
+              "cy": 1150,
+              "r": 210,
+              "from_deg": -60,
+              "to_deg": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh3",
+      "start": 7.5,
+      "end": 11,
+      "sents": [
+        "s3"
+      ],
+      "kind": "characters",
+      "purpose": "HOW chỉ vào trục khuỷu.",
+      "layers": [
+        {
+          "type": "character",
+          "who": "how",
+          "x": 540,
+          "y": 1500,
+          "height_px": 900,
+          "view": "front",
+          "armR": "point"
+        }
+      ]
+    },
+    {
+      "id": "sh4",
+      "start": 11,
+      "end": 13.5,
+      "sents": [
+        "s4"
+      ],
+      "kind": "number",
+      "purpose": "Con số: hàng nghìn vòng mỗi phút.",
+      "layers": [
+        {
+          "type": "number",
+          "from": 0,
+          "to": 3000,
+          "label": "turns per minute"
+        }
+      ]
+    },
+    {
+      "id": "sh5",
+      "start": 13.5,
+      "end": 18.5,
+      "sents": [
+        "s5"
+      ],
+      "kind": "blueprint",
+      "purpose": "Tuabin: cánh trên bánh quay.",
+      "layers": [
+        {
+          "type": "blueprint",
+          "name": "STEAM TURBINE",
+          "scale": "1:20",
+          "section_label": "FRONT VIEW",
+          "parts": [
+            {
+              "shape": "circle",
+              "cx": 540,
+              "cy": 720,
+              "r": 380
+            },
+            {
+              "shape": "circle",
+              "cx": 540,
+              "cy": 720,
+              "r": 340,
+              "line": "hidden"
+            },
+            {
+              "shape": "curve",
+              "x1": 600,
+              "y1": 720,
+              "c1x": 700,
+              "c1y": 640,
+              "c2x": 760,
+              "c2y": 560,
+              "x2": 850,
+              "y2": 560,
+              "repeat": {
+                "count": 12,
+                "cx": 540,
+                "cy": 720
+              },
+              "motion": {
+                "type": "rotate",
+                "cx": 540,
+                "cy": 720,
+                "deg_per_s": 90
+              }
+            },
+            {
+              "shape": "circle",
+              "cx": 540,
+              "cy": 720,
+              "r": 62,
+              "fill": "hatch",
+              "label": {
+                "text": "shaft",
+                "x": 560,
+                "y": 840
+              }
+            },
+            {
+              "shape": "line",
+              "x1": 100,
+              "y1": 720,
+              "x2": 980,
+              "y2": 720,
+              "line": "center"
+            },
+            {
+              "shape": "line",
+              "x1": 540,
+              "y1": 280,
+              "x2": 540,
+              "y2": 1160,
+              "line": "center"
+            },
+            {
+              "shape": "arc",
+              "cx": 540,
+              "cy": 720,
+              "r": 430,
+              "from_deg": -100,
+              "to_deg": -20,
+              "label": {
+                "text": "steam in",
+                "x": 780,
+                "y": 250
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh6",
+      "start": 18.5,
+      "end": 22,
+      "sents": [
+        "s6"
+      ],
+      "kind": "characters",
+      "purpose": "HOW tóm tắt.",
+      "layers": [
+        {
+          "type": "character",
+          "who": "how",
+          "x": 540,
+          "y": 1500,
+          "height_px": 900,
+          "view": "front",
+          "armR": "up"
+        }
+      ]
+    },
+    {
+      "id": "sh7",
+      "start": 22,
+      "end": 25,
+      "sents": [
+        "s7"
+      ],
+      "kind": "title",
+      "purpose": "Chốt: đẩy thành quay.",
+      "layers": [
+        {
+          "type": "title",
+          "text": "Push becomes *spin*."
+        }
+      ]
+    }
+  ]
+}

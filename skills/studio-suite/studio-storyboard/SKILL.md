@@ -45,6 +45,6 @@ node scripts/status.mjs approve projects/<id> storyboard
 
 Từ đây không sửa storyboard cho tới khi người dùng nói rõ "mở khoá": dùng `node scripts/status.mjs reopen projects/<id> storyboard --reason "..."`, sửa đúng chỗ đổi, duyệt lại các shot đổi, khoá lại. Mở khoá cũng đưa các cổng sau về `reopened` (máy tự làm).
 
-## Kênh How & Why (Short có nhân vật HOW/WHY)
+## Kênh How & Why (Short có nhân vật HOW)
 
 Hợp đồng shot (`view`, `tier`, `axes`, `motion`, `claims`, `refs`) và hậu kiểm bằng `tools/postcheck.py` thuộc quy trình riêng của kênh: xem `studio-short-9x16/references/how-why.md`. Hợp đồng đó chỉ áp cho Short có nhân vật.

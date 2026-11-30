@@ -52,7 +52,7 @@
               }
             }
           },
-          "speaker": { "enum": ["how", "why"], "description": "Người nói (kênh có nhân vật)." }
+          "speaker": { "const": "how", "description": "Người nói: Short chỉ có nhân vật HOW." }
         }
       }
     },
@@ -68,7 +68,7 @@
           "start": { "type": "number", "minimum": 0 },
           "end": { "type": "number", "exclusiveMinimum": 0 },
           "sents": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "id các câu shot này phủ." },
-          "kind": { "enum": ["photo", "title", "number", "characters"], "description": "Kiểu shot, dùng để kiểm nhịp." },
+          "kind": { "enum": ["photo", "title", "number", "characters", "blueprint"], "description": "Kiểu shot, dùng để kiểm nhịp." },
           "purpose": { "type": "string", "minLength": 1, "maxLength": 200 },
           "facts": {
             "type": "array",
@@ -137,7 +137,7 @@
           "required": ["type", "who"],
           "properties": {
             "type": { "const": "character" },
-            "who": { "enum": ["how", "why"] },
+            "who": { "const": "how" },
             "x": { "type": "number", "minimum": 0, "maximum": 1080 },
             "y": { "type": "number", "minimum": 100, "maximum": 1700, "description": "Vị trí chân nhân vật." },
             "height_px": { "type": "number", "minimum": 200, "maximum": 1500 },
@@ -145,12 +145,112 @@
             "needle": { "type": "number", "minimum": 0, "maximum": 1 },
             "lamps": { "type": "number", "minimum": 0, "maximum": 1 },
             "piston": { "type": "number", "minimum": 0, "maximum": 1 },
-            "iris": { "type": "number", "minimum": 1.5, "maximum": 8 },
-            "tilt": { "type": "number", "minimum": -30, "maximum": 30 },
-            "pendulum": { "type": "number", "minimum": -1, "maximum": 1 },
-            "year": { "type": "integer", "minimum": 0, "maximum": 9999 },
             "armR": { "enum": ["down", "point", "up", "hold", "write", "raise"] },
             "armL": { "enum": ["down", "point", "up", "hold", "write", "raise"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "parts"],
+          "properties": {
+            "type": { "const": "blueprint" },
+            "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Khung tên ở góc dưới (tên máy)." },
+            "scale": { "type": "string", "minLength": 1, "maxLength": 16 },
+            "section_label": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Nhãn MẶT CẮT khi bỏ vỏ." },
+            "draw_s": { "type": "number", "minimum": 0.2, "maximum": 6, "description": "Số giây vẽ dần; mặc định 1,4." },
+            "parts": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/$defs/blueprintPart" } }
+          }
+        }
+      ]
+    },
+    "px": { "type": "number", "minimum": 0, "maximum": 1080, "description": "Toạ độ ngang trong khung 1080." },
+    "py": { "type": "number", "minimum": 0, "maximum": 1560, "description": "Toạ độ dọc; chừa vùng phụ đề ở đáy." },
+    "blueprintPart": {
+      "description": "Một phần của bản vẽ. fill chỉ có tác dụng với hình kín (rect, circle, polygon). repeat nhân bản quanh một tâm (cánh tuabin, lỗ bu lông). motion chuyển động theo giây từ đầu shot.",
+      "oneOf": [
+        { "$ref": "#/$defs/partRect" }, { "$ref": "#/$defs/partCircle" }, { "$ref": "#/$defs/partLine" },
+        { "$ref": "#/$defs/partPolyline" }, { "$ref": "#/$defs/partPolygon" }, { "$ref": "#/$defs/partArc" }, { "$ref": "#/$defs/partCurve" }
+      ]
+    },
+    "partRect": {
+      "type": "object", "additionalProperties": false, "required": ["shape", "x", "y", "w", "h"],
+      "properties": {
+        "shape": { "const": "rect" }, "x": { "$ref": "#/$defs/px" }, "y": { "$ref": "#/$defs/py" },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1080 }, "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1560 },
+        "fill": { "$ref": "#/$defs/partFill" }, "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "partCircle": {
+      "type": "object", "additionalProperties": false, "required": ["shape", "cx", "cy", "r"],
+      "properties": {
+        "shape": { "const": "circle" }, "cx": { "$ref": "#/$defs/px" }, "cy": { "$ref": "#/$defs/py" }, "r": { "type": "number", "exclusiveMinimum": 0, "maximum": 800 },
+        "fill": { "$ref": "#/$defs/partFill" }, "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "partLine": {
+      "type": "object", "additionalProperties": false, "required": ["shape", "x1", "y1", "x2", "y2"],
+      "properties": {
+        "shape": { "const": "line" }, "x1": { "$ref": "#/$defs/px" }, "y1": { "$ref": "#/$defs/py" }, "x2": { "$ref": "#/$defs/px" }, "y2": { "$ref": "#/$defs/py" },
+        "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "partPolyline": {
+      "type": "object", "additionalProperties": false, "required": ["shape", "points"],
+      "properties": {
+        "shape": { "const": "polyline" }, "points": { "$ref": "#/$defs/points" },
+        "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "partPolygon": {
+      "type": "object", "additionalProperties": false, "required": ["shape", "points"],
+      "properties": {
+        "shape": { "const": "polygon" }, "points": { "$ref": "#/$defs/points" },
+        "fill": { "$ref": "#/$defs/partFill" }, "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "partArc": {
+      "description": "Cung tròn từ from_deg đến to_deg theo chiều kim đồng hồ; 0° là hướng phải, 90° là hướng xuống.",
+      "type": "object", "additionalProperties": false, "required": ["shape", "cx", "cy", "r", "from_deg", "to_deg"],
+      "properties": {
+        "shape": { "const": "arc" }, "cx": { "$ref": "#/$defs/px" }, "cy": { "$ref": "#/$defs/py" }, "r": { "type": "number", "exclusiveMinimum": 0, "maximum": 800 },
+        "from_deg": { "type": "number", "minimum": -360, "maximum": 720 }, "to_deg": { "type": "number", "minimum": -360, "maximum": 720 },
+        "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "partCurve": {
+      "description": "Đường cong Bézier bậc ba: điểm đầu (x1,y1), hai điểm điều khiển (c1x,c1y) và (c2x,c2y), điểm cuối (x2,y2).",
+      "type": "object", "additionalProperties": false, "required": ["shape", "x1", "y1", "c1x", "c1y", "c2x", "c2y", "x2", "y2"],
+      "properties": {
+        "shape": { "const": "curve" },
+        "x1": { "$ref": "#/$defs/px" }, "y1": { "$ref": "#/$defs/py" }, "c1x": { "$ref": "#/$defs/px" }, "c1y": { "$ref": "#/$defs/py" },
+        "c2x": { "$ref": "#/$defs/px" }, "c2y": { "$ref": "#/$defs/py" }, "x2": { "$ref": "#/$defs/px" }, "y2": { "$ref": "#/$defs/py" },
+        "line": { "$ref": "#/$defs/partDash" }, "label": { "$ref": "#/$defs/partLabel" }, "repeat": { "$ref": "#/$defs/partRepeat" }, "motion": { "$ref": "#/$defs/partMotion" }
+      }
+    },
+    "points": { "type": "array", "minItems": 2, "maxItems": 60, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1920 } } },
+    "partFill": { "enum": ["none", "hatch", "hot", "cool", "burned"], "description": "hatch = mặt cắt (gạch chéo 45°); hot, cool, burned = vai trò màu chất lưu." },
+    "partDash": { "enum": ["solid", "center", "hidden"], "description": "solid = nét liền; center = đường tâm; hidden = nét khuất." },
+    "partLabel": {
+      "type": "object", "additionalProperties": false, "required": ["text", "x", "y"],
+      "properties": { "text": { "type": "string", "minLength": 1, "maxLength": 40 }, "x": { "$ref": "#/$defs/px" }, "y": { "$ref": "#/$defs/py" } }
+    },
+    "partRepeat": {
+      "type": "object", "additionalProperties": false, "required": ["count", "cx", "cy"],
+      "properties": { "count": { "type": "integer", "minimum": 2, "maximum": 36 }, "cx": { "$ref": "#/$defs/px" }, "cy": { "$ref": "#/$defs/py" } }
+    },
+    "partMotion": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "cx", "cy", "deg_per_s"],
+          "properties": { "type": { "const": "rotate" }, "cx": { "$ref": "#/$defs/px" }, "cy": { "$ref": "#/$defs/py" }, "deg_per_s": { "type": "number", "minimum": -720, "maximum": 720 } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "dx", "dy", "period_s"],
+          "properties": {
+            "type": { "const": "slide" },
+            "dx": { "type": "number", "minimum": -540, "maximum": 540 }, "dy": { "type": "number", "minimum": -780, "maximum": 780 },
+            "period_s": { "type": "number", "minimum": 0.4, "maximum": 20, "description": "Chu kỳ đi và về, giây." }
           }
         }
       ]

@@ -18,7 +18,7 @@ const archive = join(outDir, `${archiveTop}-${stamp}.zip`);
 /** Tên thư mục/file bị bỏ ở mọi cấp. */
 const EXCLUDED_NAMES = [".git", "node_modules", "__pycache__", "out", "render_cache", "dist", ".DS_Store"];
 /** Đường dẫn (tính từ gốc project) bị bỏ. */
-// how-why/audio (giọng), mẫu giọng how_en_sample.mp3 và sketches (nháp) không đi theo gói. characters/ (nhân vật HOW/WHY) ở lại vì Short dùng.
+// how-why/audio (giọng), mẫu giọng how_en_sample.mp3 và sketches (nháp) không đi theo gói. characters/ (nhân vật HOW) ở lại vì Short dùng.
 const EXCLUDED_PATHS = [".claude/skills", "how-why/audio", "how-why/sketches", "how-why/characters/voice/how_en_sample.mp3"];
 
 // Chạy bằng python3 -I (không nạp module từ thư mục hiện tại); tham số truyền theo danh sách, không qua shell.

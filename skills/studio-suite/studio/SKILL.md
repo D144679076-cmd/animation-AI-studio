@@ -12,9 +12,9 @@ Người dùng chỉ cần gọi skill này. Nó không tự làm việc của t
 | Khổ | Mặc định | Gói riêng |
 |---|---|---|
 | `long_16x9` | phim tài liệu (Vintage Dossier, Remotion) cho mọi chủ đề, kể cả giải thích kỹ thuật và lịch sử | `studio-long-documentary` |
-| `short_9x16` | Short: nhân vật HOW/WHY cho chủ đề kỹ thuật; khối hình 2D cho lịch sử | `studio-short-9x16` |
+| `short_9x16` | Short: nhân vật HOW cho chủ đề kỹ thuật; khối hình 2D cho lịch sử | `studio-short-9x16` |
 
-Nhân vật HOW/WHY chỉ dùng cho Short. Video dài đi theo phim tài liệu. Tám skill lõi (`studio-script`, `-assets`, `-storyboard`, `-voice`, `-build`, `-qa`, `-release`, và skill này) dùng chung cho cả hai khổ; gói khổ chỉ giữ phần khác nhau.
+Nhân vật HOW (chỉ một nhân vật) chỉ dùng cho Short. Video dài đi theo phim tài liệu. Tám skill lõi (`studio-script`, `-assets`, `-storyboard`, `-voice`, `-build`, `-qa`, `-release`, và skill này) dùng chung cho cả hai khổ; gói khổ chỉ giữ phần khác nhau.
 
 ## Thư mục dự án
 

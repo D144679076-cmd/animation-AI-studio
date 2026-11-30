@@ -55,8 +55,8 @@ def lint(sb, style):
             kinds = r.get("kinds") if isinstance(r, dict) else None
             if kinds and kind and kind not in kinds:
                 errs.append((sid, "L1", f"{obj} (loại '{kind}') dùng vai trò '{role}' ({r.get('ink')}), vốn chỉ dành cho {kinds}"))
-        if bg == "paper" and tier in ("setting", "context"):
-            errs.append((sid, "L1", "Nền giấy trơn chỉ dùng cho tier detail, sơ đồ, biểu đồ"))
+        if bg in ("paper", "blueprint") and tier in ("setting", "context"):
+            errs.append((sid, "L1", f"Nền '{bg}' (giấy trơn hoặc xanh bản vẽ) chỉ dùng cho tier detail, sơ đồ, biểu đồ"))
         if bg.startswith("env:"):
             for ink in c.get("bg_inks", []):
                 if ink not in bg_inks: errs.append((sid, "L1", f"Nền dùng mực '{ink}' (chỉ được {sorted(bg_inks)})"))

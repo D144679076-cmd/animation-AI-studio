@@ -18,6 +18,7 @@ const SHARED = [
   ["suite/schemas/publish_result.schema.json", "references/schemas/publish_result.schema.json"],
   ["suite/examples/status.example.json", "references/schemas/status.example.json"],
   ["suite/examples/short_storyboard.example.json", "references/schemas/short_storyboard.example.json"],
+  ["suite/examples/short_blueprint_example.json", "references/schemas/short_blueprint_example.json"],
   ["suite/examples/manifest.example.json", "references/schemas/manifest.example.json"],
   ["suite/examples/publish_result.example.json", "references/schemas/publish_result.example.json"],
   ["suite/docs/04-hop-dong-khe-dang.md", "references/release/contract.md"],

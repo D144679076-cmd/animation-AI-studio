@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}text{font-family:"Inter","DejaVu Sans",sans-serif}</style></head><body>
+<svg id="s" width="1620" height="960" viewBox="0 0 1620 960" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const root=document.getElementById('s');
+const defs=el('defs',{},root);
+// ---- gradients for realistic
+function lg(id,stops,x1=0,y1=0,x2=1,y2=0){const g=el('linearGradient',{id,x1,y1,x2,y2},defs);stops.forEach(([o,c,op])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':op??1},g));}
+lg('steel',[[0,'#59616a'],[.25,'#c9d1d8'],[.45,'#f3f6f8'],[.6,'#9aa3ab'],[1,'#3d434a']]);
+lg('iron',[[0,'#2b2f34'],[.3,'#5b626a'],[.5,'#7b838b'],[.8,'#40454b'],[1,'#22262a']]);
+lg('brass',[[0,'#7a5a1f'],[.3,'#e6c36a'],[.5,'#fff0b8'],[.7,'#c9a14a'],[1,'#6b4d19']]);
+lg('mix',[[0,'#3fa7e6',.55],[1,'#7fd0ff',.25]],0,0,0,1);
+lg('cool',[[0,'#1fa7a0',.55],[1,'#6fe0d6',.35]],0,0,0,1);
+lg('bgR',[[0,'#343a42'],[1,'#14171b']],0,0,0,1);
+lg('bgB',[[0,'#0f5aa3'],[1,'#0a3a70']],0,0,1,1);
+const f=el('filter',{id:'sh',x:'-30%',y:'-30%',width:'160%',height:'160%'},defs);el('feDropShadow',{dx:6,dy:10,stdDeviation:8,'flood-color':'#000','flood-opacity':.45},f);
+const gl=el('filter',{id:'glow',x:'-100%',y:'-100%',width:'300%',height:'300%'},defs);el('feGaussianBlur',{stdDeviation:6},gl);
+function pat(id,w,h,rot,line,color,op){const p=el('pattern',{id,width:w,height:h,patternUnits:'userSpaceOnUse',patternTransform:`rotate(${rot})`},defs);el('line',{x1:0,y1:0,x2:0,y2:h,stroke:color,'stroke-width':line,opacity:op},p);}
+pat('hatchB',12,12,45,2,'#14324A',.6); pat('hatchW',10,10,45,1.6,'#9fe0ff',.9);
+const cx=270, ty=330, w=170;
+function T(g,x,y,t,size,fill,anchor='start',weight=600){const e=el('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-weight':weight},g);e.textContent=t;return e}
+function tag(g,x,y,tx,ty2,text,ink,size=26){const right=tx>x;const ex=right?515:25;el('path',{d:`M${x} ${y} L${tx} ${ty2} H${ex}`,stroke:ink,'stroke-width':2,fill:'none'},g);el('circle',{cx:x,cy:y,r:5,fill:ink},g);T(g,ex,ty2-8,text,size,ink,right?'end':'start')}
+
+// ================= PANEL 1: hiện tại (mẫu B, giấy sáng) =================
+(function(){const g=el('g',{transform:'translate(0,0)'},root);
+ const paper='#E9EEF0',ink='#14324A',cool='#3C8DBC',metal='#B89B6A',hot='#D9482B';
+ el('rect',{x:0,y:0,width:540,height:960,fill:paper},g);
+ el('rect',{x:cx-w/2-45,y:ty+30,width:37,height:300,fill:cool,stroke:ink,'stroke-width':4},g);
+ el('rect',{x:cx+w/2+8,y:ty+30,width:37,height:300,fill:cool,stroke:ink,'stroke-width':4},g);
+ el('rect',{x:cx-w/2,y:ty+20,width:w,height:70,fill:cool,opacity:.55},g);
+ el('rect',{x:cx-w/2+5,y:ty+90,width:w-10,height:70,fill:metal,stroke:ink,'stroke-width':4},g);
+ el('rect',{x:cx-w/2+5,y:ty+90,width:w-10,height:70,fill:'url(#hatchB)'},g);
+ el('rect',{x:cx-16,y:ty+160,width:32,height:170,fill:metal,stroke:ink,'stroke-width':4},g);
+ el('circle',{cx:cx,cy:ty+380,r:48,fill:metal,stroke:ink,'stroke-width':4},g);
+ el('path',{d:`M${cx-w/2} ${ty+20} V${ty+350} M${cx+w/2} ${ty+20} V${ty+350} M${cx-w/2-10} ${ty+20} H${cx+w/2+10}`,stroke:ink,'stroke-width':4,fill:'none'},g);
+ el('path',{d:`M${cx-55} ${ty-70} V${ty+12} M${cx-85} ${ty+14} H${cx-25} M${cx+55} ${ty-70} V${ty+12} M${cx+25} ${ty+14} H${cx+85} M${cx} ${ty-80} V${ty+4} M${cx-14} ${ty-80} h28`,stroke:ink,'stroke-width':4,fill:'none'},g);
+ el('path',{d:`M${cx-8} ${ty+6} l-10 18 l12 -3 l-8 18`,stroke:hot,'stroke-width':5,fill:'none'},g);
+ tag(g,cx+40,ty+55,440,ty+10,'Hỗn hợp bị nén',ink,24);tag(g,cx+w/2+28,ty+200,440,ty+250,'Áo nước',ink,24);tag(g,cx-30,ty+125,100,ty+170,'Piston',ink,24);
+ T(g,30,70,'Kỳ 2 · Nén',44,ink,'start',800);
+ T(g,30,930,'A · HIỆN TẠI: giấy sáng, nét mực, phẳng',20,ink,'start',600);
+})();
+
+// ================= PANEL 2: xanh bản vẽ kỹ thuật + cắt lớp =================
+(function(){const g=el('g',{transform:'translate(540,0)'},root);
+ const line='#EAF6FF',acc='#FFC24A',cyan='#8fe0ff';
+ el('rect',{x:0,y:0,width:540,height:960,fill:'url(#bgB)'},g);
+ for(let x=0;x<=540;x+=20)el('line',{x1:x,y1:0,x2:x,y2:960,stroke:'#fff','stroke-width':x%100==0?1.4:.6,opacity:x%100==0?.22:.1},g);
+ for(let y=0;y<=960;y+=20)el('line',{x1:0,y1:y,x2:540,y2:y,stroke:'#fff','stroke-width':y%100==0?1.4:.6,opacity:y%100==0?.22:.1},g);
+ const S=2.6;
+ // vùng cắt: thành xi lanh + piston (gạch chéo)
+ el('rect',{x:cx-w/2-14,y:ty+20,width:14,height:330,fill:'url(#hatchW)'},g);
+ el('rect',{x:cx+w/2,y:ty+20,width:14,height:330,fill:'url(#hatchW)'},g);
+ el('rect',{x:cx-w/2+4,y:ty+90,width:w-8,height:70,fill:'url(#hatchW)'},g);
+ // hỗn hợp bị nén: chấm
+ for(let i=0;i<60;i++){el('circle',{cx:cx-w/2+10+((i*37)%(w-20)),cy:ty+26+((i*53)%58),r:2,fill:cyan,opacity:.85},g)}
+ // áo nước: sóng
+ [cx-w/2-60,cx+w/2+30].forEach(x=>{for(let k=0;k<7;k++)el('path',{d:`M${x} ${ty+60+k*40} q10 -10 20 0 t20 0`,stroke:cyan,'stroke-width':2,fill:'none',opacity:.9},g)});
+ const st={stroke:line,'stroke-width':2.6,fill:'none','stroke-linejoin':'round'};
+ el('path',{d:`M${cx-w/2-14} ${ty+20} V${ty+350} M${cx-w/2} ${ty+20} V${ty+350} M${cx+w/2} ${ty+20} V${ty+350} M${cx+w/2+14} ${ty+20} V${ty+350} M${cx-w/2-14} ${ty+20} H${cx+w/2+14}`,...st},g);
+ el('path',{d:`M${cx-w/2-60} ${ty+50} H${cx-w/2-14} M${cx-w/2-60} ${ty+330} H${cx-w/2-14} M${cx-w/2-60} ${ty+50} V${ty+330} M${cx+w/2+14} ${ty+50} H${cx+w/2+60} M${cx+w/2+14} ${ty+330} H${cx+w/2+60} M${cx+w/2+60} ${ty+50} V${ty+330}`,...st,'stroke-dasharray':'6 5'},g);
+ el('rect',{x:cx-w/2+4,y:ty+90,width:w-8,height:70,...st},g);
+ el('path',{d:`M${cx-w/2+4} ${ty+108} h${w-8} M${cx-w/2+4} ${ty+122} h${w-8}`,...st},g);
+ el('rect',{x:cx-16,y:ty+160,width:32,height:170,...st},g);
+ el('circle',{cx:cx,cy:ty+380,r:48,...st},g);el('circle',{cx:cx,cy:ty+380,r:6,fill:line},g);
+ el('path',{d:`M${cx-55} ${ty-70} V${ty+12} M${cx-85} ${ty+14} H${cx-25} M${cx+55} ${ty-70} V${ty+12} M${cx+25} ${ty+14} H${cx+85} M${cx} ${ty-80} V${ty+4} M${cx-14} ${ty-80} h28`,...st},g);
+ el('path',{d:`M${cx-8} ${ty+6} l-10 18 l12 -3 l-8 18`,stroke:acc,'stroke-width':4,fill:'none'},g);
+ // đường tâm
+ el('path',{d:`M${cx} ${ty-110} V${ty+460}`,stroke:line,'stroke-width':1.4,'stroke-dasharray':'22 6 4 6',opacity:.8},g);
+ // kích thước
+ el('path',{d:`M${cx-w/2} ${ty-30} H${cx+w/2} M${cx-w/2} ${ty-38} v16 M${cx+w/2} ${ty-38} v16`,stroke:line,'stroke-width':1.6,fill:'none'},g);
+ T(g,cx,ty-40,'Ø 86',22,line,'middle');
+ el('path',{d:`M${cx+w/2+120} ${ty+160} V${ty+60} M${cx+w/2+108} ${ty+80} l12 -22 l12 22`,stroke:acc,'stroke-width':4,fill:'none'},g);
+ tag(g,cx+40,ty+55,440,ty-10,'Hỗn hợp bị nén',line,22);tag(g,cx-w/2-40,ty+200,110,ty+250,'Áo nước',line,22);tag(g,cx-30,ty+125,100,ty+170,'Piston',line,22);
+ T(g,30,70,'KỲ 2 · NÉN',40,line,'start',800);
+ T(g,30,102,'MẶT CẮT A–A',20,cyan,'start',600);
+ // khung tên
+ el('rect',{x:300,y:800,width:215,height:62,fill:'none',stroke:line,'stroke-width':1.6},g);T(g,310,826,'ĐỘNG CƠ 4 KỲ · 1876',16,line);T(g,310,850,'TỈ LỆ 1:2 · NÉN',16,cyan);
+ T(g,30,930,'B · XANH BẢN VẼ + CẮT LỚP',20,line,'start',600);
+})();
+
+// ================= PANEL 3: cận thực (cắt lớp có vật liệu) =================
+(function(){const g=el('g',{transform:'translate(1080,0)'},root);
+ el('rect',{x:0,y:0,width:540,height:960,fill:'url(#bgR)'},g);
+ el('ellipse',{cx:270,cy:560,rx:300,ry:360,fill:'#4a525c',opacity:.25},g);
+ const L='#e8eef2';
+ const grp=el('g',{filter:'url(#sh)'},g);
+ // áo nước (kính mờ)
+ el('rect',{x:cx-w/2-45,y:ty+30,width:37,height:300,rx:4,fill:'url(#cool)',stroke:'#9ff3ea','stroke-width':1.5},grp);
+ el('rect',{x:cx+w/2+8,y:ty+30,width:37,height:300,rx:4,fill:'url(#cool)',stroke:'#9ff3ea','stroke-width':1.5},grp);
+ // thành xi lanh gang (mặt cắt)
+ el('rect',{x:cx-w/2-10,y:ty+20,width:10,height:330,fill:'url(#iron)'},grp);
+ el('rect',{x:cx+w/2,y:ty+20,width:10,height:330,fill:'url(#iron)'},grp);
+ el('rect',{x:cx-w/2-8,y:ty+8,width:w+16,height:16,fill:'url(#iron)'},grp);
+ // hỗn hợp
+ el('rect',{x:cx-w/2,y:ty+24,width:w,height:66,fill:'url(#mix)'},grp);
+ // piston thép + xéc măng
+ el('rect',{x:cx-w/2+3,y:ty+90,width:w-6,height:72,rx:3,fill:'url(#steel)'},grp);
+ [104,118].forEach(d=>el('rect',{x:cx-w/2+3,y:ty+d,width:w-6,height:6,fill:'#2a2e33',opacity:.7},grp));
+ el('rect',{x:cx-16,y:ty+162,width:32,height:168,fill:'url(#steel)'},grp);
+ el('circle',{cx:cx,cy:ty+380,r:48,fill:'url(#brass)'},grp);el('circle',{cx:cx,cy:ty+380,r:9,fill:'#2a2e33'},grp);
+ // van thép + bugi sứ
+ [cx-55,cx+55].forEach(x=>{el('rect',{x:x-5,y:ty-70,width:10,height:84,fill:'url(#steel)'},grp);el('rect',{x:x-32,y:ty+12,width:64,height:8,rx:3,fill:'url(#steel)'},grp)});
+ el('rect',{x:cx-11,y:ty-90,width:22,height:84,rx:4,fill:'#f2f0ea'},grp);el('rect',{x:cx-17,y:ty-96,width:34,height:10,rx:3,fill:'url(#iron)'},grp);
+ // tia lửa
+ el('circle',{cx:cx,cy:ty+10,r:22,fill:'#ff8a3d',opacity:.85,filter:'url(#glow)'},g);
+ el('path',{d:`M${cx-6} ${ty+2} l-9 16 l11 -3 l-7 16`,stroke:'#fff3d6','stroke-width':4,fill:'none'},g);
+ // mũi tên + nhãn
+ el('path',{d:`M${cx+w/2+120} ${ty+160} V${ty+60} M${cx+w/2+108} ${ty+80} l12 -22 l12 22`,stroke:'#ffb84a','stroke-width':4,fill:'none'},g);
+ tag(g,cx+40,ty+55,440,ty-10,'Hỗn hợp bị nén',L,22);tag(g,cx-w/2-30,ty+200,110,ty+250,'Áo nước',L,22);tag(g,cx-30,ty+125,100,ty+170,'Piston',L,22);
+ T(g,30,70,'Kỳ 2 · Nén',44,L,'start',800);
+ T(g,30,930,'C · CẬN THỰC: vật liệu, bóng, ánh sáng',20,L,'start',600);
+})();
+</script></body></html>

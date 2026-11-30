@@ -5,7 +5,7 @@ description: Gói phim dài 16:9 kiểu tài liệu Vintage Dossier cho mọi ch
 
 # Gói phim dài: tài liệu Vintage Dossier
 
-Chỉ chứa phần KHÁC của phim dài; việc chung (kịch bản, tài liệu, giọng, QA, giao bản) ở các skill lõi. Nhân vật HOW/WHY không dùng ở đây: phim dài tập trung vào tài liệu.
+Chỉ chứa phần KHÁC của phim dài; việc chung (kịch bản, tài liệu, giọng, QA, giao bản) ở các skill lõi. Nhân vật HOW không dùng ở đây: phim dài tập trung vào tài liệu.
 
 ## Đặc điểm
 

@@ -30,7 +30,7 @@ Một video = một thư mục `projects/<id>/`. Gọi `studio`; nó đọc `STA
 | `studio-qa` | kiểm khung, nhịp, âm lượng, sự kiện, giấy phép |
 | `studio-release` | `manifest.json` cho skill đăng; đọc `publish_result.json` |
 | `studio-long-documentary` | gói riêng phim dài 16:9 (Vintage Dossier, mọi chủ đề) |
-| `studio-short-9x16` | gói riêng Short 9:16 (nhân vật HOW/WHY chỉ ở đây) |
+| `studio-short-9x16` | gói riêng Short 9:16 (nhân vật HOW chỉ ở đây) |
 
 ## Lệnh
 

@@ -5,7 +5,8 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, us
 import "@fontsource/libre-baskerville/400.css";
 import "@fontsource/libre-baskerville/700.css";
 import { howWhy } from "./howwhy";
-import type { CharacterLayer, Chunk, Layer, NumberLayer, PhotoLayer, ShortStoryboard, Shot, TitleLayer } from "./types";
+import { blueprintSvg, captionAccent } from "./blueprint";
+import type { BlueprintLayer, CharacterLayer, Chunk, Layer, NumberLayer, PhotoLayer, ShortStoryboard, Shot, TitleLayer } from "./types";
 
 const FONT = "'Libre Baskerville', Georgia, serif";
 /** Vùng an toàn: phụ đề nằm quanh y=1700, tránh thanh giao diện của nền tảng ở đáy. */
@@ -87,12 +88,25 @@ const Character: React.FC<{ layer: CharacterLayer }> = ({ layer }) => {
   );
 };
 
+const BLUEPRINT_DRAW_SECONDS = 1.4;
+const Blueprint: React.FC<{ layer: BlueprintLayer }> = ({ layer }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const progress = interpolate(frame, [0, (layer.draw_s ?? BLUEPRINT_DRAW_SECONDS) * fps], [0, 1], { extrapolateRight: "clamp" });
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}
+      // Chuỗi SVG do blueprintSvg sinh; chữ người nhập đã qua escapeXml.
+      dangerouslySetInnerHTML={{ __html: blueprintSvg(layer, progress, frame / fps) }} />
+  );
+};
+
 const LayerView: React.FC<{ layer: Layer; shot: Shot; palette: Palette }> = ({ layer, shot, palette }) => {
   switch (layer.type) {
     case "photo": return <Photo layer={layer} durationSeconds={shot.end - shot.start} />;
     case "title": return <Title layer={layer} palette={palette} />;
     case "number": return <Counter layer={layer} palette={palette} />;
     case "character": return <Character layer={layer} />;
+    case "blueprint": return <Blueprint layer={layer} />;
   }
 };
 
@@ -126,7 +140,7 @@ export const ShortFromStoryboard: React.FC<ShortStoryboard> = (storyboard) => {
       ))}
       {storyboard.sentences.flatMap((sentence) => sentence.chunks.map((chunk, i) => (
         <Sequence key={`${sentence.id}-${i}`} from={toFrame(chunk.start)} durationInFrames={Math.max(1, toFrame(chunk.end) - toFrame(chunk.start))} layout="none">
-          <Caption chunk={chunk} palette={palette} />
+          <Caption chunk={chunk} palette={{ ...palette, accent: captionAccent(storyboard.shots, chunk.start, palette.accent) }} />
         </Sequence>
       )))}
       {storyboard.audio ? <Audio src={staticFile(storyboard.audio)} /> : null}

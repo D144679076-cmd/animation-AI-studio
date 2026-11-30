@@ -34,7 +34,7 @@ npx remotion render ShortFromStoryboard /abs/projects/<id>/out/<id>.9x16.mp4 \
 
 - Trường `audio` có trong storyboard thì tiếng được nhúng bằng Remotion (không cần ffmpeg riêng). Không có thì ra bản không tiếng; ghi rõ trong báo cáo.
 - Mẫu chạy được: `suite/examples/short_storyboard.example.json` (thư mục public `suite/examples/short_demo`); 24 giây ở 1080×1920 render xong khoảng 50 giây trên máy 4 nhân.
-- Các lớp: `photo` (nền ảnh, zoom chậm, credit), `title`, `number` (đếm từ `from` tới `to`), `character` (HOW/WHY từ `how-why/characters/how_why.js`). Phụ đề quanh y=1700, `*từ*` được nhấn màu accent. Thêm loại lớp mới = sửa schema, kiểu (`src/short/types.ts`), composition và test cùng lúc.
+- Các lớp: `photo` (nền ảnh, zoom chậm, credit), `title`, `number` (đếm từ `from` tới `to`), `character` (chỉ HOW, từ `how-why/characters/how_why.js`), `blueprint` (bản vẽ xanh cho tầng detail: danh sách `parts` rect/circle/line/polyline, mặt cắt `fill: hatch`, đường tâm, khung tên; hàm thuần ở `src/short/blueprint.ts`; shot dùng `kind: "blueprint"`). Phụ đề quanh y=1700, `*từ*` được nhấn màu accent (trên shot `blueprint` tự đổi sang hổ phách vì cam của palette không đọc được trên nền xanh). Thêm loại lớp mới = sửa schema, kiểu (`src/short/types.ts`), composition và test cùng lúc.
 - Chủ đề lịch sử kiểu "khối hình 2D" chưa có bộ dựng (thiếu bộ B); xem `studio-short-9x16`.
 
 ## Phim dài (`long_16x9`)
