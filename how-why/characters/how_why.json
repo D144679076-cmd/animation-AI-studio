@@ -20,8 +20,18 @@
       ],
       "device": "dong_ho_hieu_suat",
       "voice": {
-        "id": null,
-        "hint": "trầm, gọn, nhịp đều"
+        "id": "nDMm8uCyjyUSJ3LIO1oD",
+        "name": "Brian Scott - Conversational warmth",
+        "provider": "elevenlabs",
+        "model": "eleven_v4",
+        "languages": [
+          "en"
+        ],
+        "hint": "trầm, gọn, nhịp đều",
+        "chosen": "2026-11-28, dùng cho short two_four_stroke (EN)",
+        "sample": "characters/voice/how_en_sample.mp3",
+        "how_to": "Mỗi đoạn kịch bản một lượt tạo, lấy take 1; tải file theo tên short_<seg>.<lang>.mp3; bộ dựng tự tách câu theo khoảng lặng.",
+        "grok_backup": "leo (giọng Grok, dùng cho video dài nếu không dùng ElevenLabs)"
       },
       "height_cm": 120
     },
@@ -44,7 +54,8 @@
       "device": "bo_dem_nam",
       "voice": {
         "id": null,
-        "hint": "sáng, chậm, nghỉ trước câu hỏi"
+        "hint": "sáng, chậm, nghỉ trước câu hỏi",
+        "grok_backup": "ara (giọng Grok)"
       },
       "height_cm": 180
     }

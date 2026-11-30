@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}</style>
-<script src="how_why.js"></script><script src="art.js"></script><script src="scenes.js"></script><script src="timeline.js"></script></head>
+<script src="how_why.js"></script><script src="physics.js"></script><script src="art.js"></script><script src="world_hook.js"></script><script src="scenes.js"></script><script src="timeline.js"></script></head>
 <body><svg id="v" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <script>
 const DEFS = ART.defs(); const SUB = TL.subs; const SH = TL.shots; const XF = .35;
@@ -10,7 +10,11 @@ function ctxFor(sh, t) {
   if (si < sh.from) { si = sh.from; sst = 0; }
   return { ts: t - sh.t0, d: sh.t1 - sh.t0, tl: t - sh.run_t0, si, sst, p: sh.params || {}, lang: TL.lang };
 }
-function scene(sh, t) { const f = SCENES[sh.type]; if (!f) return `<rect width="1920" height="1080" fill="#f0f"/><text x="960" y="540" font-size="60" text-anchor="middle">THIẾU CẢNH ${sh.type}</text>`; return f(ctxFor(sh, t)); }
+function scene(sh, t) { const f = SCENES[sh.type]; if (!f) return `<rect width="1920" height="1080" fill="#f0f"/><text x="960" y="540" font-size="60" text-anchor="middle">THIẾU CẢNH ${sh.type}</text>`;
+  window.__curShot = sh.id; let s = f(ctxFor(sh, t));
+  const z = (sh.params || {}).zoom; // khung hình chặt hơn khi chia một shot dài thành hai (cùng cảnh, đổi cỡ cảnh ở ranh giới câu)
+  if (z) s = `<g transform="translate(${z[1]} ${z[2]}) scale(${z[0]}) translate(${-z[1]} ${-z[2]})">${s}</g>`;
+  return s; }
 function wrap(text, max) { const w = text.split(' '); const lines = []; let cur = ''; for (const x of w) { if ((cur + ' ' + x).trim().length > max) { lines.push(cur.trim()); cur = x; } else cur += ' ' + x; } if (cur.trim()) lines.push(cur.trim()); return lines; }
 function subtitle(t) {
   const s = SUB.find(x => t >= x.t0 && t < x.t1 + .3); if (!s) return '';
@@ -21,6 +25,7 @@ function subtitle(t) {
     lines.map((l, i) => `<text x="1000" y="${y + 50 + i * lh}" font-family="Inter, sans-serif" font-size="${fs}" font-weight="500" text-anchor="middle" fill="#F3EFE4" data-text="1">${l}</text>`).join('') + `</g>`;
 }
 window.draw = function (t) {
+  window.__vehicles = [];
   let i = SH.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SH.length - 1;
   const sh = SH[i]; let body = scene(sh, t);
   const a = (t - sh.t0) / XF;

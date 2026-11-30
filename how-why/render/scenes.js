@@ -3,6 +3,7 @@
 (function (root) {
   const A = ART, { INK, HOT, COOL, GREY, R, Cc, P, L, T, g, ST, env, tag, caption, gauge, clamp, ease, lerp } = A;
   const V = (c, vi, en) => (c.lang === 'en' ? en : vi);
+  const CK = c => ({ names: c.lang === 'en' ? ['little cold wall', 'expand fast', 'expand a lot', 'high pressure at the start'] : undefined });
   const at = (c, si) => c.si >= si;                     // từ câu si trở đi
   const fadeAt = (c, si, dur = .5) => c.si > si ? 1 : c.si === si ? clamp(c.sst / dur) : 0;
   const cam = (inner, z = 1, fx = 960, fy = 540) => z === 1 ? inner : g(inner, `translate(${fx} ${fy}) scale(${z}) translate(${-fx} ${-fy})`);
@@ -10,25 +11,101 @@
   const S = {};
 
   // ---------- 1 · Hook ----------
-  S.street_cross = c => { // đường phố: ô tô sang phải, xe tải chở máy 1860 sang trái
-    const v = 160, dist = c.tl * v;
-    let s = env('street', c.tl, { scroll: dist * .3 });
-    const tx = 2000 - c.ts * 260, cx = -300 + c.ts * 150;
-    s += A.truck(tx, 860, .9, { dist: c.ts * 260 }) + g(A.lenoir(0, 0, .42, c.tl, {}), `translate(${tx + 190} ${797})`) +
-      R(tx + 500, 690, 120, 50, '#F4F0E6', `rx="6" ${ST(2)}`) + T(tx + 560, 726, '1860', 34, { w: 700 });
-    s += A.scooter(cx + 760, 930, .8, { dist: c.ts * 200 }) + A.car(cx, 930, .95, { robots: true, dist: c.ts * 150 });
-    if (c.ts > 1.5) s += A.arrow(tx - 40, 660, tx - 200, 660, INK, 5) + A.arrow(cx + 600, 650, cx + 760, 650, INK, 5);
+  // Ba shot 1.1–1.3 cùng nhìn vào một thế giới mô phỏng (world_hook.js): HOOK.state(t) cho vị trí, tốc độ, gia tốc mọi xe.
+  // Thời gian thế giới wt = p.wt0 + ts (build.py đặt wt0 để thời gian thế giới không chạy lùi qua các cú cắt).
+  const KIND = { truck: 'truck', scoot: 'scooter' }, PAINT = { lead: '#8E959B', follow: '#B9BEC3', oncar: '#B8A27A', ego: '#A99A7A' };
+  const hookVehicles = (st, skip) => Object.values(st).filter(r => r.id !== skip).map(r => ({ id: r.id, kind: KIND[r.id] || 'car', cx: r.cx, cy: r.cy, psi: r.psi, s: r.s, brake: r.brake, color: PAINT[r.id] }));
+  const regHook = (st) => { for (const r of Object.values(st)) A.reg({ space: 'world:hook', id: r.id, cx: r.cx, cy: r.cy, psi: r.psi, len: r.len, wid: r.wid, v: r.v, a: r.a, alat: r.alat, gap: r.gap, lead: r.lead }); };
+  const eyeOf = e => ({ x: e.x + 1.0 * Math.cos(e.psi) + .37 * Math.sin(e.psi), y: e.y + 1.0 * Math.sin(e.psi) - .37 * Math.cos(e.psi) }); // mắt người lái: trước cầu sau 1,0 m, lệch trái 0,37 m
+  // Gương chiếu hậu: máy quay đặt tại mắt, nhìn ra sau (ψ + π), ảnh lật trái–phải như gương phẳng. Khung trong gương: viền kính sau + hai tựa đầu.
+  function mirrorView(st, W, H, f) {
+    const e = st.ego, eye = eyeOf(e), cam = { x: eye.x, y: eye.y, z: 1.2, psi: e.psi + Math.PI, f, cx: W / 2, cy: H * .48, W, H };
+    const img = A.street3(cam, hookVehicles(st, 'ego'));
+    const frame = `<path d="M0 0 H${W} V${H} H0 Z M${W * .06} ${H * .12} Q${W * .5} ${H * .02} ${W * .94} ${H * .12} L${W * .9} ${H * .8} Q${W * .5} ${H * .86} ${W * .1} ${H * .8} Z" fill="#26292C" fill-rule="evenodd" opacity=".92"/>` +
+      R(W * .2, H * .66, W * .14, H * .34, '#3A3E42', `rx="${H * .08}"`) + R(W * .66, H * .66, W * .14, H * .34, '#3A3E42', `rx="${H * .08}"`);
+    return g(img, `translate(${W} 0) scale(-1 1)`) + frame;
+  }
+  S.pov_drive = c => { // 1.1 · ngồi ghế lái nhìn qua kính lái. Máy quay = mắt người lái, đi theo xe mình nên đường trôi đúng tốc độ xe (luật 0.1).
+    // Thang đo: pinhole f = 900 px, mắt cao 1,2 m; vạch đứt 3 m / chu kỳ 12 m cố định trên mặt đường ⇒ ở 8,3 m/s mỗi khung dịch 0,69 m < 6 m (không bị chớp hình lùi, luật 0.8).
+    const wt = (c.p.wt0 || 0) + c.ts, st = HOOK.state(wt), e = st.ego, eye = eyeOf(e);
+    regHook(st);
+    const cam = { x: eye.x, y: eye.y, z: 1.2, psi: e.psi, f: 900, cx: 960, cy: 430, W: 1920, H: 1080 };
+    let s = A.street3(cam, hookVehicles(st, 'ego'));
+    s += A.cockpit({ view: 'front', speed: e.v * 3.6, steer: e.steer, mirror: mirrorView(st, 400, 110, 520) });
+    // WHY ở ghế phụ (mép phải), tay trái giơ chỉ về xe tải bên trái
+    s += A.why(1790, 1270, 4.2, c.tl, { armL: 'raise', armR: 'down', iris: 7.5 });
     return s;
   };
-  S.chase_top = c => { // nhìn từ trên: quay đầu bám theo xe tải
-    let s = env('street_top', c.tl, { scroll: c.ts * 120 });
-    const k = ease(c.ts / Math.max(c.d, .1));
-    const truckX = 520 - c.ts * 40;
-    s += R(truckX, 200, 300, 110, 'url(#v-truck)', `rx="10" ${ST(3)}`) + R(truckX + 110, 215, 160, 80, 'url(#hw-ironV)', ST(2)) + T(truckX + 150, 345, '1860', 30, { w: 700 });
-    const a = Math.PI * k, px = 1300 + 260 * Math.sin(a) * (1 - k * .2) - k * 300, py = 600 - 240 * (1 - Math.cos(a)) / 2 * 1.2;
-    s += g(R(-120, -50, 240, 100, 'url(#v-carBody)', `rx="26" ${ST(3)}`) + R(-30, -40, 80, 80, 'url(#v-glassDark)', 'rx="12"'), `translate(${px} ${py}) rotate(${180 * k + 180})`);
-    s += A.arrow(1500, 650, 1200, 650, INK, 4, '14 12') + T(160, 900, V(c, 'nhìn từ trên', 'top view'), 30, { a: 'start', w: 600, c: '#F1EEE6' });
-    s += A.gauge(1690, 790, 92, .4, V(c, 'mặt HOW · xe của mình', 'HOW · our car'));
+  S.pov_window = c => { // 1.2 · quay đầu nhìn qua cửa sổ trái (lệch 70° so với hướng xe), f = 800 px. Xe tải lướt qua với vận tốc tương đối v_mình + v_tải (tự có từ mô phỏng).
+    const wt = (c.p.wt0 || 0) + c.ts, st = HOOK.state(wt), e = st.ego, eye = eyeOf(e);
+    regHook(st);
+    const cam = { x: eye.x, y: eye.y, z: 1.2, psi: e.psi - 70 * Math.PI / 180, f: 800, cx: 960, cy: 400, W: 1920, H: 1080 };
+    let s = A.street3(cam, hookVehicles(st, 'ego'));
+    s += A.cockpit({ view: 'left' });
+    s += A.how(1800, 800, 2.6, c.tl, { armL: 'point', needle: .3 }); // HOW ngồi trên góc táp-lô
+    return s;
+  };
+  S.uturn_top = c => { // 1.3 · nhìn từ trên, máy quay đứng yên (nền đứng yên). Thang đo: 27,4 px = 1 m (xe con 4,6 m ≈ 126 px).
+    // Quay đầu: cung R = 4,0 m theo mô hình xe đạp động học; bánh trước nghiêng δ = atan(L/R) = atan(2,7/4) ≈ 34°. Bám xe tải bằng IDM (T = 2 s).
+    const wt = (c.p.wt0 || 0) + c.ts, st = HOOK.state(wt), e = st.ego;
+    regHook(st);
+    const k = 27.4, X = x => (x + 8) * k, Y = y => 540 + y * k;
+    let s = R(0, 0, 1920, 1080, '#9E9A93');
+    for (let i = -1; i < 4; i++) for (const side of [-1, 1]) { const xa = i * 20, xb = xa + 16; if (side < 0 && xa < 2) continue;
+      const y0 = side < 0 ? -24 : 11, tone = ['#C3BFB8', '#B5B1AA', '#CBC7C0', '#BDB5A8'][Math.floor(A.hash(i * 7 + side) * 4)];
+      s += R(X(xa) + 10, Y(y0) + 10, (xb - xa) * k, 13 * k, '#000', 'opacity=".12" filter="url(#v-soft)"') + R(X(xa), Y(y0), (xb - xa) * k, 13 * k, tone, ST(2, '#8C8880')) + R(X(xa) + 20, Y(y0) + 20, (xb - xa) * k - 40, 13 * k - 40, 'none', ST(2, '#A8A39A')); }
+    s += R(0, Y(-7), 1920, 14 * k, '#5A5E62') + L(0, Y(-7), 1920, Y(-7), '#7E7A73', 4) + L(0, Y(7), 1920, Y(7), '#7E7A73', 4);
+    s += L(0, Y(-.14), 1920, Y(-.14), '#CDBE93', 3) + L(0, Y(.14), 1920, Y(.14), '#CDBE93', 3) + L(0, Y(-6.66), 1920, Y(-6.66), '#E5E2DA', 3) + L(0, Y(6.66), 1920, Y(6.66), '#E5E2DA', 3);
+    for (let x = -12; x < 64; x += 12) for (const y of [-3.5, 3.5]) s += R(X(x), Y(y) - 2, 3 * k, 4, '#E5E2DA');
+    for (let x = -15; x < 64; x += 30) s += Cc(X(x + 15), Y(-7.7), 7, '#4A4E52') + Cc(X(x), Y(7.7), 7, '#4A4E52');
+    // cổng triển lãm ở mép trái phía trên: lối vào cắt qua vỉa hè
+    s += R(0, Y(-10.5), X(-1), 3.5 * k, '#7E8285') + R(10, Y(-23), X(-1) - 20, 10 * k, '#D3CBBE', ST(2.5, '#8C8579'));
+    s += T(X(-4.5), Y(-15.2), V(c, 'TRIỂN LÃM', 'EXHIBITION'), 26, { w: 800 }) + A.arrow(X(-1.5), Y(-13), X(-7), Y(-13), INK, 4);
+    // đường đi dự kiến của xe mình (nét đứt mờ): phần còn lại của cung quay đầu
+    const P0 = HOOK.egoPath, sEnd = HOOK.SW0 + 2 * 30 * Math.acos(1 - .85 / 60) + Math.PI * HOOK.RU + 6;
+    if (e.s < sEnd - 4) { let d = ''; for (let q = e.s; q <= sEnd; q += .5) { const p = P0.pose(q); d += (d ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1); } s += P(d, 'none', ST(4, '#F1EEE6') + ' stroke-dasharray="12 10" opacity=".55"'); }
+    const arcS = HOOK.SW0 + 2 * 30 * Math.acos(1 - .85 / 60), arcC = P0.pose(arcS), ok = e.s > HOOK.SW0 - 10 && e.s < sEnd;
+    if (ok) s += g(L(X(arcC.x), Y(arcC.y - HOOK.RU), X(arcC.x), Y(arcC.y), '#F1EEE6', 3) + Cc(X(arcC.x), Y(arcC.y - HOOK.RU), 5, '#F1EEE6') +   // bán kính: từ tâm cung tới điểm vào cua
+      T(X(arcC.x) - 18, Y(arcC.y - HOOK.RU / 2) + 10, 'R = 4 m', 30, { a: 'end', w: 700, c: '#F1EEE6' }), '', Math.min(clamp((e.s - HOOK.SW0 + 10) / 6), 1 - clamp((e.s - arcS - Math.PI * HOOK.RU) / 3)));
+    // phương tiện
+    for (const r of Object.values(st)) {
+      const x = X(r.cx), y = Y(r.cy);
+      if (r.id === 'truck') s += A.truckTop(x, y, r.psi, k, { brake: r.brake, label: '1860' });
+      else if (r.id === 'scoot') s += A.scooterTop(x, y, r.psi, k, { brake: r.brake });
+      else s += A.carTop(x, y, r.psi, k, { brake: r.brake, steer: r.steer, paint: PAINT[r.id] });
+    }
+    // khoảng cách tới xe tải khi đã bám: hiện số mét và giây (luật 2 giây)
+    if (e.lead === 'truck' && e.gap != null) { const tr = st.truck, xa = X(tr.cx + 4), xb = X(e.cx - 2.3 * Math.cos(e.psi)), yy = Y(-5.25) - 60, op = clamp((Math.abs(e.psi) - 2.9) * 5);
+      s += g(L(xa, yy, xb, yy, '#F1EEE6', 3) + L(xa, yy - 12, xa, yy + 12, '#F1EEE6', 3) + L(xb, yy - 12, xb, yy + 12, '#F1EEE6', 3) +
+        T((xa + xb) / 2, yy - 16, `${Math.round(e.gap)} m · ${PHYS.timeGap(e.gap, e.v).toFixed(1)} s`, 28, { w: 700, c: '#F1EEE6' }), '', op); }
+    // gương chiếu hậu phóng to ở góc trên trái: thấy xe tải đi xa (hiện trong 1,8 s đầu rồi mờ đi)
+    const mo = 1 - clamp((c.ts - 1.8) / .4);
+    if (mo > 0) { const mw = 560, mh = 180, mx = 70, my = 50;
+      s += g(R(mx - 14, my - 14, mw + 28, mh + 28, '#2B2F33', `rx="40" ${ST(3)}`) + `<clipPath id="mclip2"><rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="28"/></clipPath>` +
+        `<g clip-path="url(#mclip2)"><g transform="translate(${mx} ${my})">${mirrorView(st, mw, mh, 700)}</g>${R(mx, my, mw, mh, 'url(#hw-glass)', 'opacity=".3"')}</g>` +
+        T(mx + mw / 2, my + mh + 52, V(c, 'gương chiếu hậu', 'rear-view mirror'), 30, { w: 700, c: '#F1EEE6' }), '', mo); }
+    s += T(1880, 900, V(c, 'nhìn từ trên', 'top view'), 30, { a: 'end', w: 600, c: '#F1EEE6' });
+    return s;
+  };
+  S.expo = c => { // 1.4–1.5 · gian triển lãm: máy 1860 đang chạy (bánh đà quay đều, con trượt theo tay quay – thanh truyền), khối máy Toyota 2018 trên bệ.
+    const close = c.p.cam === 'close';
+    let m = env('hall', c.tl);
+    m += R(170, 610, 670, 60, '#8C7D6A', ST(2.5)) + R(150, 660, 710, 100, '#6E6152', ST(2.5)) + g(A.lenoir(0, 0, .74, c.tl, { running: true }), 'translate(200 610)');
+    m += R(240, 690, 150, 50, '#F4F0E6', `rx="6" ${ST(2)}`) + T(315, 728, '1860', 34, { w: 700 });
+    m += A.gauge(450, 250, 70, null, '');
+    const kT = close ? 1 : clamp((c.si > 2 ? 99 : c.sst - 3.4) / .5);                         // Toyota hiện khi câu nói tới "Toyota… 2018"
+    m += g(R(1360, 620, 480, 50, '#8C7D6A', ST(2.5)) + R(1340, 670, 520, 90, '#6E6152', ST(2.5)) + g(A.block4(0, 0, .9), 'translate(1402 620)') +
+      R(1440, 690, 360, 50, '#F4F0E6', `rx="6" ${ST(2)}`) + T(1620, 728, 'Toyota 2018', 32, { w: 700 }) + A.gauge(1600, 250, 70, .40, '', { text: '40%' }), '', kT);
+    const k = 2.5;
+    // HOW đứng cạnh máy 1860, mặt đồng hồ chỉ "?" (con số 4% còn đang kiểm nguồn)
+    const hx = 1000, hy = 905, how = A.how(hx, hy, k, c.tl, { armL: close ? 'down' : 'point', needle: .3 });
+    const qd = Cc(hx, hy - 102 * k - 2.5 * Math.sin(c.tl * 2 * Math.PI / 2.6) * k, 12.5 * k, '#F3EFE4', ST(1.5)) + T(hx, hy - 93 * k - 2.5 * Math.sin(c.tl * 2 * Math.PI / 2.6) * k, '?', 22 * k, { w: 800 });
+    // WHY: 1.4 đứng nhìn máy; 1.5 quay sang HOW (nhìn nghiêng, mặt hướng trái) và hỏi
+    const wx = 1215, wy = 905;
+    const why = close ? g(HowWhy.why({ view: 'side', iris: 7 }), `translate(${wx} ${wy - 2.5 * Math.sin(c.tl * 2 * Math.PI / 2.9 + 1.3)}) scale(${-k} ${k})`) : A.why(wx, wy, k, c.tl, { armR: 'down', armL: 'down', iris: 6 });
+    m += how + qd + why;
+    let s = close ? cam(m, 1.3, 1100, 640) : m;
+    if (close && c.p.ask && c.ts > .5) s += A.bubble(1200, 250, V(c, 'Nó hoạt động thế nào?', 'How does it work?'));
     return s;
   };
   S.exhibition = c => { // gian triển lãm, máy 1860 đang chạy; ô tô đỗ ngoài cửa
@@ -47,18 +124,21 @@
     const th = c.tl * 2.2;
     const a = A.cylCut(600, 260, .9, th + .6, { arrows: false }), b = A.cylCut(1320, 260, .9, th, { arrows: false });
     s += a.svg + b.svg + T(600, 230 - 60, '1860', 40, { w: 700 }) + T(1320, 230 - 60, V(c, 'xe hôm nay', 'today'), 40, { w: 700 });
-    if (at(c, c.p.q_at || 4)) s += g(T(960, 520, '?', 260, { w: 800, c: INK }), '', fadeAt(c, c.p.q_at || 4)) + tag(1320, 330, 1600, 330, V(c, 'bước nén', 'the squeeze'), { op: fadeAt(c, 5) });
+    const qa = c.p.q_at || 4, ta = c.p.tag_at || 5;                // dấu hỏi khi hỏi "cái gì đã đổi?", nhãn "bước nén" ở câu trả lời
+    if (at(c, qa)) s += g(T(960, 520, '?', 260, { w: 800, c: INK }), '', fadeAt(c, qa));
+    if (at(c, ta)) s += tag(1320, 330, 1600, 330, V(c, 'bước nén', 'the squeeze'), { op: fadeAt(c, ta) });
     return s;
   };
 
   // ---------- 2 · Xi lanh hôm nay ----------
   S.car_hood = c => {
     let s = env('garage');
-    const open = clamp(c.ts / 1.5);
-    s += A.car(260, 860, 1.25, {});
-    s += P(`M${260 + 560 * 1.25} ${860 - 118 * 1.25} l${-150 * Math.cos(open * .9)} ${-150 * Math.sin(open * .9)}`, 'none', ST(10, '#8C9298'));
+    const k = 1.25, hx = 260 + 460 * k, hy = 860 - 108 * k, Lh = 90 * k;          // bản lề nắp capo ở chân kính, nắp quay quanh bản lề
+    const phi = PHYS.settle(c.ts - .2, -0.14, 0.95, 4);                                // mở rồi dừng mượt (lò xo giảm chấn tới hạn)
+    s += A.car(260, 860, k, {});
+    s += L(hx, hy, hx + Lh * Math.cos(phi), hy - Lh * Math.sin(phi), '#8C9298', 10) + Cc(hx, hy, 6, A.M.steelD);
     const z = clamp((c.ts - 1.6) / 1.2);
-    if (z > 0) { s += g(Cc(1430, 420, 250, '#EEF0F1', ST(4)) + g(A.block4(0, 0, .9), `translate(1240 560)`), '', z) + L(1060, 690, 1210, 560, INK, 3, `opacity="${z}"`); }
+    if (z > 0) { s += g(Cc(1430, 420, 250, '#EEF0F1', ST(4)) + g(A.block4(0, 0, .9), `translate(1240 560)`), '', z) + L(hx + 40, hy - 20, 1210, 560, INK, 3, `opacity="${z}"`); }
     s += A.how(240, 900, 2.6, c.tl, { armR: 'point', needle: .3 });
     if (at(c, 1)) s += tag(1430, 360, 1730, 220, V(c, 'xi lanh', 'cylinders'), { op: fadeAt(c, 1) });
     return s;
@@ -110,31 +190,40 @@
 
   // ---------- 3 · Lenoir ----------
   S.paris_street = c => {
-    let s = env('paris', c.tl, { scroll: c.tl * 25 });
+    let s = env('paris', 0, { scroll: 0 }); // máy quay đứng yên: nền và vật cận cảnh không trôi lệch nhau
     for (const x of [300, 900, 1500]) s += L(x, 720, x, 380, '#3A3530', 10) + R(x - 26, 330, 52, 60, '#F2E8C8', ST(3, '#3A3530')) + Cc(x, 360, 46, 'url(#v-glow)');
     s += R(1040, 420, 360, 300, '#6F675C', ST(3)) + g(A.lenoir(0, 0, .42, c.tl, { running: true }), 'translate(1080 700)') + R(1040, 380, 360, 40, '#3A3530') + T(1220, 410, 'LENOIR', 28, { c: '#E9E2D2', w: 700 });
     s += A.why(620, 960, 2.4, c.tl, { year: 1860, iris: 6, armR: 'down' });
     s += T(160, 130, 'Paris · 1860', 52, { a: 'start', w: 700 });
     return s;
   };
-  S.lenoir_cut = c => { // máy Lenoir cắt lớp: hút nửa hành trình, đánh lửa, đẩy hai phía
+  S.lenoir_cut = c => { // máy Lenoir tác dụng kép: piston do tay quay – thanh truyền dẫn, mỗi phía: hút nửa hành trình → đánh lửa → cháy đẩy → về thì xả
     let s = env('studio');
-    const ph = (c.tl * .55) % 2, side = ph < 1 ? 0 : 1, f = ph % 1;
-    const z = c.p.cam === 'close' ? 1.25 : 1;
+    const z = c.p.cam === 'close' ? 1.25 : 1, w = 1.6;        // ω bánh đà (rad/s), chậm để dễ nhìn
+    const th = c.tl * w + Math.PI, r = 1, l = 3.5;
+    const sc = PHYS.sliderCrank(th, r, l), frac = (sc.x - (l - r)) / (2 * r);  // 0 = sát trái, 1 = sát phải
+    const movingRight = sc.vPerOmega > 0;
+    const pistonX = 330 + frac * 700;
     let m = R(260, 330, 1000, 300, 'url(#hw-ironV)', ST(3)) + R(300, 370, 920, 220, 'url(#v-bore)', ST(2));
-    const pistonX = 300 + 60 + (side === 0 ? f : 1 - f) * 640;
-    // khí: phía đang cháy
-    const leftW = pistonX - 300, rightW = 1220 - (pistonX + 160);
-    const burn = (w, x, fire) => fire ? R(x, 372, w, 216, 'url(#v-hot)', `opacity="${.9 - .5 * f}"`) : R(x, 372, w, 216, 'url(#v-mix)', `opacity="${.35 + .4 * f}"`);
-    m += burn(leftW, 302, side === 0) + burn(Math.max(rightW, 0), pistonX + 160, side === 1);
-    m += R(pistonX, 376, 160, 208, 'url(#hw-steelV)', ST(2)) + L(pistonX + 160, 480, 1480, 480, A.M.steelD, 26) + L(pistonX + 160, 474, 1480, 474, A.M.steelL, 7);
+    const leftW = pistonX - 302, rightX = pistonX + 160, rightW = 1218 - rightX;
+    // trạng thái từng buồng theo vị trí piston (phase) và chiều chạy
+    const chamber = (x, w, expanding, f) => {
+      if (!expanding) return R(x, 372, w, 216, 'url(#v-exh)', `opacity="${.25 + .5 * (1 - f)}"`);            // đang xả
+      if (f < .5) return R(x, 372, w, 216, 'url(#v-mix)', `opacity="${.3 + .8 * f}"`);                        // đang hút hỗn hợp
+      const xb = PHYS.wiebe(f, .5, .18);                                                                         // cháy sau khi đánh lửa ở nửa hành trình
+      const T = PHYS.adiabaticT(Math.max(f, .5), 1, .5, 1.35);                                                   // giãn nên nguội dần
+      return R(x, 372, w, 216, 'url(#v-mix)', `opacity="${.7 * (1 - xb)}"`) + R(x, 372, w, 216, 'url(#v-hot)', `opacity="${xb * clamp(.3 + .7 * T)}"`);
+    };
+    const fL = movingRight ? frac : 1 - frac, fR = movingRight ? frac : 1 - frac;
+    m += chamber(302, Math.max(leftW, 0), movingRight, fL) + chamber(rightX, Math.max(rightW, 0), !movingRight, fR);
+    m += R(pistonX, 376, 160, 208, 'url(#hw-steelV)', ST(2)) + L(pistonX + 160, 480, pistonX + 640, 480, A.M.steelD, 26) + L(pistonX + 160, 474, pistonX + 640, 474, A.M.steelL, 7); // cần piston gắn cứng với piston: dài không đổi
     m += R(400, 250, 720, 80, 'url(#hw-brassH)', ST(2.5)) + T(760, 302, V(c, 'van trượt', 'slide valve'), 34, { w: 600 });
-    const sparkX = side === 0 ? 330 : 1190;
-    if (f < .12) m += P(`M${sparkX} 420 l-14 24 l18 -4 l-10 26`, 'none', ST(6, HOT));
+    const sparkLeft = movingRight, fNow = movingRight ? frac : 1 - frac, sparkX = sparkLeft ? 330 : 1190;
+    if (fNow > .5 && fNow < .56) m += P(`M${sparkX} 420 l-14 24 l18 -4 l-10 26`, 'none', ST(6, HOT));
     m += A.arrow(560, 160, 560, 245, COOL, 6) + T(560, 140, V(c, 'khí than + không khí', 'coal gas + air'), 32, { w: 600 });
     s += cam(m, z, 760, 480);
-    if (at(c, 4)) s += tag(sparkX, 420, side === 0 ? 260 : 1460, 760, V(c, 'tia lửa điện', 'electric spark'), { op: fadeAt(c, 4) });
-    if (at(c, 5)) s += A.arrow(pistonX + 80, 680, pistonX + 80 + (side === 0 ? 120 : -120), 680, INK, 6) + T(760, 760, V(c, 'đẩy cả hai phía', 'pushes both ways'), 36, { w: 600 });
+    if (at(c, 4)) s += tag(sparkX, 420, sparkLeft ? 260 : 1460, 760, V(c, 'tia lửa điện', 'electric spark'), { op: fadeAt(c, 4) });
+    if (at(c, 5)) s += A.arrow(pistonX + 80, 680, pistonX + 80 + (movingRight ? 120 : -120), 680, INK, 6) + T(760, 760, V(c, 'đẩy cả hai phía', 'pushes both ways'), 36, { w: 600 });
     if (c.p.nocomp && at(c, 7)) s += g(R(1300, 160, 520, 120, '#FFFFFF', `rx="12" ${ST(4, HOT)}`) + T(1560, 238, V(c, 'KHÔNG NÉN', 'NO SQUEEZE'), 60, { w: 800, c: HOT }), '', fadeAt(c, 6));
     return s;
   };
@@ -180,7 +269,7 @@
     if (p.flag4_at != null && at(c, p.flag4_at)) states = [0, 0, 0, 3];
     if (p.tick_at != null && at(c, p.tick_at)) states = [0, 0, 0, 1];
     const big = p.cam === 'close' ? 1.35 : 1.2;
-    s += A.checklist(960 - 280 * big, 170, states, big, { reveal });
+    s += A.checklist(960 - 280 * big, 170, states, big, Object.assign({ reveal }, CK(c)));
     s += A.why(1560, 940, 2.2, c.tl, { armR: 'hold', iris: 5.5, year: p.lenoir ? 1862 : undefined });
     if (p.lenoir) s += g(A.lenoir(0, 0, .5, c.tl, { running: true }), 'translate(80 880)') + (at(c, p.flag4_at || 99) ? A.arrow(460, 700, 560, 620, HOT, 6) : '');
     if (p.note) s += T(1500, 330, p.note, 64, { w: 800, c: HOT });
@@ -205,23 +294,29 @@
 
   // ---------- 5 · Otto–Langen ----------
   S.cologne = c => {
-    let s = env('street_old', c.tl, { scroll: c.tl * 20 });
+    let s = env('street_old', 0, { scroll: 0 });
     s += A.person(560, 960, 175, 1.15) + R(600, 830, 70, 50, '#5E4532', ST(2)) + A.person(760, 960, 180, 1.18);
     s += g(A.lenoir(0, 0, .55, c.tl, { running: true }), 'translate(1080 950)');
-    s += T(160, 130, 'Cologne', 52, { a: 'start', w: 700 }) + T(560, 700, 'Nicolaus Otto', 34, { w: 700, c: INK }) + T(780, 690, 'Eugen Langen', 34, { w: 700, c: INK, op: fadeAt(c, 1) });
+    s += T(160, 130, 'Cologne', 52, { a: 'start', w: 700 }) + T(500, 700, 'Nicolaus Otto', 34, { w: 700, c: INK }) + T(830, 650, 'Eugen Langen', 34, { w: 700, c: INK, op: fadeAt(c, 1) });
     s += A.yearCounter(1500, 110, 1864);
     return s;
   };
-  S.otto_langen = c => { // piston tự do bị hất lên rồi rơi xuống
+  S.otto_langen = c => { // piston tự do: cháy hất lên (bánh cóc nhả), rồi trọng lượng + áp suất khí quyển ép xuống, lúc rơi mới quay trục qua ly hợp một chiều
     let s = env('workshop', c.tl);
-    const cyc = (c.tl * .45) % 1, up = cyc < .35 ? ease(cyc / .35) : 1 - ease((cyc - .35) / .65);
-    const top = 120, bot = 860, py = lerp(760, 220, up);
+    const H = 540, aUp = 3000, aDn = 600, v0 = Math.sqrt(2 * aUp * H), dwell = .6, rp = 60, w0 = 1.2; // px, px/s², rad/s
+    const fp = PHYS.freePiston(c.tl, v0, aUp, aDn, dwell), py = 760 - fp.y;
+    // góc trục: bánh đà quay trơn ω0; khi thanh răng đi xuống nhanh hơn trục thì ly hợp ăn khớp: ω = |v|/r
+    let ang = 0; for (let t = 0, dt = 1 / 48; t < c.tl; t += dt) { const q = PHYS.freePiston(t, v0, aUp, aDn, dwell); ang += Math.max(w0, q.phase === 'down' ? -q.v / rp : 0) * dt; }
+    const top = 120, bot = 860;
     s += R(820, top, 200, bot - top, 'url(#hw-ironV)', ST(3)) + R(840, top + 20, 160, bot - top - 40, 'url(#v-bore)', ST(2));
-    s += R(845, py, 150, 70, 'url(#hw-steelV)', ST(2)) + L(920, py, 920, 60, A.M.steel, 18) + R(905, 60, 30, 200, '#3A3E42');
-    if (cyc < .12) s += R(842, py + 70, 156, 760 - py, 'url(#v-hot)', 'opacity=".85"');
-    else if (cyc < .35) s += R(842, py + 70, 156, 760 - py, 'url(#v-exh)', 'opacity=".6"');
-    s += Cc(1160, 220, 140, 'none', ST(16, A.M.ironD)) + Cc(1160, 220, 18, 'url(#hw-brassR)', ST(2));
-    if (cyc > .35) for (const x of [760, 1080]) s += A.arrow(x, 140, x, 260, INK, 5);
+    s += R(845, py, 150, 70, 'url(#hw-steelV)', ST(2)) + R(905, 60, 30, py - 60, '#3A3E42');                  // piston + thanh răng
+    for (let yy = 70; yy < py; yy += 22) s += L(935, yy, 947, yy + 6, '#2A2D30', 4);
+    const u = fp.phase === 'up' ? clamp(fp.v / v0) : 0;
+    if (fp.phase === 'up') s += R(842, py + 70, 156, Math.max(760 - py, 0), 'url(#v-hot)', `opacity="${.25 + .7 * u}"`);
+    else if (fp.phase === 'down') s += R(842, py + 70, 156, Math.max(760 - py, 0), 'url(#v-exh)', 'opacity=".35"');
+    s += Cc(1160, 220, 140, 'none', ST(16, A.M.ironD)) + Cc(1160, 220, 40, 'url(#hw-brassR)', ST(2));
+    for (let i = 0; i < 6; i++) { const a = ang + i * Math.PI / 3; s += L(1160, 220, 1160 + 132 * Math.cos(a), 220 + 132 * Math.sin(a), A.M.iron, 8); }
+    if (fp.phase === 'down') for (const x of [760, 1080]) s += A.arrow(x, 140, x, 260, INK, 5);
     s += A.person(640, 900, 175, 1.05);
     if (at(c, 3)) s += tag(1080, 200, 1420, 300, V(c, 'không khí ép xuống', 'air pushes down'), { op: fadeAt(c, 3) });
     if (at(c, 2) && !at(c, 3)) s += tag(1000, 700, 1420, 600, V(c, 'chớp cháy hất lên', 'burn flings up'), { op: fadeAt(c, 2) });
@@ -256,7 +351,7 @@
     const r = A.cylCut(820, 240, 1.05, th, {});
     s += cam(r.svg, z, 820, fy);
     const names = { 1: V(c, 'Kỳ 1 · NẠP', 'Stroke 1 · INTAKE'), 2: V(c, 'Kỳ 2 · NÉN', 'Stroke 2 · COMPRESSION'), 3: V(c, 'Kỳ 3 · CHÁY', 'Stroke 3 · POWER'), 4: V(c, 'Kỳ 4 · XẢ', 'Stroke 4 · EXHAUST') };
-    s += R(1240, 150, 560, 110, '#FFFFFF', `rx="12" ${ST(3)}`) + T(1520, 225, names[st], 54, { w: 800 });
+    s += R(1180, 150, 680, 110, '#FFFFFF', `rx="12" ${ST(3)}`) + T(1520, 225, names[st], 48, { w: 800 });
     for (let i = 1; i <= 4; i++) s += Cc(1340 + (i - 1) * 60, 310, 16, i === st ? INK : '#FFFFFF', ST(3));
     if (st === 1) s += tag(r.bore + 40, r.top + 60, 1300, 470, V(c, 'van nạp mở', 'intake valve open'), {}) + tag(820, r.pistonTop + 30, 1300, 620, V(c, 'piston đi xuống', 'piston moves down'), { op: fadeAt(c, 3) });
     if (st === 2) s += tag(820, r.top + 30, 1300, 470, V(c, 'hai van đóng', 'both valves closed'), {}) + (c.p.ignite ? tag(820, r.top - 30, 1300, 620, V(c, 'châm lửa gần đỉnh', 'lit near the top'), {}) : '');
@@ -267,25 +362,31 @@
   };
   S.crank_turns = c => {
     let s = env('studio');
-    const k = clamp(c.ts / Math.max(c.d * .7, .5)), turns = 2 * k;
+    const turns = PHYS.trapezoid(c.ts, 2, Math.max(c.d * .7, .5), .2); // đúng 2 vòng, khởi động và dừng mượt
     s += Cc(620, 520, 200, 'url(#v-ironH)', ST(3)) + L(620, 520, 620 + 180 * Math.sin(turns * 2 * Math.PI), 520 - 180 * Math.cos(turns * 2 * Math.PI), A.M.steelD, 22) + Cc(620, 520, 26, 'url(#hw-brassR)', ST(2));
     s += P(`M620 270 A250 250 0 ${turns > .5 ? 1 : 0} 1 ${620 + 250 * Math.sin(Math.min(turns, .999) * 2 * Math.PI)} ${520 - 250 * Math.cos(Math.min(turns, .999) * 2 * Math.PI)}`, 'none', ST(6, INK));
     s += T(620, 870, V(c, `${(turns).toFixed(1).replace('.', ',')} vòng · 4 kỳ = 2 vòng`, `${turns.toFixed(1)} turns · 4 strokes = 2 turns`), 44, { w: 700 });
-    s += A.checklist(1180, 230, at(c, c.p.tick_at || 99) ? [0, 0, 0, 1] : [0, 0, 0, 0], .95);
+    s += A.checklist(1180, 230, at(c, c.p.tick_at || 99) ? [0, 0, 0, 1] : [0, 0, 0, 0], .95, CK(c));
     return s;
   };
 
   // ---------- 7 · Vì sao nén có lời ----------
-  S.pv_chart = c => {
+  S.pv_chart = c => { // p–V tính từ pV^γ (γ = 1,35). Trục áp suất thang log để thấy cả hai vòng.
     let s = env('studio');
     const ox = 300, oy = 820, W = 1100, H = 620, ph = c.p.phase;
-    s += L(ox, oy, ox + W, oy, INK, 4) + L(ox, oy, ox, oy - H, INK, 4) + T(ox + W, oy + 50, V(c, 'thể tích', 'volume'), 36, { a: 'end', w: 600 }) + T(ox - 20, oy - H - 20, V(c, 'áp suất', 'pressure'), 36, { a: 'start', w: 600 });
-    const loop = (v2, pk, col, w) => P(`M${ox + 60} ${oy - 40} Q${ox + 500} ${oy - 70} ${ox + 1000} ${oy - 30} L${ox + 1000} ${oy - 120} Q${ox + 400} ${oy - pk * .45} ${ox + v2} ${oy - pk} Z`, col, ST(w));
-    s += loop(240, 300, 'rgba(138,147,155,.25)', 3);
-    if (ph >= 1) s += g(loop(80, 560, 'rgba(224,100,58,.22)', 4), '', ph > 1 ? 1 : clamp(c.ts / 1));
+    const X = V => ox + 60 + V * 1000, Y = p => oy - 30 - Math.log10(Math.max(p, .5)) * 300;
+    s += L(ox, oy, ox + W, oy, INK, 4) + L(ox, oy, ox, oy - H, INK, 4) + T(ox + W, oy + 50, V(c, 'thể tích', 'volume'), 36, { a: 'end', w: 600 }) + T(ox - 20, oy - H - 20, V(c, 'áp suất (thang log)', 'pressure (log scale)'), 36, { a: 'start', w: 600 });
+    for (const pv of [1, 10]) s += L(ox - 12, Y(pv), ox, Y(pv), INK, 3) + T(ox - 20, Y(pv) + 10, pv === 1 ? '1 atm' : '10', 26, { a: 'end', w: 600 });
+    const poly = pts => pts.map((q, i) => `${i ? 'L' : 'M'}${X(q.V).toFixed(1)} ${Y(q.p).toFixed(1)}`).join(' ') + ' Z';
+    const len = PHYS.lenoirLoop(4), otto = PHYS.ottoLoop(8, 3.2);
+    s += P(poly(len), 'rgba(138,147,155,.25)', ST(3)) + T(X(.78), Y(1.6) - 14, 'Lenoir', 30, { w: 700, c: '#5E656B' });
+    if (ph >= 1) { const k = ph > 1 ? 1 : clamp(c.ts / 1);
+      s += g(P(poly(otto), 'rgba(224,100,58,.22)', ST(4)), '', k);
+      const a = otto[8], b = otto[30], e1 = otto[44], e2 = otto[62];
+      s += g(A.arrow(X(a.V), Y(a.p) - 14, X(b.V), Y(b.p) - 14, INK, 5) + T(X(.55), Y(1.4) + 50, V(c, 'nén: tốn ít', 'squeeze: costs a little'), 32, { w: 700 }) +
+        A.arrow(X(e1.V) + 20, Y(e1.p), X(e2.V) + 20, Y(e2.p), HOT, 8) + T(X(.42), Y(25), V(c, 'giãn: được nhiều', 'expand: gets a lot back'), 38, { w: 800, c: HOT }), '', k); }
     if (ph === 0) s += T(1560, 420, '?', 200, { w: 800 });
-    if (ph >= 1) s += A.arrow(ox + 900, oy - 46, ox + 500, oy - 64, INK, 5) + T(ox + 700, oy - 90, V(c, 'tốn ít', 'costs a little'), 34, { w: 700 }) + A.arrow(ox + 120, oy - 520, ox + 520, oy - 300, HOT, 8) + T(ox + 470, oy - 470, V(c, 'được nhiều', 'gets a lot back'), 40, { w: 800, c: HOT });
-    if (ph >= 2) s += tag(ox + 600, oy - 230, 1520, 300, V(c, 'giãn dài hơn', 'longer expansion'), { op: fadeAt(c, 4) });
+    if (ph >= 2) s += tag(X(.6), Y(4), 1520, 300, V(c, 'giãn dài hơn', 'longer expansion'), { op: fadeAt(c, 4) });
     if (ph >= 2 && at(c, c.p.q_at || 5)) s += g(R(1440, 560, 360, 120, '#FFFFFF', `rx="12" ${ST(3)}`) + T(1620, 638, V(c, 'nguồn: đang kiểm', 'source: checking'), 30, { w: 600 }), '', fadeAt(c, 5));
     return s;
   };
@@ -302,7 +403,7 @@
   };
   S.gauge_era = c => {
     let s = env('studio');
-    const k = at(c, 10) ? .26 + .04 * clamp(c.sst / 1.2) : .26 * ease(clamp(c.ts / 1.5));
+    const k = at(c, 10) ? PHYS.settle(c.sst, .26, .30, 5) : PHYS.underdamped(c.ts, 0, .26, 7, .45); // kim vọt nhẹ rồi đứng (giảm chấn dưới tới hạn)
     s += A.gauge(700, 520, 230, k, V(c, 'Diesel · Augsburg 1897', 'Diesel · Augsburg 1897'), { text: Math.round(k * 100) + '%' });
     if (at(c, 10)) s += g(A.gauge(1380, 560, 140, .15, V(c, 'máy xăng cùng thời', 'gasoline engines then'), { text: '× ½' }), '', fadeAt(c, 10));
     return s;
@@ -312,26 +413,41 @@
   S.talk = c => {
     let s = env('studio_floor');
     s += A.why(700, 930, 3.1, c.tl, { armR: 'raise', iris: 7 }) + A.how(1240, 930, 3.1, c.tl, { needle: .3 });
-    if (at(c, 1)) s += g(T(960, 260, c.p.headline || 'BÙM?', 140, { w: 800, c: INK }) + T(960, 340, V(c, '“xe chạy nhờ những vụ nổ nhỏ”', '“cars run on tiny explosions”'), 40, { w: 600 }), '', fadeAt(c, 1));
+    if (at(c, 1)) s += g(T(960, 260, V(c, c.p.headline || 'BÙM?', c.p.headline_en || 'BOOM?'), 140, { w: 800, c: INK }) + T(960, 340, V(c, '“xe chạy nhờ những vụ nổ nhỏ”', '“cars run on tiny explosions”'), 40, { w: 600 }), '', fadeAt(c, 1));
     return s;
   };
-  S.chamber_top = c => { // buồng đốt nhìn từ trên
+  S.chamber_top = c => { // buồng đốt nhìn từ trên, quay chậm. Cháy theo hàm Wiebe; mặt lửa r ∝ x_b^(1/3)
     let s = env('studio');
     const cx = 760, cy = 500, Rr = 330, z = c.p.cam === 'close' ? 1.15 : 1;
     let m = Cc(cx, cy, Rr + 30, 'url(#hw-ironV)', ST(3)) + Cc(cx, cy, Rr, '#2E3237', ST(2)) + Cc(cx, cy, Rr - 6, 'url(#v-mix)', 'opacity=".55"');
     m += P(`M${cx - 150} ${cy - 120} a70 70 0 1 0 1 0`, '#3E444A', ST(2)) + P(`M${cx + 150} ${cy - 120} a70 70 0 1 0 1 0`, '#3E444A', ST(2)) + Cc(cx, cy, 18, '#E8E3D6', ST(2));
-    const cyc = (c.tl * .7) % 1, f = clamp(cyc / .5);
+    const cyc = (c.tl * .5) % 1;                              // một chu kỳ cháy kéo dài 2 s trên màn (quay chậm ~1000 lần)
+    const xb = PHYS.wiebe(cyc, .05, .55);                     // phần hỗn hợp đã cháy
+    const fade = 1 - clamp((cyc - .75) / .25);                 // khí cháy bị đẩy ra ở cuối chu kỳ
     m += `<clipPath id="ct"><circle cx="${cx}" cy="${cy}" r="${Rr - 6}"/></clipPath><g clip-path="url(#ct)">`;
-    if (c.p.mode === 'normal') { m += Cc(cx, cy, f * Rr * 1.05, 'url(#v-hot)', `opacity="${1 - clamp((cyc - .5) / .5) * .8}"`) + Cc(cx, cy, f * Rr * 1.05, 'none', ST(5, '#FFE2B8')); }
-    else { const fr = Math.min(f, .55); m += Cc(cx, cy, fr * Rr, 'url(#v-hot)', 'opacity=".9"') + Cc(cx, cy, fr * Rr, 'none', ST(5, '#FFE2B8'));
-      if (f > .35) { const kk = clamp((f - .35) / .3); m += Cc(cx + 230, cy - 170, 70 * kk + 10, HOT, 'opacity=".95"'); for (let i = 1; i <= 4; i++) m += Cc(cx + 230, cy - 170, (90 + i * 70) * kk, 'none', ST(5, '#FFFFFF') + ` opacity="${.6 - i * .12}"`); } }
-    m += '</g>';
-    s += cam(m, z, cx, cy) + T(cx, 940 - 60, V(c, 'nhìn từ trên', 'top view'), 30, { w: 600 });
+    const ex = cx + 230, ey = cy - 170, dEnd = Math.hypot(230, 170);
     if (c.p.mode === 'normal') {
-      if (c.p.watch) s += g(Cc(1480, 320, 110, '#FFFFFF', ST(5)) + L(1480, 320, 1480 + 80 * Math.sin(f * 6.28), 320 - 80 * Math.cos(f * 6.28), INK, 6) + T(1480, 490, '≈ 2 ms', 60, { w: 800, c: HOT }) + T(1480, 545, V(c, 'ở 3.000 vòng/phút', 'at 3,000 rpm'), 32, { w: 600 }), '', fadeAt(c, 3));
+      const rf = PHYS.flameRadius(xb, Rr * 1.02);
+      m += Cc(cx, cy, rf, 'url(#v-hot)', `opacity="${.95 * fade}"`) + Cc(cx, cy, rf, 'none', ST(5, '#FFE2B8') + ` opacity="${fade * (1 - xb * .7)}"`);
+    } else {
+      // kích nổ: phần khí cuối (xa bugi) bị nén và nung bởi mặt lửa, tự bốc cháy khi mặt lửa mới đi ~60%.
+      const xk = .45, rf = PHYS.flameRadius(Math.min(xb, xk), Rr * 1.02);
+      m += Cc(cx, cy, rf, 'url(#v-hot)', `opacity="${.9 * fade}"`) + Cc(cx, cy, rf, 'none', ST(5, '#FFE2B8') + ` opacity="${fade}"`);
+      if (xb > xk) {
+        const tk = (cyc - (.05 + .55 * Math.pow(-Math.log(1 - xk) / 5, 1 / 3))) * 2; // giây trên màn kể từ lúc tự cháy
+        const kern = Math.min(160, 40 + tk * 900);             // nhân tự cháy lan cực nhanh
+        m += Cc(ex, ey, kern, HOT, `opacity="${.95 * fade}"`);
+        // sóng áp suất lan với tốc độ âm thanh, dội qua lại giữa thành: vẽ vòng đồng tâm cách đều nhau
+        for (let i = 0; i < 5; i++) { const rr = tk * 700 - i * 70; if (rr > 0 && rr < 2 * Rr) m += Cc(ex, ey, rr, 'none', ST(5, '#FFFFFF') + ` opacity="${(.7 - i * .12) * fade}"`); }
+      }
+    }
+    m += '</g>';
+    s += cam(m, z, cx, cy) + T(cx, 880, V(c, 'nhìn từ trên', 'top view'), 30, { w: 600 });
+    if (c.p.mode === 'normal') {
+      if (c.p.watch) s += g(Cc(1480, 320, 110, '#FFFFFF', ST(5)) + L(1480, 320, 1480 + 80 * Math.sin(xb * 6.28), 320 - 80 * Math.cos(xb * 6.28), INK, 6) + T(1480, 490, '≈ 2 ms', 60, { w: 800, c: HOT }) + T(1480, 545, V(c, 'ở 3.000 vòng/phút', 'at 3,000 rpm'), 32, { w: 600 }), '', fadeAt(c, 3));
       if (at(c, 4)) s += tag(cx + 120, cy + 40, 1400, 720, V(c, 'mặt lửa có trật tự', 'orderly flame front'), { op: fadeAt(c, 4) });
     } else {
-      if (at(c, 5)) s += tag(cx + 230, cy - 170, 1350, 240, V(c, 'tự bốc cháy trước', 'ignites on its own'), { op: fadeAt(c, 5) });
+      if (at(c, 5)) s += tag(ex, ey, 1350, 240, V(c, 'tự bốc cháy trước', 'ignites on its own'), { op: fadeAt(c, 5) });
       if (at(c, 7)) s += g(T(1500, 520, V(c, 'cốc cốc', 'knock knock'), 80, { w: 800 }) + T(1500, 580, V(c, 'đây mới là nổ thật', 'this is the real explosion'), 36, { w: 600 }), '', fadeAt(c, 7));
       if (c.p.damage) s += tag(cx - 300, cy + 120, 1350, 780, V(c, 'bugi quá nhiệt · thành bị mòn', 'hot plug · worn walls'), { op: fadeAt(c, 8) });
     }
@@ -351,7 +467,7 @@
     let s = env('studio');
     const st = c.p.step;
     s += R(440, 140, 90, 640, '#FFFFFF', `rx="45" ${ST(4)}`) + Cc(485, 830, 80, HOT, ST(4));
-    const lvl = st === 0 ? .2 + .05 * Math.sin(c.tl * 3) : 1;
+    const lvl = st === 0 ? .2 : st === 1 ? PHYS.firstOrder(c.ts, .2, 1, .5) : 1; // cột chất lỏng dâng theo quá trình bậc một
     s += R(465, 780 - 600 * lvl, 40, 600 * lvl + 20, HOT);
     const mk = (y, txt, op) => g(L(540, y, 620, y, INK, 4) + T(640, y + 14, txt, 44, { a: 'start', w: 700 }), '', op);
     if (st === 0) s += caption(1200, 400, V(c, 'Vì sao động cơ không chảy?', 'Why doesn’t an engine melt?'), 56, { op: fadeAt(c, 1) });
@@ -411,7 +527,7 @@
     let s = env('street', c.tl, { scroll: 0 });
     s += A.car(520, 930, 1.1, {}) + R(1300, 420, 60, 300, '#3A3E42', ST(3)) + R(1280, 300, 100, 220, '#2A2D30', `rx="14" ${ST(3)}`) + Cc(1330, 350, 30, '#8E2E22') + Cc(1330, 420, 30, '#4A4E52') + Cc(1330, 490, 30, '#4A4E52');
     const items = [[6, V(c, 'chạy không tải', 'idling')], [7, V(c, 'bơm khí vào ra', 'pumping air')], [7, V(c, 'ma sát', 'friction')], [6, V(c, 'nhiệt', 'heat')]];
-    items.forEach(([si, txt], i) => { const op = fadeAt(c, si); const o = ((c.tl * .6 + i * .3) % 1); s += g(A.arrow(800 + i * 90, 760, 760 + i * 120, 520 - 60 * o, i === 3 ? HOT : GREY, 6) + T(760 + i * 120, 470 - 60 * o - (i % 2) * 40, txt, 32, { w: 700, c: i === 3 ? HOT : INK }), '', op * (1 - o * .5)); });
+    items.forEach(([si, txt], i) => { const op = fadeAt(c, si); const o = ((c.tl * .6 + i * .3) % 1); s += g(A.arrow(800 + i * 90, 760, 560 + i * 190, 520 - 60 * o, i === 3 ? HOT : GREY, 6) + T(560 + i * 190, 470 - 60 * o - (i % 2) * 40, txt, 32, { w: 700, c: i === 3 ? HOT : INK }), '', op * (1 - o * .5)); });
     return s;
   };
   S.eff_scale = c => {
@@ -434,7 +550,7 @@
     s += R(600, 362, 120, 196, 'url(#hw-steelV)', ST(2)) + T(480, 680, V(c, 'Lenoir: thưa, không nén', 'Lenoir: loose, unsqueezed'), 40, { w: 700 });
     const r = A.cylCut(1380, 240, .85, Math.PI * 1.97, { arrows: false });
     s += r.svg + T(1380, 900 - 40, V(c, 'nay: dồn chặt ở đỉnh', 'today: packed at the top'), 40, { w: 700 });
-    if (at(c, 5)) s += tag(1380, r.top + 20, 1700, 200, V(c, 'sát ngưỡng kích nổ', 'near the knock limit'), { op: fadeAt(c, 5) });
+    if (at(c, 5)) s += tag(1380, r.top + 20, 1460, 200, V(c, 'sát ngưỡng kích nổ', 'near the knock limit'), { op: fadeAt(c, 5) });
     return s;
   };
   S.strokes_loop = c => {

@@ -1,0 +1,68 @@
+{
+ "wer": [
+  {
+   "model": "ElevenLabs v4 (Brian Scott)",
+   "wer": 0.0,
+   "words": 41,
+   "dur": 15.3,
+   "wpm": 161,
+   "hyp": "A chainsaw and a car both burn fuel to push a piston. Both repeat four jobs. Suck in, squeeze, burn, blow out. But a four stroke gives each job its own stroke, and a two stroke packs all four into two."
+  },
+  {
+   "model": "Drama 3 (Design)",
+   "wer": 4.9,
+   "words": 41,
+   "dur": 16.5,
+   "wpm": 149,
+   "hyp": "A chainsaw and a car both burn fuel to push a piston. Both repeat four jobs. Suck in, squeeze, burn, blowout. But a four stroke gives each job its own stroke and a two stroke packs all four into two."
+  },
+  {
+   "model": "Breeze TTS 2 (Design)",
+   "wer": 0.0,
+   "words": 41,
+   "dur": 14.9,
+   "wpm": 165,
+   "hyp": "A chainsaw and a car both burn fuel to push a piston. Both repeat four jobs. Suck in, squeeze, burn, blow out. But a four stroke gives each job its own stroke, and a two stroke packs all four into two."
+  },
+  {
+   "model": "Kokoro 82M (am_michael)",
+   "wer": 7.3,
+   "words": 41,
+   "dur": 15.3,
+   "wpm": 161,
+   "hyp": "A chain saw and a car both burned fuel to push a piston. Both repeat four jobs. Suck in, squeeze, burn, blow out. But a four-stroke gives each job its own stroke, and a two-stroke packs all four into two."
+  },
+  {
+   "model": "Ming-3.0 0.5B (Design)",
+   "wer": 0.0,
+   "words": 41,
+   "dur": 9.6,
+   "wpm": 256,
+   "hyp": "A chainsaw and a car both burn fuel to push a piston. Both repeat four jobs, suck in, squeeze, burn, blow out. But a four stroke gives each job its own stroke and a two stroke packs all four into two."
+  },
+  {
+   "model": "Qwen3-TTS (Ryan)",
+   "wer": 0.0,
+   "words": 41,
+   "dur": 20.9,
+   "wpm": 118,
+   "hyp": "A chainsaw and a car, both burn fuel to push a piston. Both repeat four jobs. Suck in, squeeze, burn, blow out. But a four-stroke gives each job its own stroke, and a two-stroke packs all four into two."
+  },
+  {
+   "model": "Drama 3 CLONE leo",
+   "wer": 0.0,
+   "words": 41,
+   "dur": 17.0,
+   "wpm": 145,
+   "hyp": "Stroke 1, intake. The piston slides down, the intake valve opens, and air and fuel rush in. Stroke 2, compression. Both valves close and the piston rises, squeezing the mixture into a small space. Near the top, the spark plug fires."
+  }
+ ],
+ "sim": {
+  "clone vs mẫu đã dùng (008)": 0.7635033130645752,
+  "clone vs leo khác (004)": 0.6996558904647827,
+  "clone vs leo khác (006)": 0.6840806603431702,
+  "clone vs leo khác (007)": 0.7556567192077637,
+  "clone vs Brian (khác người)": 0.1278700828552246,
+  "clone vs ara (khác người)": 0.14016172289848328
+ }
+}

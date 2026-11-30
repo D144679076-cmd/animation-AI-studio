@@ -1,0 +1,41 @@
+{
+ "elevenlabs": {
+  "n": 38,
+  "WER%": 0.26,
+  "SIM_ref": 0.117,
+  "SIM_leo_khac": 0.101,
+  "SIM_min": 0.015,
+  "wpm": 173,
+  "bad": [
+   [
+    37,
+    11,
+    "Same for jobs in four strokes or in two."
+   ]
+  ]
+ },
+ "qwen3_clone": {
+  "n": 38,
+  "WER%": 0.52,
+  "SIM_ref": 0.768,
+  "SIM_leo_khac": 0.658,
+  "SIM_min": 0.529,
+  "wpm": 175,
+  "bad": [
+   [
+    1,
+    20,
+    "Both repeat four jobs. Suck in, squeeze, burn, blowout."
+   ]
+  ]
+ },
+ "kokoro": {
+  "n": 38,
+  "WER%": 0.26,
+  "SIM_ref": 0.11,
+  "SIM_leo_khac": 0.027,
+  "SIM_min": 0.042,
+  "wpm": 144,
+  "bad": []
+ }
+}

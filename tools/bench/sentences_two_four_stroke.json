@@ -1,0 +1,154 @@
+[
+{
+"seg": "hook",
+"text": "A chainsaw and a car both burn fuel to push a piston."
+},
+{
+"seg": "hook",
+"text": "Both repeat four jobs: suck in, squeeze, burn, blow out."
+},
+{
+"seg": "hook",
+"text": "But a four-stroke gives each job its own stroke, and a two-stroke packs all four into two."
+},
+{
+"seg": "four_stroke",
+"text": "Start with the four-stroke, the kind in most cars."
+},
+{
+"seg": "four_stroke",
+"text": "On top of the cylinder sit two valves and a spark plug."
+},
+{
+"seg": "four_stroke",
+"text": "Stroke one, intake."
+},
+{
+"seg": "four_stroke",
+"text": "The piston slides down, the intake valve opens, and air and fuel rush in."
+},
+{
+"seg": "four_stroke",
+"text": "Stroke two, compression."
+},
+{
+"seg": "four_stroke",
+"text": "Both valves close and the piston rises, squeezing the mixture into a small space."
+},
+{
+"seg": "four_stroke",
+"text": "Near the top, the spark plug fires."
+},
+{
+"seg": "four_stroke",
+"text": "Stroke three, power."
+},
+{
+"seg": "four_stroke",
+"text": "The burning gas drives the piston down."
+},
+{
+"seg": "four_stroke",
+"text": "This is the only stroke that pushes."
+},
+{
+"seg": "four_stroke",
+"text": "Stroke four, exhaust."
+},
+{
+"seg": "four_stroke",
+"text": "The exhaust valve opens and the rising piston shoves the burned gas out."
+},
+{
+"seg": "four_stroke",
+"text": "All four strokes take two full turns of the crankshaft."
+},
+{
+"seg": "four_stroke",
+"text": "So each cylinder fires once every two turns."
+},
+{
+"seg": "two_stroke",
+"text": "Now the two-stroke, the kind in chainsaws, small scooters and outboard motors."
+},
+{
+"seg": "two_stroke",
+"text": "It has no valves on top."
+},
+{
+"seg": "two_stroke",
+"text": "Instead, holes in the cylinder wall called ports do the job, and the piston itself covers and uncovers them."
+},
+{
+"seg": "two_stroke",
+"text": "The sealed space under the piston, the crankcase, helps too."
+},
+{
+"seg": "two_stroke",
+"text": "Going up, the piston does two jobs at once."
+},
+{
+"seg": "two_stroke",
+"text": "Above it, the mixture gets squeezed."
+},
+{
+"seg": "two_stroke",
+"text": "Below it, a fresh charge is pulled into the crankcase."
+},
+{
+"seg": "two_stroke",
+"text": "Near the top, the spark plug fires."
+},
+{
+"seg": "two_stroke",
+"text": "Going down, the burning gas drives the piston, and the piston squeezes the fresh charge waiting below."
+},
+{
+"seg": "two_stroke",
+"text": "Near the bottom, it uncovers the exhaust port first, and burned gas rushes out."
+},
+{
+"seg": "two_stroke",
+"text": "A moment later it uncovers the transfer ports."
+},
+{
+"seg": "two_stroke",
+"text": "The fresh charge flows up from the crankcase and sweeps the last burned gas out."
+},
+{
+"seg": "two_stroke",
+"text": "Every turn of the crankshaft gets a power stroke."
+},
+{
+"seg": "compare",
+"text": "So the two-stroke fires twice as often for the same number of turns."
+},
+{
+"seg": "compare",
+"text": "That makes it light and strong for its size, which suits a chainsaw."
+},
+{
+"seg": "compare",
+"text": "But there is a cost."
+},
+{
+"seg": "compare",
+"text": "While the exhaust port is still open, some fresh fuel slips straight out."
+},
+{
+"seg": "compare",
+"text": "And because the crankcase carries the mixture, oil is mixed into the fuel and burns along with it."
+},
+{
+"seg": "compare",
+"text": "That's the blue smoke."
+},
+{
+"seg": "compare",
+"text": "The four-stroke is heavier and more complex, but cleaner, so cars use it."
+},
+{
+"seg": "compare",
+"text": "Same four jobs, in four strokes or in two."
+}
+]

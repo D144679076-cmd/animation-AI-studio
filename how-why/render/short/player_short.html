@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}</style>
+<script src="how_why.js"></script><script src="physics.js"></script><script src="fluids.js"></script><script src="art_snapshot.js"></script><script src="timeline.js"></script><script src="scenes_short.js"></script></head>
+<body><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const DEFS = ART.defs(); const SUB = TL.subs; const SH = TL.shots; const XF = .35;
+function ctxFor(sh, t) {
+  const segSubs = SUB.filter(x => x.seg === sh.seg); let cur = null; for (const x of segSubs) if (x.t0 <= t) cur = x;
+  let si = cur ? cur.si : sh.from, sst = cur ? t - cur.t0 : 0; if (si < sh.from) { si = sh.from; sst = 0; }
+  let run0 = sh.t0; for (let i = SH.indexOf(sh); i > 0 && SH[i - 1].type === sh.type; i--) run0 = SH[i - 1].t0;
+  return { t, ts: t - sh.t0, d: sh.t1 - sh.t0, tl: t - run0, si, sst, p: sh.params || {} };
+}
+function scene(sh, t) { const f = SCENES[sh.type]; if (!f) return `<rect width="1080" height="1920" fill="#f0f"/><text x="540" y="960" font-size="60" text-anchor="middle">THIẾU CẢNH ${sh.type}</text>`; return f(ctxFor(sh, t)); }
+function wrap(text, max) { const w = text.split(' '); const lines = []; let cur = ''; for (const x of w) { if ((cur + ' ' + x).trim().length > max) { lines.push(cur.trim()); cur = x; } else cur += ' ' + x; } if (cur.trim()) lines.push(cur.trim()); return lines; }
+function subtitle(t) {
+  const s = SUB.find(x => t >= x.t0 && t < x.t1 + .3); if (!s) return '';
+  const lines = wrap(s.text, 30), lh = 64, h = lines.length * lh + 44, y = 1500;
+  // Phụ đề trong suốt: không hộp nền, không nhãn tên; chữ trắng viền tối để đọc được trên mọi nền
+  return `<g data-sub="1">` +
+    lines.map((l, i) => `<text x="540" y="${y + 70 + i * lh}" font-family="Inter, sans-serif" font-size="52" font-weight="800" text-anchor="middle" fill="#FFFFFF" stroke="#1F2328" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="1" word-spacing="12" data-text="1">${l}</text>`).join('') + `</g>`;
+}
+window.draw = function (t) {
+  let i = SH.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SH.length - 1;
+  const sh = SH[i]; let body = scene(sh, t); const a = (t - sh.t0) / XF;
+  if (i > 0 && a < 1 && SH[i - 1].type !== sh.type) body = scene(SH[i - 1], t) + `<g opacity="${a.toFixed(3)}">${body}</g>`;
+  document.getElementById('v').innerHTML = DEFS + body + subtitle(t);
+  return sh.id;
+};
+</script></body></html>

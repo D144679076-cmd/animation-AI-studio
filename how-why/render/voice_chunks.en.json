@@ -1,0 +1,546 @@
+[
+ {
+  "doan": "Hook",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "001_h1_why",
+    "text": "What's on that truck?"
+   },
+   {
+    "file": "004_h5_why",
+    "text": "So how does it work?"
+   },
+   {
+    "file": "006_h6_why",
+    "text": "Then what changed?"
+   }
+  ],
+  "id": "01_why",
+  "prompt": "What's on that truck?\n\nSo how does it work?\n\nThen what changed?"
+ },
+ {
+  "doan": "Hook",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "002_h2_how",
+    "text": "An engine from 1860."
+   },
+   {
+    "file": "003_h4_how",
+    "text": "It turned four percent of its fuel into motion, while a Toyota engine from 2018 manages forty."
+   },
+   {
+    "file": "005_h6_how",
+    "text": "Both work the same way: fire pushes a piston."
+   },
+   {
+    "file": "007_h6_how",
+    "text": "Mostly, one step that sounds completely backwards."
+   }
+  ],
+  "id": "02_how",
+  "prompt": "An engine from 1860.\n\nIt turned four percent of its fuel into motion, while a Toyota engine from 2018 manages forty.\n\nBoth work the same way: fire pushes a piston.\n\nMostly, one step that sounds completely backwards."
+ },
+ {
+  "doan": "Xi lanh hôm nay",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "008_n1_how",
+    "text": "Open the hood of almost any gas car and you will find a row of metal tubes called cylinders. Inside each one, a piston slides up and down."
+   },
+   {
+    "file": "009_n2_how",
+    "text": "The fuel burns right there, inside the cylinder, above the piston. That is what internal combustion means."
+   },
+   {
+    "file": "010_n3_how",
+    "text": "A steam engine burns its fuel in a separate furnace and pipes the heat in. Here, the fire and the push share one small space."
+   },
+   {
+    "file": "011_n4_how",
+    "text": "Hot gas shoves the piston down. A connecting rod turns that shove into spin at the crankshaft."
+   }
+  ],
+  "id": "03_how",
+  "prompt": "Open the hood of almost any gas car and you will find a row of metal tubes called cylinders. Inside each one, a piston slides up and down.\n\nThe fuel burns right there, inside the cylinder, above the piston. That is what internal combustion means.\n\nA steam engine burns its fuel in a separate furnace and pipes the heat in. Here, the fire and the push share one small space.\n\nHot gas shoves the piston down. A connecting rod turns that shove into spin at the crankshaft."
+ },
+ {
+  "doan": "Xi lanh hôm nay",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "012_n5_why",
+    "text": "Every part of this cylinder answers a problem someone ran into back in 1860. Rewind."
+   }
+  ],
+  "id": "04_why",
+  "prompt": "Every part of this cylinder answers a problem someone ran into back in 1860. Rewind."
+ },
+ {
+  "doan": "Lenoir 1860",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "013_l1_why",
+    "text": "Paris, 1860. A Belgian-born engineer named Étienne Lenoir starts selling an engine that burns its fuel inside the cylinder."
+   },
+   {
+    "file": "017_l3_why",
+    "text": "Workshops bought it anyway, for small jobs like pumping water and running printing presses."
+   },
+   {
+    "file": "019_l4b_why",
+    "text": "The engine was also thirsty."
+   }
+  ],
+  "id": "05_why",
+  "prompt": "Paris, 1860. A Belgian-born engineer named Étienne Lenoir starts selling an engine that burns its fuel inside the cylinder.\n\nWorkshops bought it anyway, for small jobs like pumping water and running printing presses.\n\nThe engine was also thirsty."
+ },
+ {
+  "doan": "Lenoir 1860",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "014_l2_how",
+    "text": "Under the skin, it is a rebuilt steam engine. Sliding valves let in a mix of air and coal gas, the same gas that lit city streets."
+   },
+   {
+    "file": "015_l2b_how",
+    "text": "An electric spark lights it, and the burning gas pushes the piston. Then the same thing happens on the other side."
+   },
+   {
+    "file": "016_l2c_how",
+    "text": "Notice what is missing. Nothing squeezes the mixture before the spark, so it starts burning at about the pressure of the open air."
+   },
+   {
+    "file": "018_l4_how",
+    "text": "But the cylinder ran hot enough to need a jacket of cooling water wrapped around it. Keep that jacket in mind."
+   }
+  ],
+  "id": "06_how",
+  "prompt": "Under the skin, it is a rebuilt steam engine. Sliding valves let in a mix of air and coal gas, the same gas that lit city streets.\n\nAn electric spark lights it, and the burning gas pushes the piston. Then the same thing happens on the other side.\n\nNotice what is missing. Nothing squeezes the mixture before the spark, so it starts burning at about the pressure of the open air.\n\nBut the cylinder ran hot enough to need a jacket of cooling water wrapped around it. Keep that jacket in mind."
+ },
+ {
+  "doan": "Beau de Rochas 1862",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "020_b1_why",
+    "text": "Two years later, a French engineer named Alphonse Beau de Rochas worked out on paper why engines like this wasted so much."
+   },
+   {
+    "file": "021_b1b_why",
+    "text": "In 1862 he set down four conditions for a good one."
+   },
+   {
+    "file": "024_b3_why",
+    "text": "Beau de Rochas saw the fix."
+   },
+   {
+    "file": "026_b4_why",
+    "text": "Then he patented the idea and never built the engine. Someone else would. But that person was busy with a very different machine."
+   }
+  ],
+  "id": "07_why",
+  "prompt": "Two years later, a French engineer named Alphonse Beau de Rochas worked out on paper why engines like this wasted so much.\n\nIn 1862 he set down four conditions for a good one.\n\nBeau de Rochas saw the fix.\n\nThen he patented the idea and never built the engine. Someone else would. But that person was busy with a very different machine."
+ },
+ {
+  "doan": "Beau de Rochas 1862",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "022_b2_how",
+    "text": "First, give the hot gas as little cold wall as possible to lose heat into. Second, let it expand fast. Third, let it expand a lot."
+   },
+   {
+    "file": "023_b2b_how",
+    "text": "Fourth, start that expansion at the highest pressure you can. Lenoir's engine failed the fourth one badly."
+   },
+   {
+    "file": "025_b3_how",
+    "text": "Squeeze the mixture before you light it. He even described a cycle of four piston strokes to do it."
+   }
+  ],
+  "id": "08_how",
+  "prompt": "First, give the hot gas as little cold wall as possible to lose heat into. Second, let it expand fast. Third, let it expand a lot.\n\nFourth, start that expansion at the highest pressure you can. Lenoir's engine failed the fourth one badly.\n\nSqueeze the mixture before you light it. He even described a cycle of four piston strokes to do it."
+ },
+ {
+  "doan": "Otto–Langen 1867",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "027_o1_why",
+    "text": "In Cologne, a former traveling salesman named Nicolaus Otto had been chasing a better engine ever since he had a copy of Lenoir's built."
+   },
+   {
+    "file": "028_o1b_why",
+    "text": "With a businessman, Eugen Langen, he made something odd."
+   },
+   {
+    "file": "030_o3_why",
+    "text": "At the Paris Exhibition of 1867, it won the top prize. In tests there, it used about half the gas of Lenoir's engine."
+   },
+   {
+    "file": "032_o4_why",
+    "text": "Otto had tried compression once, back in 1862. It failed. Now he went back to it."
+   }
+  ],
+  "id": "09_why",
+  "prompt": "In Cologne, a former traveling salesman named Nicolaus Otto had been chasing a better engine ever since he had a copy of Lenoir's built.\n\nWith a businessman, Eugen Langen, he made something odd.\n\nAt the Paris Exhibition of 1867, it won the top prize. In tests there, it used about half the gas of Lenoir's engine.\n\nOtto had tried compression once, back in 1862. It failed. Now he went back to it."
+ },
+ {
+  "doan": "Otto–Langen 1867",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "029_o2_how",
+    "text": "A burning charge flung a heavy piston up a tall cylinder. Then the air outside pushed it back down, and that fall did the work."
+   },
+   {
+    "file": "031_o4_how",
+    "text": "But it still squeezed nothing first."
+   }
+  ],
+  "id": "10_how",
+  "prompt": "A burning charge flung a heavy piston up a tall cylinder. Then the air outside pushed it back down, and that fall did the work.\n\nBut it still squeezed nothing first."
+ },
+ {
+  "doan": "Otto 1876 · bốn kỳ",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "033_f1_why",
+    "text": "In 1876, at the Deutz engine works near Cologne, Otto's team ran the first engine to squeeze its charge before lighting it."
+   },
+   {
+    "file": "034_f1b_why",
+    "text": "It works in four strokes, and your car still uses them."
+   },
+   {
+    "file": "039_f4_why",
+    "text": "This is the only stroke that makes power."
+   },
+   {
+    "file": "042_f6_why",
+    "text": "Beau de Rochas's fourth condition finally gets a tick."
+   }
+  ],
+  "id": "11_why",
+  "prompt": "In 1876, at the Deutz engine works near Cologne, Otto's team ran the first engine to squeeze its charge before lighting it.\n\nIt works in four strokes, and your car still uses them.\n\nThis is the only stroke that makes power.\n\nBeau de Rochas's fourth condition finally gets a tick."
+ },
+ {
+  "doan": "Otto 1876 · bốn kỳ",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "035_f2_how",
+    "text": "Stroke one. The piston slides down with the intake valve open, and the falling pressure draws in air and fuel."
+   },
+   {
+    "file": "036_f3_how",
+    "text": "Stroke two. Both valves close and the piston rises, packing that mixture into a small space at the top."
+   },
+   {
+    "file": "037_f3b_how",
+    "text": "Near the top, the mixture is lit. Otto used a small flame. Today a spark plug does it."
+   },
+   {
+    "file": "038_f4_how",
+    "text": "Stroke three. The burning gas drives the piston down hard."
+   },
+   {
+    "file": "040_f5_how",
+    "text": "Stroke four. The exhaust valve opens and the rising piston pushes the burned gas out. Then the cycle starts again."
+   },
+   {
+    "file": "041_f6_how",
+    "text": "All four strokes take two full turns of the crankshaft."
+   }
+  ],
+  "id": "12_how",
+  "prompt": "Stroke one. The piston slides down with the intake valve open, and the falling pressure draws in air and fuel.\n\nStroke two. Both valves close and the piston rises, packing that mixture into a small space at the top.\n\nNear the top, the mixture is lit. Otto used a small flame. Today a spark plug does it.\n\nStroke three. The burning gas drives the piston down hard.\n\nStroke four. The exhaust valve opens and the rising piston pushes the burned gas out. Then the cycle starts again.\n\nAll four strokes take two full turns of the crankshaft."
+ },
+ {
+  "doan": "Vì sao nén có lời",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "043_w1_why",
+    "text": "So why spend work squeezing the mixture, only to burn it?"
+   },
+   {
+    "file": "048_w2_why",
+    "text": "Rudolf Diesel took this further than anyone."
+   },
+   {
+    "file": "050_w3_why",
+    "text": "In 1897, his engine in Augsburg turned twenty-six percent of its fuel into work."
+   },
+   {
+    "file": "051_w3b_why",
+    "text": "Later that year it reached thirty, about twice the gasoline engines of the time."
+   }
+  ],
+  "id": "13_why",
+  "prompt": "So why spend work squeezing the mixture, only to burn it?\n\nRudolf Diesel took this further than anyone.\n\nIn 1897, his engine in Augsburg turned twenty-six percent of its fuel into work.\n\nLater that year it reached thirty, about twice the gasoline engines of the time."
+ },
+ {
+  "doan": "Vì sao nén có lời",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "044_w1_how",
+    "text": "Because you get far more back."
+   },
+   {
+    "file": "045_w1b_how",
+    "text": "Pushing the piston up on the compression stroke costs a little energy. But a squeezed charge starts burning at a much higher pressure."
+   },
+   {
+    "file": "046_w1c_how",
+    "text": "It also has more room to expand afterward, so it pushes harder and for longer."
+   },
+   {
+    "file": "047_w1d_how",
+    "text": "In general, the harder you squeeze, the more of the fuel's heat turns into push."
+   },
+   {
+    "file": "049_w2b_how",
+    "text": "His engine squeezes plain air so hard that it gets hot enough to light fuel sprayed into it. No spark at all."
+   }
+  ],
+  "id": "14_how",
+  "prompt": "Because you get far more back.\n\nPushing the piston up on the compression stroke costs a little energy. But a squeezed charge starts burning at a much higher pressure.\n\nIt also has more room to expand afterward, so it pushes harder and for longer.\n\nIn general, the harder you squeeze, the more of the fuel's heat turns into push.\n\nHis engine squeezes plain air so hard that it gets hot enough to light fuel sprayed into it. No spark at all."
+ },
+ {
+  "doan": "Kích nổ",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "052_k1_why",
+    "text": "So why not squeeze gasoline as hard as Diesel squeezed air? People often say a car runs on tiny explosions."
+   },
+   {
+    "file": "058_k4_why",
+    "text": "So gasoline engines live with a ceiling on how hard they squeeze."
+   },
+   {
+    "file": "060_k4b_why",
+    "text": "Squeezing harder has one more cost. Everything gets hotter."
+   }
+  ],
+  "id": "15_why",
+  "prompt": "So why not squeeze gasoline as hard as Diesel squeezed air? People often say a car runs on tiny explosions.\n\nSo gasoline engines live with a ceiling on how hard they squeeze.\n\nSqueezing harder has one more cost. Everything gets hotter."
+ },
+ {
+  "doan": "Kích nổ",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "053_k2_how",
+    "text": "It is fast enough to look like one. At three thousand revolutions a minute, most of the charge burns in about two thousandths of a second."
+   },
+   {
+    "file": "054_k2b_how",
+    "text": "But in a healthy engine it is still a flame front, spreading out from the spark plug in order."
+   },
+   {
+    "file": "055_k3_how",
+    "text": "Squeeze the mixture too hard, though, and part of it lights itself before the flame arrives."
+   },
+   {
+    "file": "056_k3x_how",
+    "text": "That pocket burns out of control and sends sharp pressure waves around the cylinder."
+   },
+   {
+    "file": "057_k3b_how",
+    "text": "That is the real explosion, and you hear it as a knock. Over time it can overheat the spark plug and wear away the chamber walls."
+   },
+   {
+    "file": "059_k4_how",
+    "text": "Fuel with a higher octane number resists knock better."
+   }
+  ],
+  "id": "16_how",
+  "prompt": "It is fast enough to look like one. At three thousand revolutions a minute, most of the charge burns in about two thousandths of a second.\n\nBut in a healthy engine it is still a flame front, spreading out from the spark plug in order.\n\nSqueeze the mixture too hard, though, and part of it lights itself before the flame arrives.\n\nThat pocket burns out of control and sends sharp pressure waves around the cylinder.\n\nThat is the real explosion, and you hear it as a knock. Over time it can overheat the spark plug and wear away the chamber walls.\n\nFuel with a higher octane number resists knock better."
+ },
+ {
+  "doan": "Vì sao máy không chảy",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "061_e1_why",
+    "text": "That heat leads to a question people search for a lot. Why doesn't an engine melt?"
+   },
+   {
+    "file": "067_e4_why",
+    "text": "But every bit of heat the coolant carries off is energy that never pushes the piston."
+   },
+   {
+    "file": "068_e4b_why",
+    "text": "That is Beau de Rochas's first condition. It is still the hardest one."
+   }
+  ],
+  "id": "17_why",
+  "prompt": "That heat leads to a question people search for a lot. Why doesn't an engine melt?\n\nBut every bit of heat the coolant carries off is energy that never pushes the piston.\n\nThat is Beau de Rochas's first condition. It is still the hardest one."
+ },
+ {
+  "doan": "Vì sao máy không chảy",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "062_e1b_how",
+    "text": "At the peak of the burn, the gas in a gasoline engine reaches about two thousand two hundred degrees Celsius. That is roughly four thousand degrees Fahrenheit."
+   },
+   {
+    "file": "063_e1c_how",
+    "text": "Aluminum melts at about six hundred sixty Celsius. Even iron melts at around fifteen hundred."
+   },
+   {
+    "file": "064_e2_how",
+    "text": "The answer is the same thing Lenoir wrapped around his cylinder."
+   },
+   {
+    "file": "065_e3_how",
+    "text": "A jacket of liquid flows around the cylinders and up through the head, then out to the radiator, where moving air carries the heat away."
+   },
+   {
+    "file": "066_e3b_how",
+    "text": "The hottest moment lasts only a sliver of each turn, and the coolant keeps drawing heat out of the walls the whole time."
+   }
+  ],
+  "id": "18_how",
+  "prompt": "At the peak of the burn, the gas in a gasoline engine reaches about two thousand two hundred degrees Celsius. That is roughly four thousand degrees Fahrenheit.\n\nAluminum melts at about six hundred sixty Celsius. Even iron melts at around fifteen hundred.\n\nThe answer is the same thing Lenoir wrapped around his cylinder.\n\nA jacket of liquid flows around the cylinders and up through the head, then out to the radiator, where moving air carries the heat away.\n\nThe hottest moment lasts only a sliver of each turn, and the coolant keeps drawing heat out of the walls the whole time."
+ },
+ {
+  "doan": "Ngày nay",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "069_t1_why",
+    "text": "So how far has the squeeze taken us?"
+   },
+   {
+    "file": "072_t2_why",
+    "text": "In 2017, Mercedes said its Formula One power unit passed fifty percent on a test bench. Those are best-case numbers."
+   },
+   {
+    "file": "075_t4_why",
+    "text": "Add it all up. Only about twelve to thirty percent of the fuel in a normal gas car ends up moving it down the road."
+   },
+   {
+    "file": "076_t4b_why",
+    "text": "The rest leaves mostly as heat."
+   }
+  ],
+  "id": "19_why",
+  "prompt": "So how far has the squeeze taken us?\n\nIn 2017, Mercedes said its Formula One power unit passed fifty percent on a test bench. Those are best-case numbers.\n\nAdd it all up. Only about twelve to thirty percent of the fuel in a normal gas car ends up moving it down the road.\n\nThe rest leaves mostly as heat."
+ },
+ {
+  "doan": "Ngày nay",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "070_t1_how",
+    "text": "Toyota's two-liter engine from 2018 squeezes its mixture to one thirteenth of its starting volume."
+   },
+   {
+    "file": "071_t1b_how",
+    "text": "At its best operating point, it turns forty percent of its fuel's energy into work. The hybrid version squeezes to one fourteenth and reaches forty-one."
+   },
+   {
+    "file": "073_t3_how",
+    "text": "On a real road, an engine spends a lot of time away from its sweet spot."
+   },
+   {
+    "file": "074_t3b_how",
+    "text": "It idles at lights, pumps air in and out, and fights its own friction."
+   }
+  ],
+  "id": "20_how",
+  "prompt": "Toyota's two-liter engine from 2018 squeezes its mixture to one thirteenth of its starting volume.\n\nAt its best operating point, it turns forty percent of its fuel's energy into work. The hybrid version squeezes to one fourteenth and reaches forty-one.\n\nOn a real road, an engine spends a lot of time away from its sweet spot.\n\nIt idles at lights, pumps air in and out, and fights its own friction."
+ },
+ {
+  "doan": "Đóng khung",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "077_r1_why",
+    "text": "Go back to the two engines from the start. From the outside, they do the same job."
+   },
+   {
+    "file": "082_r3_why",
+    "text": "Engineers have spent a century and a half chasing Beau de Rochas's list. And heat is still where most of the fuel's energy goes."
+   }
+  ],
+  "id": "21_why",
+  "prompt": "Go back to the two engines from the start. From the outside, they do the same job.\n\nEngineers have spent a century and a half chasing Beau de Rochas's list. And heat is still where most of the fuel's energy goes."
+ },
+ {
+  "doan": "Đóng khung",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "078_r1_how",
+    "text": "Fire pushes a piston."
+   },
+   {
+    "file": "079_r2_how",
+    "text": "The difference is the squeeze. Lenoir lit his mixture at the pressure of the open air."
+   },
+   {
+    "file": "080_r2c_how",
+    "text": "A modern engine squeezes it to a fraction of its volume first, right up to the edge of knock."
+   },
+   {
+    "file": "081_r2b_how",
+    "text": "Intake, compression, power, exhaust. Four strokes, two turns of the crankshaft."
+   }
+  ],
+  "id": "22_how",
+  "prompt": "Fire pushes a piston.\n\nThe difference is the squeeze. Lenoir lit his mixture at the pressure of the open air.\n\nA modern engine squeezes it to a fraction of its volume first, right up to the edge of knock.\n\nIntake, compression, power, exhaust. Four strokes, two turns of the crankshaft."
+ },
+ {
+  "doan": "Cầu sang Why",
+  "who": "WHY",
+  "turns": [
+   {
+    "file": "083_x1_why",
+    "text": "Heat is also where engines break."
+   },
+   {
+    "file": "085_x1c_why",
+    "text": "Investigators have traced failures that started there, one finding at a time."
+   },
+   {
+    "file": "086_x2_why",
+    "text": "In the next video, we follow one real case through its official report. What broke first? And why did nobody catch it in time?"
+   },
+   {
+    "file": "087_x2b_why",
+    "text": "That video is coming soon."
+   },
+   {
+    "file": "088_x3_why",
+    "text": "Until then, if your engine ever starts to knock, you will know what you are hearing."
+   }
+  ],
+  "id": "23_why",
+  "prompt": "Heat is also where engines break.\n\nInvestigators have traced failures that started there, one finding at a time.\n\nIn the next video, we follow one real case through its official report. What broke first? And why did nobody catch it in time?\n\nThat video is coming soon.\n\nUntil then, if your engine ever starts to knock, you will know what you are hearing."
+ },
+ {
+  "doan": "Cầu sang Why",
+  "who": "HOW",
+  "turns": [
+   {
+    "file": "084_x1b_how",
+    "text": "One part of this cylinder takes the worst of it on every stroke, and most drivers never see it."
+   }
+  ],
+  "id": "24_how",
+  "prompt": "One part of this cylinder takes the worst of it on every stroke, and most drivers never see it."
+ }
+]

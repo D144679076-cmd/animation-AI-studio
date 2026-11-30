@@ -1,23 +1,36 @@
 // Ô phác thảo cho kịch bản ice_engine. Khung vẽ 600×380. "?" = con số còn [KIỂM].
-const V = { side: 'ngang', top: 'từ trên', front: 'chính diện', section: 'cắt lớp', schematic: 'sơ đồ', chart: 'biểu đồ' };
+const V = { pov: 'góc nhìn thứ nhất', side: 'ngang', top: 'từ trên', front: 'chính diện', section: 'cắt lớp', schematic: 'sơ đồ', chart: 'biểu đồ' };
 const T = { setting: 'bối cảnh', context: 'ngữ cảnh', detail: 'chi tiết' };
 const SEGS = [
- { seg: 'hook', title: '1 · Hook: gặp cỗ máy 1860 trên đường', panels: [
-  { id: '1.1', view: 'side', tier: 'setting', sents: '0', who: ["why"], idea: 'Đường phố hôm nay, xe máy và ô tô chạy sang phải. Trong ô tô có HOW và WHY. Một xe tải chở cỗ máy cổ đi ngược chiều sang trái; tấm biển trên thùng ghi "1860", cạnh đó nhãn "?" cho con số 4% còn [KIỂM]. WHY quay đầu nhìn theo.', purpose: 'Mở bằng tình huống ai cũng gặp: đang đi đường thì thấy một cỗ máy lạ đi ngược chiều; tạo tò mò ngay trong vài giây đầu.', draw: g => {
-    road(g, 150, 340); line(g, 0, 245, 600, 245, 2, GREY);
-    truck(g, 300, 235, 0.95); lenoir(g, 360, 168, 0.38); rect(g, 470, 140, 62, 24, 2); txt(g, 501, 158, '1860', 16); txt(g, 548, 160, '?', 30, 'middle', PEN, 700); arrow(g, 290, 120, 210, 120, 3); motionLines(g, 560, 190, 3, -1);
-    carRobots(g, 60, 330, 0.85); arrow(g, 310, 300, 390, 300, 3); motionLines(g, 50, 280, 3, 1); motorbike(g, 450, 335, 0.75); } },
-  { id: '1.2', view: 'top', tier: 'setting', sents: '1', who: ["why"], idea: 'Nhìn từ trên (ghi "nhìn từ trên"): ô tô quay đầu, bám theo xe tải. Mặt đồng hồ của HOW chỉ 40% cho động cơ chiếc xe.', purpose: 'Biến tò mò thành hành động (quay xe đuổi theo) và đặt con số 40% ngay trên xe của mình, để người xem có mốc so sánh.', draw: g => {
-    rect(g, 40, 60, 520, 160, 2.5); line(g, 40, 140, 560, 140, 2, GREY); rect(g, 110, 80, 90, 44, 2.5); txt(g, 155, 108, 'xe tải', 18);
-    path(g, 'M480 190 q60 -10 40 -50 q-20 -40 -80 -40', 3); rect(g, 350, 155, 70, 40, 2.5); arrow(g, 440, 100, 230, 100, 3, PEN, '8 6');
-    gauge(g, 470, 320, 55, '40%', 0.4); txt(g, 470, 365, 'mặt HOW', 18); txt(g, 120, 360, 'nhìn từ trên', 18); } },
-  { id: '1.3', view: 'side', tier: 'setting', sents: '2', who: ["why"], idea: 'Gian triển lãm máy cổ: cỗ máy 1860 đang chạy trên bệ (bánh đà quay), dây chắn, vài người xem. WHY bước tới trước bệ, hỏi "nó hoạt động thế nào?"; HOW đứng cạnh nhìn lên máy; ô tô của họ đỗ ngoài cửa.', purpose: 'Mở câu hỏi lớn của cả video ("nó hoạt động thế nào?") ngay trước cỗ máy đang chạy, để cảnh 1.4 và mọi đoạn sau là câu trả lời.', draw: g => {
-    path(g, 'M20 60 h560 M60 60 v280 M540 60 v280', 2.5); rect(g, 150, 220, 260, 30, 2.5); lenoir(g, 170, 140, 0.6); for (let i = 0; i < 3; i++) path(g, `M${370 + i * 10} 130 a30 30 0 0 1 20 20`, 2, GREY);
-    line(g, 120, 290, 440, 290, 2, GREY); robotWhy(g, 200, 340, 110, false); robotHow(g, 262, 340, 70); person(g, 400, 340, 90); bubble(g, 120, 128, 'hoạt động sao?');
-    rect(g, 470, 140, 70, 120, 2.5); car(g, 474, 230, 0.25); txt(g, 390, 100, 'triển lãm máy cổ', 22); } },
-  { id: '1.4', view: 'section', tier: 'detail', sents: '3–5', who: ["how", "why"], idea: 'HOW trả lời bước đầu: hai xi lanh cắt lớp cạnh nhau (máy 1860 và máy trong xe), chớp cháy đẩy piston ở cả hai. WHY hỏi tiếp "điều gì đã thay đổi?"; dấu hỏi lớn rơi vào bước nén: "bước ngược đời".', purpose: 'Trả lời ngay phần đầu câu hỏi của WHY (cùng một nguyên lý), rồi dồn câu hỏi thứ hai vào "bước ngược đời" (mở vòng, khép ở 7.1).', draw: g => {
+ { seg: 'hook', title: '1 · Hook: góc nhìn thứ nhất, gặp cỗ máy 1860', panels: [
+  { id: '1.1', view: 'pov', tier: 'setting', sents: '0', who: ["why"], idea: 'GÓC NHÌN THỨ NHẤT từ ghế lái: kính lái, vô lăng, táp-lô. Làn bên kia, xe tải chạy ngược chiều, trên thùng là cỗ máy cũ có bánh đà. WHY ở ghế phụ (mép phải) giơ tay chỉ: "Xe tải kia chở gì vậy?"', purpose: 'Đặt người xem vào ghế lái để thấy cùng lúc với WHY; câu hỏi "chở gì vậy?" là câu hỏi của chính người xem.', draw(g) {
+    path(g, 'M300 40 L20 230 M300 40 L580 230', 2, GREY); line(g, 300, 40, 300, 230, 2, GREY);             // đường dẫn về điểm tụ
+    for (let k = 0; k < 4; k++) { const y = 60 + k * 45; line(g, 300 + (y - 40) * .05, y, 300 + (y - 40) * .12, y + 20, 3, GREY); }
+    truck(g, 150, 150, 0.32); lenoir(g, 175, 122, 0.12); txt(g, 190, 100, '1860?', 16);                 // xe tải nhỏ dần về điểm tụ, làn trái
+    path(g, 'M0 230 Q300 200 600 230 L600 380 L0 380 Z', 3); txt(g, 300, 260, 'táp-lô', 16, 'middle', GREY);  // táp-lô
+    circ(g, 170, 330, 70, 4); circ(g, 170, 330, 14, 3);                                                // vô lăng
+    path(g, 'M0 0 L60 0 L20 230 L0 230 Z M600 0 L540 0 L580 230 L600 230 Z', 3);                        // cột A
+    robotWhy(g, 560, 380, 150); arrow(g, 520, 250, 230, 140, 3, PEN, '8 6'); bubble(g, 330, 330, 'chở gì vậy?'); } },
+  { id: '1.2', view: 'pov', tier: 'context', sents: '1', who: ["how"], idea: 'Xe tải lướt qua sát cửa sổ trái (vận tốc tương đối = tổng hai tốc độ, vệt mờ). Thấy rõ bánh đà gang và biển "1860". HOW ngồi trên táp-lô, xoay mặt đồng hồ về phía người xem.', purpose: 'Trả lời ngay "cái gì" bằng một con số năm, giữ tò mò cho phần "nó làm được gì".', draw(g) {
+    rect(g, 10, 30, 330, 210, 3); lenoir(g, 40, 120, 0.7); rect(g, 230, 60, 80, 34, 2.5); txt(g, 270, 84, '1860', 22, 'middle', PEN, 700);
+    motionLines(g, 360, 90, 4, -1); motionLines(g, 360, 170, 4, -1); txt(g, 180, 270, 'cửa sổ trái', 16, 'middle', GREY);
+    path(g, 'M340 240 Q470 215 600 240 L600 380 L340 380 Z', 3); robotHow(g, 470, 330, 90); gauge(g, 470, 205, 30, '', null); } },
+  { id: '1.3', view: 'pov', tier: 'context', sents: '1', who: ["how"], idea: 'Trái: gương chiếu hậu thấy xe tải đi xa. Phải (ô nhỏ "nhìn từ trên"): xe quay đầu theo CUNG TRÒN bán kính ≥ 4 m, rồi bám theo ở khoảng cách an toàn; đèn phanh xe tải đỏ thì xe mình giảm tốc.', purpose: 'Cầu nối hành động: đuổi theo câu trả lời. Chuyển động đúng vật lý: quay theo cung, không xoay tại chỗ, có chống va chạm.', draw(g) {
+    rect(g, 30, 60, 220, 90, 4); rect(g, 40, 70, 200, 70, 2); truck(g, 110, 128, 0.18); txt(g, 140, 180, 'gương chiếu hậu', 18);
+    rect(g, 300, 30, 280, 330, 2.5); line(g, 300, 200, 580, 200, 2, GREY); txt(g, 440, 350, 'nhìn từ trên', 16, 'middle', GREY);
+    path(g, 'M500 290 A70 70 0 0 0 500 150', 3); arrow(g, 500, 150, 470, 150, 3); rect(g, 340, 128, 80, 40, 2.5); txt(g, 380, 153, 'xe tải', 16);
+    rect(g, 425, 135, 6, 26, 0, HOT); line(g, 432, 120, 470, 120, 2, GREY); line(g, 432, 115, 432, 125, 2, GREY); line(g, 470, 115, 470, 125, 2, GREY); txt(g, 452, 108, '≥ 2 s', 16);
+    txt(g, 540, 230, 'R ≥ 4 m', 16); } },
+  { id: '1.4', view: 'side', tier: 'setting', sents: '2', who: ["how"], idea: 'Gian triển lãm: cỗ máy 1860 đang chạy (bánh đà quay). HOW đứng cạnh, mặt đồng hồ chỉ "?" (4%, còn kiểm). Bên phải một khối máy Toyota 2018 trên bệ, nhãn 40%.', purpose: 'Đặt bài toán bằng so sánh: cùng loại máy mà 4% với 40% (mở vòng 4% → 40%).', draw(g) {
+    path(g, 'M20 60 h560 M40 60 v280 M560 60 v280', 2.5); rect(g, 60, 230, 260, 24, 2.5); lenoir(g, 80, 150, 0.55);
+    for (let i = 0; i < 3; i++) path(g, `M${255 + i * 10} 140 a30 30 0 0 1 20 20`, 2, GREY);
+    robotHow(g, 250, 340, 70); gauge(g, 170, 310, 34, '?', 0.04);
+    rect(g, 400, 230, 150, 24, 2.5); block4(g, 410, 150, 0.6); gauge(g, 475, 310, 34, '40%', 0.4); txt(g, 475, 120, 'Toyota 2018', 18); } },
+  { id: '1.5', view: 'side', tier: 'setting', sents: '3', who: ["why"], idea: 'WHY quay sang HOW, bong bóng thoại: "Nó hoạt động thế nào?" Cỗ máy vẫn chạy phía sau.', purpose: 'Câu hỏi dẫn thẳng sang phần 2 (xi lanh hôm nay).', draw(g) {
+    rect(g, 330, 230, 240, 24, 2.5); lenoir(g, 345, 160, 0.45); robotWhy(g, 150, 340, 170); robotHow(g, 270, 340, 80); bubble(g, 110, 110, 'hoạt động thế nào?'); } },
+  { id: '1.6', view: 'section', tier: 'detail', sents: '4–6', who: ["how", "why"], idea: 'Hai xi lanh cắt lớp (1860 và hôm nay), chớp cháy đẩy piston ở cả hai. WHY: "điều gì đã thay đổi?" Dấu hỏi lớn trên bước nén: "bước ngược đời".', purpose: 'Cho thấy nguyên lý giống nhau để câu hỏi dồn vào một chỗ (mở vòng, khép ở 7.1).', draw(g) {
     cyl(g, 170, 90, 0.8, 0.45, { mix: 'burn', arrow: 'down', crank: false }); cyl(g, 420, 90, 0.8, 0.45, { mix: 'burn', arrow: 'down', crank: false });
-    txt(g, 300, 60, '?', 70, 'middle', PEN, 700); txt(g, 170, 360, '1860', 22); txt(g, 420, 360, 'xe hôm nay', 22); } } ] },
+    txt(g, 300, 60, '?', 70, 'middle', PEN, 700); txt(g, 300, 100, 'bước nén', 18); txt(g, 170, 360, '1860', 22); txt(g, 420, 360, 'hôm nay', 22); } } ] },
  { seg: 'now_cylinder', title: '2 · Xi lanh hôm nay, tua lại', panels: [
   { id: '2.1', view: 'side', tier: 'context', sents: '0–1', who: ["how"], idea: 'Xe mở nắp capo, HOW đứng cạnh chỉ vào khoang máy; vòng phóng to vào hàng xi lanh.', purpose: 'Đặt người xem vào chỗ quen thuộc là nắp capo xe mình, trước khi đi vào bên trong.', draw: g => {
     car(g, 30, 300, 1, true); circ(g, 475, 140, 100, 2.5); for (let i = 0; i < 4; i++) rect(g, 400 + i * 40, 95, 30, 85, 2); line(g, 285, 215, 378, 175, 2, GREY); robotHow(g, 330, 330, 100, 'point'); } },

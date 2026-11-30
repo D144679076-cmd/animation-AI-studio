@@ -1,0 +1,289 @@
+{
+ "id": "two_four_stroke",
+ "channel": "how_why",
+ "type": "how",
+ "format": "short_9x16",
+ "languages": [
+  "en"
+ ],
+ "template": "H (giản lược): thuần giải thích, không có cầu sang Why",
+ "target_words": [
+  360,
+  420
+ ],
+ "title_options": [
+  "4-Stroke vs 2-Stroke Engines: Every Cycle, Step by Step",
+  "How a 2-Stroke Engine Does in 2 What a 4-Stroke Does in 4",
+  "Two-Stroke vs Four-Stroke: How Each Engine Works"
+ ],
+ "title_vi": "(không làm bản tiếng Việt)",
+ "thumbnail": "Hai xi lanh cắt lớp đặt cạnh nhau: bên trái có 2 van trên nắp, chữ '4'; bên phải không van, có lỗ cửa trên thành, chữ '2'. Mặt HOW ở giữa.",
+ "status": "Bản nháp 1 – chờ duyệt kịch bản và phác thảo",
+ "market_answers": {
+  "primary": "US",
+  "handwritten": [
+   "en"
+  ],
+  "autodub": [],
+  "voice": "chỉ HOW đọc, WHY không nói",
+  "format": "dọc 9:16, ≤ 3 phút (YouTube Short)",
+  "data": {
+   "US": "chưa đo (người dùng chọn làm thẳng, đơn giản)"
+  }
+ },
+ "markets": {
+  "US": {
+   "title": "4-Stroke vs 2-Stroke Engines: Every Cycle, Step by Step"
+  }
+ },
+ "characters": {
+  "how": "characters/how_why.json#characters.how"
+ },
+ "story": {
+  "abt": "A chainsaw and a car both repeat the same four jobs to push a piston, but one engine spends four strokes on them and the other only two, therefore we watch each cycle stroke by stroke.",
+  "frame": "H giản lược: 4 thì → 2 thì → so sánh",
+  "beats": [
+   {
+    "beat": "Both engines repeat four jobs",
+    "link": "but"
+   },
+   {
+    "beat": "4-stroke gives each job its own stroke",
+    "link": "therefore"
+   },
+   {
+    "beat": "It fires once every two turns",
+    "link": "but"
+   },
+   {
+    "beat": "2-stroke has no valves; piston works ports, crankcase helps",
+    "link": "therefore"
+   },
+   {
+    "beat": "It fires every turn",
+    "link": "but"
+   },
+   {
+    "beat": "Fresh fuel escapes and oil burns: blue smoke",
+    "link": "therefore"
+   },
+   {
+    "beat": "Small tools use 2-stroke, cars use 4-stroke",
+    "link": ""
+   }
+  ],
+  "loops": [
+   {
+    "q": "How can all four jobs fit into two strokes?",
+    "open": "hook",
+    "close": "two_stroke"
+   }
+  ],
+  "plants": [
+   {
+    "plant": "Four-stroke fires once every two turns",
+    "payoff": "compare: two-stroke fires twice as often"
+   }
+  ],
+  "misconceptions": []
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "en": "A chainsaw and a car both burn fuel to push a piston. Both repeat four jobs: suck in, squeeze, burn, blow out. But a four-stroke gives each job its own stroke, and a two-stroke packs all four into two.",
+   "who": [
+    "how",
+    "how",
+    "how"
+   ],
+   "visual": "Dọc 9:16. Trên: cưa xích, dưới: ô tô; zoom vào một piston mỗi máy. Bốn nhãn việc hiện lần lượt: hút, nén, cháy, xả. Chia màn hình: '4' trên, '2' dưới.",
+   "sources": [
+    "Britannica, four-stroke cycle",
+    "Wikipedia, Two-stroke engine"
+   ],
+   "sketch": [
+    {
+     "id": "1.1",
+     "view": "side",
+     "tier": "setting",
+     "sents": "0–1",
+     "idea": "Trên: cưa xích. Dưới: ô tô. Mỗi máy phóng vào một piston. Bốn ô việc hiện lần lượt: hút, nén, cháy, xả.",
+     "purpose": "Cho người xem thấy ngay hai máy rất khác nhau lại làm chung bốn việc, để có chỗ bám cho phép so sánh."
+    },
+    {
+     "id": "1.2",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "2",
+     "idea": "Hai thanh thời gian chồng nhau. \"4 kỳ\": 4 ô, mỗi ô một việc. \"2 kỳ\": 2 ô, mỗi ô chứa hai việc.",
+     "purpose": "Mở vòng: \"sao bốn việc nhét vừa hai kỳ?\", khép ở đoạn 3."
+    }
+   ]
+  },
+  {
+   "id": "four_stroke",
+   "en": "Start with the four-stroke, the kind in most cars. On top of the cylinder sit two valves and a spark plug. Stroke one, intake. The piston slides down, the intake valve opens, and air and fuel rush in. Stroke two, compression. Both valves close and the piston rises, squeezing the mixture into a small space. Near the top, the spark plug fires. Stroke three, power. The burning gas drives the piston down. This is the only stroke that pushes. Stroke four, exhaust. The exhaust valve opens and the rising piston shoves the burned gas out. All four strokes take two full turns of the crankshaft. So each cylinder fires once every two turns.",
+   "who": [
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how"
+   ],
+   "visual": "Xi lanh cắt lớp đứng (khung cố định, dọc). Đồng hồ vòng quay trục khuỷu 0 → 720°. Nhãn kỳ ở trên. Van nạp mở khi kỳ 1, cả hai đóng kỳ 2–3, van xả mở kỳ 4. Chớp cháy ~2 ms, không vẽ ngọn nến.",
+   "sources": [
+    "Britannica, four-stroke cycle (intake, compression, power, exhaust; valves)",
+    "U. Washington ENGR100, Four Stroke Cycle Engines (two revolutions, 720°)"
+   ],
+   "sketch": [
+    {
+     "id": "2.1",
+     "view": "section",
+     "tier": "context",
+     "sents": "0–1",
+     "idea": "Xe → xi lanh cắt lớp. Nhãn: hai van, bugi, piston, trục khuỷu.",
+     "purpose": "Giới thiệu các bộ phận trước khi chạy, để bốn kỳ sau chỉ cần nhìn chúng chuyển động."
+    },
+    {
+     "id": "2.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "2–6",
+     "idea": "Trên: kỳ 1 NẠP, van nạp mở, piston xuống, chấm hỗn hợp vào. Dưới: kỳ 2 NÉN, hai van đóng, piston lên, chấm dồn chặt; tia lửa gần đỉnh.",
+     "purpose": "Thấy hai kỳ chuẩn bị: lấy hỗn hợp vào rồi ép nhỏ lại, chưa sinh công."
+    },
+    {
+     "id": "2.3",
+     "view": "section",
+     "tier": "detail",
+     "sents": "7–11",
+     "idea": "Trên: kỳ 3 CHÁY, chớp cháy ~2 ms quét kín buồng, piston bị đẩy xuống (mũi tên đậm). Dưới: kỳ 4 XẢ, van xả mở, piston lên, khí xám ra.",
+     "purpose": "Chỉ ra kỳ duy nhất sinh lực đẩy, rồi dọn buồng cho vòng sau."
+    },
+    {
+     "id": "2.4",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "12–13",
+     "idea": "Đồng hồ góc trục khuỷu 0 → 720°, chia 4 phần (một kỳ 180°). Một chấm cháy duy nhất.",
+     "purpose": "Chốt con số để so sánh ở đoạn 4: bốn kỳ = hai vòng, một lần cháy."
+    }
+   ]
+  },
+  {
+   "id": "two_stroke",
+   "en": "Now the two-stroke, the kind in chainsaws, small scooters and outboard motors. It has no valves on top. Instead, holes in the cylinder wall called ports do the job, and the piston itself covers and uncovers them. The sealed space under the piston, the crankcase, helps too. Going up, the piston does two jobs at once. Above it, the mixture gets squeezed. Below it, a fresh charge is pulled into the crankcase. Near the top, the spark plug fires. Going down, the burning gas drives the piston, and the piston squeezes the fresh charge waiting below. Near the bottom, it uncovers the exhaust port first, and burned gas rushes out. A moment later it uncovers the transfer ports. The fresh charge flows up from the crankcase and sweeps the last burned gas out. Every turn of the crankshaft gets a power stroke.",
+   "who": [
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how"
+   ],
+   "visual": "Xi lanh 2 thì cắt lớp: cửa xả và cửa nạp chuyển trên thành, cửa nạp vào cácte. Hai vùng tô cùng lúc: trên piston (nén/cháy) và dưới piston (hút/ép). Đồng hồ vòng quay 0 → 360°. Thứ tự mở cửa: xả trước, chuyển sau.",
+   "sources": [
+    "Wikipedia, Two-stroke engine (one revolution per cycle; intake and exhaust at the same time)",
+    "Practical Classics, The two-stroke cycle explained (crankcase compression, piston as valve, power every revolution)",
+    "US patent 7246577 (exhaust port uncovered before transfer ports)"
+   ],
+   "sketch": [
+    {
+     "id": "3.1",
+     "view": "section",
+     "tier": "context",
+     "sents": "0–3",
+     "idea": "Cưa xích, xe tay ga nhỏ, máy thuỷ gắn ngoài → xi lanh 2 kỳ cắt lớp: không van trên nắp; cửa xả và cửa chuyển trên thành; cácte kín bên dưới.",
+     "purpose": "Thay \"van\" bằng \"cửa trên thành + piston che/mở\", và cho thấy cácte là phần thứ hai đang làm việc."
+    },
+    {
+     "id": "3.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "4–7",
+     "idea": "Piston ĐI LÊN. Trên piston: chấm dồn lại (nén). Dưới piston: hỗn hợp mới hút vào cácte qua cửa nạp. Gần đỉnh: tia lửa.",
+     "purpose": "Khép một nửa vòng mở: một kỳ đi lên làm hai việc cùng lúc, ở hai phía của piston."
+    },
+    {
+     "id": "3.3",
+     "view": "section",
+     "tier": "detail",
+     "sents": "8–11",
+     "idea": "Piston ĐI XUỐNG. Cháy đẩy piston; cácte bị ép. Gần đáy: cửa xả mở TRƯỚC (khí xám ra), rồi cửa chuyển mở (hỗn hợp mới từ cácte lên quét khí cũ).",
+     "purpose": "Khép nửa còn lại: kỳ đi xuống vừa sinh công vừa thay khí; thứ tự xả trước, chuyển sau."
+    },
+    {
+     "id": "3.4",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "12",
+     "idea": "Đồng hồ 0 → 360°, một chấm cháy mỗi vòng.",
+     "purpose": "Đặt con số đối xứng với 2.4: một vòng, một lần cháy."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "en": "So the two-stroke fires twice as often for the same number of turns. That makes it light and strong for its size, which suits a chainsaw. But there is a cost. While the exhaust port is still open, some fresh fuel slips straight out. And because the crankcase carries the mixture, oil is mixed into the fuel and burns along with it. That's the blue smoke. The four-stroke is heavier and more complex, but cleaner, so cars use it. Same four jobs, in four strokes or in two.",
+   "who": [
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how"
+   ],
+   "visual": "Hai xi lanh đặt chồng (4 thì trên, 2 thì dưới) chạy cùng tốc độ trục; đếm số lần chớp cháy: 1 so với 2 mỗi hai vòng. Mũi tên một ít hỗn hợp tươi thoát ra cửa xả; khói xanh nhạt. Kết: bốn nhãn việc gom lại.",
+   "sources": [
+    "Britannica, four-stroke cycle (half as many power strokes as two-stroke)",
+    "Wikipedia, Two-stroke oil (oil mixed with fuel, burned, more emissions)",
+    "CAR South Africa via PressReader (fresh charge exits exhaust; blue smoke)"
+   ],
+   "sketch": [
+    {
+     "id": "4.1",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "0–1",
+     "idea": "Hai đồng hồ chạy cùng tốc độ trục: 4 kỳ cháy 1 lần mỗi hai vòng, 2 kỳ cháy 2 lần. Cưa xích nhỏ cạnh 2 kỳ.",
+     "purpose": "Trả cái đã cài ở 2.4: cùng số vòng, 2 kỳ cháy gấp đôi, nên nhỏ mà khoẻ."
+    },
+    {
+     "id": "4.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "2–5",
+     "idea": "Xi lanh 2 kỳ lúc cửa chuyển mở: vài chấm hỗn hợp mới lọt thẳng ra cửa xả. Bình xăng có giọt dầu. Làn khói xám nhạt.",
+     "purpose": "Nêu cái giá: hao một ít nhiên liệu và đốt cả dầu, nên khói và ô nhiễm hơn."
+    },
+    {
+     "id": "4.3",
+     "view": "side",
+     "tier": "setting",
+     "sents": "6–7",
+     "idea": "Ô tô (4 kỳ) và cưa xích (2 kỳ) cạnh nhau; bốn ô việc gom lại ở giữa.",
+     "purpose": "Kết bằng đúng câu mở: cùng bốn việc, khác số kỳ, để người xem nhớ một ý."
+    }
+   ]
+  }
+ ],
+ "diagram": "flowchart TB\n  H[\"Hook · 39 từ<br/>4 việc: 4 kỳ hay 2 kỳ?\"] --> F[\"4 kỳ · 113 từ<br/>nạp, nén, cháy, xả = 2 vòng\"]\n  F --> T[\"2 kỳ · 142 từ<br/>cửa trên thành + cácte = 1 vòng\"]\n  T --> C[\"So sánh · 88 từ<br/>cháy gấp đôi, nhưng khói và hao\"]\n  H -. \"sao 4 việc vừa 2 kỳ?\" .-> T\n  F -. \"1 lần cháy / 2 vòng\" .-> C"
+}

@@ -70,7 +70,12 @@ Trong video Why (sự cố), WHY dẫn phần diễn biến và chuỗi nguyên 
 
 | | HOW | WHY |
 |---|---|---|
-| Voice ID | chưa có | chưa có |
+| Voice ID | `nDMm8uCyjyUSJ3LIO1oD` (Brian Scott - Conversational warmth) | chưa có |
+| Model | `eleven_v4` | — |
 | Gợi ý | trầm, điềm tĩnh | sáng, chậm, tò mò |
+| Mẫu | `voice/how_en_sample.mp3` | — |
+| Dự phòng (Grok) | leo | ara |
+
+HOW chốt ngày 28/11/2026 khi làm short `two_four_stroke` (EN). Cách dùng: mỗi đoạn kịch bản tạo một lượt, lấy take 1, đặt tên `short_<seg>.<lang>.mp3` (video dài theo CSV lồng tiếng); bộ dựng tự tách câu theo khoảng lặng nên không cần cắt tay.
 
 Một trong hai giọng có thể là bản clone giọng người dùng; giọng còn lại thiết kế riêng. Cả hai đọc EN, VI và PT/ES như quy tắc giọng của kênh.

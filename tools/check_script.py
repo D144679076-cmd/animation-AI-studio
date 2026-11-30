@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Kiểm kịch bản theo skill viet-kich-ban-how-why. Thoát mã 1 nếu còn lỗi (kể cả [KIỂM])."""
 import json, re, sys
@@ -25,7 +26,8 @@ def check(spec):
     for o in opts:
         if len(o) > 70:
             issues.append(f"Tiêu đề quá 70 ký tự: {o}")
-    if not spec.get("title_vi"):
+    langs = spec.get("languages", ["en", "vi"]); is_short = str(spec.get("format", "")).startswith("short")
+    if "vi" in langs and not spec.get("title_vi"):
         issues.append("Thiếu tiêu đề tiếng Việt")
     if not spec.get("thumbnail"):
         warns.append("Thiếu ý tưởng thumbnail")
@@ -62,7 +64,7 @@ def check(spec):
             issues.append(f"Đoạn '{sid}' có câu {longest} từ (tối đa 25)")
         if not s.get("visual"):
             issues.append(f"Đoạn '{sid}' thiếu 'visual'")
-        if not vi:
+        if not vi and "vi" in langs:
             issues.append(f"Đoạn '{sid}' thiếu track tiếng Việt")
         who = s.get("who")
         if spec.get("characters") and not who:
@@ -109,15 +111,35 @@ def check(spec):
         issues.append(f"Tổng {total_en} từ tiếng Anh (cần {lo}–{hi})")
     if spec.get("short_script"):
         short_words = len(words(spec["short_script"]))
-    if short_words == 0:
+    if is_short:
+        pass  # bản này đã là video dọc, không cần short_script riêng
+    elif short_words == 0:
         issues.append("Chưa có short_script cho bản dọc")
     elif short_words > 150:
         issues.append(f"Bản dọc {short_words} từ (tối đa 150)")
     last = segs[-1].get("en", "").lower() if segs else ""
-    if typ == "how" and not re.search(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|next)\b", last):
+    if typ == "how" and not is_short and not re.search(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|next)\b", last):
         warns.append("Đoạn cuối chưa hẹn ngày video Why")
     if kiem:
         issues.append(f"Còn {kiem} chỗ [KIỂM] (chặn thu giọng)")
+    # ---- kiểm kể chuyện (quy trình 7 lượt) ----
+    st = spec.get("story")
+    if not st:
+        warns.append("Chưa có khối 'story' (ABT, vòng mở, cài–trả, chuỗi nhịp): chạy quy trình kể chuyện 7 lượt")
+    else:
+        abt = st.get("abt", "")
+        if not re.search(r"\b(but|nhưng)\b", abt, re.I): issues.append("Câu ABT của video thiếu 'nhưng/but'")
+        for b in st.get("beats", [])[:-1]:
+            if b.get("link") not in ("but", "therefore"): issues.append(f"Nhịp '{b.get('beat','?')[:40]}' nối bằng '{b.get('link')}', phải là but/therefore")
+        for L in st.get("loops", []):
+            if not L.get("close"): issues.append(f"Vòng mở chưa khép: {L.get('q')}")
+        for P in st.get("plants", []):
+            if not P.get("payoff"): issues.append(f"Cài mà không trả: {P.get('plant')}")
+        for m in st.get("misconceptions", []):
+            if not m.get("counter"): warns.append(f"Ngộ nhận chưa có quan sát phản chứng: {m.get('claim')}")
+    for sg in spec["segments"]:
+        for lang, pat in (("en", r"\band then\b"), ("vi", r"\bvà rồi\b")):
+            if re.search(pat, sg.get(lang, ""), re.I): warns.append(f"Đoạn '{sg['id']}' ({lang}) có 'and then/và rồi': cân nhắc đổi thành but/therefore")
     return rows, total_en, total_vi_sec, issues, warns
 
 def main():

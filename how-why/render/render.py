@@ -20,5 +20,5 @@ step=(N+W-1)//W; ps=[Process(target=work,args=(k,k*step,min(N,(k+1)*step))) for 
 [p.start() for p in ps]; [p.join() for p in ps]
 open('chunks/list.txt','w').write(''.join(f"file 'c{k}.mp4'\n" for k in range(W)))
 os.makedirs('out',exist_ok=True)
-subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i','chunks/list.txt','-c','copy',f'out/ice_engine.{lang}.16x9.draft.mp4'],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i','chunks/list.txt','-vf',f'setpts=N/({FPS}*TB)','-r',str(FPS),'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',f'out/ice_engine.{lang}.16x9.draft.mp4'],check=True)
 print('XONG',N)

@@ -1,738 +1,606 @@
 {
-  "id": "ice_engine",
-  "channel": "engineering",
-  "type": "how",
-  "template": "F",
-  "pair_why": "chưa chọn [KIỂM]: cần một vụ hỏng động cơ piston có báo cáo điều tra",
-  "target_words": [
-    1200,
-    1500
+ "id": "ice_engine",
+ "channel": "engineering",
+ "type": "how",
+ "template": "F",
+ "pair_why": "chưa chọn [KIỂM]: cần một vụ hỏng động cơ piston có báo cáo điều tra",
+ "target_words": [
+  1200,
+  1500
+ ],
+ "title_options": [
+  "How a Car Engine Works: 160 Years of Squeezing Fire",
+  "Why Does a Car Engine Squeeze Air Before Burning It?",
+  "How Car Engines Went From 4% to 40% Efficient"
+ ],
+ "title_vi": "Động cơ đốt trong hoạt động như thế nào? Từ 4% lên 40%",
+ "thumbnail": "Một xi lanh cắt đôi: nửa trái là máy Lenoir 1860 màu đồng thau, nửa phải là xi lanh hiện đại; chữ lớn '4% → 40%'",
+ "status": "Bản nháp 3 – đã duyệt kịch bản lần cuối (còn 5 [KIỂM]); đang dựng bản thử",
+ "market_answers": {
+  "primary": "US",
+  "handwritten": [
+   "en",
+   "vi"
   ],
-  "title_options": [
-    "How a Car Engine Works: 160 Years of Squeezing Fire",
-    "Why Does a Car Engine Squeeze Air Before Burning It?",
-    "How Car Engines Went From 4% to 40% Efficient"
+  "autodub": [
+   "pt-BR",
+   "es-419"
   ],
-  "title_vi": "Động cơ đốt trong hoạt động như thế nào? Từ 4% lên 40%",
-  "thumbnail": "Một xi lanh cắt đôi: nửa trái là máy Lenoir 1860 màu đồng thau, nửa phải là xi lanh hiện đại; chữ lớn '4% → 40%'",
-  "status": "Bản nháp 3 – đã duyệt kịch bản lần cuối (còn 5 [KIỂM]); đang dựng bản thử",
-  "market_answers": {
-    "primary": "US",
-    "handwritten": [
-      "en",
-      "vi"
-    ],
-    "autodub": [
-      "pt-BR",
-      "es-419"
-    ],
-    "length": "mặc định How 1.200–1.500 từ",
-    "data": {
-      "US": "gợi ý YouTube 2026-11-27, xem research/ice_search_2026-11-27.md",
-      "VN": "gợi ý YouTube 2026-11-27",
-      "BR": "gợi ý YouTube 2026-11-27",
-      "GB": "chưa đo",
-      "MX": "gợi ý hl=es, chưa tách theo nước – coi như chưa đo"
-    },
-    "local_example": "người dùng không nêu; tự tìm có nguồn cho VN"
+  "length": "mặc định How 1.200–1.500 từ",
+  "data": {
+   "US": "gợi ý YouTube 2026-11-27, xem research/ice_search_2026-11-27.md",
+   "VN": "gợi ý YouTube 2026-11-27",
+   "BR": "gợi ý YouTube 2026-11-27",
+   "GB": "chưa đo",
+   "MX": "gợi ý hl=es, chưa tách theo nước – coi như chưa đo"
   },
-  "markets": {
-    "US": {
-      "title": "How a Car Engine Works: 160 Years of Squeezing Fire",
-      "hook_note": "Mở bằng nghịch lý 4% → 40%; câu hỏi lạ 'why don't engines melt' trả lời ở today_heat"
+  "local_example": "người dùng không nêu; tự tìm có nguồn cho VN"
+ },
+ "markets": {
+  "US": {
+   "title": "How a Car Engine Works: 160 Years of Squeezing Fire",
+   "hook_note": "Mở bằng nghịch lý 4% → 40%; câu hỏi lạ 'why don't engines melt' trả lời ở today_heat"
+  },
+  "GB": {
+   "title": "dùng chung US",
+   "note": "chưa đo"
+  },
+  "VN": {
+   "title": "Động cơ đốt trong hoạt động như thế nào? Từ 4% lên 40%",
+   "hook": "Mở bằng gần 70 triệu xe máy dùng động cơ đốt trong đang lưu hành",
+   "local_example": "Gần 70 triệu mô tô, xe gắn máy dùng động cơ đốt trong đang lưu hành (Cục Đăng kiểm Việt Nam, VTC News 30/01/2026)",
+   "pinned_comment": "Xe máy nhà bạn là động cơ 2 kỳ hay 4 kỳ?"
+  },
+  "BR": {
+   "title": "Como funciona o motor a combustão por dentro: de 4% a 40%",
+   "note": "gợi ý có 'mais eficiente do mundo', '4 tempos', 'de uma moto'",
+   "pinned_comment": "Qual é o motor mais eficiente que você já viu?"
+  },
+  "MX": {
+   "title": "Cómo funciona un motor de gasolina por dentro",
+   "note": "chưa đo; chỉ dịch tiêu đề"
+  }
+ },
+ "diagram": "flowchart TB\n  hook[\"Hook · 4% → 40%? · 46 ⚠\"]\n  bp[\"Xi lanh hôm nay, tua lại · 102\"]\n  l[\"Lenoir 1860, không nén · 130\"]\n  but[\"Nhưng · Beau de Rochas 1862 · 124\"]\n  ol[\"Otto–Langen 1867 · 103\"]\n  fs[\"Vì vậy · Otto 1876 bốn kỳ · 147\"]\n  sq[\"Vì sao nén có lời · Diesel · 127 ⚠\"]\n  kn[\"Nhưng · kích nổ · 136\"]\n  ht[\"Vì sao máy không chảy · 146\"]\n  nu[\"40%, 50%, 12–30% · 129\"]\n  rc[\"Đóng khung · hai máy · 91\"]\n  br[\"Cầu sang Why · 82 ⚠\"]\n  hook-->bp-->l-->but-->ol-->fs-->sq-->kn-->ht-->nu-->rc-->br\n  hook-.bước ngược đời.->sq\n  hook-.4% thành 40%.->nu\n  l-.áo nước.->ht",
+ "devices": {
+  "khung_xi_lanh_co_dinh": "Mọi đời máy vẽ trong cùng một khung cắt lớp, chuyển đời bằng morph thay vì cắt cứng",
+  "dong_ho_hieu_suat": "Góc phải dưới, xuất hiện từ Lenoir, kim chỉ có số khi có nguồn: 4% [KIỂM], 26%, 40%, 50%, 12–30%",
+  "bang_4_dieu_kien": "Bốn điều kiện Beau de Rochas 1862, hiện ở but_limit, tích dần ở four_strokes, why_squeeze, today_numbers; ô nhiệt để mở",
+  "bo_dem_nam": "Thanh năm ở mép trên, chạy lùi ở big_picture, chạy tới ở các đời sau"
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "visual": "Câu 0 · bối cảnh, nhìn ngang: đường phố hôm nay, xe máy và ô tô chạy sang phải; HOW và WHY ngồi trong ô tô. Xe tải chở cỗ máy cổ đi ngược chiều, biển trên thùng ghi '1860'; WHY quay đầu nhìn theo; nhãn '?' cạnh biển 1860 (con số còn [KIỂM]). Câu 1 · nhìn từ trên: ô tô quay đầu bám theo xe tải; mặt đồng hồ của HOW chỉ 40%. Câu 2 · bối cảnh, nhìn ngang: gian triển lãm máy cổ, cỗ máy 1860 đang chạy trên bệ; WHY bước tới trước bệ, hỏi 'nó hoạt động thế nào?'; HOW đứng cạnh; ô tô của họ đỗ ngoài cửa. Câu 3–5 · cắt lớp: hai xi lanh cạnh nhau (1860 và xe hôm nay), chớp cháy đẩy piston; dấu hỏi lớn trên bước nén. Một video dùng chung hình cho mọi thứ tiếng, nên trên đường có cả xe máy (gắn với câu mở bản Việt) lẫn ô tô.",
+   "en": "What's on that truck? An engine from 1860. It turned four percent of its fuel into motion, while a Toyota engine from 2018 manages forty [KIỂM]. So how does it work? Both work the same way: fire pushes a piston. Then what changed? Mostly, one step that sounds completely backwards.",
+   "vi": "Ơ, cái xe tải kia chở gì thế? Máy từ năm 1860 đấy. Nó chỉ biến được bốn phần trăm nhiên liệu thành chuyển động, còn máy Toyota đời 2018 được tới bốn mươi [KIỂM]. Thế nó chạy kiểu gì? Hai cái chạy giống nhau thôi: lửa đẩy piston. Vậy rốt cuộc khác ở đâu? Chủ yếu ở một bước nghe hơi ngược đời.",
+   "sources": [
+    "[KIỂM] 4% của máy Lenoir: mới có Wikipedia 'Otto engine' (dẫn đường); cần nguồn cấp 1–3",
+    "Toyota Global, TNGA powertrain 2018: Dynamic Force 2.0L, hiệu suất nhiệt tối đa 40% (thường) / 41% (HV), https://global.toyota/en/mobility/tnga/powertrain2018/engine/",
+    "VN: Cục Đăng kiểm Việt Nam qua VTC News 30/01/2026 – gần 70 triệu mô tô, xe gắn máy dùng động cơ đốt trong đang lưu hành",
+    "Dữ liệu tìm kiếm: 'most efficient combustion engine', 'motor a combustão mais eficiente do mundo'"
+   ],
+   "sketch": [
+    {
+     "id": "1.1",
+     "view": "pov",
+     "tier": "setting",
+     "sents": "0",
+     "idea": "Góc nhìn thứ nhất từ ghế lái: kính lái, vô lăng, táp-lô. Xe tải chạy ngược chiều ở làn bên kia, trên thùng là một cỗ máy cũ có bánh đà. WHY ngồi ghế phụ (mép phải khung) giơ tay chỉ.",
+     "purpose": "Đặt người xem vào ghế lái để họ thấy cùng lúc với WHY; câu hỏi \"cái gì kia?\" là câu hỏi của chính người xem."
     },
-    "GB": {
-      "title": "dùng chung US",
-      "note": "chưa đo"
+    {
+     "id": "1.2",
+     "view": "pov",
+     "tier": "context",
+     "sents": "1",
+     "idea": "Xe tải lướt qua sát cửa sổ bên trái; thấy rõ bánh đà gang và tấm biển \"1860\". HOW (trên bảng táp-lô) quay mặt đồng hồ về phía người xem.",
+     "purpose": "Trả lời ngay \"cái gì\" bằng một con số năm, giữ tò mò cho phần \"nó làm được gì\"."
     },
-    "VN": {
-      "title": "Động cơ đốt trong hoạt động như thế nào? Từ 4% lên 40%",
-      "hook": "Mở bằng gần 70 triệu xe máy dùng động cơ đốt trong đang lưu hành",
-      "local_example": "Gần 70 triệu mô tô, xe gắn máy dùng động cơ đốt trong đang lưu hành (Cục Đăng kiểm Việt Nam, VTC News 30/01/2026)",
-      "pinned_comment": "Xe máy nhà bạn là động cơ 2 kỳ hay 4 kỳ?"
+    {
+     "id": "1.3",
+     "view": "pov",
+     "tier": "context",
+     "sents": "1",
+     "idea": "Gương chiếu hậu thấy xe tải đi xa; xe quay đầu theo cung tròn (không xoay tại chỗ), rồi bám theo xe tải ở khoảng cách an toàn, đèn phanh xe tải đỏ khi nó chậm lại.",
+     "purpose": "Cầu nối hành động: đuổi theo câu trả lời; chuyển động đúng vật lý (bán kính quay, giữ khoảng cách)."
     },
-    "BR": {
-      "title": "Como funciona o motor a combustão por dentro: de 4% a 40%",
-      "note": "gợi ý có 'mais eficiente do mundo', '4 tempos', 'de uma moto'",
-      "pinned_comment": "Qual é o motor mais eficiente que você já viu?"
+    {
+     "id": "1.4",
+     "view": "side",
+     "tier": "setting",
+     "sents": "2",
+     "idea": "Gian triển lãm: máy 1860 đang chạy, bánh đà quay. HOW đứng cạnh, mặt đồng hồ chỉ 4%. Một khối máy Toyota 2018 trên bệ bên cạnh, nhãn 40%.",
+     "purpose": "Đặt bài toán bằng so sánh: cùng loại máy mà 4% với 40% (mở vòng 4% → 40%)."
     },
-    "MX": {
-      "title": "Cómo funciona un motor de gasolina por dentro",
-      "note": "chưa đo; chỉ dịch tiêu đề"
+    {
+     "id": "1.5",
+     "view": "side",
+     "tier": "setting",
+     "sents": "3",
+     "idea": "WHY quay sang HOW, bong bóng thoại: \"Nó hoạt động thế nào?\"",
+     "purpose": "Câu hỏi dẫn thẳng sang phần 2 (xi lanh hôm nay)."
+    },
+    {
+     "id": "1.6",
+     "view": "section",
+     "tier": "detail",
+     "sents": "4–6",
+     "idea": "Hai xi lanh cắt lớp, chớp cháy đẩy piston ở cả hai; dấu hỏi lớn đặt trên bước nén: \"bước ngược đời\".",
+     "purpose": "Cho thấy nguyên lý giống nhau để câu hỏi dồn vào một chỗ (mở vòng, khép ở 7.1)."
     }
+   ],
+   "who": [
+    "why",
+    "how",
+    "how",
+    "why",
+    "how",
+    "why",
+    "how"
+   ]
   },
-  "diagram": "flowchart TB\n  hook[\"Hook · 4% → 40%? · 46 ⚠\"]\n  bp[\"Xi lanh hôm nay, tua lại · 102\"]\n  l[\"Lenoir 1860, không nén · 130\"]\n  but[\"Nhưng · Beau de Rochas 1862 · 124\"]\n  ol[\"Otto–Langen 1867 · 103\"]\n  fs[\"Vì vậy · Otto 1876 bốn kỳ · 147\"]\n  sq[\"Vì sao nén có lời · Diesel · 127 ⚠\"]\n  kn[\"Nhưng · kích nổ · 136\"]\n  ht[\"Vì sao máy không chảy · 146\"]\n  nu[\"40%, 50%, 12–30% · 129\"]\n  rc[\"Đóng khung · hai máy · 91\"]\n  br[\"Cầu sang Why · 82 ⚠\"]\n  hook-->bp-->l-->but-->ol-->fs-->sq-->kn-->ht-->nu-->rc-->br\n  hook-.bước ngược đời.->sq\n  hook-.4% thành 40%.->nu\n  l-.áo nước.->ht",
-  "devices": {
-    "khung_xi_lanh_co_dinh": "Mọi đời máy vẽ trong cùng một khung cắt lớp, chuyển đời bằng morph thay vì cắt cứng",
-    "dong_ho_hieu_suat": "Góc phải dưới, xuất hiện từ Lenoir, kim chỉ có số khi có nguồn: 4% [KIỂM], 26%, 40%, 50%, 12–30%",
-    "bang_4_dieu_kien": "Bốn điều kiện Beau de Rochas 1862, hiện ở but_limit, tích dần ở four_strokes, why_squeeze, today_numbers; ô nhiệt để mở",
-    "bo_dem_nam": "Thanh năm ở mép trên, chạy lùi ở big_picture, chạy tới ở các đời sau"
-  },
-  "segments": [
+  {
+   "id": "now_cylinder",
+   "visual": "Ngữ cảnh rồi chi tiết: mở nắp capo, phóng vào một xi lanh, cắt lớp nhìn chính diện (KHUNG XI LANH CỐ ĐỊNH, giữ nguyên góc này cho mọi đời máy). Hình phụ nhỏ: máy hơi nước với lò đốt tách riêng. Mũi tên piston → tay biên → trục khuỷu quay. Cuối đoạn: bộ đếm năm ở mép trên chạy lùi 2018 → 1860, xi lanh biến hình thành máy Lenoir.",
+   "en": "Open the hood of almost any gas car and you will find a row of metal tubes called cylinders. Inside each one, a piston slides up and down. The fuel burns right there, inside the cylinder, above the piston. That is what internal combustion means. A steam engine burns its fuel in a separate furnace and pipes the heat in. Here, the fire and the push share one small space. Hot gas shoves the piston down. A connecting rod turns that shove into spin at the crankshaft. Every part of this cylinder answers a problem someone ran into back in 1860. Rewind.",
+   "vi": "Mở capo gần như xe xăng nào ra, bạn sẽ thấy một hàng ống kim loại, gọi là xi lanh. Trong mỗi ống có một piston chạy lên chạy xuống. Xăng cháy ngay trong đó, ngay phía trên piston. Đốt trong là thế. Máy hơi nước thì đốt ở một cái lò riêng, rồi mới dẫn hơi nóng sang. Còn ở đây, lửa với cú đẩy nằm chung một chỗ chật. Khí nóng đẩy piston xuống. Tay biên biến cú đẩy đó thành vòng quay ở trục khuỷu. Mỗi chi tiết trong cái xi lanh này là cách người ta gỡ một cái khó từ hồi 1860. Mình tua lại xem nhé.",
+   "sources": [
+    "Britannica, 'Gasoline engine – Development of gasoline engines' (máy hơi nước đốt nhiên liệu ở lò tách khỏi máy)",
+    "Britannica, 'Four-stroke cycle'",
+    "Dữ liệu tìm kiếm: 'how does an internal combustion engine work', 'động cơ đốt trong là gì'"
+   ],
+   "sketch": [
     {
-      "id": "hook",
-      "visual": "Câu 0 · bối cảnh, nhìn ngang: đường phố hôm nay, xe máy và ô tô chạy sang phải; HOW và WHY ngồi trong ô tô. Xe tải chở cỗ máy cổ đi ngược chiều, biển trên thùng ghi '1860'; WHY quay đầu nhìn theo; nhãn '?' cạnh biển 1860 (con số còn [KIỂM]). Câu 1 · nhìn từ trên: ô tô quay đầu bám theo xe tải; mặt đồng hồ của HOW chỉ 40%. Câu 2 · bối cảnh, nhìn ngang: gian triển lãm máy cổ, cỗ máy 1860 đang chạy trên bệ; WHY bước tới trước bệ, hỏi 'nó hoạt động thế nào?'; HOW đứng cạnh; ô tô của họ đỗ ngoài cửa. Câu 3–5 · cắt lớp: hai xi lanh cạnh nhau (1860 và xe hôm nay), chớp cháy đẩy piston; dấu hỏi lớn trên bước nén. Một video dùng chung hình cho mọi thứ tiếng, nên trên đường có cả xe máy (gắn với câu mở bản Việt) lẫn ô tô.",
-      "en": "That engine on the truck is from 1860, and it turned about four percent of its fuel into motion [KIỂM]. A Toyota engine from 2018 manages forty. So how does it work? Both work the same way: fire pushes a piston. Then what changed? Mostly, one step that sounds completely backwards.",
-      "vi": "Giữa gần bảy mươi triệu xe máy trên đường, cỗ máy trên chiếc xe tải kia có từ năm 1860, và nó chỉ biến khoảng bốn phần trăm nhiên liệu thành chuyển động [KIỂM]. Một động cơ Toyota năm 2018 đạt bốn mươi. Vậy nó hoạt động thế nào? Cả hai cùng một nguyên lý: lửa đẩy piston. Thế thì điều gì đã thay đổi? Phần lớn nằm ở một bước nghe rất ngược đời.",
-      "sources": [
-        "[KIỂM] 4% của máy Lenoir: mới có Wikipedia 'Otto engine' (dẫn đường); cần nguồn cấp 1–3",
-        "Toyota Global, TNGA powertrain 2018: Dynamic Force 2.0L, hiệu suất nhiệt tối đa 40% (thường) / 41% (HV), https://global.toyota/en/mobility/tnga/powertrain2018/engine/",
-        "VN: Cục Đăng kiểm Việt Nam qua VTC News 30/01/2026 – gần 70 triệu mô tô, xe gắn máy dùng động cơ đốt trong đang lưu hành",
-        "Dữ liệu tìm kiếm: 'most efficient combustion engine', 'motor a combustão mais eficiente do mundo'"
-      ],
-      "sketch": [
-        {
-          "id": "1.1",
-          "view": "side",
-          "tier": "setting",
-          "sents": "0–1",
-          "idea": "Máy Lenoir to cỡ cái bàn đặt cạnh khối máy hiện đại. Vạch đo dưới mỗi máy: \"?\" và 40%.",
-          "purpose": "Đặt bài toán bằng một phép so sánh: cùng kiểu máy mà hiệu suất chênh nhau rất xa, để người xem muốn biết điều gì đã đổi (mở vòng 4% → 40%)."
-        },
-        {
-          "id": "1.2",
-          "view": "section",
-          "tier": "detail",
-          "sents": "2–4",
-          "idea": "Hai xi lanh cắt lớp, lửa đẩy piston ở cả hai. Một dấu hỏi lớn trên bước nén: \"bước ngược đời\".",
-          "purpose": "Cho thấy nguyên lý hai máy giống hệt nhau, để câu hỏi dồn vào một chỗ: \"bước ngược đời\" (mở vòng, khép ở 7.1)."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "why",
-        "how",
-        "why",
-        "how"
-      ]
+     "id": "2.1",
+     "view": "side",
+     "tier": "context",
+     "sents": "0–1",
+     "idea": "Xe mở nắp capo; vòng phóng to vào hàng xi lanh.",
+     "purpose": "Đặt người xem vào chỗ quen thuộc là nắp capo xe mình, trước khi đi vào bên trong."
     },
     {
-      "id": "now_cylinder",
-      "visual": "Ngữ cảnh rồi chi tiết: mở nắp capo, phóng vào một xi lanh, cắt lớp nhìn chính diện (KHUNG XI LANH CỐ ĐỊNH, giữ nguyên góc này cho mọi đời máy). Hình phụ nhỏ: máy hơi nước với lò đốt tách riêng. Mũi tên piston → tay biên → trục khuỷu quay. Cuối đoạn: bộ đếm năm ở mép trên chạy lùi 2018 → 1860, xi lanh biến hình thành máy Lenoir.",
-      "en": "Open the hood of almost any gas car and you will find a row of metal tubes called cylinders. Inside each one, a piston slides up and down. The fuel burns right there, inside the cylinder, above the piston. That is what internal combustion means. A steam engine burns its fuel in a separate furnace and pipes the heat in. Here, the fire and the push share one small space. Hot gas shoves the piston down. A connecting rod turns that shove into spin at the crankshaft. Every part of this cylinder answers a problem someone ran into back in 1860. Rewind.",
-      "vi": "Mở nắp capo của gần như bất kỳ chiếc xe chạy xăng nào, bạn sẽ thấy một hàng ống kim loại gọi là xi lanh. Trong mỗi ống, một piston trượt lên xuống. Nhiên liệu cháy ngay tại đó, trong xi lanh, phía trên piston. Đốt trong nghĩa là như vậy. Máy hơi nước đốt nhiên liệu trong một lò riêng rồi mới dẫn nhiệt vào. Ở đây, ngọn lửa và cú đẩy ở chung một khoảng không nhỏ. Khí nóng đẩy piston đi xuống. Tay biên biến cú đẩy ấy thành chuyển động quay ở trục khuỷu. Mỗi chi tiết trong xi lanh này là lời giải cho một rắc rối người ta gặp từ năm 1860. Tua lại nào.",
-      "sources": [
-        "Britannica, 'Gasoline engine – Development of gasoline engines' (máy hơi nước đốt nhiên liệu ở lò tách khỏi máy)",
-        "Britannica, 'Four-stroke cycle'",
-        "Dữ liệu tìm kiếm: 'how does an internal combustion engine work', 'động cơ đốt trong là gì'"
-      ],
-      "sketch": [
-        {
-          "id": "2.1",
-          "view": "side",
-          "tier": "context",
-          "sents": "0–1",
-          "idea": "Xe mở nắp capo; vòng phóng to vào hàng xi lanh.",
-          "purpose": "Đặt người xem vào chỗ quen thuộc là nắp capo xe mình, trước khi đi vào bên trong."
-        },
-        {
-          "id": "2.2",
-          "view": "section",
-          "tier": "detail",
-          "sents": "2–3",
-          "idea": "Xi lanh cắt lớp (KHUNG CỐ ĐỊNH), lửa cháy ngay phía trên piston. Chữ: \"đốt TRONG\".",
-          "purpose": "Định nghĩa \"đốt trong\" bằng hình (lửa nằm ngay trong xi lanh) và dựng khung cố định sẽ dùng cho mọi đời máy."
-        },
-        {
-          "id": "2.3",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "4–5",
-          "idea": "Trái: máy hơi nước, lò đốt nằm riêng. Phải: lửa và cú đẩy ở chung một chỗ.",
-          "purpose": "Cho chữ \"trong\" một điểm so sánh: đặt cạnh máy hơi nước đốt ở lò riêng."
-        },
-        {
-          "id": "2.4",
-          "view": "section",
-          "tier": "detail",
-          "sents": "6–9",
-          "idea": "Piston xuống → tay biên → trục khuỷu quay. Bộ đếm năm chạy lùi 2018 → 1860, hình biến thành máy Lenoir.",
-          "purpose": "Cho thấy cú đẩy thành chuyển động quay, rồi tua ngược về 1860 để sang Bản 1 mà không cắt cứng."
-        }
-      ],
-      "who": [
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "why"
-      ]
+     "id": "2.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "2–3",
+     "idea": "Xi lanh cắt lớp (KHUNG CỐ ĐỊNH), lửa cháy ngay phía trên piston. Chữ: \"đốt TRONG\".",
+     "purpose": "Định nghĩa \"đốt trong\" bằng hình (lửa nằm ngay trong xi lanh) và dựng khung cố định sẽ dùng cho mọi đời máy."
     },
     {
-      "id": "lenoir",
-      "visual": "Bối cảnh: xưởng Paris 1860, chữ năm. Chi tiết trong KHUNG XI LANH CỐ ĐỊNH: máy Lenoir nằm ngang, van trượt, khí than + không khí đi vào, tia lửa điện, piston đẩy hai chiều. Nhãn 'không nén'. Hình nhỏ: máy bơm nước và máy in. ĐỒNG HỒ HIỆU SUẤT xuất hiện lần đầu ở góc phải dưới, kim chỉ 4% [KIỂM]. Áo nước quanh xi lanh tô xanh, giữ một nhịp (cài chi tiết).",
-      "en": "Paris, 1860. A Belgian-born engineer named Étienne Lenoir starts selling an engine that burns its fuel inside the cylinder. Under the skin, it is a rebuilt steam engine. Sliding valves let in a mix of air and coal gas, the same gas that lit city streets. An electric spark lights it, and the burning gas pushes the piston. Then the same thing happens on the other side. Notice what is missing. Nothing squeezes the mixture before the spark, so it starts burning at about the pressure of the open air. Workshops bought it anyway, for small jobs like pumping water and running printing presses. But the cylinder ran hot enough to need a jacket of cooling water wrapped around it. Keep that jacket in mind. The engine was also thirsty.",
-      "vi": "Paris, năm 1860. Một kỹ sư gốc Bỉ tên là Étienne Lenoir bắt đầu bán một động cơ đốt nhiên liệu ngay trong xi lanh. Bên trong, nó là một máy hơi nước được cải biến. Các van trượt cho vào hỗn hợp không khí và khí than, thứ khí dùng để thắp đèn đường thời ấy. Một tia lửa điện châm cháy hỗn hợp, và khí cháy đẩy piston. Rồi việc đó lặp lại ở phía bên kia piston. Hãy để ý thứ còn thiếu. Không có gì nén hỗn hợp trước tia lửa, nên nó bắt đầu cháy ở áp suất gần bằng không khí bên ngoài. Các xưởng vẫn mua nó cho những việc nhỏ như bơm nước và chạy máy in. Nhưng xi lanh nóng đến mức phải bọc một lớp áo nước làm mát. Bạn hãy nhớ lớp áo nước ấy. Cỗ máy còn rất tốn gas.",
-      "sources": [
-        "Britannica, 'Étienne Lenoir' (máy hơi nước hai chiều cải biến, van trượt, khí than; dùng cho bơm và in)",
-        "Encyclopedia.com, 'Otto, Nikolaus August' (máy Lenoir không nén, hai chiều)",
-        "EBSCO Research Starters, 'Lenoir's Internal Combustion Engine' (đánh lửa bằng tia lửa, làm mát bằng nước)",
-        "EBSCO Research Starters, 'Otto's Practical Internal Combustion Engine' (áo nước quanh xi lanh)",
-        "Gas Engine Magazine, 'International Combustion' (Otto–Langen dùng khoảng nửa lượng gas của Lenoir → Lenoir tốn gas)",
-        "Dữ liệu tìm kiếm: 'how did the first engine work', 'động cơ đốt trong đầu tiên', 'who invented the internal combustion engine'"
-      ],
-      "sketch": [
-        {
-          "id": "3.1",
-          "view": "side",
-          "tier": "setting",
-          "sents": "0–1",
-          "idea": "Phố Paris 1860, đèn khí trên phố, xưởng có máy Lenoir trong cửa.",
-          "purpose": "Cho biết đang ở đâu, năm nào, và rằng khí đốt khi đó là thứ quen trên phố, nên việc Lenoir dùng khí than là tự nhiên."
-        },
-        {
-          "id": "3.2",
-          "view": "section",
-          "tier": "detail",
-          "sents": "2–7",
-          "idea": "Máy Lenoir cắt lớp nằm ngang: van trượt cho gas + không khí vào, tia lửa, khí cháy đẩy piston, rồi lặp ở phía bên kia. Nhãn \"không nén\".",
-          "purpose": "Chỉ ra thứ còn thiếu (không nén), để cái \"nhưng\" ở đoạn 4 có chỗ bám."
-        },
-        {
-          "id": "3.3",
-          "view": "side",
-          "tier": "setting",
-          "sents": "8",
-          "idea": "Hai hình nhỏ: máy bơm nước và máy in chạy bằng máy Lenoir.",
-          "purpose": "Cho thấy máy có ích thật nên người ta vẫn mua; giữ công bằng với đời máy đầu, không chế giễu."
-        },
-        {
-          "id": "3.4",
-          "view": "section",
-          "tier": "detail",
-          "sents": "9–11",
-          "idea": "Áo nước quanh xi lanh được tô (chấm lạnh) và giữ một nhịp: \"nhớ lớp áo này\". Đồng hồ hiệu suất xuất hiện góc phải, kim ở \"?\". Can gas cạn.",
-          "purpose": "Cài chi tiết áo nước (trả ở 9.3), mở đồng hồ hiệu suất sẽ theo suốt video, và chốt nhược điểm tốn gas."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "how",
-        "how",
-        "why"
-      ]
+     "id": "2.3",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "4–5",
+     "idea": "Trái: máy hơi nước, lò đốt nằm riêng. Phải: lửa và cú đẩy ở chung một chỗ.",
+     "purpose": "Cho chữ \"trong\" một điểm so sánh: đặt cạnh máy hơi nước đốt ở lò riêng."
     },
     {
-      "id": "beau_de_rochas",
-      "visual": "Bộ đếm năm 1860 → 1862. Bàn giấy, bản đăng ký sáng chế. BẢNG 4 ĐIỀU KIỆN hiện như danh sách kiểm, bốn ô trống, mỗi ô một biểu tượng: (1) ít thành lạnh, (2) giãn nhanh, (3) giãn nhiều, (4) áp suất cao lúc bắt đầu giãn. Ô 4 nhấp nháy đỏ cạnh máy Lenoir. Cuối đoạn bảng thu vào góc trái trên và đi theo đến hết video.",
-      "en": "Two years later, a French engineer named Alphonse Beau de Rochas worked out on paper why engines like this wasted so much. In 1862 he set down four conditions for a good one. First, give the hot gas as little cold wall as possible to lose heat into. Second, let it expand fast. Third, let it expand a lot. Fourth, start that expansion at the highest pressure you can. Lenoir's engine failed the fourth one badly. Beau de Rochas saw the fix. Squeeze the mixture before you light it. He even described a cycle of four piston strokes to do it. Then he patented the idea and never built the engine. Someone else would. But that person was busy with a very different machine.",
-      "vi": "Hai năm sau, một kỹ sư người Pháp tên là Alphonse Beau de Rochas tính ra trên giấy vì sao những cỗ máy như vậy hao phí đến thế. Năm 1862, ông ghi lại bốn điều kiện cho một động cơ tốt. Thứ nhất, để khí nóng chạm càng ít thành lạnh càng tốt, vì nhiệt sẽ thoát qua đó. Thứ hai, cho nó giãn nở nhanh. Thứ ba, cho nó giãn nở nhiều. Thứ tư, bắt đầu giãn nở ở áp suất cao nhất có thể. Máy Lenoir trượt rất xa điều kiện thứ tư. Beau de Rochas thấy cách sửa. Hãy nén hỗn hợp trước khi châm lửa. Ông còn mô tả một chu trình gồm bốn hành trình piston để làm việc đó. Rồi ông đăng ký ý tưởng mà không bao giờ chế tạo động cơ. Sẽ có người khác làm. Nhưng người đó lúc ấy đang bận với một cỗ máy rất khác.",
-      "sources": [
-        "Britannica, 'Gasoline engine – Development of gasoline engines' (bốn điều kiện của Beau de Rochas, 1862)",
-        "Britannica, 'Alphonse Beau de Rochas' (nhấn mạnh nén hỗn hợp trước khi đốt; đăng ký 1862, không chế tạo)",
-        "Britannica, 'Four-stroke cycle' (chu trình bốn kỳ do Beau de Rochas khởi xướng năm 1862)"
-      ],
-      "sketch": [
-        {
-          "id": "4.1",
-          "view": "side",
-          "tier": "setting",
-          "sents": "0–1",
-          "idea": "Bàn giấy, người viết bản đăng ký sáng chế 1862. Bộ đếm năm 1860 → 1862.",
-          "purpose": "Đánh dấu nhịp \"nhưng\": lần này bước tiến đến từ một người ngồi bàn giấy chẩn đoán, không phải từ một cỗ máy mới."
-        },
-        {
-          "id": "4.2",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "2–6",
-          "idea": "BẢNG 4 ĐIỀU KIỆN hiện ra, bốn ô trống. Ô 4 gắn dấu chấm than cạnh máy Lenoir thu nhỏ.",
-          "purpose": "Đưa vào sợi chỉ xuyên suốt video là bảng bốn điều kiện, và chỉ ra máy Lenoir trượt ở ô 4."
-        },
-        {
-          "id": "4.3",
-          "view": "section",
-          "tier": "detail",
-          "sents": "7–9",
-          "idea": "Lời giải: mũi tên ép dồn hỗn hợp lại trước tia lửa. Phác bốn kỳ trên giấy.",
-          "purpose": "Đặt tên cho \"bước ngược đời\" ở hook: nén trước khi đốt."
-        },
-        {
-          "id": "4.4",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "10–12",
-          "idea": "Bản đăng ký đóng dấu; cờ lê bị gạch: không chế tạo. Bảng thu vào góc trái trên. Cảnh nối: bóng một người cạnh cỗ máy cao.",
-          "purpose": "Tạo hồi hộp: ý đúng mà chưa ai làm; gài người sẽ làm cho đoạn sau."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "how",
-        "how",
-        "why",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "otto_langen",
-      "visual": "Bộ đếm năm 1862 → 1867. KHUNG XI LANH CỐ ĐỊNH dựng đứng thành máy Otto–Langen cao hơn người; piston bị hất lên rồi rơi xuống, mũi tên áp suất khí quyển đè từ trên. Bối cảnh: gian triển lãm Paris 1867, huy chương. Hai thùng gas cạnh nhau: Lenoir một thùng, Otto–Langen nửa thùng. ĐỒNG HỒ chỉ mũi tên 'ít gas hơn', không ghi số. Ô 4 trong bảng vẫn trống.",
-      "en": "In Cologne, a former traveling salesman named Nicolaus Otto had been chasing a better engine ever since he had a copy of Lenoir's built. With a businessman, Eugen Langen, he made something odd. A burning charge flung a heavy piston up a tall cylinder. Then the air outside pushed it back down, and that fall did the work. At the Paris Exhibition of 1867, it won the top prize. In tests there, it used about half the gas of Lenoir's engine. But it still squeezed nothing first. Otto had tried compression once, back in 1862. It failed. Now he went back to it.",
-      "vi": "Ở Cologne, một cựu nhân viên bán hàng rong tên là Nicolaus Otto đã theo đuổi một động cơ tốt hơn kể từ khi đặt làm một bản sao máy Lenoir. Cùng một doanh nhân là Eugen Langen, ông tạo ra một thứ khá lạ. Một mẻ khí cháy hất một piston nặng lên cao trong một xi lanh dựng đứng. Rồi không khí bên ngoài ép nó xuống lại, và chính cú rơi ấy sinh công. Tại Triển lãm Paris năm 1867, nó giành giải cao nhất. Trong các lần thử ở đó, nó chỉ tốn khoảng một nửa lượng gas của máy Lenoir. Nhưng nó vẫn không nén gì trước cả. Otto từng thử nén một lần, vào năm 1862. Lần đó thất bại. Giờ ông quay lại với ý tưởng ấy.",
-      "sources": [
-        "EBSCO Research Starters, 'Otto's Practical Internal Combustion Engine' (Otto từng là nhân viên bán hàng lưu động)",
-        "Encyclopedia.com, 'Otto, Nikolaus August (1832–1891)' (đặt làm bản sao máy Lenoir năm 1861; máy 1862 thất bại; hợp tác Langen 1864)",
-        "Wikipedia, 'Gas engine' (giải lớn Triển lãm Paris 1867) – dẫn đường, đối chiếu với Gas Engine Magazine",
-        "Gas Engine Magazine, 'International Combustion' (thử ở Paris 1867: khoảng nửa lượng gas của Lenoir)",
-        "EngineLabs, 'Otto-Langen atmospheric engine' (không nén, piston tự do, công sinh ra khi piston rơi nhờ áp suất khí quyển)",
-        "Dữ liệu tìm kiếm: 'history of the engine', 'lịch sử động cơ đốt trong'"
-      ],
-      "sketch": [
-        {
-          "id": "5.1",
-          "view": "side",
-          "tier": "setting",
-          "sents": "0–1",
-          "idea": "Cologne: Otto, cựu người bán hàng, cạnh bản sao máy Lenoir; Langen bắt tay.",
-          "purpose": "Giới thiệu Otto là người ngoài nghề, bắt đầu từ việc sao chép máy Lenoir, để nối mạch với đoạn 3."
-        },
-        {
-          "id": "5.2",
-          "view": "side",
-          "tier": "context",
-          "sents": "2–3",
-          "idea": "KHUNG CỐ ĐỊNH dựng đứng thành xi lanh cao hơn người: khí cháy hất piston lên; không khí bên ngoài ép xuống, cú rơi sinh công.",
-          "purpose": "Cho thấy một hướng khác hẳn (dùng áp suất không khí) chạy được mà vẫn không nén, nên câu hỏi vẫn treo."
-        },
-        {
-          "id": "5.3",
-          "view": "side",
-          "tier": "setting",
-          "sents": "4–5",
-          "idea": "Triển lãm Paris 1867, huy chương. Hai can gas: Lenoir một can, Otto–Langen nửa can.",
-          "purpose": "Chứng minh hướng đó hơn máy Lenoir bằng một so sánh nhìn là thấy (nửa can gas), không cần số phần trăm."
-        },
-        {
-          "id": "5.4",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "6–9",
-          "idea": "Bảng góc: ô 4 vẫn trống. Ghi chú \"1862 ✗\". Mũi tên vòng ngược về ý \"nén\".",
-          "purpose": "Đóng nhịp \"vẫn chưa nén\": ô 4 vẫn trống, Otto quay lại ý nén, tạo lý do cho đoạn 6."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "why",
-        "why",
-        "how",
-        "why",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "four_strokes",
-      "visual": "Bộ đếm năm 1867 → 1876, bối cảnh xưởng Deutz gần Cologne. Morph máy Otto–Langen → máy Otto 1876 trong KHUNG XI LANH CỐ ĐỊNH. Bốn khung liên tiếp, cắt lớp chính diện: nạp (van nạp mở, mũi tên xanh vào), nén (hai van đóng, hỗn hợp dồn lên), cháy (lửa ở đỉnh, piston bị đẩy xuống), xả (van xả mở, khí xám ra). Ngọn lửa nhỏ cho máy 1876, chuyển thành bugi cho máy ngày nay. Trục khuỷu đếm 0 → 2 vòng. Kết đoạn: ô 4 trong bảng được tích.",
-      "en": "In 1876, at the Deutz engine works near Cologne, Otto's team ran the first engine to squeeze its charge before lighting it. It works in four strokes, and your car still uses them. Stroke one. The piston slides down with the intake valve open, and the falling pressure draws in air and fuel. Stroke two. Both valves close and the piston rises, packing that mixture into a small space at the top. Near the top, the mixture is lit. Otto used a small flame. Today a spark plug does it. Stroke three. The burning gas drives the piston down hard. This is the only stroke that makes power. Stroke four. The exhaust valve opens and the rising piston pushes the burned gas out. Then the cycle starts again. All four strokes take two full turns of the crankshaft. Beau de Rochas's fourth condition finally gets a tick.",
-      "vi": "Năm 1876, tại xưởng động cơ Deutz gần Cologne, nhóm của Otto cho chạy động cơ đầu tiên biết nén hỗn hợp trước khi châm lửa. Nó làm việc theo bốn kỳ, và xe của bạn vẫn dùng đúng bốn kỳ ấy. Kỳ một. Piston trượt xuống khi van nạp mở, và áp suất giảm hút không khí cùng nhiên liệu vào. Kỳ hai. Cả hai van đóng lại, piston đi lên và dồn hỗn hợp vào một khoảng nhỏ ở đỉnh. Gần đỉnh, hỗn hợp được châm lửa. Otto dùng một ngọn lửa nhỏ. Ngày nay việc đó do bugi đảm nhận. Kỳ ba. Khí cháy đẩy mạnh piston đi xuống. Đây là kỳ duy nhất sinh ra công. Kỳ bốn. Van xả mở ra và piston đi lên đẩy khí đã cháy ra ngoài. Rồi chu trình bắt đầu lại. Cả bốn kỳ ứng với hai vòng quay của trục khuỷu. Điều kiện thứ tư của Beau de Rochas cuối cùng cũng được đánh dấu.",
-      "sources": [
-        "Bryant, 'The Silent Otto', Technology and Culture (Project MUSE): động cơ đầu tiên chạy chu trình bốn kỳ và nén hỗn hợp, chế tạo năm 1876 tại Gasmotorenfabrik Deutz gần Cologne",
-        "Britannica, 'Four-stroke cycle' (mô tả bốn kỳ, hai vòng trục khuỷu, đánh lửa gần cuối kỳ nén)",
-        "Encyclopedia.com, 'Otto, Nikolaus August' (Otto tin vào đánh lửa bằng ngọn lửa)",
-        "NASA Glenn, 'Engine stages' (cùng sáu giai đoạn ở mọi động cơ bốn kỳ)",
-        "Dữ liệu tìm kiếm: 'how does a 4 stroke engine', 'động cơ 4 kỳ', 'motor 4 tempos', 'motor de 4 tiempos'"
-      ],
-      "sketch": [
-        {
-          "id": "6.1",
-          "view": "side",
-          "tier": "setting",
-          "sents": "0–1",
-          "idea": "Xưởng Deutz gần Cologne 1876; máy Otto–Langen biến hình thành máy Otto nằm ngang trong cùng khung.",
-          "purpose": "Mốc 1876 và nơi chốn; cho người xem biết đây là tổ tiên trực tiếp của máy trong xe họ."
-        },
-        {
-          "id": "6.2",
-          "view": "section",
-          "tier": "detail",
-          "sents": "2–8",
-          "idea": "Kỳ 1 nạp (van nạp mở, piston xuống, hỗn hợp vào) | Kỳ 2 nén (hai van đóng, piston lên, dồn ở đỉnh; gần đỉnh thì châm lửa: ngọn lửa nhỏ năm 1876, bugi ngày nay).",
-          "purpose": "Dạy hai kỳ đầu, nhấn kỳ nén là bước Beau de Rochas đề ra; cài ngọn lửa và bugi để nối 1876 với ngày nay."
-        },
-        {
-          "id": "6.3",
-          "view": "section",
-          "tier": "detail",
-          "sents": "9–14",
-          "idea": "Kỳ 3 cháy (lửa đẩy piston xuống mạnh, kỳ duy nhất sinh công) | Kỳ 4 xả (van xả mở, piston lên đẩy khí ra).",
-          "purpose": "Dạy hai kỳ sau và chốt rằng chỉ một kỳ sinh công, để thấy ba kỳ kia là chi phí."
-        },
-        {
-          "id": "6.4",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "15–16",
-          "idea": "Trục khuỷu đếm hai vòng cho bốn kỳ. Bảng: ô 4 được tích.",
-          "purpose": "Chốt nhịp \"vì vậy\": bốn kỳ ứng với hai vòng; tích ô 4, khép vòng mở ở đoạn 4."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why"
-      ]
-    },
-    {
-      "id": "why_squeeze",
-      "visual": "Biểu đồ áp suất – thể tích đơn giản trong khung: hai vòng cho tỉ số nén thấp và cao, vùng diện tích (công) lớn hơn ở vòng nén cao; mũi tên nhỏ 'tốn' ở kỳ nén, mũi tên lớn 'được' ở kỳ cháy. Bộ đếm năm 1876 → 1897, bối cảnh Augsburg: máy Diesel cao ba mét đứng cạnh người. Kim ĐỒNG HỒ lên 26% rồi 30%. Nhãn 'không bugi'.",
-      "en": "So why spend work squeezing the mixture, only to burn it? Because you get far more back. Pushing the piston up on the compression stroke costs a little energy. But a squeezed charge starts burning at a much higher pressure. It also has more room to expand afterward, so it pushes harder and for longer. In general, the harder you squeeze, the more of the fuel's heat turns into push [KIỂM]. Rudolf Diesel took this further than anyone. His engine squeezes plain air so hard that it gets hot enough to light fuel sprayed into it. No spark at all. In 1897, his engine in Augsburg turned twenty-six percent of its fuel into work. Later that year it reached thirty, about twice the gasoline engines of the time.",
-      "vi": "Vậy sao phải tốn công nén hỗn hợp, rồi lại đốt nó đi? Vì bạn nhận lại nhiều hơn hẳn. Đẩy piston lên ở kỳ nén chỉ tốn một ít năng lượng. Nhưng hỗn hợp đã nén bắt đầu cháy ở áp suất cao hơn nhiều. Nó còn có nhiều chỗ hơn để giãn nở sau đó, nên đẩy mạnh hơn và lâu hơn. Nói chung, nén càng mạnh thì càng nhiều nhiệt của nhiên liệu biến thành lực đẩy [KIỂM]. Rudolf Diesel đẩy ý tưởng này xa hơn bất kỳ ai. Động cơ của ông nén không khí mạnh đến mức nó đủ nóng để tự châm cháy nhiên liệu phun vào. Không cần bugi. Năm 1897, động cơ của ông ở Augsburg biến được hai mươi sáu phần trăm nhiên liệu thành công. Cuối năm đó nó đạt ba mươi, khoảng gấp đôi các động cơ xăng cùng thời.",
-      "sources": [
-        "NASA Glenn, 'Otto cycle' (ottoa.html): ở kỳ nén, piston sinh công lên khí",
-        "[KIỂM] Liên hệ 'nén càng cao, hiệu suất càng cao': cần giáo trình (vd Heywood, Internal Combustion Engine Fundamentals) – NASA và IEEE không nói thẳng",
-        "DieselNet, 'Early History of the Diesel Engine' (đánh lửa do nén; phát triển tại Maschinenfabrik Augsburg 1893–1897)",
-        "Deutsches Museum qua Google Arts & Culture, 'First Functional Diesel Engine' (Augsburg 1897, 26%)",
-        "IEEE Spectrum, 'The Diesel Engine at 120' (26%, cuối năm 30%, gấp đôi máy Otto chạy xăng thời đó)",
-        "Dữ liệu tìm kiếm: 'how does a diesel engine start without spark plugs', 'diesel vs gas'"
-      ],
-      "sketch": [
-        {
-          "id": "7.1",
-          "view": "chart",
-          "tier": "detail",
-          "sents": "0–5",
-          "idea": "Biểu đồ áp suất – thể tích: vòng nén thấp nhỏ, vòng nén cao lớn hơn. Mũi tên nhỏ \"tốn\" ở kỳ nén, mũi tên lớn \"được\" ở kỳ cháy. Câu khái quát (câu 5) còn [KIỂM] nên ghi \"?\".",
-          "purpose": "Khép vòng \"bước ngược đời\" của hook: tốn ít công khi nén, được nhiều khi cháy."
-        },
-        {
-          "id": "7.2",
-          "view": "side",
-          "tier": "setting",
-          "sents": "6–8",
-          "idea": "Augsburg: máy Diesel cao khoảng ba mét đứng cạnh người. Nhãn \"không bugi\": nén không khí đến mức tự châm nhiên liệu.",
-          "purpose": "Đẩy ý tưởng nén tới cực (không cần bugi); cỗ máy cao cạnh người cho thấy đây là việc lớn."
-        },
-        {
-          "id": "7.3",
-          "view": "schematic",
-          "tier": "detail",
-          "sents": "9–10",
-          "idea": "Đồng hồ hiệu suất: kim từ \"?\" lên 26%, rồi 30%; cạnh đó máy xăng cùng thời bằng khoảng một nửa.",
-          "purpose": "Cho kết quả đo được của việc nén mạnh hơn: kim đồng hồ nhích lên, gấp đôi máy xăng cùng thời."
-        }
-      ],
-      "who": [
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "how",
-        "how",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "knock",
-      "visual": "Phóng vào buồng đốt, nhìn từ trên xuống (ghi 'nhìn từ trên'). Khung 1: CHỚP CHÁY bình thường, mặt lửa quét kín buồng đốt từ bugi ra rìa trong một nhịp rất ngắn, kèm đồng hồ bấm giờ '≈ 2 ms'; không vẽ ngọn lửa đứng cháy. Khung 2: một túi hỗn hợp ở mép tự bùng trước khi mặt lửa tới, sóng áp suất dội qua lại; biểu tượng 'cốc cốc'. Hình nhỏ: bugi quá nhiệt, thành buồng đốt bị mòn. Cột 'tỉ số nén' có vạch trần màu đỏ. Cuối đoạn màu nóng lan ra rìa khung, nối sang cảnh nhiệt.",
-      "en": "So why not squeeze gasoline as hard as Diesel squeezed air? People often say a car runs on tiny explosions. It is fast enough to look like one. At three thousand revolutions a minute, most of the charge burns in about two thousandths of a second. But in a healthy engine it is still a flame front, spreading out from the spark plug in order. Squeeze the mixture too hard, though, and part of it lights itself before the flame arrives. That pocket burns out of control and sends sharp pressure waves around the cylinder. That is the real explosion, and you hear it as a knock. Over time it can overheat the spark plug and wear away the chamber walls. So gasoline engines live with a ceiling on how hard they squeeze. Fuel with a higher octane number resists knock better. Squeezing harder has one more cost. Everything gets hotter.",
-      "vi": "Vậy sao không nén xăng mạnh như Diesel nén không khí? Người ta hay nói xe chạy nhờ những vụ nổ nhỏ. Nó nhanh đến mức trông như nổ thật. Ở ba nghìn vòng mỗi phút, phần lớn hỗn hợp cháy hết trong khoảng hai phần nghìn giây. Nhưng trong một động cơ khỏe, đó vẫn là một mặt lửa, lan ra từ bugi theo một trật tự. Nếu nén hỗn hợp quá mạnh, một phần sẽ tự bốc cháy trước khi mặt lửa tới. Túi khí đó cháy mất kiểm soát và tạo ra những sóng áp suất dội khắp xi lanh. Đó mới là vụ nổ thật, và bạn nghe thấy nó thành tiếng gõ. Lâu dần, nó có thể làm bugi quá nhiệt và bào mòn thành buồng đốt. Vì vậy động cơ xăng phải sống chung với một giới hạn về độ nén. Xăng có chỉ số octane cao hơn chống kích nổ tốt hơn. Nén mạnh hơn còn một cái giá nữa. Mọi thứ nóng lên.",
-      "sources": [
-        "MIT OpenCourseWare 2.61 Internal Combustion Engines (2017), Lec. 9 'SI engine combustion': động cơ đốt nhanh hiện đại, tốc độ trung bình, tải vừa: 0–90% khối lượng cháy trong ~35° trục khuỷu; cháy ở động cơ đánh lửa là ngọn lửa hoà trộn trước, khác kích nổ (phản ứng do sóng áp suất)",
-        "Tính toán: ở 3.000 vòng/phút một vòng mất 20 ms; 35° ≈ 35/360 × 20 ms ≈ 1,9 ms ('khoảng hai phần nghìn giây'). 3.000 vòng/phút là điểm vận hành chọn để minh hoạ",
-        "Britannica, 'Knocking' (cháy bình thường: mặt lửa lan đều từ điểm đánh lửa; kích nổ: một phần hỗn hợp tự cháy trước mặt lửa ở tỉ số nén cao, sóng áp suất, tiếng gõ; làm quá nhiệt điện cực bugi, bào mòn buồng đốt; tránh bằng xăng octane cao)",
-        "Dữ liệu tìm kiếm: 'why does an engine knock', 'how does an engine knock sound'"
-      ],
-      "sketch": [
-        {
-          "id": "8.1",
-          "view": "top",
-          "tier": "detail",
-          "sents": "0–4",
-          "idea": "Buồng đốt nhìn từ trên (ghi \"nhìn từ trên\"): chữ \"BÙM\" bị gạch; mặt lửa lan đều thành các vòng từ bugi.",
-          "purpose": "Sửa ngộ nhận \"xe chạy bằng những vụ nổ\": cháy bình thường là mặt lửa lan đều."
-        },
-        {
-          "id": "8.2",
-          "view": "top",
-          "tier": "detail",
-          "sents": "5–8",
-          "idea": "Nén quá: một túi ở mép tự bùng trước khi mặt lửa tới; sóng áp suất dội; dấu \"cốc cốc\"; bugi quá nhiệt, thành bị mòn.",
-          "purpose": "Cho thấy nổ thật là bệnh và nghe được, tức lý do không thể nén xăng mãi."
-        },
-        {
-          "id": "8.3",
-          "view": "chart",
-          "tier": "context",
-          "sents": "9–12",
-          "idea": "Cột \"độ nén\" chạm vạch trần đỏ. Vòi xăng ghi \"octane cao: chống kích nổ tốt hơn\" (không vẽ vạch nâng lên vì lời không nói). Cuối ô: các đường nhiệt lan ra mép khung, nối sang đoạn 9.",
-          "purpose": "Chốt giới hạn của Bản 2 (trần độ nén) và chuyển sang cái giá tiếp theo: nhiệt."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "how",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "heat",
-      "visual": "Lùi ra ngữ cảnh: cả khoang máy, nhìn ngang. Nước làm mát xanh chảy quanh xi lanh đỏ, lên nắp máy, ra két nước phía trước xe, quạt thổi không khí qua. Thang nhiệt độ dọc: khí cháy ~2.200 °C, sắt chảy ~1.535 °C, nhôm chảy ~660 °C. Chèn nhanh: áo nước máy Lenoir 1860 đặt cạnh áo nước hiện đại (trả chi tiết đã cài). Kết đoạn: ô 1 trong bảng nhấp nháy, vẫn trống.",
-      "en": "That heat leads to a question people search for a lot. Why doesn't an engine melt? At the peak of the burn, the gas in a gasoline engine reaches about two thousand two hundred degrees Celsius. That is roughly four thousand degrees Fahrenheit. Aluminum melts at about six hundred sixty Celsius. Even iron melts at around fifteen hundred. The answer is the same thing Lenoir wrapped around his cylinder. A jacket of liquid flows around the cylinders and up through the head, then out to the radiator, where moving air carries the heat away. The hottest moment lasts only a sliver of each turn, and the coolant keeps drawing heat out of the walls the whole time. But every bit of heat the coolant carries off is energy that never pushes the piston. That is Beau de Rochas's first condition. It is still the hardest one.",
-      "vi": "Sức nóng ấy dẫn tới một câu hỏi rất nhiều người tìm kiếm. Vì sao động cơ không chảy ra? Lúc cháy mạnh nhất, khí bên trong động cơ xăng có thể đạt khoảng hai nghìn hai trăm độ C. Tức là khoảng bốn nghìn độ F. Nhôm chảy ở khoảng sáu trăm sáu mươi độ C. Ngay cả sắt cũng chảy ở khoảng một nghìn năm trăm độ. Lời giải chính là thứ mà Lenoir đã bọc quanh xi lanh của ông từ năm 1860. Một lớp áo chất lỏng chảy vòng quanh các xi lanh, đi lên qua nắp máy, rồi ra két nước phía trước xe, nơi luồng gió thổi qua mang nhiệt đi. Khoảnh khắc nóng nhất chỉ chiếm một phần rất nhỏ của mỗi vòng quay, và nước làm mát liên tục rút nhiệt khỏi thành xi lanh. Nhưng mỗi chút nhiệt nước làm mát mang đi là năng lượng không bao giờ đẩy được piston. Đó là điều kiện thứ nhất của Beau de Rochas. Đến tận bây giờ, nó vẫn là điều kiện khó nhất.",
-      "sources": [
-        "Lumley, 'Engines: An Introduction', Cambridge University Press, ch. 3 'Engine Cooling' (khí cháy ~2.500 K ở động cơ đánh lửa; nhôm chảy ~933 K, sắt ~1.808 K; nước từ két chảy quanh xi lanh rồi lên nắp máy)",
-        "CAR magazine (carmag.co.za), 'Why your engine doesn't melt' (nhiệt độ đỉnh ngắn, nhiệt độ trung bình thấp hơn nhiều; nhiệt truyền qua kim loại sang hệ làm mát)",
-        "fueleconomy.gov, 'Where the Energy Goes: Gasoline Vehicles' (phần lớn năng lượng mất trong động cơ, chủ yếu dưới dạng nhiệt)",
-        "Quy đổi: 2.500 K ≈ 2.227 °C ≈ 4.040 °F; 933 K ≈ 660 °C; 1.808 K ≈ 1.535 °C",
-        "Dữ liệu tìm kiếm: 'why don't engines melt', 'how does a car engine stay cool', 'cooling system'"
-      ],
-      "sketch": [
-        {
-          "id": "9.1",
-          "view": "chart",
-          "tier": "detail",
-          "sents": "0–5",
-          "idea": "Thang nhiệt độ dọc: khí cháy ~2.200 °C ở đỉnh; sắt chảy ~1.500; nhôm chảy ~660.",
-          "purpose": "Đặt câu hỏi lạ bằng hình: lửa nóng hơn điểm chảy của kim loại làm máy, vậy sao máy không chảy?"
-        },
-        {
-          "id": "9.2",
-          "view": "side",
-          "tier": "context",
-          "sents": "6–8",
-          "idea": "Lùi ra cả khoang máy (ngữ cảnh): nước làm mát chạy quanh xi lanh, lên nắp máy, ra két nước phía trước, quạt thổi gió.",
-          "purpose": "Trả lời bằng ngữ cảnh: hệ làm mát chạy khắp khoang máy, người xem nhận ra két nước trong xe mình."
-        },
-        {
-          "id": "9.3",
-          "view": "section",
-          "tier": "detail",
-          "sents": "6",
-          "idea": "Trả chi tiết đã cài: áo nước máy Lenoir 1860 đặt cạnh áo nước hiện đại.",
-          "purpose": "Trả chi tiết đã cài ở 3.4: áo nước từ 1860 vẫn còn, nối phần đầu với phần giữa video."
-        },
-        {
-          "id": "9.4",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "9–11",
-          "idea": "Mũi tên nhiệt rời máy = năng lượng không đẩy được piston. Bảng: ô 1 nhấp nháy, vẫn trống.",
-          "purpose": "Lật mặt trái: làm mát cứu máy nhưng vứt năng lượng đi; ô 1 của bảng vẫn là bài toán mở."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "today",
-      "visual": "ĐỒNG HỒ HIỆU SUẤT phóng to thành thang một hàng: 4% (1860) [KIỂM] → 26% (1897) → 40% (2018) → 50% (F1, băng thử 2017). Hình nhỏ: động cơ Toyota 2.0 lít, nhãn 'nén 13 : 1' và 'hybrid 14 : 1'. Rồi chuyển sang xe chạy trên đường: vạch xám riêng 12–30% 'trên đường'; các mũi tên rò rỉ nhỏ: chạy không tải, ma sát, bơm khí, nhiệt.",
-      "en": "So how far has the squeeze taken us? Toyota's two-liter engine from 2018 squeezes its mixture to one thirteenth of its starting volume. At its best operating point, it turns forty percent of its fuel's energy into work. The hybrid version squeezes to one fourteenth and reaches forty-one. In 2017, Mercedes said its Formula One power unit passed fifty percent on a test bench. Those are best-case numbers. On a real road, an engine spends a lot of time away from its sweet spot. It idles at lights, pumps air in and out, and fights its own friction. Add it all up. Only about twelve to thirty percent of the fuel in a normal gas car ends up moving it down the road. The rest leaves mostly as heat.",
-      "vi": "Vậy việc nén đã đưa chúng ta đi xa đến đâu? Động cơ hai lít của Toyota năm 2018 nén hỗn hợp còn một phần mười ba thể tích ban đầu. Ở điểm vận hành tốt nhất, nó biến bốn mươi phần trăm năng lượng nhiên liệu thành công. Bản hybrid nén còn một phần mười bốn và đạt bốn mươi mốt. Năm 2017, Mercedes cho biết bộ động lực đua Công thức 1 của họ vượt năm mươi phần trăm trên băng thử. Đó là những con số trong điều kiện tốt nhất. Trên đường thật, động cơ phải chạy rất lâu ở xa điểm tối ưu. Nó chạy không tải lúc chờ đèn, bơm khí vào ra, và chống lại chính ma sát của mình. Cộng tất cả lại. Chỉ khoảng mười hai đến ba mươi phần trăm nhiên liệu của một chiếc xe xăng bình thường thực sự đẩy được xe đi. Phần còn lại chủ yếu thoát ra thành nhiệt.",
-      "sources": [
-        "Toyota Global, TNGA powertrain 2018 (2.0L Dynamic Force: hiệu suất nhiệt tối đa 40% / 41% HV); trang tiếng Nhật cùng loạt: tỉ số nén 13 (thường) / 14 (HV)",
-        "Motorsport.com, 'Mercedes F1 engine hits new benchmark on dyno' (trích trang F1 chính thức của Mercedes: hơn 50% khi thử trên băng thử ở Brixworth); Springer Professional 15/09/2017",
-        "fueleconomy.gov, 'Where the Energy Goes: Gasoline Vehicles' (12–30% năng lượng dùng để đẩy xe tùy chu trình lái; tổn thất do ma sát, bơm khí, chạy không tải, chủ yếu là nhiệt)",
-        "Dữ liệu tìm kiếm: 'most efficient combustion engine', 'how efficient is a car engine'"
-      ],
-      "sketch": [
-        {
-          "id": "10.1",
-          "view": "side",
-          "tier": "context",
-          "sents": "0–3",
-          "idea": "Động cơ Toyota hai lít; nhãn \"nén 13 : 1\", \"hybrid 14 : 1\"; đồng hồ 40% / 41%.",
-          "purpose": "Khép vòng 4% → 40% bằng một động cơ thật có tỉ số nén cụ thể: việc nén vẫn là chìa khoá đến nay."
-        },
-        {
-          "id": "10.2",
-          "view": "side",
-          "tier": "context",
-          "sents": "4–5",
-          "idea": "Băng thử: khối máy F1 gắn trên bệ thử; đồng hồ vượt 50%. Ghi \"băng thử, điều kiện tốt nhất\".",
-          "purpose": "Cho mức cao nhất hiện nay và nhấn \"điều kiện tốt nhất\", chuẩn bị cho cú hạ ở ô sau."
-        },
-        {
-          "id": "10.3",
-          "view": "chart",
-          "tier": "context",
-          "sents": "6–10",
-          "idea": "Thang ngang: ? (1860) → 26% → 40% → 50%; dải xám riêng 12–30% \"trên đường\". Xe chờ đèn, mũi tên rò: không tải, bơm khí, ma sát, nhiệt.",
-          "purpose": "Đưa người xem về xe mình: trên đường chỉ còn 12–30%, và năng lượng hao ở những đâu."
-        }
-      ],
-      "who": [
-        "why",
-        "how",
-        "how",
-        "how",
-        "why",
-        "why",
-        "how",
-        "how",
-        "why",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "recap",
-      "visual": "Quay lại gian triển lãm của hook, cùng bố cục: cỗ máy 1860 vẫn chạy trên bệ, ô tô của HOW và WHY ngoài cửa; HOW chỉ lần lượt vào hai cỗ máy. Sau đó hai mặt cắt cạnh nhau: hỗn hợp máy Lenoir thưa (không nén), hỗn hợp máy hiện đại dồn chặt ở đỉnh. Bốn kỳ thu nhỏ thành một vòng. BẢNG 4 ĐIỀU KIỆN: ô 4 đã tích, ô 2–3 để nguyên, ô 1 (nhiệt) nhấp nháy.",
-      "en": "Go back to the two engines from the start. From the outside, they do the same job. Fire pushes a piston. The difference is the squeeze. Lenoir lit his mixture at the pressure of the open air. A modern engine squeezes it to a fraction of its volume first, right up to the edge of knock. Intake, compression, power, exhaust. Four strokes, two turns of the crankshaft. Engineers have spent a century and a half chasing Beau de Rochas's list. And heat is still where most of the fuel's energy goes.",
-      "vi": "Hãy quay lại hai cỗ máy ở ngay đầu video. Nhìn từ bên ngoài, chúng làm đúng cùng một việc. Lửa đẩy piston. Khác biệt nằm ở bước nén. Lenoir châm lửa hỗn hợp ở đúng áp suất của không khí ngoài trời. Động cơ hiện đại nén nó lại chỉ còn một phần nhỏ thể tích trước đã, sát tới ngưỡng kích nổ. Nạp, nén, cháy, xả. Bốn kỳ, ứng với hai vòng trục khuỷu. Các kỹ sư đã mất một thế kỷ rưỡi để đuổi theo danh sách của Beau de Rochas. Và đến hôm nay, nhiệt vẫn là nơi phần lớn năng lượng của nhiên liệu đi mất.",
-      "sources": [
-        "Tổng hợp các đoạn trên: Britannica (four-stroke cycle, knocking, Beau de Rochas), Toyota Global, fueleconomy.gov"
-      ],
-      "sketch": [
-        {
-          "id": "11.1",
-          "view": "side",
-          "tier": "setting",
-          "sents": "0–2",
-          "idea": "Lặp đúng bố cục ô 1.1: hai cỗ máy cạnh nhau.",
-          "purpose": "Đóng khung: lặp bố cục hook để người xem tự thấy mình đã hiểu khác đi."
-        },
-        {
-          "id": "11.2",
-          "view": "section",
-          "tier": "detail",
-          "sents": "3–7",
-          "idea": "Hai mặt cắt: hỗn hợp Lenoir thưa (không nén) và hỗn hợp máy hiện đại dồn chặt ở đỉnh, sát ngưỡng kích nổ. Bốn kỳ thu nhỏ thành vòng.",
-          "purpose": "Tóm khác biệt bằng một hình (thưa và dồn chặt) và nhắc lại bốn kỳ."
-        },
-        {
-          "id": "11.3",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "8–9",
-          "idea": "Bảng 4 điều kiện: ô 4 đã tích từ 1876; ô 2–3 để nguyên (lời không nói đã giải xong); ô 1 (nhiệt) nhấp nháy dấu chấm than.",
-          "purpose": "Chốt thông điệp, giữ lại một câu hỏi mở (ô nhiệt) làm cầu sang video sau."
-        }
-      ],
-      "who": [
-        "why",
-        "why",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "how",
-        "why",
-        "why"
-      ]
-    },
-    {
-      "id": "bridge_why",
-      "visual": "Phóng vào một bộ phận trong xi lanh [KIỂM: chọn theo vụ hỏng], tô đỏ khi nhiệt tăng, rồi mờ dần sang dấu hỏi. Chữ ngày đăng video Why [KIỂM].",
-      "en": "Heat is also where engines break. One part of this cylinder takes the worst of it on every stroke, and most drivers never see it [KIỂM]. Investigators have traced failures that started there, one finding at a time [KIỂM]. In the next video, we follow one real case through its official report. What broke first? And why did nobody catch it in time? That video comes out on [KIỂM]. Until then, if your engine ever starts to knock, you will know what you are hearing.",
-      "vi": "Nhiệt cũng là nơi động cơ hỏng. Có một bộ phận trong xi lanh này chịu phần nặng nhất ở mỗi kỳ, mà hầu hết người lái không bao giờ thấy [KIỂM]. Các nhà điều tra đã lần ra những vụ hỏng bắt đầu từ chính chỗ đó, từng phát hiện một [KIỂM]. Ở video tiếp theo, chúng ta đi theo một vụ có thật qua báo cáo chính thức của nó. Thứ gì hỏng trước tiên? Và vì sao không ai phát hiện kịp? Video đó ra mắt vào [KIỂM]. Từ giờ đến đó, nếu động cơ của bạn bắt đầu kêu gõ, bạn sẽ biết mình đang nghe thấy gì.",
-      "sources": [
-        "[KIỂM] Chưa chọn vụ hỏng và báo cáo điều tra (vd NTSB cho động cơ piston máy bay); bộ phận được nhắc phải khớp với báo cáo",
-        "[KIỂM] Ngày đăng video Why do người dùng cung cấp"
-      ],
-      "sketch": [
-        {
-          "id": "12.1",
-          "view": "section",
-          "tier": "detail",
-          "sents": "0–1",
-          "idea": "Phóng vào một bộ phận trong xi lanh, nóng dần; bộ phận cụ thể còn [KIỂM] nên vẽ dấu \"?\".",
-          "purpose": "Mở câu hỏi cho video Why: bộ phận nào chịu nóng nhất."
-        },
-        {
-          "id": "12.2",
-          "view": "schematic",
-          "tier": "context",
-          "sents": "2–6",
-          "idea": "Báo cáo điều tra dưới kính lúp; câu hỏi \"hỏng gì trước?\"; ngày đăng còn \"?\".",
-          "purpose": "Hứa một cuộc điều tra có thật, dựa trên báo cáo chính thức, không giật gân."
-        },
-        {
-          "id": "12.3",
-          "view": "side",
-          "tier": "context",
-          "sents": "7",
-          "idea": "Người lái nghiêng tai nghe tiếng \"cốc cốc\" từ khoang máy.",
-          "purpose": "Để lại cho người xem một điều dùng được ngay (nhận ra tiếng gõ), kết ấm."
-        }
-      ],
-      "who": [
-        "why",
-        "how",
-        "why",
-        "why",
-        "why",
-        "why",
-        "why",
-        "why"
-      ]
+     "id": "2.4",
+     "view": "section",
+     "tier": "detail",
+     "sents": "6–9",
+     "idea": "Piston xuống → tay biên → trục khuỷu quay. Bộ đếm năm chạy lùi 2018 → 1860, hình biến thành máy Lenoir.",
+     "purpose": "Cho thấy cú đẩy thành chuyển động quay, rồi tua ngược về 1860 để sang Bản 1 mà không cắt cứng."
     }
-  ],
-  "short_script": "Your car's engine is not supposed to explode. When it does, something is wrong. In a healthy engine, the spark plug starts a small flame. That flame sweeps across the cylinder in a smooth, fast burn and pushes the piston down. But squeeze gasoline too hard, and part of it lights itself before the flame arrives. That pocket burns out of control. It sends sharp pressure waves around the cylinder, and you hear a knock. Over time, it can damage the engine. That is why gasoline engines have a limit on how hard they squeeze. And the squeeze is the whole secret of how engines went from about four percent efficient [KIỂM] to forty. The full story is in the long video.",
-  "short_script_vi": "Động cơ xe bạn vốn không được phép nổ. Khi nó nổ, tức là có gì đó hỏng. Trong một động cơ khỏe, bugi chỉ tạo ra một ngọn lửa nhỏ. Ngọn lửa ấy quét qua xi lanh thành một đợt cháy đều và nhanh, đẩy piston xuống. Nhưng nếu nén xăng quá mạnh, một phần sẽ tự bốc cháy trước khi ngọn lửa tới. Túi khí đó cháy mất kiểm soát. Nó tạo ra sóng áp suất dội khắp xi lanh, và bạn nghe thấy tiếng gõ. Lâu dần, máy có thể hỏng. Vì vậy động cơ xăng có giới hạn về độ nén. Và chính việc nén là bí quyết đưa động cơ từ khoảng bốn phần trăm hiệu suất [KIỂM] lên bốn mươi. Câu chuyện đầy đủ có trong video dài.",
-  "characters": {
-    "how": "characters/how_why.json#characters.how",
-    "why": "characters/how_why.json#characters.why"
+   ],
+   "who": [
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "why"
+   ]
   },
-  "short_who": [
+  {
+   "id": "lenoir",
+   "visual": "Bối cảnh: xưởng Paris 1860, chữ năm. Chi tiết trong KHUNG XI LANH CỐ ĐỊNH: máy Lenoir nằm ngang, van trượt, khí than + không khí đi vào, tia lửa điện, piston đẩy hai chiều. Nhãn 'không nén'. Hình nhỏ: máy bơm nước và máy in. ĐỒNG HỒ HIỆU SUẤT xuất hiện lần đầu ở góc phải dưới, kim chỉ 4% [KIỂM]. Áo nước quanh xi lanh tô xanh, giữ một nhịp (cài chi tiết).",
+   "en": "Paris, 1860. A Belgian-born engineer named Étienne Lenoir starts selling an engine that burns its fuel inside the cylinder. Under the skin, it is a rebuilt steam engine. Sliding valves let in a mix of air and coal gas, the same gas that lit city streets. An electric spark lights it, and the burning gas pushes the piston. Then the same thing happens on the other side. Notice what is missing. Nothing squeezes the mixture before the spark, so it starts burning at about the pressure of the open air. Workshops bought it anyway, for small jobs like pumping water and running printing presses. But the cylinder ran hot enough to need a jacket of cooling water wrapped around it. Keep that jacket in mind. The engine was also thirsty.",
+   "vi": "Paris, năm 1860. Ông Étienne Lenoir, kỹ sư gốc Bỉ, bắt đầu bán một cái máy đốt nhiên liệu ngay trong xi lanh. Thật ra bên trong nó là một máy hơi nước được sửa lại. Van trượt cho không khí với khí than vào, loại khí ngày đó dùng thắp đèn đường. Một tia lửa điện châm cháy, khí cháy đẩy piston đi. Xong lại lặp y như vậy ở phía bên kia piston. Để ý xem thiếu cái gì nhé. Chẳng có gì nén hỗn hợp trước khi đánh lửa, nên nó cháy ở áp suất gần như ngoài trời. Vậy mà các xưởng vẫn mua về để bơm nước, chạy máy in. Có điều xi lanh nóng tới mức phải bọc thêm một lớp áo nước cho mát. Nhớ cái áo nước này nhé. Máy còn ngốn gas lắm.",
+   "sources": [
+    "Britannica, 'Étienne Lenoir' (máy hơi nước hai chiều cải biến, van trượt, khí than; dùng cho bơm và in)",
+    "Encyclopedia.com, 'Otto, Nikolaus August' (máy Lenoir không nén, hai chiều)",
+    "EBSCO Research Starters, 'Lenoir's Internal Combustion Engine' (đánh lửa bằng tia lửa, làm mát bằng nước)",
+    "EBSCO Research Starters, 'Otto's Practical Internal Combustion Engine' (áo nước quanh xi lanh)",
+    "Gas Engine Magazine, 'International Combustion' (Otto–Langen dùng khoảng nửa lượng gas của Lenoir → Lenoir tốn gas)",
+    "Dữ liệu tìm kiếm: 'how did the first engine work', 'động cơ đốt trong đầu tiên', 'who invented the internal combustion engine'"
+   ],
+   "sketch": [
+    {
+     "id": "3.1",
+     "view": "side",
+     "tier": "setting",
+     "sents": "0–1",
+     "idea": "Phố Paris 1860, đèn khí trên phố, xưởng có máy Lenoir trong cửa.",
+     "purpose": "Cho biết đang ở đâu, năm nào, và rằng khí đốt khi đó là thứ quen trên phố, nên việc Lenoir dùng khí than là tự nhiên."
+    },
+    {
+     "id": "3.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "2–7",
+     "idea": "Máy Lenoir cắt lớp nằm ngang: van trượt cho gas + không khí vào, tia lửa, khí cháy đẩy piston, rồi lặp ở phía bên kia. Nhãn \"không nén\".",
+     "purpose": "Chỉ ra thứ còn thiếu (không nén), để cái \"nhưng\" ở đoạn 4 có chỗ bám."
+    },
+    {
+     "id": "3.3",
+     "view": "side",
+     "tier": "setting",
+     "sents": "8",
+     "idea": "Hai hình nhỏ: máy bơm nước và máy in chạy bằng máy Lenoir.",
+     "purpose": "Cho thấy máy có ích thật nên người ta vẫn mua; giữ công bằng với đời máy đầu, không chế giễu."
+    },
+    {
+     "id": "3.4",
+     "view": "section",
+     "tier": "detail",
+     "sents": "9–11",
+     "idea": "Áo nước quanh xi lanh được tô (chấm lạnh) và giữ một nhịp: \"nhớ lớp áo này\". Đồng hồ hiệu suất xuất hiện góc phải, kim ở \"?\". Can gas cạn.",
+     "purpose": "Cài chi tiết áo nước (trả ở 9.3), mở đồng hồ hiệu suất sẽ theo suốt video, và chốt nhược điểm tốn gas."
+    }
+   ],
+   "who": [
     "why",
     "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "how",
+    "how",
+    "why"
+   ]
+  },
+  {
+   "id": "beau_de_rochas",
+   "visual": "Bộ đếm năm 1860 → 1862. Bàn giấy, bản đăng ký sáng chế. BẢNG 4 ĐIỀU KIỆN hiện như danh sách kiểm, bốn ô trống, mỗi ô một biểu tượng: (1) ít thành lạnh, (2) giãn nhanh, (3) giãn nhiều, (4) áp suất cao lúc bắt đầu giãn. Ô 4 nhấp nháy đỏ cạnh máy Lenoir. Cuối đoạn bảng thu vào góc trái trên và đi theo đến hết video.",
+   "en": "Two years later, a French engineer named Alphonse Beau de Rochas worked out on paper why engines like this wasted so much. In 1862 he set down four conditions for a good one. First, give the hot gas as little cold wall as possible to lose heat into. Second, let it expand fast. Third, let it expand a lot. Fourth, start that expansion at the highest pressure you can. Lenoir's engine failed the fourth one badly. Beau de Rochas saw the fix. Squeeze the mixture before you light it. He even described a cycle of four piston strokes to do it. Then he patented the idea and never built the engine. Someone else would. But that person was busy with a very different machine.",
+   "vi": "Hai năm sau, kỹ sư người Pháp Alphonse Beau de Rochas ngồi tính xem vì sao máy kiểu này phí thế. Năm 1862, ông viết ra bốn điều kiện cho một cái máy tốt. Một, khí nóng chạm vào thành lạnh càng ít càng tốt, vì nhiệt thoát ra qua đó. Hai, cho nó giãn nhanh. Ba, cho nó giãn nhiều. Bốn, lúc bắt đầu giãn thì áp suất phải càng cao càng tốt. Máy Lenoir trượt điều bốn xa lắc. Beau de Rochas nhìn ra cách sửa. Nén hỗn hợp lại trước rồi hãy châm lửa. Ông còn tả luôn một chu trình bốn hành trình piston để làm việc đó. Rồi ông đăng ký sáng chế, nhưng chẳng bao giờ làm ra máy. Sẽ có người khác làm. Mà người đó hồi ấy đang mải với một cái máy khác hẳn.",
+   "sources": [
+    "Britannica, 'Gasoline engine – Development of gasoline engines' (bốn điều kiện của Beau de Rochas, 1862)",
+    "Britannica, 'Alphonse Beau de Rochas' (nhấn mạnh nén hỗn hợp trước khi đốt; đăng ký 1862, không chế tạo)",
+    "Britannica, 'Four-stroke cycle' (chu trình bốn kỳ do Beau de Rochas khởi xướng năm 1862)"
+   ],
+   "sketch": [
+    {
+     "id": "4.1",
+     "view": "side",
+     "tier": "setting",
+     "sents": "0–1",
+     "idea": "Bàn giấy, người viết bản đăng ký sáng chế 1862. Bộ đếm năm 1860 → 1862.",
+     "purpose": "Đánh dấu nhịp \"nhưng\": lần này bước tiến đến từ một người ngồi bàn giấy chẩn đoán, không phải từ một cỗ máy mới."
+    },
+    {
+     "id": "4.2",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "2–6",
+     "idea": "BẢNG 4 ĐIỀU KIỆN hiện ra, bốn ô trống. Ô 4 gắn dấu chấm than cạnh máy Lenoir thu nhỏ.",
+     "purpose": "Đưa vào sợi chỉ xuyên suốt video là bảng bốn điều kiện, và chỉ ra máy Lenoir trượt ở ô 4."
+    },
+    {
+     "id": "4.3",
+     "view": "section",
+     "tier": "detail",
+     "sents": "7–9",
+     "idea": "Lời giải: mũi tên ép dồn hỗn hợp lại trước tia lửa. Phác bốn kỳ trên giấy.",
+     "purpose": "Đặt tên cho \"bước ngược đời\" ở hook: nén trước khi đốt."
+    },
+    {
+     "id": "4.4",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "10–12",
+     "idea": "Bản đăng ký đóng dấu; cờ lê bị gạch: không chế tạo. Bảng thu vào góc trái trên. Cảnh nối: bóng một người cạnh cỗ máy cao.",
+     "purpose": "Tạo hồi hộp: ý đúng mà chưa ai làm; gài người sẽ làm cho đoạn sau."
+    }
+   ],
+   "who": [
+    "why",
+    "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "how",
+    "how",
+    "why",
+    "why",
+    "why"
+   ]
+  },
+  {
+   "id": "otto_langen",
+   "visual": "Bộ đếm năm 1862 → 1867. KHUNG XI LANH CỐ ĐỊNH dựng đứng thành máy Otto–Langen cao hơn người; piston bị hất lên rồi rơi xuống, mũi tên áp suất khí quyển đè từ trên. Bối cảnh: gian triển lãm Paris 1867, huy chương. Hai thùng gas cạnh nhau: Lenoir một thùng, Otto–Langen nửa thùng. ĐỒNG HỒ chỉ mũi tên 'ít gas hơn', không ghi số. Ô 4 trong bảng vẫn trống.",
+   "en": "In Cologne, a former traveling salesman named Nicolaus Otto had been chasing a better engine ever since he had a copy of Lenoir's built. With a businessman, Eugen Langen, he made something odd. A burning charge flung a heavy piston up a tall cylinder. Then the air outside pushed it back down, and that fall did the work. At the Paris Exhibition of 1867, it won the top prize. In tests there, it used about half the gas of Lenoir's engine. But it still squeezed nothing first. Otto had tried compression once, back in 1862. It failed. Now he went back to it.",
+   "vi": "Ở Cologne, Nicolaus Otto, vốn đi bán hàng, cứ mày mò làm máy tốt hơn từ khi đặt đóng một máy Lenoir. Cùng nhà buôn Eugen Langen, ông làm ra một thứ khá lạ. Khí cháy hất một cái piston nặng vọt lên trong xi lanh dựng đứng. Rồi không khí bên ngoài ép nó xuống lại, và chính lúc rơi đó mới sinh công. Ở Triển lãm Paris năm 1867, nó ẵm giải cao nhất. Đo thử ở đó, nó chỉ tốn chừng một nửa gas so với máy Lenoir. Nhưng nó vẫn chưa nén gì cả. Otto từng thử nén một lần, hồi 1862. Lần đó hỏng. Giờ ông quay lại thử tiếp.",
+   "sources": [
+    "EBSCO Research Starters, 'Otto's Practical Internal Combustion Engine' (Otto từng là nhân viên bán hàng lưu động)",
+    "Encyclopedia.com, 'Otto, Nikolaus August (1832–1891)' (đặt làm bản sao máy Lenoir năm 1861; máy 1862 thất bại; hợp tác Langen 1864)",
+    "Wikipedia, 'Gas engine' (giải lớn Triển lãm Paris 1867) – dẫn đường, đối chiếu với Gas Engine Magazine",
+    "Gas Engine Magazine, 'International Combustion' (thử ở Paris 1867: khoảng nửa lượng gas của Lenoir)",
+    "EngineLabs, 'Otto-Langen atmospheric engine' (không nén, piston tự do, công sinh ra khi piston rơi nhờ áp suất khí quyển)",
+    "Dữ liệu tìm kiếm: 'history of the engine', 'lịch sử động cơ đốt trong'"
+   ],
+   "sketch": [
+    {
+     "id": "5.1",
+     "view": "side",
+     "tier": "setting",
+     "sents": "0–1",
+     "idea": "Cologne: Otto, cựu người bán hàng, cạnh bản sao máy Lenoir; Langen bắt tay.",
+     "purpose": "Giới thiệu Otto là người ngoài nghề, bắt đầu từ việc sao chép máy Lenoir, để nối mạch với đoạn 3."
+    },
+    {
+     "id": "5.2",
+     "view": "side",
+     "tier": "context",
+     "sents": "2–3",
+     "idea": "KHUNG CỐ ĐỊNH dựng đứng thành xi lanh cao hơn người: khí cháy hất piston lên; không khí bên ngoài ép xuống, cú rơi sinh công.",
+     "purpose": "Cho thấy một hướng khác hẳn (dùng áp suất không khí) chạy được mà vẫn không nén, nên câu hỏi vẫn treo."
+    },
+    {
+     "id": "5.3",
+     "view": "side",
+     "tier": "setting",
+     "sents": "4–5",
+     "idea": "Triển lãm Paris 1867, huy chương. Hai can gas: Lenoir một can, Otto–Langen nửa can.",
+     "purpose": "Chứng minh hướng đó hơn máy Lenoir bằng một so sánh nhìn là thấy (nửa can gas), không cần số phần trăm."
+    },
+    {
+     "id": "5.4",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "6–9",
+     "idea": "Bảng góc: ô 4 vẫn trống. Ghi chú \"1862 ✗\". Mũi tên vòng ngược về ý \"nén\".",
+     "purpose": "Đóng nhịp \"vẫn chưa nén\": ô 4 vẫn trống, Otto quay lại ý nén, tạo lý do cho đoạn 6."
+    }
+   ],
+   "who": [
+    "why",
+    "why",
+    "how",
+    "how",
+    "why",
+    "why",
+    "how",
+    "why",
+    "why",
+    "why"
+   ]
+  },
+  {
+   "id": "four_strokes",
+   "visual": "Bộ đếm năm 1867 → 1876, bối cảnh xưởng Deutz gần Cologne. Morph máy Otto–Langen → máy Otto 1876 trong KHUNG XI LANH CỐ ĐỊNH. Bốn khung liên tiếp, cắt lớp chính diện: nạp (van nạp mở, mũi tên xanh vào), nén (hai van đóng, hỗn hợp dồn lên), cháy (lửa ở đỉnh, piston bị đẩy xuống), xả (van xả mở, khí xám ra). Ngọn lửa nhỏ cho máy 1876, chuyển thành bugi cho máy ngày nay. Trục khuỷu đếm 0 → 2 vòng. Kết đoạn: ô 4 trong bảng được tích.",
+   "en": "In 1876, at the Deutz engine works near Cologne, Otto's team ran the first engine to squeeze its charge before lighting it. It works in four strokes, and your car still uses them. Stroke one. The piston slides down with the intake valve open, and the falling pressure draws in air and fuel. Stroke two. Both valves close and the piston rises, packing that mixture into a small space at the top. Near the top, the mixture is lit. Otto used a small flame. Today a spark plug does it. Stroke three. The burning gas drives the piston down hard. This is the only stroke that makes power. Stroke four. The exhaust valve opens and the rising piston pushes the burned gas out. Then the cycle starts again. All four strokes take two full turns of the crankshaft. Beau de Rochas's fourth condition finally gets a tick.",
+   "vi": "Năm 1876, ở xưởng máy Deutz gần Cologne, nhóm của Otto cho chạy cái máy đầu tiên nén hỗn hợp rồi mới châm lửa. Nó chạy bốn kỳ, và xe bạn bây giờ vẫn chạy đúng bốn kỳ đó. Kỳ một. Van nạp mở, piston đi xuống, áp suất tụt nên hút không khí với xăng vào. Kỳ hai. Hai van đóng, piston đi lên, dồn hỗn hợp vào một chỗ nhỏ trên đỉnh. Gần tới đỉnh thì châm lửa. Hồi đó Otto dùng một ngọn lửa nhỏ. Giờ thì có bugi lo. Kỳ ba. Khí cháy đẩy piston xuống thật mạnh. Chỉ kỳ này mới sinh công thôi. Kỳ bốn. Van xả mở, piston đi lên đẩy khí cháy ra ngoài. Rồi lại bắt đầu vòng mới. Bốn kỳ là đúng hai vòng trục khuỷu. Vậy là điều bốn của Beau de Rochas cuối cùng cũng được tích.",
+   "sources": [
+    "Bryant, 'The Silent Otto', Technology and Culture (Project MUSE): động cơ đầu tiên chạy chu trình bốn kỳ và nén hỗn hợp, chế tạo năm 1876 tại Gasmotorenfabrik Deutz gần Cologne",
+    "Britannica, 'Four-stroke cycle' (mô tả bốn kỳ, hai vòng trục khuỷu, đánh lửa gần cuối kỳ nén)",
+    "Encyclopedia.com, 'Otto, Nikolaus August' (Otto tin vào đánh lửa bằng ngọn lửa)",
+    "NASA Glenn, 'Engine stages' (cùng sáu giai đoạn ở mọi động cơ bốn kỳ)",
+    "Dữ liệu tìm kiếm: 'how does a 4 stroke engine', 'động cơ 4 kỳ', 'motor 4 tempos', 'motor de 4 tiempos'"
+   ],
+   "sketch": [
+    {
+     "id": "6.1",
+     "view": "side",
+     "tier": "setting",
+     "sents": "0–1",
+     "idea": "Xưởng Deutz gần Cologne 1876; máy Otto–Langen biến hình thành máy Otto nằm ngang trong cùng khung.",
+     "purpose": "Mốc 1876 và nơi chốn; cho người xem biết đây là tổ tiên trực tiếp của máy trong xe họ."
+    },
+    {
+     "id": "6.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "2–8",
+     "idea": "Kỳ 1 nạp (van nạp mở, piston xuống, hỗn hợp vào) | Kỳ 2 nén (hai van đóng, piston lên, dồn ở đỉnh; gần đỉnh thì châm lửa: ngọn lửa nhỏ năm 1876, bugi ngày nay).",
+     "purpose": "Dạy hai kỳ đầu, nhấn kỳ nén là bước Beau de Rochas đề ra; cài ngọn lửa và bugi để nối 1876 với ngày nay."
+    },
+    {
+     "id": "6.3",
+     "view": "section",
+     "tier": "detail",
+     "sents": "9–14",
+     "idea": "Kỳ 3 cháy (lửa đẩy piston xuống mạnh, kỳ duy nhất sinh công) | Kỳ 4 xả (van xả mở, piston lên đẩy khí ra).",
+     "purpose": "Dạy hai kỳ sau và chốt rằng chỉ một kỳ sinh công, để thấy ba kỳ kia là chi phí."
+    },
+    {
+     "id": "6.4",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "15–16",
+     "idea": "Trục khuỷu đếm hai vòng cho bốn kỳ. Bảng: ô 4 được tích.",
+     "purpose": "Chốt nhịp \"vì vậy\": bốn kỳ ứng với hai vòng; tích ô 4, khép vòng mở ở đoạn 4."
+    }
+   ],
+   "who": [
+    "why",
+    "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why"
+   ]
+  },
+  {
+   "id": "why_squeeze",
+   "visual": "Biểu đồ áp suất – thể tích đơn giản trong khung: hai vòng cho tỉ số nén thấp và cao, vùng diện tích (công) lớn hơn ở vòng nén cao; mũi tên nhỏ 'tốn' ở kỳ nén, mũi tên lớn 'được' ở kỳ cháy. Bộ đếm năm 1876 → 1897, bối cảnh Augsburg: máy Diesel cao ba mét đứng cạnh người. Kim ĐỒNG HỒ lên 26% rồi 30%. Nhãn 'không bugi'.",
+   "en": "So why spend work squeezing the mixture, only to burn it? Because you get far more back. Pushing the piston up on the compression stroke costs a little energy. But a squeezed charge starts burning at a much higher pressure. It also has more room to expand afterward, so it pushes harder and for longer. In general, the harder you squeeze, the more of the fuel's heat turns into push [KIỂM]. Rudolf Diesel took this further than anyone. His engine squeezes plain air so hard that it gets hot enough to light fuel sprayed into it. No spark at all. In 1897, his engine in Augsburg turned twenty-six percent of its fuel into work. Later that year it reached thirty, about twice the gasoline engines of the time.",
+   "vi": "Mà sao phải mất công nén hỗn hợp, rồi lại đem đốt? Vì cái mình lấy lại nhiều hơn hẳn. Đẩy piston lên ở kỳ nén chỉ tốn chút xíu năng lượng. Nhưng hỗn hợp đã nén thì bắt đầu cháy ở áp suất cao hơn nhiều. Nó còn có thêm chỗ để giãn ra sau đó, nên đẩy mạnh hơn và lâu hơn. Nói chung, nén càng mạnh thì càng nhiều nhiệt của xăng biến thành lực đẩy [KIỂM]. Rudolf Diesel còn đẩy chuyện này đi xa hơn ai hết. Máy của ông nén không khí mạnh tới mức nó nóng đủ để tự đốt dầu phun vào. Khỏi cần bugi. Năm 1897, máy của ông ở Augsburg biến được hai mươi sáu phần trăm nhiên liệu thành công. Cuối năm đó lên ba mươi, gần gấp đôi máy xăng hồi ấy.",
+   "sources": [
+    "NASA Glenn, 'Otto cycle' (ottoa.html): ở kỳ nén, piston sinh công lên khí",
+    "[KIỂM] Liên hệ 'nén càng cao, hiệu suất càng cao': cần giáo trình (vd Heywood, Internal Combustion Engine Fundamentals) – NASA và IEEE không nói thẳng",
+    "DieselNet, 'Early History of the Diesel Engine' (đánh lửa do nén; phát triển tại Maschinenfabrik Augsburg 1893–1897)",
+    "Deutsches Museum qua Google Arts & Culture, 'First Functional Diesel Engine' (Augsburg 1897, 26%)",
+    "IEEE Spectrum, 'The Diesel Engine at 120' (26%, cuối năm 30%, gấp đôi máy Otto chạy xăng thời đó)",
+    "Dữ liệu tìm kiếm: 'how does a diesel engine start without spark plugs', 'diesel vs gas'"
+   ],
+   "sketch": [
+    {
+     "id": "7.1",
+     "view": "chart",
+     "tier": "detail",
+     "sents": "0–5",
+     "idea": "Biểu đồ áp suất – thể tích: vòng nén thấp nhỏ, vòng nén cao lớn hơn. Mũi tên nhỏ \"tốn\" ở kỳ nén, mũi tên lớn \"được\" ở kỳ cháy. Câu khái quát (câu 5) còn [KIỂM] nên ghi \"?\".",
+     "purpose": "Khép vòng \"bước ngược đời\" của hook: tốn ít công khi nén, được nhiều khi cháy."
+    },
+    {
+     "id": "7.2",
+     "view": "side",
+     "tier": "setting",
+     "sents": "6–8",
+     "idea": "Augsburg: máy Diesel cao khoảng ba mét đứng cạnh người. Nhãn \"không bugi\": nén không khí đến mức tự châm nhiên liệu.",
+     "purpose": "Đẩy ý tưởng nén tới cực (không cần bugi); cỗ máy cao cạnh người cho thấy đây là việc lớn."
+    },
+    {
+     "id": "7.3",
+     "view": "schematic",
+     "tier": "detail",
+     "sents": "9–10",
+     "idea": "Đồng hồ hiệu suất: kim từ \"?\" lên 26%, rồi 30%; cạnh đó máy xăng cùng thời bằng khoảng một nửa.",
+     "purpose": "Cho kết quả đo được của việc nén mạnh hơn: kim đồng hồ nhích lên, gấp đôi máy xăng cùng thời."
+    }
+   ],
+   "who": [
+    "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "how",
+    "how",
+    "why",
+    "why"
+   ]
+  },
+  {
+   "id": "knock",
+   "visual": "Phóng vào buồng đốt, nhìn từ trên xuống (ghi 'nhìn từ trên'). Khung 1: CHỚP CHÁY bình thường, mặt lửa quét kín buồng đốt từ bugi ra rìa trong một nhịp rất ngắn, kèm đồng hồ bấm giờ '≈ 2 ms'; không vẽ ngọn lửa đứng cháy. Khung 2: một túi hỗn hợp ở mép tự bùng trước khi mặt lửa tới, sóng áp suất dội qua lại; biểu tượng 'cốc cốc'. Hình nhỏ: bugi quá nhiệt, thành buồng đốt bị mòn. Cột 'tỉ số nén' có vạch trần màu đỏ. Cuối đoạn màu nóng lan ra rìa khung, nối sang cảnh nhiệt.",
+   "en": "So why not squeeze gasoline as hard as Diesel squeezed air? People often say a car runs on tiny explosions. It is fast enough to look like one. At three thousand revolutions a minute, most of the charge burns in about two thousandths of a second. But in a healthy engine it is still a flame front, spreading out from the spark plug in order. Squeeze the mixture too hard, though, and part of it lights itself before the flame arrives. That pocket burns out of control and sends sharp pressure waves around the cylinder. That is the real explosion, and you hear it as a knock. Over time it can overheat the spark plug and wear away the chamber walls. So gasoline engines live with a ceiling on how hard they squeeze. Fuel with a higher octane number resists knock better. Squeezing harder has one more cost. Everything gets hotter.",
+   "vi": "Thế sao không nén xăng mạnh như Diesel nén không khí? Người ta hay bảo xe chạy nhờ mấy vụ nổ nhỏ. Nhanh thì đúng là nhanh như nổ. Ở ba nghìn vòng một phút, gần hết hỗn hợp cháy xong trong khoảng hai phần nghìn giây. Nhưng ở máy khỏe, đó vẫn là một mặt lửa lan dần ra từ bugi, có trật tự hẳn hoi. Còn nén quá tay, một phần hỗn hợp tự bắt lửa trước khi mặt lửa tới. Túi khí đó cháy loạn lên, tạo sóng áp suất dội khắp xi lanh. Cái đó mới là nổ thật, và bạn nghe nó thành tiếng gõ lốc cốc. Lâu ngày nó làm bugi quá nóng và ăn mòn thành buồng đốt. Nên máy xăng phải chịu một mức nén tối đa. Xăng có chỉ số octane cao thì chống kích nổ tốt hơn. Nén mạnh hơn còn một cái giá nữa. Cái gì cũng nóng lên.",
+   "sources": [
+    "MIT OpenCourseWare 2.61 Internal Combustion Engines (2017), Lec. 9 'SI engine combustion': động cơ đốt nhanh hiện đại, tốc độ trung bình, tải vừa: 0–90% khối lượng cháy trong ~35° trục khuỷu; cháy ở động cơ đánh lửa là ngọn lửa hoà trộn trước, khác kích nổ (phản ứng do sóng áp suất)",
+    "Tính toán: ở 3.000 vòng/phút một vòng mất 20 ms; 35° ≈ 35/360 × 20 ms ≈ 1,9 ms ('khoảng hai phần nghìn giây'). 3.000 vòng/phút là điểm vận hành chọn để minh hoạ",
+    "Britannica, 'Knocking' (cháy bình thường: mặt lửa lan đều từ điểm đánh lửa; kích nổ: một phần hỗn hợp tự cháy trước mặt lửa ở tỉ số nén cao, sóng áp suất, tiếng gõ; làm quá nhiệt điện cực bugi, bào mòn buồng đốt; tránh bằng xăng octane cao)",
+    "Dữ liệu tìm kiếm: 'why does an engine knock', 'how does an engine knock sound'"
+   ],
+   "sketch": [
+    {
+     "id": "8.1",
+     "view": "top",
+     "tier": "detail",
+     "sents": "0–4",
+     "idea": "Buồng đốt nhìn từ trên (ghi \"nhìn từ trên\"): chữ \"BÙM\" bị gạch; mặt lửa lan đều thành các vòng từ bugi.",
+     "purpose": "Sửa ngộ nhận \"xe chạy bằng những vụ nổ\": cháy bình thường là mặt lửa lan đều."
+    },
+    {
+     "id": "8.2",
+     "view": "top",
+     "tier": "detail",
+     "sents": "5–8",
+     "idea": "Nén quá: một túi ở mép tự bùng trước khi mặt lửa tới; sóng áp suất dội; dấu \"cốc cốc\"; bugi quá nhiệt, thành bị mòn.",
+     "purpose": "Cho thấy nổ thật là bệnh và nghe được, tức lý do không thể nén xăng mãi."
+    },
+    {
+     "id": "8.3",
+     "view": "chart",
+     "tier": "context",
+     "sents": "9–12",
+     "idea": "Cột \"độ nén\" chạm vạch trần đỏ. Vòi xăng ghi \"octane cao: chống kích nổ tốt hơn\" (không vẽ vạch nâng lên vì lời không nói). Cuối ô: các đường nhiệt lan ra mép khung, nối sang đoạn 9.",
+     "purpose": "Chốt giới hạn của Bản 2 (trần độ nén) và chuyển sang cái giá tiếp theo: nhiệt."
+    }
+   ],
+   "who": [
+    "why",
+    "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "how",
+    "why",
+    "why"
+   ]
+  },
+  {
+   "id": "heat",
+   "visual": "Lùi ra ngữ cảnh: cả khoang máy, nhìn ngang. Nước làm mát xanh chảy quanh xi lanh đỏ, lên nắp máy, ra két nước phía trước xe, quạt thổi không khí qua. Thang nhiệt độ dọc: khí cháy ~2.200 °C, sắt chảy ~1.535 °C, nhôm chảy ~660 °C. Chèn nhanh: áo nước máy Lenoir 1860 đặt cạnh áo nước hiện đại (trả chi tiết đã cài). Kết đoạn: ô 1 trong bảng nhấp nháy, vẫn trống.",
+   "en": "That heat leads to a question people search for a lot. Why doesn't an engine melt? At the peak of the burn, the gas in a gasoline engine reaches about two thousand two hundred degrees Celsius. That is roughly four thousand degrees Fahrenheit. Aluminum melts at about six hundred sixty Celsius. Even iron melts at around fifteen hundred. The answer is the same thing Lenoir wrapped around his cylinder. A jacket of liquid flows around the cylinders and up through the head, then out to the radiator, where moving air carries the heat away. The hottest moment lasts only a sliver of each turn, and the coolant keeps drawing heat out of the walls the whole time. But every bit of heat the coolant carries off is energy that never pushes the piston. That is Beau de Rochas's first condition. It is still the hardest one.",
+   "vi": "Nóng vậy nên nhiều người hay thắc mắc một chuyện. Sao máy không chảy ra? Lúc cháy mạnh nhất, khí trong máy xăng lên tới khoảng hai nghìn hai trăm độ C. Tức là chừng bốn nghìn độ F. Nhôm chảy ở khoảng sáu trăm sáu mươi độ C. Đến sắt cũng chảy ở khoảng một nghìn năm trăm độ. Câu trả lời chính là cái áo nước mà Lenoir bọc quanh xi lanh từ năm 1860. Nước làm mát chảy vòng quanh xi lanh, lên qua nắp máy, rồi ra két nước đầu xe cho gió thổi nguội. Lúc nóng nhất chỉ kéo dài một tích tắc trong mỗi vòng, còn nước thì rút nhiệt khỏi thành xi lanh suốt. Nhưng chút nhiệt nào nước mang đi là chút năng lượng không đẩy được piston. Đó là điều một của Beau de Rochas. Tới giờ vẫn là điều khó nhất.",
+   "sources": [
+    "Lumley, 'Engines: An Introduction', Cambridge University Press, ch. 3 'Engine Cooling' (khí cháy ~2.500 K ở động cơ đánh lửa; nhôm chảy ~933 K, sắt ~1.808 K; nước từ két chảy quanh xi lanh rồi lên nắp máy)",
+    "CAR magazine (carmag.co.za), 'Why your engine doesn't melt' (nhiệt độ đỉnh ngắn, nhiệt độ trung bình thấp hơn nhiều; nhiệt truyền qua kim loại sang hệ làm mát)",
+    "fueleconomy.gov, 'Where the Energy Goes: Gasoline Vehicles' (phần lớn năng lượng mất trong động cơ, chủ yếu dưới dạng nhiệt)",
+    "Quy đổi: 2.500 K ≈ 2.227 °C ≈ 4.040 °F; 933 K ≈ 660 °C; 1.808 K ≈ 1.535 °C",
+    "Dữ liệu tìm kiếm: 'why don't engines melt', 'how does a car engine stay cool', 'cooling system'"
+   ],
+   "sketch": [
+    {
+     "id": "9.1",
+     "view": "chart",
+     "tier": "detail",
+     "sents": "0–5",
+     "idea": "Thang nhiệt độ dọc: khí cháy ~2.200 °C ở đỉnh; sắt chảy ~1.500; nhôm chảy ~660.",
+     "purpose": "Đặt câu hỏi lạ bằng hình: lửa nóng hơn điểm chảy của kim loại làm máy, vậy sao máy không chảy?"
+    },
+    {
+     "id": "9.2",
+     "view": "side",
+     "tier": "context",
+     "sents": "6–8",
+     "idea": "Lùi ra cả khoang máy (ngữ cảnh): nước làm mát chạy quanh xi lanh, lên nắp máy, ra két nước phía trước, quạt thổi gió.",
+     "purpose": "Trả lời bằng ngữ cảnh: hệ làm mát chạy khắp khoang máy, người xem nhận ra két nước trong xe mình."
+    },
+    {
+     "id": "9.3",
+     "view": "section",
+     "tier": "detail",
+     "sents": "6",
+     "idea": "Trả chi tiết đã cài: áo nước máy Lenoir 1860 đặt cạnh áo nước hiện đại.",
+     "purpose": "Trả chi tiết đã cài ở 3.4: áo nước từ 1860 vẫn còn, nối phần đầu với phần giữa video."
+    },
+    {
+     "id": "9.4",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "9–11",
+     "idea": "Mũi tên nhiệt rời máy = năng lượng không đẩy được piston. Bảng: ô 1 nhấp nháy, vẫn trống.",
+     "purpose": "Lật mặt trái: làm mát cứu máy nhưng vứt năng lượng đi; ô 1 của bảng vẫn là bài toán mở."
+    }
+   ],
+   "who": [
+    "why",
+    "why",
+    "how",
     "how",
     "how",
     "how",
@@ -742,5 +610,303 @@
     "why",
     "why",
     "why"
+   ]
+  },
+  {
+   "id": "today",
+   "visual": "ĐỒNG HỒ HIỆU SUẤT phóng to thành thang một hàng: 4% (1860) [KIỂM] → 26% (1897) → 40% (2018) → 50% (F1, băng thử 2017). Hình nhỏ: động cơ Toyota 2.0 lít, nhãn 'nén 13 : 1' và 'hybrid 14 : 1'. Rồi chuyển sang xe chạy trên đường: vạch xám riêng 12–30% 'trên đường'; các mũi tên rò rỉ nhỏ: chạy không tải, ma sát, bơm khí, nhiệt.",
+   "en": "So how far has the squeeze taken us? Toyota's two-liter engine from 2018 squeezes its mixture to one thirteenth of its starting volume. At its best operating point, it turns forty percent of its fuel's energy into work. The hybrid version squeezes to one fourteenth and reaches forty-one. In 2017, Mercedes said its Formula One power unit passed fifty percent on a test bench. Those are best-case numbers. On a real road, an engine spends a lot of time away from its sweet spot. It idles at lights, pumps air in and out, and fights its own friction. Add it all up. Only about twelve to thirty percent of the fuel in a normal gas car ends up moving it down the road. The rest leaves mostly as heat.",
+   "vi": "Vậy nén đã đưa mình đi được tới đâu? Máy hai lít của Toyota đời 2018 nén hỗn hợp còn một phần mười ba thể tích lúc đầu. Ở điểm chạy tốt nhất, nó biến bốn mươi phần trăm năng lượng của xăng thành công. Bản hybrid nén còn một phần mười bốn, được bốn mươi mốt. Năm 2017, Mercedes nói bộ máy đua F1 của họ vượt năm mươi phần trăm trên băng thử. Đó là số đẹp nhất, trong điều kiện lý tưởng. Ra đường thật, máy phải chạy lâu ở những chỗ không đẹp. Nó nổ không tải lúc chờ đèn, bơm khí ra vào, rồi còn phải thắng ma sát của chính nó. Cộng hết lại. Xe xăng bình thường chỉ dùng chừng mười hai đến ba mươi phần trăm xăng để thật sự chạy đi. Phần còn lại chủ yếu bay mất thành nhiệt.",
+   "sources": [
+    "Toyota Global, TNGA powertrain 2018 (2.0L Dynamic Force: hiệu suất nhiệt tối đa 40% / 41% HV); trang tiếng Nhật cùng loạt: tỉ số nén 13 (thường) / 14 (HV)",
+    "Motorsport.com, 'Mercedes F1 engine hits new benchmark on dyno' (trích trang F1 chính thức của Mercedes: hơn 50% khi thử trên băng thử ở Brixworth); Springer Professional 15/09/2017",
+    "fueleconomy.gov, 'Where the Energy Goes: Gasoline Vehicles' (12–30% năng lượng dùng để đẩy xe tùy chu trình lái; tổn thất do ma sát, bơm khí, chạy không tải, chủ yếu là nhiệt)",
+    "Dữ liệu tìm kiếm: 'most efficient combustion engine', 'how efficient is a car engine'"
+   ],
+   "sketch": [
+    {
+     "id": "10.1",
+     "view": "side",
+     "tier": "context",
+     "sents": "0–3",
+     "idea": "Động cơ Toyota hai lít; nhãn \"nén 13 : 1\", \"hybrid 14 : 1\"; đồng hồ 40% / 41%.",
+     "purpose": "Khép vòng 4% → 40% bằng một động cơ thật có tỉ số nén cụ thể: việc nén vẫn là chìa khoá đến nay."
+    },
+    {
+     "id": "10.2",
+     "view": "side",
+     "tier": "context",
+     "sents": "4–5",
+     "idea": "Băng thử: khối máy F1 gắn trên bệ thử; đồng hồ vượt 50%. Ghi \"băng thử, điều kiện tốt nhất\".",
+     "purpose": "Cho mức cao nhất hiện nay và nhấn \"điều kiện tốt nhất\", chuẩn bị cho cú hạ ở ô sau."
+    },
+    {
+     "id": "10.3",
+     "view": "chart",
+     "tier": "context",
+     "sents": "6–10",
+     "idea": "Thang ngang: ? (1860) → 26% → 40% → 50%; dải xám riêng 12–30% \"trên đường\". Xe chờ đèn, mũi tên rò: không tải, bơm khí, ma sát, nhiệt.",
+     "purpose": "Đưa người xem về xe mình: trên đường chỉ còn 12–30%, và năng lượng hao ở những đâu."
+    }
+   ],
+   "who": [
+    "why",
+    "how",
+    "how",
+    "how",
+    "why",
+    "why",
+    "how",
+    "how",
+    "why",
+    "why",
+    "why"
+   ]
+  },
+  {
+   "id": "recap",
+   "visual": "Quay lại gian triển lãm của hook, cùng bố cục: cỗ máy 1860 vẫn chạy trên bệ, ô tô của HOW và WHY ngoài cửa; HOW chỉ lần lượt vào hai cỗ máy. Sau đó hai mặt cắt cạnh nhau: hỗn hợp máy Lenoir thưa (không nén), hỗn hợp máy hiện đại dồn chặt ở đỉnh. Bốn kỳ thu nhỏ thành một vòng. BẢNG 4 ĐIỀU KIỆN: ô 4 đã tích, ô 2–3 để nguyên, ô 1 (nhiệt) nhấp nháy.",
+   "en": "Go back to the two engines from the start. From the outside, they do the same job. Fire pushes a piston. The difference is the squeeze. Lenoir lit his mixture at the pressure of the open air. A modern engine squeezes it to a fraction of its volume first, right up to the edge of knock. Intake, compression, power, exhaust. Four strokes, two turns of the crankshaft. Engineers have spent a century and a half chasing Beau de Rochas's list. And heat is still where most of the fuel's energy goes.",
+   "vi": "Quay lại hai cái máy lúc đầu nhé. Nhìn bên ngoài, hai cái làm y một việc. Lửa đẩy piston. Khác nhau ở bước nén. Lenoir châm lửa ở đúng áp suất ngoài trời. Máy bây giờ nén hỗn hợp lại còn một chút xíu thể tích, sát ngưỡng kích nổ, rồi mới đốt. Nạp, nén, cháy, xả. Bốn kỳ, hai vòng trục khuỷu. Kỹ sư đã mất một trăm rưỡi năm chạy theo danh sách của Beau de Rochas. Mà tới giờ, phần lớn năng lượng của xăng vẫn đi mất thành nhiệt.",
+   "sources": [
+    "Tổng hợp các đoạn trên: Britannica (four-stroke cycle, knocking, Beau de Rochas), Toyota Global, fueleconomy.gov"
+   ],
+   "sketch": [
+    {
+     "id": "11.1",
+     "view": "side",
+     "tier": "setting",
+     "sents": "0–2",
+     "idea": "Lặp đúng bố cục ô 1.1: hai cỗ máy cạnh nhau.",
+     "purpose": "Đóng khung: lặp bố cục hook để người xem tự thấy mình đã hiểu khác đi."
+    },
+    {
+     "id": "11.2",
+     "view": "section",
+     "tier": "detail",
+     "sents": "3–7",
+     "idea": "Hai mặt cắt: hỗn hợp Lenoir thưa (không nén) và hỗn hợp máy hiện đại dồn chặt ở đỉnh, sát ngưỡng kích nổ. Bốn kỳ thu nhỏ thành vòng.",
+     "purpose": "Tóm khác biệt bằng một hình (thưa và dồn chặt) và nhắc lại bốn kỳ."
+    },
+    {
+     "id": "11.3",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "8–9",
+     "idea": "Bảng 4 điều kiện: ô 4 đã tích từ 1876; ô 2–3 để nguyên (lời không nói đã giải xong); ô 1 (nhiệt) nhấp nháy dấu chấm than.",
+     "purpose": "Chốt thông điệp, giữ lại một câu hỏi mở (ô nhiệt) làm cầu sang video sau."
+    }
+   ],
+   "who": [
+    "why",
+    "why",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "how",
+    "why",
+    "why"
+   ]
+  },
+  {
+   "id": "bridge_why",
+   "visual": "Phóng vào một bộ phận trong xi lanh [KIỂM: chọn theo vụ hỏng], tô đỏ khi nhiệt tăng, rồi mờ dần sang dấu hỏi. Chữ ngày đăng video Why [KIỂM].",
+   "en": "Heat is also where engines break. One part of this cylinder takes the worst of it on every stroke, and most drivers never see it [KIỂM]. Investigators have traced failures that started there, one finding at a time [KIỂM]. In the next video, we follow one real case through its official report. What broke first? And why did nobody catch it in time? That video is coming soon. Until then, if your engine ever starts to knock, you will know what you are hearing.",
+   "vi": "Nhiệt cũng là chỗ máy hay hỏng. Trong xi lanh này có một bộ phận chịu trận nặng nhất ở mỗi kỳ, mà hầu như chẳng ai lái xe thấy nó [KIỂM]. Các nhà điều tra đã lần ra những vụ hỏng bắt đầu từ đúng chỗ đó, từng manh mối một [KIỂM]. Video sau, mình đi theo một vụ có thật, qua chính báo cáo điều tra của nó. Cái gì hỏng trước? Và sao không ai phát hiện kịp? Video đó sắp ra rồi. Tới lúc đó, nếu máy xe bạn bắt đầu kêu lốc cốc, bạn sẽ biết đó là tiếng gì.",
+   "sources": [
+    "[KIỂM] Chưa chọn vụ hỏng và báo cáo điều tra (vd NTSB cho động cơ piston máy bay); bộ phận được nhắc phải khớp với báo cáo",
+    "[KIỂM] Ngày đăng video Why do người dùng cung cấp"
+   ],
+   "sketch": [
+    {
+     "id": "12.1",
+     "view": "section",
+     "tier": "detail",
+     "sents": "0–1",
+     "idea": "Phóng vào một bộ phận trong xi lanh, nóng dần; bộ phận cụ thể còn [KIỂM] nên vẽ dấu \"?\".",
+     "purpose": "Mở câu hỏi cho video Why: bộ phận nào chịu nóng nhất."
+    },
+    {
+     "id": "12.2",
+     "view": "schematic",
+     "tier": "context",
+     "sents": "2–6",
+     "idea": "Báo cáo điều tra dưới kính lúp; câu hỏi \"hỏng gì trước?\"; ngày đăng còn \"?\".",
+     "purpose": "Hứa một cuộc điều tra có thật, dựa trên báo cáo chính thức, không giật gân."
+    },
+    {
+     "id": "12.3",
+     "view": "side",
+     "tier": "context",
+     "sents": "7",
+     "idea": "Người lái nghiêng tai nghe tiếng \"cốc cốc\" từ khoang máy.",
+     "purpose": "Để lại cho người xem một điều dùng được ngay (nhận ra tiếng gõ), kết ấm."
+    }
+   ],
+   "who": [
+    "why",
+    "how",
+    "why",
+    "why",
+    "why",
+    "why",
+    "why",
+    "why"
+   ]
+  }
+ ],
+ "short_script": "Your car's engine is not supposed to explode. When it does, something is wrong. In a healthy engine, the spark plug starts a small flame. That flame sweeps across the cylinder in a smooth, fast burn and pushes the piston down. But squeeze gasoline too hard, and part of it lights itself before the flame arrives. That pocket burns out of control. It sends sharp pressure waves around the cylinder, and you hear a knock. Over time, it can damage the engine. That is why gasoline engines have a limit on how hard they squeeze. And the squeeze is the whole secret of how engines went from about four percent efficient [KIỂM] to forty. The full story is in the long video.",
+ "short_script_vi": "Động cơ xe bạn vốn không được phép nổ. Khi nó nổ, tức là có gì đó hỏng. Trong một động cơ khỏe, bugi chỉ tạo ra một ngọn lửa nhỏ. Ngọn lửa ấy quét qua xi lanh thành một đợt cháy đều và nhanh, đẩy piston xuống. Nhưng nếu nén xăng quá mạnh, một phần sẽ tự bốc cháy trước khi ngọn lửa tới. Túi khí đó cháy mất kiểm soát. Nó tạo ra sóng áp suất dội khắp xi lanh, và bạn nghe thấy tiếng gõ. Lâu dần, máy có thể hỏng. Vì vậy động cơ xăng có giới hạn về độ nén. Và chính việc nén là bí quyết đưa động cơ từ khoảng bốn phần trăm hiệu suất [KIỂM] lên bốn mươi. Câu chuyện đầy đủ có trong video dài.",
+ "characters": {
+  "how": "characters/how_why.json#characters.how",
+  "why": "characters/how_why.json#characters.why"
+ },
+ "short_who": [
+  "why",
+  "why",
+  "how",
+  "how",
+  "how",
+  "how",
+  "how",
+  "how",
+  "why",
+  "why",
+  "why"
+ ],
+ "story": {
+  "abt": "The 1860 engine and today's car both use fire to push a piston, but one turns 4% of its fuel into motion and the other 40%, therefore we trace the one step that changed everything: the squeeze.",
+  "frame": "F (tiến hoá thiết kế) + Story Spine; cú xoay kiểu Kishōtenketsu ở chương why_squeeze",
+  "beats": [
+   {
+    "beat": "Truck with an 1860 engine passes; WHY asks what it is",
+    "link": "therefore"
+   },
+   {
+    "beat": "At the show: 4% vs 40%, same principle",
+    "link": "but"
+   },
+   {
+    "beat": "One 'backwards' step differs",
+    "link": "therefore"
+   },
+   {
+    "beat": "Today's cylinder: fire inside pushes the piston",
+    "link": "therefore"
+   },
+   {
+    "beat": "Lenoir 1860 runs and sells",
+    "link": "but"
+   },
+   {
+    "beat": "It is thirsty and hot (plant: water jacket)",
+    "link": "therefore"
+   },
+   {
+    "beat": "Beau de Rochas finds 4 conditions; fix is the squeeze",
+    "link": "but"
+   },
+   {
+    "beat": "He never builds it",
+    "link": "therefore"
+   },
+   {
+    "beat": "Otto–Langen doubles efficiency",
+    "link": "but"
+   },
+   {
+    "beat": "Still no squeeze",
+    "link": "therefore"
+   },
+   {
+    "beat": "Otto 1876 squeezes first: four strokes; condition 4 ticked",
+    "link": "therefore"
+   },
+   {
+    "beat": "Why squeezing pays: costs little, gets more back (the turn)",
+    "link": "but"
+   },
+   {
+    "beat": "There is a ceiling: knock; 'explosion' misconception fixed",
+    "link": "therefore"
+   },
+   {
+    "beat": "Harder squeeze, more heat; why engines don't melt (payoff: jacket)",
+    "link": "but"
+   },
+   {
+    "beat": "Heat carried away never pushes the piston",
+    "link": "therefore"
+   },
+   {
+    "beat": "Today 40%, F1 >50%",
+    "link": "but"
+   },
+   {
+    "beat": "On the road only 12–30%",
+    "link": "therefore"
+   },
+   {
+    "beat": "Recap: same fire, different squeeze; heat is where engines break → Why video",
+    "link": ""
+   }
+  ],
+  "loops": [
+   {
+    "q": "What's on that truck?",
+    "open": "hook s0",
+    "close": "hook s1"
+   },
+   {
+    "q": "The step that sounds backwards",
+    "open": "hook s6",
+    "close": "why_squeeze"
+   },
+   {
+    "q": "Remember the jacket",
+    "open": "lenoir",
+    "close": "heat"
+   },
+   {
+    "q": "1860 efficiency gauge shows '?'",
+    "open": "lenoir",
+    "close": "today"
+   },
+   {
+    "q": "Which part fails first?",
+    "open": "bridge_why",
+    "close": "video Why tiếp theo (hẹn ngày)"
+   }
+  ],
+  "plants": [
+   {
+    "plant": "Lenoir water jacket",
+    "payoff": "heat: same jacket today"
+   },
+   {
+    "plant": "Beau de Rochas 4-condition checklist",
+    "payoff": "four_strokes tick #4; heat: #1 still hardest"
+   },
+   {
+    "plant": "Gauge 4% / 40%",
+    "payoff": "today: efficiency scale"
+   },
+   {
+    "plant": "The running 1860 engine at the show",
+    "payoff": "recap: back to the two engines"
+   }
+  ],
+  "misconceptions": [
+   {
+    "claim": "Cars run on tiny explosions",
+    "counter": "Healthy burn is a flame front (~2 ms at 3000 rpm); the real explosion is knock, and it damages the engine",
+    "said_times": 1
+   }
   ]
+ },
+ "style_notes": {
+  "vi": "Giọng bình dị, như hai người bạn nói chuyện: câu ngắn, từ thường ngày (cái máy, xăng, nhé, thôi, đấy), tránh văn viết trang trọng (cỗ máy, hãy, đảm nhận, thứ… đi mất). Người dùng duyệt hướng này ngày 28/11/2026."
+ }
 }
