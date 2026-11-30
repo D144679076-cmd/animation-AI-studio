@@ -28,3 +28,6 @@ dist/
 
 # Dự án video đang làm: bỏ qua toàn bộ thư mục
 projects/
+
+# Chỉ mục tìm kiếm của kho kiến thức, sinh tự động bởi tools/kb.py
+kb/index.json
