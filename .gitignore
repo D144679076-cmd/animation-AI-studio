@@ -19,3 +19,9 @@ __pycache__/
 .DS_Store
 *.tmp
 *.log
+how-why/audio/
+# Node
+node_modules/
+# Sinh ra từ npm install (scripts/sync-skills.mjs), nguồn thật nằm trong skills/
+.claude/skills/
+dist/

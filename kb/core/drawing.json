@@ -1,0 +1,504 @@
+{
+ "group": "core/drawing",
+ "entries": [
+  {
+   "id": "core/drawing/atmospheric_perspective",
+   "type": "drawing",
+   "name": {
+    "vi": "phối cảnh khí quyển",
+    "en": "atmospheric perspective"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Vật càng xa càng giảm tương phản, giảm bão hoà, ngả màu trời, mất chi tiết."
+   },
+   "sources": [
+    "parallax_atmosphere"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/drawing/cutaway",
+   "type": "drawing",
+   "name": {
+    "vi": "hình cắt lớp",
+    "en": "cutaway illustration"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Cắt theo hình dạng: hộp cắt thẳng trục; ống cắt ngang hoặc khoét nêm; vỏ mỏng khoét cửa sổ, mép răng cưa; lớp trước cắt sâu hơn lớp sau (bậc thang, lùi 5%); vật trọng tâm sáng hơn."
+   },
+   "facts": [
+    {
+     "key": "inset_default",
+     "value": 0.05,
+     "note": "tỉ lệ kích thước lớn nhất của khối cắt",
+     "src": "li2007_cutaways"
+    },
+    {
+     "key": "view_choice",
+     "value": "ít vật che nhất, rồi diện tích vật trọng tâm lớn nhất",
+     "src": "li2007_cutaways"
+    }
+   ],
+   "draw": {
+    "cuts": {
+     "box": "theo trục chính",
+     "tube": "cắt ngang vuông góc trục hoặc nêm",
+     "shell": "cửa sổ, mép theo đường viền/độ cong, răng cưa"
+    },
+    "emphasis": "dải tối mảnh ở chỗ chênh độ sâu; phần phụ giảm bão hoà"
+   },
+   "sources": [
+    "li2007_cutaways"
+   ],
+   "related": [
+    "core/drawing/section_hatching"
+   ],
+   "tags": [
+    "cutaway"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/drawing/kinematic_diagram",
+   "type": "drawing",
+   "field": null,
+   "name": {
+    "vi": "sơ đồ động học",
+    "en": "kinematic diagram"
+   },
+   "summary": {
+    "vi": "Sơ đồ khung của cơ cấu: khâu là đoạn thẳng hoặc đa giác mảnh có đánh số, khớp là vòng tròn (khớp quay R) hoặc khối trượt (khớp tịnh tiến P), khâu giá đánh số 1 và gạch chéo. Chỉ thể hiện hình học chỗ nối khớp, không vẽ hình dạng thật của chi tiết. Ký hiệu hình vẽ theo ISO 3952; độ linh động tính bằng công thức Kutzbach M = 3(nL − 1) − 2·nJ1 − nJ2. Là đầu vào cho mô phỏng PHYS.",
+    "en": "Skeletal schematic of a mechanism: numbered links as thin lines/polygons, revolute (R) and prismatic (P) joints, ground link numbered 1; only joint geometry is shown. Symbols follow ISO 3952; mobility by the Kutzbach formula."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "mobility_formula_planar",
+     "value": "M = 3(nL − 1) − 2·nJ1 − nJ2",
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "Kutzbach; nL số khâu (kể cả giá), nJ1 số khớp 1 bậc (R, P, lăn không trượt), nJ2 số khớp 2 bậc (chốt-trong-rãnh, lăn có trượt)"
+    },
+    {
+     "key": "ground_link_number",
+     "value": 1,
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "khâu giá đánh số 1, điểm đánh chữ cái"
+    },
+    {
+     "key": "j1_joint_dof",
+     "value": 1,
+     "unit": "bậc tự do",
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "khớp quay R và tịnh tiến P cùng 1 bậc, chặn 2 bậc"
+    },
+    {
+     "key": "j2_joint_dof",
+     "value": 2,
+     "unit": "bậc tự do",
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "chốt-trong-rãnh, lăn có trượt"
+    },
+    {
+     "key": "four_bar_links_joints_mobility",
+     "value": "nL = 4, nJ1 = 4, M = 1",
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "cơ cấu bốn khâu và tay quay–con trượt cũng nL = 4, nJ1 = 4"
+    },
+    {
+     "key": "rigid_triangle_mobility",
+     "value": "nL = 3, nJ1 = 3, M = 0",
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "3 khâu 3 khớp quay là kết cấu cứng, không chuyển động"
+    },
+    {
+     "key": "grashof_criterion",
+     "value": "khâu ngắn nhất + khâu dài nhất ≤ tổng hai khâu còn lại thì có khâu quay trọn vòng",
+     "src": "psu_me481_skeletal_diagrams",
+     "note": "chỉ cho cơ cấu bốn khâu"
+    },
+    {
+     "key": "iso_3952_parts",
+     "value": "ISO 3952-1: chuyển động khâu, khớp, khâu và cơ cấu nhiều thanh; -2: ma sát, bánh răng, cam; -3: Man-tít, cóc, khớp nối, phanh; -4: cơ cấu khác",
+     "src": "iso_projection_kinematic",
+     "note": "tóm tắt công khai của ISO; toàn văn phải mua, chưa mở được trang ISO (403) nên không chép bảng ký hiệu"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không áp dụng; sơ đồ phẳng. Khâu giá vẽ bằng gạch chéo ở chân; khớp quay là vòng tròn nhỏ, khớp tịnh tiến là khối chữ nhật trượt trên rãnh",
+    "parts_order": [
+     "khâu giá (số 1, gạch chéo)",
+     "khâu dẫn (tay quay)",
+     "khâu nối / thanh truyền",
+     "khâu bị dẫn (con trượt hoặc cần lắc)",
+     "khớp (vòng tròn, chữ R/P, chữ cái A–D)"
+    ],
+    "lod": {
+     "<80px": "nét mảnh nối các chấm tròn, không chữ",
+     "80-400px": "khâu đánh số, khớp đánh chữ A, B, C, giá gạch chéo",
+     ">400px": "thêm ký hiệu ISO 3952 cho bánh răng, cam, cóc; mũi tên chiều quay; quỹ đạo điểm khớp bằng nét đứt"
+    },
+    "motion": "khâu dẫn quay quanh khớp giá; các khâu còn lại chuyển động theo ràng buộc khớp; số bậc tự do M quyết định cần mấy đầu vào để xác định vị trí",
+    "colors": "nét đen/xám đậm trên nền sáng, khâu dẫn tô nổi (cam) để người xem theo dõi; không dùng màu vật liệu vì là sơ đồ",
+    "pitfalls": [
+     "vẽ hình dạng thật của chi tiết thay vì khâu dạng khung",
+     "quên đánh dấu khâu giá (số 1) nên không rõ khâu nào đứng yên",
+     "coi khớp lăn không trượt là 2 bậc tự do (đó là khớp 1 bậc)",
+     "vẽ kết cấu 3 khâu 3 khớp quay mà gọi là cơ cấu (M = 0, không chuyển động)"
+    ]
+   },
+   "related": [
+    "core/drawing/orthographic_projection",
+    "mechanical/mechanism/four_bar_linkage"
+   ],
+   "sources": [
+    "psu_me481_skeletal_diagrams",
+    "iso_projection_kinematic"
+   ],
+   "tags": [
+    "ISO 3952",
+    "sơ đồ động học",
+    "kinematic diagram",
+    "skeletal diagram",
+    "khâu",
+    "khớp",
+    "bậc tự do",
+    "DOF",
+    "Kutzbach",
+    "Grashof",
+    "cơ cấu bốn khâu",
+    "four-bar"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/drawing/leader_lines",
+   "type": "drawing",
+   "name": {
+    "vi": "đường chỉ và nhãn",
+    "en": "leader lines and callouts"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Đường chỉ mảnh, xiên theo bội số 15°; mũi tên chỉ cạnh, chấm chỉ mặt; không chạm nhau, không che chi tiết; ngắt nét vật chỗ giao."
+   },
+   "facts": [
+    {
+     "key": "angle_step_deg",
+     "value": 15,
+     "src": "leader_lines"
+    },
+    {
+     "key": "terminator",
+     "value": {
+      "edge": "arrow",
+      "face": "dot"
+     },
+     "src": "leader_lines"
+    }
+   ],
+   "sources": [
+    "leader_lines"
+   ],
+   "tags": [
+    "callout"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/drawing/line_weights",
+   "type": "drawing",
+   "name": {
+    "vi": "độ dày nét",
+    "en": "line weights"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Hai độ dày nét tỉ lệ 2:1 (đậm cho đường bao thấy được, mảnh cho nét phụ), thêm nét rất đậm để nhấn theo thang 1:2:4; đường bao mặt cắt vẽ đậm hơn."
+   },
+   "facts": [
+    {
+     "key": "thin_to_thick",
+     "value": "1:2",
+     "src": "easa_drawing_conventions"
+    },
+    {
+     "key": "thin_thick_extra",
+     "value": "1:2:4",
+     "src": "iso7519_line_thickness"
+    },
+    {
+     "key": "px_1080p",
+     "value": {
+      "thin": 1.5,
+      "thick": 3,
+      "extra": 6
+     },
+     "unit": "px",
+     "note": "ngưỡng kênh, suy từ 1:2:4",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "rules": [
+     "đường bao ngoài và bao mặt cắt: đậm",
+     "nét trong, nếp gấp: mảnh",
+     "đường chỉ nhãn mảnh hơn nét vật",
+     "gần đậm, xa mảnh"
+    ]
+   },
+   "sources": [
+    "easa_drawing_conventions",
+    "iso7519_line_thickness",
+    "gooch1998_shading"
+   ],
+   "related": [
+    "core/drawing/section_hatching",
+    "core/drawing/leader_lines"
+   ],
+   "tags": [
+    "ISO 128",
+    "nét"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/drawing/metal_shading",
+   "type": "drawing",
+   "name": {
+    "vi": "đổ bóng kim loại và vật tròn",
+    "en": "metal and cylinder shading"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Một nguồn sáng; tông lạnh→ấm theo hướng mặt; kim loại tròn vẽ dải sáng tối xen kẽ dọc trục; trụ 3 tông + điểm sáng mép; hiếm bóng đổ."
+   },
+   "facts": [
+    {
+     "key": "tone_mix",
+     "value": "I = (1+L·N)/2·K_cool + (1−(1+L·N)/2)·K_warm",
+     "src": "gooch1998_shading"
+    },
+    {
+     "key": "light_sources",
+     "value": 1,
+     "src": "gooch1998_shading"
+    },
+    {
+     "key": "cylinder_tones",
+     "value": 3,
+     "src": "byu_cylinder_shading"
+    }
+   ],
+   "sources": [
+    "gooch1998_shading",
+    "byu_cylinder_shading"
+   ],
+   "tags": [
+    "Gooch",
+    "bán tả thực"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/drawing/orthographic_projection",
+   "type": "drawing",
+   "field": null,
+   "name": {
+    "vi": "hình chiếu vuông góc",
+    "en": "orthographic projection"
+   },
+   "summary": {
+    "vi": "Phép chiếu song song với mọi tia chiếu vuông góc (90°) với mặt phẳng chiếu; mỗi hình chiếu thể hiện 2 trong 3 kích thước chính (rộng, sâu, cao). Có 6 hình chiếu chuẩn (trên, dưới, chính, sau, trái, phải) nhưng thường chỉ vẽ số hình cần thiết. Chọn một phương pháp góc thứ nhất (châu Âu, châu Á, hầu hết thế giới) hoặc góc thứ ba (Mỹ, ASME Y14.3) cho cả bộ hình và ghi ký hiệu.",
+    "en": "Parallel projection with projectors at 90° to the projection plane; six principal views, each showing two of three dimensions. Pick first-angle (most of the world) or third-angle (US, ASME Y14.3) for the whole set and mark the symbol."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "principal_views",
+     "value": 6,
+     "unit": "hình",
+     "src": "libretexts_iit_orthographic_projections",
+     "note": "trên, dưới, chính, sau, trái, phải; thực tế chỉ vẽ số hình đủ để hiểu vật (ISO 5456-2 cũng nói thường không cần đủ sáu)"
+    },
+    {
+     "key": "projector_angle",
+     "value": 90,
+     "unit": "°",
+     "src": "libretexts_iit_orthographic_projections",
+     "note": "tia chiếu vuông góc với mặt phẳng chiếu"
+    },
+    {
+     "key": "dimensions_per_view",
+     "value": 2,
+     "unit": "kích thước",
+     "src": "libretexts_iit_orthographic_projections",
+     "note": "mỗi hình chiếu có 2 trong 3 kích thước chính: rộng, sâu, cao"
+    },
+    {
+     "key": "us_standard",
+     "value": "góc thứ ba, ASME Y14.3-2003",
+     "src": "libretexts_iit_orthographic_projections"
+    },
+    {
+     "key": "world_standard",
+     "value": "góc thứ nhất ở châu Âu, châu Á và phần lớn thế giới",
+     "src": "libretexts_iit_orthographic_projections"
+    },
+    {
+     "key": "iso_5456_2",
+     "value": "ISO 5456-2: vị trí hình chiếu phụ thuộc phương pháp (góc thứ nhất, góc thứ ba, mũi tên tham chiếu)",
+     "src": "iso_projection_kinematic",
+     "note": "tóm tắt công khai ISO; chưa mở được trang ISO (403)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "top",
+     "side"
+    ],
+    "section": "không áp dụng; đây là quy ước dàn hình. Góc thứ nhất: vật nằm giữa người xem và mặt phẳng chiếu, hình chiếu bằng nằm dưới hình chính. Góc thứ ba: mặt phẳng chiếu ở giữa người xem và vật, hình chiếu bằng nằm trên hình chính",
+    "parts_order": [
+     "hình chính (nhìn rõ nhất hình dạng)",
+     "hình chiếu bằng",
+     "hình chiếu cạnh",
+     "ký hiệu phương pháp chiếu ở khung tên"
+    ],
+    "lod": {
+     "<80px": "một hình chính, không cần dàn nhiều hình",
+     "80-400px": "3 hình chiếu (chính, bằng, cạnh) thẳng hàng, nét khuất bằng nét đứt",
+     ">400px": "thêm đường gióng, đường kích thước, hình chiếu phụ, ký hiệu phương pháp chiếu"
+    },
+    "motion": "tĩnh; khi minh hoạ cách tạo hình, 'mở hộp chiếu' các mặt phẳng ra cùng mặt phẳng giấy",
+    "colors": "nét liền đen cho cạnh thấy, nét đứt xám cho cạnh khuất; không tô màu vật liệu trừ khi là ảnh minh hoạ",
+    "pitfalls": [
+     "trộn góc thứ nhất và góc thứ ba trong cùng bộ hình",
+     "vẽ đủ 6 hình khi 2–3 hình đã đủ thông tin",
+     "đặt hình chiếu bằng sai phía so với hình chính khi đổi phương pháp",
+     "không ghi ký hiệu phương pháp chiếu"
+    ]
+   },
+   "related": [
+    "core/drawing/kinematic_diagram"
+   ],
+   "sources": [
+    "libretexts_iit_orthographic_projections",
+    "iso_projection_kinematic"
+   ],
+   "tags": [
+    "ISO 5456-2",
+    "hình chiếu vuông góc",
+    "orthographic projection",
+    "góc thứ nhất",
+    "góc thứ ba",
+    "first-angle",
+    "third-angle",
+    "ASME Y14.3",
+    "bản vẽ kỹ thuật",
+    "multiview"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/drawing/perspective_distortion",
+   "type": "drawing",
+   "name": {
+    "vi": "méo phối cảnh",
+    "en": "perspective distortion"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Méo do khoảng cách máy quay–vật, không do tiêu cự; vật sát ống kính to bất thường. Kênh giữ vật cách máy quay ≥ 1,5 lần kích thước lớn nhất."
+   },
+   "facts": [
+    {
+     "key": "cause",
+     "value": "khoảng cách máy quay tới vật",
+     "src": "perspective_distortion"
+    },
+    {
+     "key": "min_distance_factor",
+     "value": 1.5,
+     "note": "ngưỡng kênh",
+     "derived": true
+    }
+   ],
+   "sources": [
+    "perspective_distortion",
+    "ice_engine_lessons"
+   ],
+   "tags": [
+    "máy quay"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/drawing/section_hatching",
+   "type": "drawing",
+   "name": {
+    "vi": "gạch mặt cắt",
+    "en": "section hatching"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Bề mặt bị cắt gạch nét mảnh nghiêng 45°, khoảng cách đều và thoáng; hai chi tiết kề nhau gạch ngược chiều hoặc đổi khoảng cách; các phần của cùng chi tiết gạch giống nhau."
+   },
+   "facts": [
+    {
+     "key": "angle_deg",
+     "value": 45,
+     "src": "easa_drawing_conventions"
+    },
+    {
+     "key": "adjacent_parts",
+     "value": "ngược chiều hoặc đổi khoảng cách",
+     "src": "easa_drawing_conventions"
+    },
+    {
+     "key": "same_part_same_hatch",
+     "value": true,
+     "src": "epo_hatching"
+    },
+    {
+     "key": "min_spacing_px_1080p",
+     "value": 8,
+     "unit": "px",
+     "note": "ngưỡng kênh",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "rules": [
+     "khí và chất lỏng không gạch, vẽ bằng hạt",
+     "gạch không nối sang mặt bên cạnh",
+     "không che ký hiệu và nhãn"
+    ]
+   },
+   "sources": [
+    "easa_drawing_conventions",
+    "epo_hatching",
+    "tpub_section_lining"
+   ],
+   "related": [
+    "core/drawing/cutaway"
+   ],
+   "tags": [
+    "ISO 128-50",
+    "mặt cắt"
+   ],
+   "field": null
+  }
+ ]
+}

@@ -1,0 +1,2346 @@
+{
+ "group": "fields/electrical_power",
+ "entries": [
+  {
+   "id": "electrical_power/field",
+   "type": "field",
+   "field": "electrical_power",
+   "name": {
+    "vi": "Điện – năng lượng",
+    "en": "Electrical power"
+   },
+   "summary": {
+    "vi": "Gói ngành Điện – năng lượng."
+   },
+   "status": "draft",
+   "symbols": "IEC 60617 (ký hiệu sơ đồ điện)",
+   "trusted_sources": [
+    "IEC",
+    "IEEE",
+    "EIA",
+    "cơ quan điện lực quốc gia"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "electrical_power/component/circuit_breaker",
+   "type": "component",
+   "field": "electrical_power",
+   "name": {
+    "vi": "máy cắt điện / aptomat (cầu dao tự động)",
+    "en": "circuit breaker"
+   },
+   "summary": {
+    "vi": "Thiết bị đóng cắt tự động mở mạch khi có quá tải hoặc ngắn mạch. Ở lưới cao áp, máy cắt kéo tiếp điểm ra rất nhanh và dập hồ quang bằng khí SF6 (hoặc chân không) tại lần dòng qua không; trong nhà, aptomat dùng bộ nhả nhiệt (quá tải) và bộ nhả điện từ (ngắn mạch).",
+    "en": "Automatic switch that opens a circuit on overload or short circuit; HV breakers part contacts fast and quench the arc in SF6 at current zero, while household MCBs use thermal and magnetic releases."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "hv_breaking_current",
+     "range": [
+      20,
+      63
+     ],
+     "unit": "kA",
+     "src": "siemens_3ap_cpv2_brochure",
+     "note": "Siemens 3AP 362–800 kV"
+    },
+    {
+     "key": "hv_continuous_current",
+     "range": [
+      1200,
+      5000
+     ],
+     "unit": "A",
+     "src": "siemens_3ap_cpv2_brochure"
+    },
+    {
+     "key": "hv_interrupting_time",
+     "value": 2,
+     "unit": "chu kỳ",
+     "src": "siemens_3ap_cpv2_brochure",
+     "note": "≈33 ms ở 60 Hz (derived: 2/60 s)"
+    },
+    {
+     "key": "spring_charge_time",
+     "value": 10,
+     "unit": "s",
+     "src": "siemens_3ap_cpv2_brochure",
+     "note": "động cơ nén lò xo khoảng 10 s"
+    },
+    {
+     "key": "spring_close_time_max",
+     "value": 0.1,
+     "unit": "s",
+     "src": "siemens_3ap_cpv2_brochure"
+    },
+    {
+     "key": "bil_550kv_class",
+     "value": 1800,
+     "unit": "kV",
+     "src": "siemens_3ap_cpv2_brochure",
+     "note": "mức chịu xung sét; 362 kV: 1300; 800 kV: 2050"
+    },
+    {
+     "key": "mass_3ap1fg_145kv",
+     "value": 1400,
+     "unit": "kg",
+     "src": "siemens_3ap1fg_145kv_env"
+    },
+    {
+     "key": "sf6_mass_3ap1fg_145kv",
+     "value": 8.1,
+     "unit": "kg",
+     "src": "siemens_3ap1fg_145kv_env"
+    },
+    {
+     "key": "porcelain_mass_share",
+     "value": 43,
+     "unit": "%",
+     "src": "siemens_3ap1fg_145kv_env",
+     "note": "thép 44 %, nhôm 11 %"
+    },
+    {
+     "key": "mcb_rated_current",
+     "range": [
+      0.5,
+      63
+     ],
+     "unit": "A",
+     "src": "abb_s200muc_datasheet"
+    },
+    {
+     "key": "mcb_width_per_pole",
+     "value": 17.5,
+     "unit": "mm",
+     "src": "abb_s200muc_datasheet"
+    },
+    {
+     "key": "mcb_height",
+     "value": 85,
+     "unit": "mm",
+     "src": "abb_s200muc_datasheet"
+    },
+    {
+     "key": "mcb_depth",
+     "value": 69,
+     "unit": "mm",
+     "src": "abb_s200muc_datasheet"
+    },
+    {
+     "key": "mcb_mass_per_pole",
+     "value": 125,
+     "unit": "g",
+     "src": "abb_s200muc_datasheet"
+    },
+    {
+     "key": "mcb_k_curve_instant_trip",
+     "range": [
+      10,
+      14
+     ],
+     "unit": "× In",
+     "src": "abb_s200muc_datasheet"
+    }
+   ],
+   "proportions": {
+    "mcb_height_to_width_1pole": {
+     "range": [
+      4.86,
+      4.86
+     ],
+     "default": 4.86,
+     "unit": "",
+     "src": "abb_s200muc_datasheet",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "85/17,5; theo ABB S200MUC, không phải dải chung"
+    },
+    "mcb_depth_to_height": {
+     "range": [
+      0.81,
+      0.81
+     ],
+     "default": 0.81,
+     "unit": "",
+     "src": "abb_s200muc_datasheet",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "69/85; theo ABB S200MUC"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section"
+    ],
+    "section": "Máy cắt cao áp: cắt dọc một cột buồng dập — sứ ngoài (không gạch, tô men), bên trong tiếp điểm cố định, tiếp điểm động, vòi phun, buồng khí. Aptomat: cắt dọc vỏ nhựa thấy cần gạt, cơ cấu khoá, bộ nhả nhiệt, cuộn từ, buồng dập hồ quang dạng lá thép.",
+    "parts_order": [
+     "sứ cách điện ngoài / vỏ nhựa",
+     "buồng dập hồ quang + khí SF6",
+     "tiếp điểm cố định",
+     "tiếp điểm động + thanh truyền cách điện",
+     "bộ truyền động lò xo (tủ dưới chân)",
+     "khung thép đỡ"
+    ],
+    "lod": {
+     "<80px": "ba cột sứ đứng trên khung thép (cao áp) hoặc hộp chữ nhật có cần gạt (aptomat)",
+     "80-400px": "thấy buồng cắt trên đỉnh cột sứ, tủ truyền động, thanh nối ba pha",
+     ">400px": "cắt bổ buồng dập: tiếp điểm tách, hồ quang, luồng khí thổi; aptomat thấy bộ nhả nhiệt và cuộn từ"
+    },
+    "motion": "Tiếp điểm động rút thẳng rất nhanh, hồ quang kéo dài rồi tắt khi dòng xoay chiều qua không; lò xo đóng trong dưới 0,1 s. Aptomat: bộ nhả nhiệt cong dần (quá tải, chậm) hoặc lõi từ giật (ngắn mạch, tức thời) mở khoá, cần gạt bật xuống.",
+    "colors": "sứ nâu hoặc xám men bóng; thép mạ kẽm xám nhạt; nhôm bạc; tủ truyền động sơn xám; aptomat nhựa trắng. Hồ quang trắng-xanh tím; khí SF6 không màu (chỉ dùng mũi tên luồng khí).",
+    "pitfalls": [
+     "vẽ máy cắt cao áp như dao cách ly mở ngoài trời (dao cách ly không cắt được dòng tải)",
+     "quên rằng mỗi pha một cột riêng",
+     "aptomat nhà ở vẽ quá to: một cực chỉ rộng 17,5 mm"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electrical_power/system/substation",
+    "electrical_power/component/transformer",
+    "electrical_power/component/insulator",
+    "core/law/joule_heating",
+    "core/law/lorentz_force"
+   ],
+   "failures": [
+    "core/failure/electrical_short",
+    "core/failure/insulation_breakdown"
+   ],
+   "reference_products": [
+    {
+     "maker": "Siemens Energy",
+     "model": "3AP1 FG 145 kV / 3AP 362–800 kV",
+     "src": "siemens_3ap_cpv2_brochure"
+    },
+    {
+     "maker": "ABB",
+     "model": "S200MUC",
+     "src": "abb_s200muc_datasheet"
+    }
+   ],
+   "sources": [
+    "siemens_3ap_cpv2_brochure",
+    "siemens_3ap1fg_145kv_env",
+    "abb_s200muc_datasheet"
+   ],
+   "tags": [
+    "máy cắt",
+    "aptomat",
+    "cầu dao",
+    "CB",
+    "MCB",
+    "SF6",
+    "circuit breaker",
+    "nhảy aptomat",
+    "dập hồ quang",
+    "breaker"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electrical_power/component/insulator",
+   "type": "component",
+   "field": "electrical_power",
+   "name": {
+    "vi": "sứ cách điện (chuỗi sứ treo)",
+    "en": "insulator (suspension insulator string)"
+   },
+   "summary": {
+    "vi": "Giữ dây dẫn mang điện cách ly với cột/xà nối đất. Đường dây cao áp dùng chuỗi bát sứ hoặc thuỷ tinh nối kiểu ổ–cầu; số bát tăng theo cấp điện áp. Mặt dưới có gân để kéo dài đường rò khi bề mặt ướt, bẩn.",
+    "en": "Holds energized conductors away from grounded structures; HV lines use ball-and-socket strings of porcelain or glass discs with ribbed undersides to lengthen the leakage path."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "disc_diameter",
+     "value": 254,
+     "unit": "mm",
+     "src": "meister_suspension_insulators",
+     "derived": true,
+     "note": "10 in, ANSI 52-3/52-5"
+    },
+    {
+     "key": "disc_spacing",
+     "value": 146,
+     "unit": "mm",
+     "src": "meister_suspension_insulators",
+     "derived": true,
+     "note": "5,75 in = bước mỗi bát trong chuỗi"
+    },
+    {
+     "key": "leakage_distance_per_disc",
+     "value": 320,
+     "unit": "mm",
+     "src": "meister_suspension_insulators",
+     "derived": true,
+     "note": "12,6 in"
+    },
+    {
+     "key": "me_rating_52_3",
+     "value": 66.7,
+     "unit": "kN",
+     "src": "meister_suspension_insulators",
+     "derived": true,
+     "note": "15 000 lb"
+    },
+    {
+     "key": "me_rating_52_5",
+     "value": 111.2,
+     "unit": "kN",
+     "src": "meister_suspension_insulators",
+     "derived": true,
+     "note": "25 000 lb"
+    },
+    {
+     "key": "dry_flashover_per_disc",
+     "value": 80,
+     "unit": "kV",
+     "src": "meister_suspension_insulators"
+    },
+    {
+     "key": "wet_flashover_per_disc",
+     "value": 50,
+     "unit": "kV",
+     "src": "meister_suspension_insulators"
+    },
+    {
+     "key": "mass_per_disc",
+     "range": [
+      5.2,
+      6.2
+     ],
+     "unit": "kg",
+     "src": "meister_suspension_insulators",
+     "derived": true,
+     "note": "11,5 lb (52-3) – 13,7 lb (52-5)"
+    },
+    {
+     "key": "porcelain_share_of_hv_breaker",
+     "value": 43,
+     "unit": "%",
+     "src": "siemens_3ap1fg_145kv_env",
+     "note": "sứ cũng là phần chính (theo khối lượng) của máy cắt 145 kV"
+    }
+   ],
+   "proportions": {
+    "disc_spacing_to_diameter": {
+     "range": [
+      0.575,
+      0.575
+     ],
+     "default": 0.575,
+     "unit": "",
+     "src": "meister_suspension_insulators",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "146/254; theo cấp ANSI 52-3/52-5 (Meister), không phải mọi loại bát"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Cắt dọc qua tâm một bát: nắp gang (gạch kim loại) ôm đầu sứ, gắn bằng xi măng; chốt thép cắm vào lõi sứ; đĩa sứ (không gạch, tô đặc màu men) với các gân hình vòng ở mặt dưới.",
+    "parts_order": [
+     "nắp gang (ổ)",
+     "xi măng gắn",
+     "thân sứ/thuỷ tinh có gân",
+     "chốt thép (cầu)",
+     "kẹp dây / khoá néo ở đầu dưới"
+    ],
+    "lod": {
+     "<80px": "chuỗi đĩa nhỏ xếp chồng như chuỗi hạt treo dọc",
+     "80-400px": "từng bát dẹt, mép ngoài mỏng, khoảng hở giữa các bát",
+     ">400px": "gân mặt dưới, nắp gang, chốt, vòng đẳng thế (corona ring) ở đầu chuỗi siêu cao áp"
+    },
+    "motion": "Đứng yên; chỉ đung đưa nhẹ theo gió cùng dây. Khi phóng điện bề mặt: tia hồ quang chạy dọc ngoài chuỗi từ xà xuống dây.",
+    "colors": "sứ nâu hoặc xám men bóng; thuỷ tinh xanh lục trong; nắp gang và chốt thép mạ kẽm xám; polymer (composite) màu xám với tán mỏng.",
+    "pitfalls": [
+     "vẽ bát úp ngược (mặt có gân phải hướng xuống)",
+     "số bát quá ít cho đường dây siêu cao áp",
+     "bát dày như đĩa ăn: bước chỉ ≈0,58 đường kính"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electrical_power/component/transmission_line",
+    "electrical_power/system/substation",
+    "core/material/technical_ceramic",
+    "core/material/glass"
+   ],
+   "failures": [
+    "core/failure/insulation_breakdown",
+    "core/failure/brittle_fracture"
+   ],
+   "reference_products": [
+    {
+     "maker": "Meister International",
+     "model": "ANSI 52-3 / 52-5 porcelain suspension (U52-3G, U52-5G)",
+     "src": "meister_suspension_insulators"
+    }
+   ],
+   "sources": [
+    "meister_suspension_insulators",
+    "siemens_3ap1fg_145kv_env"
+   ],
+   "tags": [
+    "sứ",
+    "chuỗi sứ",
+    "bát sứ",
+    "sứ treo",
+    "sứ đứng",
+    "cách điện",
+    "insulator",
+    "suspension insulator",
+    "porcelain"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electrical_power/component/transformer",
+   "type": "component",
+   "field": "electrical_power",
+   "name": {
+    "vi": "máy biến áp",
+    "en": "transformer"
+   },
+   "summary": {
+    "vi": "Thiết bị tĩnh đổi điện áp xoay chiều nhờ cảm ứng điện từ: hai cuộn dây đồng quấn trên lõi thép silic ghép lá, tỉ số điện áp bằng tỉ số vòng dây. Máy lực lớn ngâm trong dầu để cách điện và làm mát, toả nhiệt qua két tản nhiệt; điện vào/ra qua sứ xuyên.",
+    "en": "Static device that changes AC voltage by electromagnetic induction; copper windings on a laminated grain-oriented steel core, oil-immersed and cooled by radiators."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "lpt_threshold_rating",
+     "value": 100,
+     "unit": "MVA",
+     "src": "doe_lpt_2014",
+     "note": "định nghĩa trong báo cáo DOE; USITC dùng 60 MVA"
+    },
+    {
+     "key": "lpt_mass",
+     "range": [
+      91,
+      363
+     ],
+     "unit": "t",
+     "src": "doe_lpt_2014",
+     "derived": true,
+     "note": "100–400 short ton; có máy tới 410 short ton (372 t)"
+    },
+    {
+     "key": "dims_500mva_345_138kv",
+     "value": "13,7 × 7,6 × 9,1 (rộng × dài × cao)",
+     "unit": "m",
+     "src": "doe_lpt_2014",
+     "derived": true,
+     "note": "45 × 25 × 30 ft; 335 short ton"
+    },
+    {
+     "key": "dims_750mva_765_138kv",
+     "value": "17,1 × 12,2 × 13,7",
+     "unit": "m",
+     "src": "doe_lpt_2014",
+     "derived": true,
+     "note": "56 × 40 × 45 ft; 410 short ton"
+    },
+    {
+     "key": "dims_300mva_230_115kv",
+     "value": "6,4 × 8,2 × 7,6",
+     "unit": "m",
+     "src": "doe_lpt_2014",
+     "derived": true,
+     "note": "21 × 27 × 25 ft; 170 short ton"
+    },
+    {
+     "key": "cost_75_500mva_2010",
+     "range": [
+      2,
+      7.5
+     ],
+     "unit": "triệu USD",
+     "src": "doe_lpt_2014",
+     "note": "giá xuất xưởng; lắp đặt +25–30 %"
+    },
+    {
+     "key": "lead_time",
+     "range": [
+      5,
+      16
+     ],
+     "unit": "tháng",
+     "src": "doe_lpt_2014",
+     "note": "cao điểm 18–24 tháng"
+    },
+    {
+     "key": "core_steel_300_500mva",
+     "range": [
+      77,
+      100
+     ],
+     "unit": "t",
+     "src": "doe_lpt_2014",
+     "derived": true,
+     "note": "170 000–220 000 lb thép lõi"
+    },
+    {
+     "key": "avg_age_us_lpt",
+     "range": [
+      38,
+      40
+     ],
+     "unit": "năm",
+     "src": "doe_lpt_2014"
+    },
+    {
+     "key": "voltage_classes_ehv",
+     "range": [
+      345,
+      765
+     ],
+     "unit": "kV",
+     "src": "doe_lpt_2014"
+    },
+    {
+     "key": "generator_voltage_nominal",
+     "value": 25,
+     "unit": "kV",
+     "src": "doe_mobile_substations",
+     "note": "máy tăng áp nâng lên 115–765 kV"
+    }
+   ],
+   "proportions": {
+    "height_to_width": {
+     "range": [
+      0.67,
+      1.19
+     ],
+     "default": 0.8,
+     "unit": "",
+     "src": "doe_lpt_2014",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "từ 3 ví dụ Bảng 2 DOE: 30/45, 45/56, 25/21 ft (kích thước bao)"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section",
+     "top"
+    ],
+    "section": "Cắt ngang qua một trụ lõi: lõi thép ghép lá (gạch mảnh song song thể hiện lá thép), cuộn hạ áp bên trong, cuộn cao áp bên ngoài (gạch đồng chéo), khe dầu giữa các lớp, vỏ thùng thép.",
+    "parts_order": [
+     "thùng thép + két tản nhiệt + quạt",
+     "bình dầu phụ (conservator) trên nóc",
+     "sứ xuyên cao áp/hạ áp",
+     "dầu cách điện",
+     "cuộn cao áp",
+     "cuộn hạ áp",
+     "lõi thép silic ghép lá"
+    ],
+    "lod": {
+     "<80px": "hộp chữ nhật xám có vài cột sứ trên nóc và lá tản nhiệt bên hông",
+     "80-400px": "thấy két tản nhiệt dạng vây, bình dầu phụ hình trụ nằm ngang, sứ cao áp cao hơn sứ hạ áp",
+     ">400px": "cắt bổ: lõi ba trụ, cuộn dây đồng tâm, bộ đổi nấc, rơle hơi trên ống nối bình dầu"
+    },
+    "motion": "Không có bộ phận quay; minh hoạ từ thông xoay chiều chạy vòng trong lõi (mũi tên đổi chiều theo tần số lưới, có thể làm chậm). Dầu nóng đi lên, qua két, nguội đi xuống (đối lưu).",
+    "colors": "thùng sơn xám nhạt; sứ nâu/xám; lõi thép xám đậm; cuộn dây đồng; dầu vàng hổ phách. Dầu nóng = cam, dầu nguội = xanh (chỉ cho dòng dầu).",
+    "pitfalls": [
+     "vẽ lõi thép đặc thay vì ghép lá",
+     "máy lực lớn vẽ nhỏ cỡ ô tô: thật ra cao 7–14 m, nặng hàng trăm tấn",
+     "thiếu két tản nhiệt và bình dầu phụ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/faraday_induction",
+    "electrical_power/system/substation",
+    "electrical_power/component/circuit_breaker",
+    "electrical_power/component/insulator",
+    "core/material/copper"
+   ],
+   "failures": [
+    "electrical_power/incident/transformer_fire",
+    "core/failure/insulation_breakdown",
+    "core/failure/overheating"
+   ],
+   "reference_products": [],
+   "sources": [
+    "doe_lpt_2014",
+    "doe_mobile_substations"
+   ],
+   "tags": [
+    "máy biến áp",
+    "MBA",
+    "biến thế",
+    "transformer",
+    "power transformer",
+    "biến áp lực",
+    "lõi thép",
+    "cuộn dây"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electrical_power/component/transmission_line",
+   "type": "component",
+   "field": "electrical_power",
+   "name": {
+    "vi": "đường dây truyền tải trên không",
+    "en": "overhead transmission line"
+   },
+   "summary": {
+    "vi": "Dây dẫn trần (nhôm lõi thép) treo trên cột thép qua chuỗi sứ, chở điện ba pha cao áp đi xa. Điện áp cao giảm dòng nên giảm tổn thất Joule; mỗi mạch có ba pha, cấp trên 200 kV có thể dùng dây phân pha.",
+    "en": "Bare aluminium-conductor-steel-reinforced wires hung from towers via insulator strings, carrying three-phase HV power over long distances."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "transmission_voltage",
+     "range": [
+      115,
+      765
+     ],
+     "unit": "kV",
+     "src": "cpuc_transmission_structures_factsheet"
+    },
+    {
+     "key": "tower_height_500kv_double_circuit",
+     "range": [
+      45.7,
+      65.5
+     ],
+     "unit": "m",
+     "src": "cpuc_transmission_structures_factsheet",
+     "derived": true,
+     "note": "150–215 ft, tháp giàn thép"
+    },
+    {
+     "key": "tower_height_500kv_single_circuit",
+     "range": [
+      24.4,
+      61.0
+     ],
+     "unit": "m",
+     "src": "cpuc_transmission_structures_factsheet",
+     "derived": true,
+     "note": "80–200 ft"
+    },
+    {
+     "key": "lattice_tower_height_b2h",
+     "value": 42.7,
+     "unit": "m",
+     "src": "idahopower_b2h_design",
+     "derived": true,
+     "note": "trung bình 140 ft, dải 130–180 ft"
+    },
+    {
+     "key": "span_b2h_avg",
+     "value": 366,
+     "unit": "m",
+     "src": "idahopower_b2h_design",
+     "derived": true,
+     "note": "1 200 ft"
+    },
+    {
+     "key": "tower_base_b2h",
+     "value": 12.2,
+     "unit": "m (vuông)",
+     "src": "idahopower_b2h_design",
+     "derived": true,
+     "note": "40 × 40 ft"
+    },
+    {
+     "key": "ground_clearance_b2h_avg",
+     "value": 10.7,
+     "unit": "m",
+     "src": "idahopower_b2h_design",
+     "derived": true,
+     "note": "35 ft"
+    },
+    {
+     "key": "right_of_way_width",
+     "range": [
+      30.5,
+      76.2
+     ],
+     "unit": "m",
+     "src": "idahopower_b2h_design",
+     "derived": true,
+     "note": "100–250 ft"
+    },
+    {
+     "key": "conductor_od_acsr_drake",
+     "value": 28.13,
+     "unit": "mm",
+     "src": "southwire_acsr_drake",
+     "note": "795 kcmil 26/7"
+    },
+    {
+     "key": "conductor_mass_acsr_drake",
+     "value": 1627,
+     "unit": "kg/km",
+     "src": "southwire_acsr_drake"
+    },
+    {
+     "key": "conductor_max_continuous_temp",
+     "value": 75,
+     "unit": "°C",
+     "src": "southwire_acsr_drake",
+     "note": "ACSR, sự cố 100 °C"
+    },
+    {
+     "key": "conductor_temp_operating",
+     "range": [
+      60,
+      100
+     ],
+     "unit": "°C",
+     "src": "doe_blackout_2003_final_report",
+     "note": "nóng hơn → dây giãn, võng sâu hơn"
+    },
+    {
+     "key": "conductor_height_at_fault_harding_chamberlin",
+     "value": 14.2,
+     "unit": "m",
+     "src": "doe_blackout_2003_final_report",
+     "note": "345 kV, 2003"
+    },
+    {
+     "key": "td_losses_us",
+     "value": 5,
+     "unit": "%",
+     "src": "eia_faq_td_losses",
+     "note": "trung bình 2018–2022; Stanford ghi ~4 %"
+    }
+   ],
+   "proportions": {
+    "span_to_tower_height": {
+     "range": [
+      6.7,
+      9.2
+     ],
+     "default": 8.6,
+     "unit": "",
+     "src": "idahopower_b2h_design",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "1 200 ft / (130–180 ft), mặc định 1200/140; theo dự án B2H, không phải dải chung"
+    },
+    "tower_base_to_height": {
+     "range": [
+      0.22,
+      0.31
+     ],
+     "default": 0.29,
+     "unit": "",
+     "src": "idahopower_b2h_design",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "40/(130–180) ft; mặc định 40/140"
+    },
+    "ground_clearance_to_tower_height": {
+     "range": [
+      0.25,
+      0.25
+     ],
+     "default": 0.25,
+     "unit": "",
+     "src": "idahopower_b2h_design",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "35/140 ft, điểm võng thấp nhất giữa khoảng cột"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section"
+    ],
+    "section": "Mặt cắt dây ACSR: lõi 7 sợi thép (gạch thép) ở tâm, các lớp sợi nhôm tròn bao quanh, lớp kề nhau xoắn ngược chiều.",
+    "parts_order": [
+     "dây chống sét trên đỉnh",
+     "xà ngang",
+     "chuỗi sứ",
+     "kẹp treo",
+     "dây pha (đơn hoặc bó phân pha có miếng đệm)",
+     "thân tháp giàn",
+     "móng bốn chân"
+    ],
+    "lod": {
+     "<80px": "tháp mảnh, ba đường võng (dây xích) giữa các tháp",
+     "80-400px": "thanh giàn chéo chữ X, chuỗi sứ treo dọc hoặc chữ V, dây chống sét đỉnh",
+     ">400px": "bó dây phân pha, miếng đệm, quả tạ chống rung, vòng đẳng thế, bu lông giàn"
+    },
+    "motion": "Dây võng theo đường dây xích (catenary); nóng lên thì giãn và võng sâu hơn; gió làm dây đung đưa và rung chậm.",
+    "colors": "thép mạ kẽm xám bạc cho tháp; dây nhôm bạc sáng (cũ thì xám xỉn); sứ nâu/xám hoặc thuỷ tinh xanh lục; tô ánh cam cho dây chỉ khi minh hoạ quá nhiệt.",
+    "pitfalls": [
+     "vẽ dây căng thẳng như thước: dây luôn võng",
+     "số dây pha không chia hết cho 3",
+     "khoảng cột quá ngắn: khoảng cột ≈ 8–9 lần chiều cao tháp (mẫu B2H)",
+     "dây chạm sát cột mà không có chuỗi sứ"
+    ]
+   },
+   "parts": [
+    "electrical_power/component/insulator"
+   ],
+   "related": [
+    "electrical_power/system/power_grid",
+    "electrical_power/system/substation",
+    "core/law/joule_heating",
+    "core/law/ohms_law",
+    "core/material/aluminium_alloy"
+   ],
+   "failures": [
+    "electrical_power/incident/cascading_blackout",
+    "core/failure/fatigue",
+    "core/failure/corrosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "Southwire",
+     "model": "ACSR 795 kcmil 26/7 Drake",
+     "src": "southwire_acsr_drake"
+    },
+    {
+     "maker": "Idaho Power",
+     "model": "Boardman to Hemingway (tháp giàn thép mạch đơn)",
+     "src": "idahopower_b2h_design"
+    }
+   ],
+   "sources": [
+    "cpuc_transmission_structures_factsheet",
+    "idahopower_b2h_design",
+    "southwire_acsr_drake",
+    "doe_blackout_2003_final_report",
+    "eia_faq_td_losses",
+    "pjm_how_transmission_works"
+   ],
+   "tags": [
+    "đường dây cao thế",
+    "đường dây 500 kV",
+    "cột điện",
+    "cột cao thế",
+    "dây điện cao áp",
+    "power line",
+    "transmission tower",
+    "pylon",
+    "ACSR"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electrical_power/incident/cascading_blackout",
+   "type": "incident",
+   "field": "electrical_power",
+   "name": {
+    "vi": "mất điện dây chuyền (sự cố lan truyền)",
+    "en": "cascading blackout"
+   },
+   "summary": {
+    "vi": "Một vài đường dây hoặc tổ máy bị cắt làm dòng công suất dồn sang các đường còn lại, gây quá tải, sụt áp và rơle cắt tiếp — sự cố lan như domino tới khi lưới tách đảo và hàng loạt nhà máy ngừng. Vụ điển hình: Bắc Mỹ 14/8/2003, khởi đầu từ cây chạm dây ở Ohio và hệ thống cảnh báo hỏng.",
+    "en": "Sequential tripping where each outage overloads remaining paths until the grid separates into islands and many generators trip, e.g. the 14 Aug 2003 Northeast blackout."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "people_affected_2003",
+     "value": 50,
+     "unit": "triệu người",
+     "src": "doe_blackout_2003_final_report"
+    },
+    {
+     "key": "load_lost_2003",
+     "value": 61800,
+     "unit": "MW",
+     "src": "doe_blackout_2003_final_report"
+    },
+    {
+     "key": "plants_tripped_2003",
+     "value": 265,
+     "unit": "nhà máy",
+     "src": "doe_blackout_2003_final_report",
+     "note": "hơn 508 tổ máy"
+    },
+    {
+     "key": "units_tripped_after_islanding_share",
+     "value": 84,
+     "unit": "%",
+     "src": "doe_blackout_2003_final_report"
+    },
+    {
+     "key": "cascade_duration",
+     "value": 7,
+     "unit": "phút",
+     "src": "doe_blackout_2003_final_report",
+     "note": "từ Sammis-Star 16:05:57 EDT"
+    },
+    {
+     "key": "tree_contact_lines_345kv",
+     "value": 3,
+     "unit": "đường dây",
+     "src": "doe_blackout_2003_final_report",
+     "note": "15:05:41–15:41:35 EDT"
+    },
+    {
+     "key": "failed_138kv_lines",
+     "value": 16,
+     "unit": "đường dây",
+     "src": "doe_blackout_2003_final_report"
+    },
+    {
+     "key": "zone3_trips_cascade",
+     "value": 13,
+     "unit": "đường dây",
+     "src": "doe_blackout_2003_final_report",
+     "note": "345/138 kV, 16:06:01–16:10:38"
+    },
+    {
+     "key": "harding_chamberlin_loading_at_trip",
+     "value": 44,
+     "unit": "% định mức",
+     "src": "doe_blackout_2003_final_report",
+     "note": "cắt do cây quá cao, không do quá tải"
+    },
+    {
+     "key": "economic_cost_2003",
+     "range": [
+      4,
+      10
+     ],
+     "unit": "tỉ USD",
+     "src": "doe_blackout_2003_final_report"
+    },
+    {
+     "key": "texas_2021_outage_peak",
+     "value": 30,
+     "unit": "GW",
+     "src": "stanford_understand_energy_grid",
+     "note": "bão mùa đông 2021; nhập liên bang chỉ 1,2 GW (không hẳn là dây chuyền kiểu 2003)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "side"
+    ],
+    "section": "Không cắt; dùng bản đồ lưới nhìn từ trên (nút = trạm, cạnh = đường dây).",
+    "parts_order": [
+     "bản đồ vùng",
+     "đường dây (độ dày theo kV)",
+     "trạm/nhà máy",
+     "thành phố (cụm đèn)"
+    ],
+    "lod": {
+     "<80px": "vùng đèn tắt dần trên bản đồ",
+     "80-400px": "mạng đường dây, đường đổi màu xanh → vàng → đỏ khi quá tải rồi xám khi cắt",
+     ">400px": "cận cảnh dây võng chạm cây, tia lửa; phòng điều khiển với màn hình cảnh báo câm"
+    },
+    "motion": "Giai đoạn: (1) cây chạm dây → đường đầu tiên cắt; (2) dòng dồn sang đường kế bên (mũi tên dày lên), dây nóng võng xuống; (3) rơle cắt liên tiếp, sụt áp; (4) lưới tách thành đảo, tần số lệch, nhà máy ngừng; (5) đèn thành phố tắt theo vùng trong vài phút.",
+    "colors": "đường dây bình thường xanh, quá tải vàng→đỏ (quy ước sơ đồ, không phải màu thật), đã cắt xám; tia lửa trắng-xanh; thành phố đèn vàng chuyển tối.",
+    "pitfalls": [
+     "tả như một vụ nổ ở nhà máy: thật ra bắt đầu từ vài đường dây và hệ thống cảnh báo hỏng",
+     "cho toàn vùng tắt cùng lúc: thực tế lan trong ~7 phút sau khoảng một giờ suy thoái"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electrical_power/system/power_grid",
+    "electrical_power/component/transmission_line",
+    "electrical_power/component/circuit_breaker",
+    "electrical_power/machine/synchronous_generator"
+   ],
+   "failures": [
+    "core/failure/maintenance_error",
+    "core/failure/overheating"
+   ],
+   "reference_products": [],
+   "sources": [
+    "doe_blackout_2003_final_report",
+    "stanford_understand_energy_grid"
+   ],
+   "tags": [
+    "mất điện diện rộng",
+    "rã lưới",
+    "sập lưới",
+    "blackout",
+    "cascading failure",
+    "mất điện 2003",
+    "Northeast blackout",
+    "tách đảo"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electrical_power/incident/transformer_fire",
+   "type": "incident",
+   "field": "electrical_power",
+   "name": {
+    "vi": "cháy máy biến áp",
+    "en": "transformer fire"
+   },
+   "summary": {
+    "vi": "Sự cố điện bên trong máy biến áp (thường ở sứ xuyên hoặc cách điện cuộn dây) tạo hồ quang, phân huỷ dầu thành khí, tăng áp đột ngột, làm vỡ sứ/thùng và dầu bốc cháy thành đám cháy lớn kéo dài. Ẩm trong dầu là nguyên nhân gốc hay gặp.",
+    "en": "An internal arc (often at a bushing) decomposes the oil, ruptures the bushing or tank and ignites a long-burning pool fire; moisture ingress is a common root cause."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "mineral_oil_flash_point",
+     "value": 140,
+     "unit": "°C",
+     "src": "cargill_fr3_fluid_comparison"
+    },
+    {
+     "key": "mineral_oil_fire_point",
+     "value": 160,
+     "unit": "°C",
+     "src": "cargill_fr3_fluid_comparison"
+    },
+    {
+     "key": "natural_ester_fire_point",
+     "value": 360,
+     "unit": "°C",
+     "src": "cargill_fr3_fluid_comparison",
+     "note": "dầu ester FR3, điểm chớp cháy 330 °C; nguồn là hãng bán dầu ester"
+    },
+    {
+     "key": "north_hyde_fault_time",
+     "value": "20/3/2025 23:21",
+     "src": "neso_north_hyde_review_2025"
+    },
+    {
+     "key": "north_hyde_voltage",
+     "value": "275/66",
+     "unit": "kV",
+     "src": "neso_north_hyde_review_2025",
+     "note": "máy SGT3"
+    },
+    {
+     "key": "north_hyde_customers_lost",
+     "value": 71655,
+     "unit": "khách hàng",
+     "src": "neso_north_hyde_review_2025"
+    },
+    {
+     "key": "north_hyde_fire_duration",
+     "value": "5 ngày 18 giờ",
+     "src": "neso_north_hyde_review_2025",
+     "note": "tới khi cứu hoả báo dập xong 26/3 17:13"
+    },
+    {
+     "key": "north_hyde_moisture_flag_year",
+     "value": 2018,
+     "src": "neso_north_hyde_review_2025",
+     "note": "mẫu dầu sứ xuyên báo ẩm mức cao nhất, không xử lý tương xứng"
+    },
+    {
+     "key": "lpt_failure_cause_electrical_disturbance_share",
+     "value": 28,
+     "unit": "%",
+     "src": "doe_lpt_2014",
+     "note": "nguyên nhân hỏng LPT hàng đầu 1991–2010"
+    },
+    {
+     "key": "lpt_failure_rate",
+     "value": 0.5,
+     "unit": "%/năm",
+     "src": "doe_lpt_2014",
+     "note": "ước tính của nguồn ngành"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "Cắt sứ xuyên: lõi dẫn ở tâm, lớp cách điện quấn quanh, vỏ sứ ngoài; vẽ vệt ẩm/đường phóng điện xuyên lớp cách điện ở giai đoạn đầu.",
+    "parts_order": [
+     "sứ xuyên cao áp",
+     "nắp thùng",
+     "dầu",
+     "cuộn dây",
+     "thùng + két tản nhiệt",
+     "bể/hố thu dầu dưới máy",
+     "tường ngăn lửa (nếu có)"
+    ],
+    "lod": {
+     "<80px": "khối máy với cột lửa cam và khói đen lớn",
+     "80-400px": "sứ trên nóc vỡ, lửa phun từ chỗ sứ, vũng lửa trên nền",
+     ">400px": "mảnh sứ văng, dầu tràn cháy quanh chân máy, két tản nhiệt đen cháy, máy bên cạnh bị nhiệt hun"
+    },
+    "motion": "Giai đoạn: (1) ẩm làm suy giảm cách điện sứ (âm thầm, nhiều năm); (2) phóng điện trong sứ, chớp sáng; (3) khí sinh ra làm sứ nổ, mảnh sứ văng khắp trạm; (4) dầu tràn và cháy thành vũng, khói đen bốc cao nhiều giờ–nhiều ngày; (5) nhiệt và khói lan sang máy bên cạnh nếu không có tường chắn.",
+    "colors": "lửa dầu cam-vàng với khói đen dày; sứ vỡ mảnh nâu/trắng ở mặt gãy; thùng sơn xám cháy sém đen; dầu sạch vàng hổ phách.",
+    "pitfalls": [
+     "cho lửa tắt nhanh: vụ North Hyde mất gần 6 ngày mới báo dập xong",
+     "quên mảnh sứ văng – nguy hiểm chính lúc nổ",
+     "vẽ khói trắng: cháy dầu cho khói đen"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electrical_power/component/transformer",
+    "electrical_power/system/substation",
+    "electrical_power/component/insulator"
+   ],
+   "failures": [
+    "core/failure/insulation_breakdown",
+    "core/failure/maintenance_error"
+   ],
+   "reference_products": [],
+   "sources": [
+    "neso_north_hyde_review_2025",
+    "cargill_fr3_fluid_comparison",
+    "doe_lpt_2014"
+   ],
+   "tags": [
+    "cháy trạm biến áp",
+    "nổ máy biến áp",
+    "cháy MBA",
+    "transformer explosion",
+    "Heathrow fire",
+    "North Hyde",
+    "sứ xuyên",
+    "bushing failure"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electrical_power/machine/dc_motor",
+   "type": "machine",
+   "field": "electrical_power",
+   "name": {
+    "vi": "động cơ điện một chiều",
+    "en": "DC motor"
+   },
+   "summary": {
+    "vi": "Biến điện một chiều thành chuyển động quay nhờ lực Lorentz F = I·L×B lên dây dẫn mang dòng trong từ trường. Loại có chổi than dùng cổ góp (nhiều phiến đồng) đảo chiều dòng trong cuộn rô-to theo vòng quay; loại không chổi than (BLDC, nam châm vĩnh cửu ở rô-to) đảo chiều bằng mạch điện tử theo cảm biến vị trí. Chổi than mòn tạo bụi than nên phải thay định kỳ.",
+    "en": "Converts DC power to rotation via the Lorentz force F = I·L×B on conductors in a magnetic field; brushed motors reverse rotor current with a commutator, brushless motors do it electronically. Brushes wear and must be replaced."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "lorentz_wire_example_force",
+     "value": 0.002,
+     "unit": "N",
+     "src": "gatech_physicsbook_magnetic_force",
+     "note": "F = I·L×B; ví dụ: dây 0,6 A, 1 m, B = 0,005 T, góc 45°"
+    },
+    {
+     "key": "dc_classes_count",
+     "value": 4,
+     "unit": "loại",
+     "src": "doe_motor_sourcebook_2008",
+     "note": "nối tiếp, shunt, hỗn hợp, nam châm vĩnh cửu; ba loại đầu cần chổi"
+    },
+    {
+     "key": "pm_motor_max_size",
+     "value": 600,
+     "unit": "hp",
+     "src": "doe_motor_sourcebook_2008",
+     "note": "động cơ nam châm vĩnh cửu"
+    },
+    {
+     "key": "re40_diameter",
+     "value": 40,
+     "unit": "mm",
+     "src": "maxon_re40_148877_datasheet",
+     "note": "maxon RE 40, chổi than graphite, 150 W (mẫu tham chiếu)"
+    },
+    {
+     "key": "re40_nominal_voltage",
+     "value": 48,
+     "unit": "V",
+     "src": "maxon_re40_148877_datasheet",
+     "note": "cột 148877"
+    },
+    {
+     "key": "re40_nominal_speed",
+     "value": 7000,
+     "unit": "rpm",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_nominal_torque",
+     "value": 184,
+     "unit": "mNm",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_nominal_current",
+     "value": 3.12,
+     "unit": "A",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_stall_torque",
+     "value": 2500,
+     "unit": "mNm",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_starting_current",
+     "value": 41.4,
+     "unit": "A",
+     "src": "maxon_re40_148877_datasheet",
+     "note": "gấp ~13 lần dòng danh định: 41.4/3.12"
+    },
+    {
+     "key": "re40_max_efficiency",
+     "value": 92,
+     "unit": "%",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_mass",
+     "value": 480,
+     "unit": "g",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_commutator_segments",
+     "value": 13,
+     "unit": "phiến",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_pole_pairs",
+     "value": 1,
+     "unit": "đôi cực",
+     "src": "maxon_re40_148877_datasheet"
+    },
+    {
+     "key": "re40_max_winding_temp",
+     "value": 155,
+     "unit": "°C",
+     "src": "maxon_re40_148877_datasheet"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "Cắt ngang vuông góc trục: vỏ thép, nam châm (hoặc cực từ có cuộn kích từ), khe hở không khí, rô-to lõi thép có rãnh chứa dây đồng; cắt dọc thấy cổ góp phiến đồng và chổi than ở một đầu.",
+    "parts_order": [
+     "vỏ (stato) + nam châm/cực từ",
+     "khe hở không khí",
+     "rô-to (phần ứng) lõi thép ghép lá + cuộn dây",
+     "cổ góp phiến đồng",
+     "chổi than + lò xo ép",
+     "trục + ổ bi",
+     "nắp hai đầu"
+    ],
+    "lod": {
+     "<80px": "hình trụ có trục nhô ra một đầu",
+     "80-400px": "cắt ngang thấy nam châm hai cực và rô-to có rãnh",
+     ">400px": "cổ góp nhiều phiến, chổi than, dây quấn trong rãnh, ổ bi"
+    },
+    "motion": "Rô-to quay đều; chổi than đứng yên tì vào cổ góp đang quay; minh hoạ lực lên hai cạnh cuộn dây ngược chiều tạo mô-men.",
+    "colors": "vỏ thép xám đậm; nam châm xám đen (có thể tô cực N đỏ, S xanh theo quy ước giáo khoa); dây đồng; cổ góp đồng sáng; chổi than đen.",
+    "pitfalls": [
+     "chổi than quay cùng rô-to",
+     "quên khe hở không khí giữa rô-to và stato",
+     "vẽ cổ góp và chổi than cho động cơ không chổi than"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/lorentz_force",
+    "core/law/faraday_induction",
+    "robotics_control/component/servo_motor",
+    "robotics_control/component/stepper_motor",
+    "electrical_power/machine/induction_motor"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/overheating",
+    "core/failure/insulation_breakdown"
+   ],
+   "reference_products": [
+    {
+     "maker": "maxon",
+     "model": "RE 40 148877 (Ø40 mm, 150 W, 48 V)",
+     "src": "maxon_re40_148877_datasheet"
+    }
+   ],
+   "sources": [
+    "gatech_physicsbook_magnetic_force",
+    "hyperphysics_magnetic_force",
+    "doe_motor_sourcebook_2008",
+    "maxon_re40_148877_datasheet"
+   ],
+   "tags": [
+    "mô-tơ một chiều",
+    "động cơ DC",
+    "động cơ chổi than",
+    "BLDC",
+    "động cơ không chổi than",
+    "DC motor",
+    "brushless motor",
+    "cổ góp"
+   ],
+   "proportions": {
+    "starting_to_nominal_current": {
+     "range": [
+      13.3,
+      13.3
+     ],
+     "default": 13.3,
+     "unit": "",
+     "src": "maxon_re40_148877_datasheet",
+     "basis": "reference_product",
+     "note": "41.4/3.12; theo maxon RE 40 (148877), không phải dải chung; nói với người xem: dòng khởi động rất lớn",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electrical_power/machine/induction_motor",
+   "type": "machine",
+   "field": "electrical_power",
+   "name": {
+    "vi": "động cơ không đồng bộ (cảm ứng)",
+    "en": "induction motor"
+   },
+   "summary": {
+    "vi": "Động cơ xoay chiều phổ biến nhất: dòng ba pha trong stato tạo từ trường quay với tốc độ đồng bộ = 120 × tần số / số cực; từ trường cảm ứng dòng trong các thanh rô-to lồng sóc (nối bởi hai vòng ngắn mạch), sinh mô-men kéo rô-to quay chậm hơn từ trường một chút (độ trượt, vd 1750 so với 1800 rpm). Không có chổi than, bền, rẻ.",
+    "en": "Most common industrial motor: a three-phase stator field rotating at 120·f/poles induces currents in a squirrel-cage rotor, which turns slightly slower than the field (slip, e.g. 1750 vs 1800 rpm)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "sync_speed_2pole_60hz",
+     "value": 3600,
+     "unit": "rpm",
+     "src": "doe_motor_sourcebook_2008",
+     "note": "công thức 120 × f / số cực"
+    },
+    {
+     "key": "sync_speed_4pole_60hz",
+     "value": 1800,
+     "unit": "rpm",
+     "src": "doe_motor_sourcebook_2008"
+    },
+    {
+     "key": "sync_speed_6pole_60hz",
+     "value": 1200,
+     "unit": "rpm",
+     "src": "doe_motor_sourcebook_2008"
+    },
+    {
+     "key": "example_nameplate_speed",
+     "value": 1750,
+     "unit": "rpm",
+     "src": "doe_motor_tip_sheet9",
+     "note": "ví dụ DOE"
+    },
+    {
+     "key": "example_slip",
+     "value": 50,
+     "unit": "rpm",
+     "src": "doe_motor_tip_sheet9",
+     "note": "1800 − 1750"
+    },
+    {
+     "key": "slip_percent_example",
+     "value": 2.8,
+     "unit": "%",
+     "src": "doe_motor_tip_sheet9",
+     "note": "50/1800 × 100",
+     "derived": true
+    },
+    {
+     "key": "starting_current_multiple",
+     "range": [
+      4,
+      8
+     ],
+     "unit": "× dòng đầy tải",
+     "src": "doe_motor_tip_sheet9"
+    },
+    {
+     "key": "voltage_tolerance",
+     "value": 10,
+     "unit": "%",
+     "src": "doe_motor_tip_sheet9",
+     "note": "± quanh điện áp danh định"
+    },
+    {
+     "key": "best_efficiency_load",
+     "range": [
+      70,
+      80
+     ],
+     "unit": "% tải",
+     "src": "doe_motor_sourcebook_2008"
+    },
+    {
+     "key": "industrial_electricity_share",
+     "value": 60,
+     "unit": "%",
+     "src": "doe_motor_sourcebook_2008",
+     "note": "điện năng công nghiệp Mỹ dùng cho động cơ"
+    },
+    {
+     "key": "nema_premium_100hp_efficiency",
+     "value": 95.4,
+     "unit": "%",
+     "src": "doe_motor_sourcebook_2008",
+     "note": "1800 rpm TEFC"
+    },
+    {
+     "key": "m2aa132m_power",
+     "value": 7.5,
+     "unit": "kW",
+     "src": "abb_m2aa_general_performance_2008",
+     "note": "ABB M2AA 132 M 4 cực, mẫu tham chiếu"
+    },
+    {
+     "key": "m2aa132m_speed",
+     "value": 1450,
+     "unit": "rpm",
+     "src": "abb_m2aa_general_performance_2008",
+     "note": "so với 1500 đồng bộ ở 50 Hz"
+    },
+    {
+     "key": "m2aa132m_efficiency",
+     "value": 88.5,
+     "unit": "%",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "m2aa132m_mass",
+     "value": 49,
+     "unit": "kg",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "frame132_shaft_diameter",
+     "value": 38,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "frame132_shaft_length",
+     "value": 80,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "frame132_shaft_height",
+     "value": 132,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008",
+     "note": "từ mặt chân đến tâm trục"
+    },
+    {
+     "key": "frame132_overall_length",
+     "value": 447,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "frame132_overall_height",
+     "value": 295.5,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "frame132_foot_spacing_A",
+     "value": 216,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008"
+    },
+    {
+     "key": "frame132_foot_spacing_B",
+     "value": 140,
+     "unit": "mm",
+     "src": "abb_m2aa_general_performance_2008"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "Cắt dọc: vỏ có cánh tản nhiệt, lõi stato ghép lá với đầu cuộn dây đồng nhô ra hai đầu, rô-to lồng sóc (thanh nhôm đúc nối hai vòng ngắn mạch), trục, hai ổ bi, quạt làm mát ở đuôi dưới chụp quạt.",
+    "parts_order": [
+     "vỏ gang/nhôm có cánh tản nhiệt + hộp đấu dây",
+     "chụp quạt + quạt đuôi",
+     "lõi stato ghép lá + cuộn ba pha",
+     "khe hở không khí",
+     "rô-to lồng sóc (thanh + vòng ngắn mạch)",
+     "trục + ổ bi + nắp hai đầu"
+    ],
+    "lod": {
+     "<80px": "trụ nằm ngang có chân đế, hộp đấu dây trên nóc",
+     "80-400px": "cánh tản nhiệt dọc thân, chụp quạt có lỗ, đầu trục có then",
+     ">400px": "cắt bổ thấy đầu cuộn dây đồng, rô-to lồng sóc rãnh nghiêng"
+    },
+    "motion": "Từ trường quay (mũi tên quay quanh stato); rô-to quay chậm hơn một chút – minh hoạ bằng vạch dấu tụt dần so với mũi tên từ trường.",
+    "colors": "vỏ gang sơn xanh dương/xám; lõi thép xám; cuộn dây đồng; thanh lồng sóc nhôm bạc.",
+    "pitfalls": [
+     "vẽ cổ góp/chổi than cho động cơ lồng sóc",
+     "rô-to quay đúng bằng tốc độ từ trường (không có trượt thì không có mô-men)",
+     "thiếu quạt và cánh tản nhiệt của động cơ kín làm mát bằng quạt"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/faraday_induction",
+    "core/law/lorentz_force",
+    "electrical_power/machine/synchronous_generator",
+    "electrical_power/machine/dc_motor"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/insulation_breakdown",
+    "core/failure/wear"
+   ],
+   "reference_products": [
+    {
+     "maker": "ABB",
+     "model": "M2AA 132 M, 4 cực, 7.5 kW (catalog 12-2008, đời EFF2)",
+     "src": "abb_m2aa_general_performance_2008"
+    }
+   ],
+   "sources": [
+    "doe_motor_sourcebook_2008",
+    "doe_motor_tip_sheet9",
+    "abb_m2aa_general_performance_2008"
+   ],
+   "tags": [
+    "động cơ cảm ứng",
+    "động cơ không đồng bộ",
+    "động cơ ba pha",
+    "động cơ lồng sóc",
+    "induction motor",
+    "squirrel cage",
+    "asynchronous motor",
+    "độ trượt"
+   ],
+   "proportions": {
+    "length_to_height": {
+     "range": [
+      1.51,
+      1.51
+     ],
+     "default": 1.51,
+     "unit": "",
+     "src": "abb_m2aa_general_performance_2008",
+     "basis": "reference_product",
+     "note": "447/295.5; theo ABB M2AA khung 132 (S/M), không phải dải chung",
+     "derived": true
+    },
+    "shaft_height_to_overall_height": {
+     "range": [
+      0.447,
+      0.447
+     ],
+     "default": 0.447,
+     "unit": "",
+     "src": "abb_m2aa_general_performance_2008",
+     "basis": "reference_product",
+     "note": "132/295.5; theo ABB M2AA khung 132",
+     "derived": true
+    },
+    "shaft_diameter_to_length": {
+     "range": [
+      0.085,
+      0.085
+     ],
+     "default": 0.085,
+     "unit": "",
+     "src": "abb_m2aa_general_performance_2008",
+     "basis": "reference_product",
+     "note": "38/447; theo ABB M2AA khung 132",
+     "derived": true
+    },
+    "foot_length_to_width_AB": {
+     "range": [
+      1.54,
+      1.54
+     ],
+     "default": 1.54,
+     "unit": "",
+     "src": "abb_m2aa_general_performance_2008",
+     "basis": "reference_product",
+     "note": "216/140; bốn lỗ chân",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electrical_power/machine/synchronous_generator",
+   "type": "machine",
+   "field": "electrical_power",
+   "name": {
+    "vi": "máy phát điện đồng bộ",
+    "en": "synchronous generator"
+   },
+   "summary": {
+    "vi": "Máy phát chính của nhà máy điện: rô-to mang cuộn kích từ một chiều được tua-bin quay, từ trường quay cắt cuộn ba pha trên stato sinh điện xoay chiều có tần số khoá theo tốc độ quay và số cực. Điện áp đầu cực cỡ vài–vài chục kV, rồi máy biến áp tăng áp nâng lên lưới truyền tải.",
+    "en": "Main power-plant generator: a DC-excited rotor spun by a turbine induces three-phase AC in the stator at a frequency locked to shaft speed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "generator_terminal_voltage",
+     "range": [
+      2.3,
+      24
+     ],
+     "unit": "kV",
+     "src": "pjm_how_transmission_works",
+     "note": "PJM: 2 300–24 000 V; DOE ghi danh định ~25 kV; CPUC: dưới 30 kV"
+    },
+    {
+     "key": "gsu_output_voltage",
+     "range": [
+      115,
+      765
+     ],
+     "unit": "kV",
+     "src": "doe_mobile_substations",
+     "note": "máy tăng áp ở nhà máy"
+    },
+    {
+     "key": "grid_frequency_north_america",
+     "value": 60,
+     "unit": "Hz",
+     "src": "cpuc_electric_transmission_factsheet"
+    },
+    {
+     "key": "sync_speed_formula_2pole_60hz",
+     "value": 3600,
+     "unit": "rpm",
+     "src": "doe_motor_sourcebook_2008",
+     "note": "n = 120·f/số cực; rô-to trụ 2 cực của máy nhiệt điện ở 60 Hz"
+    },
+    {
+     "key": "sync_speed_4pole_60hz",
+     "value": 1800,
+     "unit": "rpm",
+     "src": "doe_motor_sourcebook_2008"
+    },
+    {
+     "key": "hydro_speed_6pole_60hz",
+     "value": 1200,
+     "unit": "rpm",
+     "src": "voith_small_hydro_generator"
+    },
+    {
+     "key": "hydro_speed_20pole_60hz",
+     "value": 360,
+     "unit": "rpm",
+     "src": "voith_small_hydro_generator"
+    },
+    {
+     "key": "hydro_speed_24pole_60hz",
+     "value": 300,
+     "unit": "rpm",
+     "src": "voith_small_hydro_generator",
+     "note": "50 Hz: 250 rpm"
+    },
+    {
+     "key": "hydro_poles_example_15mva",
+     "value": 20,
+     "unit": "cực",
+     "src": "voith_small_hydro_generator",
+     "note": "máy 15 MVA ví dụ"
+    },
+    {
+     "key": "turbogen_apparent_power",
+     "range": [
+      25,
+      370
+     ],
+     "unit": "MVA",
+     "src": "omterra_ogen_1000a_air_cooled_generators",
+     "note": "OGen-100A làm mát khí, mẫu tham chiếu"
+    },
+    {
+     "key": "turbogen_efficiency_max",
+     "value": 98.9,
+     "unit": "%",
+     "src": "omterra_ogen_1000a_air_cooled_generators"
+    },
+    {
+     "key": "turbogen_terminal_voltage",
+     "range": [
+      6.3,
+      15.75
+     ],
+     "unit": "kV",
+     "src": "omterra_ogen_1000a_air_cooled_generators",
+     "note": "OGen-100A; 1000A: 10.5–20 kV"
+    },
+    {
+     "key": "turbogen_design_power_factor_60hz",
+     "value": 0.85,
+     "src": "omterra_ogen_1000a_air_cooled_generators",
+     "note": "bản 60 Hz; 50 Hz: 0.80"
+    },
+    {
+     "key": "pressurized_air_max_mva",
+     "value": 560,
+     "unit": "MVA",
+     "src": "omterra_ogen_1000a_air_cooled_generators",
+     "note": "dòng 2000P làm mát khí tăng áp + nước"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc: stato lõi thép ghép lá có thanh dẫn đồng trong rãnh; rô-to trụ dài (máy nhiệt điện ít cực) hoặc bánh xe cực lồi đường kính lớn (thuỷ điện nhiều cực); vành trượt và chổi đưa dòng kích từ.",
+    "parts_order": [
+     "vỏ/khung stato + bộ làm mát",
+     "lõi stato + cuộn ba pha",
+     "khe hở không khí",
+     "rô-to + cuộn kích từ",
+     "vành trượt/máy kích từ",
+     "trục nối tua-bin",
+     "gối đỡ"
+    ],
+    "lod": {
+     "<80px": "trụ dài nằm ngang nối liền tua-bin (nhiệt điện) hoặc trụ đứng thấp, rộng (thuỷ điện)",
+     "80-400px": "thấy khớp nối trục, vỏ stato, hộp đầu cực điện ra",
+     ">400px": "cắt bổ: đầu cuộn dây stato, rô-to cực lồi/cực ẩn, ống làm mát"
+    },
+    "motion": "Rô-to quay đều đồng bộ với tần số lưới; từ trường quay theo rô-to; khi tải tăng, góc lệch giữa rô-to và từ trường stato tăng (minh hoạ bằng hai mũi tên lệch nhau).",
+    "colors": "vỏ sơn xám/xanh; lõi thép xám; đồng cho cuộn dây; rô-to thép rèn sáng.",
+    "pitfalls": [
+     "máy thuỷ điện vẽ thon dài như máy nhiệt điện (thuỷ điện thường trục đứng, đường kính lớn, nhiều cực, quay 300–1000 rpm loạt nhỏ)",
+     "máy nhiệt điện vẽ nhiều cực lồi: rô-to trụ chỉ 2 hoặc 4 cực, quay 3600 hoặc 1800 rpm ở 60 Hz",
+     "quên máy biến áp tăng áp ngay cạnh nhà máy"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/faraday_induction",
+    "electrical_power/component/transformer",
+    "electrical_power/system/power_grid",
+    "renewable/machine/hydro_turbine_francis",
+    "renewable/machine/wind_turbine",
+    "nuclear/machine/pwr"
+   ],
+   "failures": [
+    "core/failure/insulation_breakdown",
+    "core/failure/overheating",
+    "core/failure/resonance_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "Siemens Energy (Omterra)",
+     "model": "OGen-100A/1000A air-cooled turbogenerator",
+     "src": "omterra_ogen_1000a_air_cooled_generators"
+    },
+    {
+     "maker": "Voith",
+     "model": "Small Hydro Generator (15 MVA, 20 cực)",
+     "src": "voith_small_hydro_generator"
+    }
+   ],
+   "sources": [
+    "pjm_how_transmission_works",
+    "doe_mobile_substations",
+    "cpuc_electric_transmission_factsheet",
+    "doe_motor_sourcebook_2008",
+    "voith_small_hydro_generator",
+    "omterra_ogen_1000a_air_cooled_generators"
+   ],
+   "tags": [
+    "máy phát điện",
+    "máy phát đồng bộ",
+    "tổ máy",
+    "generator",
+    "turbo generator",
+    "alternator",
+    "máy phát thuỷ điện"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30"
+  },
+  {
+   "id": "electrical_power/system/battery_storage",
+   "type": "system",
+   "field": "electrical_power",
+   "name": {
+    "vi": "hệ thống lưu trữ năng lượng bằng pin (BESS)",
+    "en": "battery energy storage system"
+   },
+   "summary": {
+    "vi": "Trạm gồm nhiều tủ/container chứa hàng nghìn cell lithium-ion ghép thành mô-đun và giá, cùng bộ nghịch lưu (PCS), hệ làm mát và chữa cháy; nhiều thiết kế đặt biến tần ngay trong khối, rồi qua máy biến áp trung áp ra lưới. Sạc khi thừa điện, xả khi thiếu để cân bằng cung–cầu tức thời và hỗ trợ tần số lưới. Một khối cỡ Megapack 2 XL dài 8,8 m, nặng tới 38 tấn, chứa khoảng 3,9 MWh.",
+    "en": "Containerised lithium-ion racks with inverters, transformers and thermal management that charge and discharge to balance the grid; one Megapack 2 XL unit is 8.8 m long, up to 38 t, ~3.9 MWh."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "supply_demand_balance",
+     "value": "cung và cầu phải cân bằng theo thời gian thực",
+     "src": "stanford_understand_energy_grid"
+    },
+    {
+     "key": "us_battery_capacity_end_2025",
+     "value": 43.6,
+     "unit": "GW",
+     "src": "eia_battery_storage_growth_2026"
+    },
+    {
+     "key": "us_battery_capacity_mid_2026",
+     "value": 52,
+     "unit": "GW",
+     "src": "eia_battery_storage_growth_2026",
+     "note": "gần 52 GW (danh định) sau khi thêm 8.3 GW nửa đầu 2026"
+    },
+    {
+     "key": "us_battery_planned_additions",
+     "value": 54,
+     "unit": "GW",
+     "src": "eia_battery_storage_growth_2026",
+     "note": "dự kiến trong ~2.5 năm tới theo nhà vận hành"
+    },
+    {
+     "key": "largest_site_bellefield_storage",
+     "value": 500,
+     "unit": "MW",
+     "src": "eia_battery_storage_growth_2026"
+    },
+    {
+     "key": "megapack2xl_width",
+     "value": 8800,
+     "unit": "mm",
+     "src": "tesla_megapack2xl_datasheet",
+     "note": "Tesla Megapack 2 XL, mẫu tham chiếu"
+    },
+    {
+     "key": "megapack2xl_depth",
+     "value": 1650,
+     "unit": "mm",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_height",
+     "value": 2785,
+     "unit": "mm",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_max_mass",
+     "value": 38100,
+     "unit": "kg",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_energy_2h",
+     "value": 3854,
+     "unit": "kWh",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_power_2h",
+     "value": 1927,
+     "unit": "kW",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_energy_4h",
+     "value": 3916,
+     "unit": "kWh",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_power_4h",
+     "value": 979,
+     "unit": "kW",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_ac_voltage",
+     "value": 480,
+     "unit": "V",
+     "src": "tesla_megapack2xl_datasheet",
+     "note": "3 pha; MBA trung áp bên ngoài nâng lên lưới"
+    },
+    {
+     "key": "megapack2xl_inverter_max_2h",
+     "value": 2400,
+     "unit": "kVA",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_round_trip_efficiency_2h",
+     "value": 92.0,
+     "unit": "%",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_round_trip_efficiency_4h",
+     "value": 93.7,
+     "unit": "%",
+     "src": "tesla_megapack2xl_datasheet"
+    },
+    {
+     "key": "megapack2xl_operating_ambient",
+     "range": [
+      -30,
+      50
+     ],
+     "unit": "°C",
+     "src": "tesla_megapack2xl_datasheet"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "Cắt một container: dãy giá pin (mô-đun xếp chồng), khoang kỹ thuật, ống làm mát, đầu báo khói/khí; bên ngoài: bộ nghịch lưu và máy biến áp trên bệ.",
+    "parts_order": [
+     "hàng rào + bệ bê tông",
+     "container/tủ thép",
+     "hệ làm mát (khí hoặc chất lỏng)",
+     "giá pin",
+     "mô-đun",
+     "cell",
+     "hệ quản lý pin (BMS)",
+     "bộ nghịch lưu PCS",
+     "máy biến áp trung áp"
+    ],
+    "lod": {
+     "<80px": "dãy hộp trắng xếp hàng trên bãi",
+     "80-400px": "cửa tủ, dàn làm mát trên nóc hoặc hông, máy biến áp nhỏ xen giữa",
+     ">400px": "mở cửa tủ thấy giá mô-đun, dây cáp, đèn trạng thái"
+    },
+    "motion": "Mũi tên dòng điện đổi chiều: sạc (từ lưới vào) và xả (ra lưới); quạt làm mát quay.",
+    "colors": "tủ thép sơn trắng/xám nhạt; bệ bê tông; cáp đen; dòng điện quy ước vàng.",
+    "pitfalls": [
+     "vẽ ắc quy chì kiểu ô tô",
+     "thiếu bộ nghịch lưu: pin là một chiều, lưới là xoay chiều (ở Megapack biến tần nằm trong khối; máy biến áp trung áp để ngoài)",
+     "vẽ khối ngắn như container 20 ft: Megapack 2 XL dài 8.8 m, cao 2.785 m, sâu 1.65 m"
+    ]
+   },
+   "parts": [
+    "electronics/component/lithium_ion_cell"
+   ],
+   "related": [
+    "electrical_power/system/power_grid",
+    "electrical_power/system/substation",
+    "renewable/system/pumped_hydro",
+    "renewable/system/solar_farm"
+   ],
+   "failures": [
+    "electronics/incident/thermal_runaway"
+   ],
+   "reference_products": [
+    {
+     "maker": "Tesla",
+     "model": "Megapack 2 XL (datasheet Rev. 1.5.1, 2023)",
+     "src": "tesla_megapack2xl_datasheet"
+    }
+   ],
+   "sources": [
+    "stanford_understand_energy_grid",
+    "eia_battery_storage_growth_2026",
+    "tesla_megapack2xl_datasheet"
+   ],
+   "tags": [
+    "BESS",
+    "pin lưu trữ",
+    "lưu trữ năng lượng",
+    "Megapack",
+    "battery storage",
+    "grid battery",
+    "trạm pin"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "megapack_length_to_height": {
+     "range": [
+      3.16,
+      3.16
+     ],
+     "default": 3.16,
+     "unit": "",
+     "src": "tesla_megapack2xl_datasheet",
+     "basis": "reference_product",
+     "note": "8800/2785; theo Tesla Megapack 2 XL, không phải dải chung",
+     "derived": true
+    },
+    "megapack_length_to_depth": {
+     "range": [
+      5.33,
+      5.33
+     ],
+     "default": 5.33,
+     "unit": "",
+     "src": "tesla_megapack2xl_datasheet",
+     "basis": "reference_product",
+     "note": "8800/1650; theo Megapack 2 XL",
+     "derived": true
+    },
+    "megapack_height_to_depth": {
+     "range": [
+      1.69,
+      1.69
+     ],
+     "default": 1.69,
+     "unit": "",
+     "src": "tesla_megapack2xl_datasheet",
+     "basis": "reference_product",
+     "note": "2785/1650; theo Megapack 2 XL",
+     "derived": true
+    }
+   },
+   "review_by": "2027-05-30"
+  },
+  {
+   "id": "electrical_power/system/power_grid",
+   "type": "system",
+   "field": "electrical_power",
+   "name": {
+    "vi": "lưới điện",
+    "en": "power grid"
+   },
+   "summary": {
+    "vi": "Mạng liên kết nhà máy phát, đường dây truyền tải cao áp, trạm biến áp và lưới phân phối tới hộ dùng; mọi máy phát trong một vùng liên kết quay đồng bộ ở cùng tần số. Cung phải bằng cầu từng giây; điện áp được nâng cao để truyền xa ít tổn thất rồi hạ dần.",
+    "en": "Interconnected network of generators, HV transmission, substations and distribution, synchronised at one frequency, balancing supply and demand in real time."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "frequency_north_america",
+     "value": 60,
+     "unit": "Hz",
+     "src": "cpuc_electric_transmission_factsheet",
+     "note": "Việt Nam/châu Âu dùng 50 Hz (chưa có nguồn mở trong phiên)"
+    },
+    {
+     "key": "generator_voltage",
+     "range": [
+      2.3,
+      24
+     ],
+     "unit": "kV",
+     "src": "pjm_how_transmission_works"
+    },
+    {
+     "key": "transmission_voltage_typical",
+     "range": [
+      220,
+      500
+     ],
+     "unit": "kV",
+     "src": "cpuc_electric_transmission_factsheet",
+     "note": "PJM tính truyền tải từ 100 kV"
+    },
+    {
+     "key": "subtransmission_voltage",
+     "range": [
+      66,
+      115
+     ],
+     "unit": "kV",
+     "src": "cpuc_electric_transmission_factsheet"
+    },
+    {
+     "key": "distribution_voltage",
+     "range": [
+      4.16,
+      34.5
+     ],
+     "unit": "kV",
+     "src": "pjm_how_transmission_works"
+    },
+    {
+     "key": "household_voltage_us",
+     "value": "120/240",
+     "unit": "V",
+     "src": "pjm_how_transmission_works"
+    },
+    {
+     "key": "td_losses_us",
+     "value": 5,
+     "unit": "%",
+     "src": "eia_faq_td_losses",
+     "note": "Stanford: ~4 %"
+    },
+    {
+     "key": "us_power_plants",
+     "value": 7300,
+     "unit": "nhà máy",
+     "src": "eia_us_grid_interconnections_2016",
+     "note": "'hơn', năm 2016"
+    },
+    {
+     "key": "us_hv_transmission_miles_eia",
+     "value": 160000,
+     "unit": "dặm",
+     "src": "eia_us_grid_interconnections_2016",
+     "note": "NREL ghi hơn 642 000 dặm – khác định nghĩa 'cao áp'"
+    },
+    {
+     "key": "us_distribution_miles",
+     "value": 6.3,
+     "unit": "triệu dặm",
+     "src": "nrel_power_grid_basics"
+    },
+    {
+     "key": "us_customers",
+     "value": 145,
+     "unit": "triệu",
+     "src": "eia_us_grid_interconnections_2016"
+    },
+    {
+     "key": "us_interconnections",
+     "value": 3,
+     "unit": "",
+     "src": "eia_us_grid_interconnections_2016",
+     "note": "Đông, Tây, ERCOT"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "Không cắt; dùng sơ đồ dải ngang từ trái sang phải: nhà máy → trạm tăng áp → tháp truyền tải → trạm hạ áp → cột phân phối → biến áp khu dân cư → nhà.",
+    "parts_order": [
+     "nhà máy + máy phát",
+     "trạm tăng áp",
+     "đường dây truyền tải",
+     "trạm trung gian/hạ áp",
+     "lưới phân phối",
+     "biến áp phân phối",
+     "hộ tiêu thụ"
+    ],
+    "lod": {
+     "<80px": "biểu tượng nhà máy – cột – nhà nối bằng đường",
+     "80-400px": "thấy ba cấp cột: tháp thép cao, cột phân phối thấp, dây vào nhà",
+     ">400px": "nhãn cấp điện áp từng đoạn, trạm có máy cắt và máy biến áp"
+    },
+    "motion": "Dòng năng lượng đi một chiều trên sơ đồ (chấm sáng chạy dọc dây); minh hoạ cân bằng bằng cái cân phát–tiêu thụ và kim tần số dao động quanh 50/60 Hz.",
+    "colors": "cấp điện áp tô theo quy ước sơ đồ (cao áp đậm, hạ áp nhạt); cột thép xám; cột phân phối gỗ nâu hoặc bê tông xám.",
+    "pitfalls": [
+     "điện áp nhảy thẳng từ nhà máy tới nhà không qua trạm",
+     "vẽ hai dây cho truyền tải xoay chiều (ba pha cần bội số của 3)"
+    ]
+   },
+   "parts": [
+    "electrical_power/component/transmission_line",
+    "electrical_power/system/substation",
+    "electrical_power/component/transformer",
+    "electrical_power/machine/synchronous_generator"
+   ],
+   "related": [
+    "electrical_power/system/battery_storage",
+    "core/law/ohms_law",
+    "core/law/joule_heating"
+   ],
+   "failures": [
+    "electrical_power/incident/cascading_blackout"
+   ],
+   "reference_products": [],
+   "sources": [
+    "eia_us_grid_interconnections_2016",
+    "eia_electricity_delivery",
+    "eia_faq_td_losses",
+    "nrel_power_grid_basics",
+    "pjm_how_transmission_works",
+    "cpuc_electric_transmission_factsheet",
+    "stanford_understand_energy_grid"
+   ],
+   "tags": [
+    "lưới điện",
+    "hệ thống điện",
+    "lưới điện quốc gia",
+    "power grid",
+    "electric grid",
+    "truyền tải",
+    "phân phối",
+    "tần số lưới"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "electrical_power/system/substation",
+   "type": "system",
+   "field": "electrical_power",
+   "name": {
+    "vi": "trạm biến áp",
+    "en": "substation"
+   },
+   "summary": {
+    "vi": "Nút của lưới nơi điện áp được nâng/hạ bằng máy biến áp và các đường dây được đóng cắt, bảo vệ. Trạm gồm máy biến áp dầu, máy cắt, dao cách ly, thanh cái, chống sét, rơle bảo vệ và nhà điều khiển, bố trí ngoài trời trong hàng rào hoặc trong nhà (GIS).",
+    "en": "Grid node where transformers change voltage and breakers/disconnects switch and protect lines; includes busbars, arresters and relays."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "gsu_high_side_voltage",
+     "range": [
+      115,
+      765
+     ],
+     "unit": "kV",
+     "src": "doe_mobile_substations",
+     "note": "trạm tăng áp ở nhà máy"
+    },
+    {
+     "key": "distribution_substation_low_side",
+     "range": [
+      2.5,
+      35
+     ],
+     "unit": "kV",
+     "src": "doe_mobile_substations"
+    },
+    {
+     "key": "us_hv_mv_transformers",
+     "value": 50000,
+     "unit": "máy",
+     "src": "doe_mobile_substations",
+     "note": "ước tính; 2 500 lớn, 45 000 trung, 5 000 nhỏ, 600 di động"
+    },
+    {
+     "key": "mobile_substation_rating",
+     "range": [
+      5,
+      100
+     ],
+     "unit": "MVA",
+     "src": "doe_mobile_substations",
+     "note": "đa số dưới 50 MVA"
+    },
+    {
+     "key": "mobile_substation_mass",
+     "range": [
+      22.7,
+      68
+     ],
+     "unit": "t",
+     "src": "doe_mobile_substations",
+     "derived": true,
+     "note": "50 000–150 000 lb, danh định 95 000 lb (43 t)"
+    },
+    {
+     "key": "mobile_substation_trailer_length",
+     "value": 18.3,
+     "unit": "m",
+     "src": "doe_mobile_substations",
+     "derived": true,
+     "note": "rơ-moóc phẳng 60 ft (ví dụ Coleman)"
+    },
+    {
+     "key": "mobile_deploy_time",
+     "range": [
+      12,
+      24
+     ],
+     "unit": "giờ",
+     "src": "doe_mobile_substations"
+    },
+    {
+     "key": "main_transformer_dims_500mva",
+     "value": "13,7 × 7,6 × 9,1",
+     "unit": "m",
+     "src": "doe_lpt_2014",
+     "derived": true,
+     "note": "45 × 25 × 30 ft"
+    },
+    {
+     "key": "hv_breaker_mass_145kv",
+     "value": 1400,
+     "unit": "kg",
+     "src": "siemens_3ap1fg_145kv_env"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "side"
+    ],
+    "section": "Không cắt; mặt bằng nhìn từ trên kèm mặt đứng một ngăn lộ: cổng đường dây → dao cách ly → máy cắt → biến dòng/biến điện áp đo lường → thanh cái → máy biến áp.",
+    "parts_order": [
+     "hàng rào",
+     "cổng đón dây (gantry)",
+     "chống sét",
+     "dao cách ly",
+     "máy cắt",
+     "biến dòng/biến điện áp đo lường",
+     "thanh cái",
+     "máy biến áp + tường ngăn lửa",
+     "nhà điều khiển",
+     "mương cáp, sân rải đá"
+    ],
+    "lod": {
+     "<80px": "khoảng sân rào kín với vài khối máy biến áp và khung thép",
+     "80-400px": "hàng thiết bị trên trụ đỡ, thanh cái ngang cao, máy biến áp có két tản nhiệt",
+     ">400px": "từng sứ đỡ, dao cách ly dạng tay gập, máy cắt ba cột, cáp, bảng tên"
+    },
+    "motion": "Thiết bị đứng yên; dao cách ly mở bằng cách quay/gập tay dao (chỉ sau khi máy cắt đã cắt); máy cắt thao tác bên trong, không thấy từ ngoài.",
+    "colors": "thép mạ kẽm xám bạc; sứ nâu/xám; thùng biến áp xám; sân rải đá dăm xám; tường ngăn lửa bê tông.",
+    "pitfalls": [
+     "nhầm dao cách ly (có khe hở nhìn thấy) với máy cắt (buồng kín)",
+     "quên sân đá dăm và hàng rào",
+     "máy biến áp kề nhau không có tường ngăn lửa (bài học North Hyde)"
+    ]
+   },
+   "parts": [
+    "electrical_power/component/transformer",
+    "electrical_power/component/circuit_breaker",
+    "electrical_power/component/insulator"
+   ],
+   "related": [
+    "electrical_power/system/power_grid",
+    "electrical_power/component/transmission_line"
+   ],
+   "failures": [
+    "electrical_power/incident/transformer_fire",
+    "core/failure/insulation_breakdown"
+   ],
+   "reference_products": [],
+   "sources": [
+    "doe_mobile_substations",
+    "doe_lpt_2014",
+    "siemens_3ap1fg_145kv_env",
+    "neso_north_hyde_review_2025"
+   ],
+   "tags": [
+    "trạm biến áp",
+    "trạm điện",
+    "TBA",
+    "trạm 500 kV",
+    "trạm 110 kV",
+    "substation",
+    "switchyard",
+    "GIS",
+    "trạm di động"
+   ],
+   "checked": "2026-11-28"
+  }
+ ]
+}

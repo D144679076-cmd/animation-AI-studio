@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "id": "photo-demo",
+      "kind": "photo",
+      "license_status": "verified",
+      "license_type": "user_supplied",
+      "credit": "Ảnh mẫu tổng hợp (không phải tư liệu thật)",
+      "verified_at": "2026-11-30"
+    }
+  ],
+  "attribution_text": "Ảnh mẫu tổng hợp."
+}

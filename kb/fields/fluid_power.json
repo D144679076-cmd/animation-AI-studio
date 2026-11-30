@@ -1,0 +1,1454 @@
+{
+ "group": "fields/fluid_power",
+ "entries": [
+  {
+   "id": "fluid_power/field",
+   "type": "field",
+   "field": "fluid_power",
+   "name": {
+    "vi": "Thuỷ lực – khí nén",
+    "en": "Hydraulics and pneumatics"
+   },
+   "summary": {
+    "vi": "Gói ngành Thuỷ lực – khí nén."
+   },
+   "status": "draft",
+   "symbols": "ISO 1219 (ký hiệu thuỷ lực khí nén)",
+   "trusted_sources": [
+    "giáo trình thuỷ lực",
+    "trang kỹ thuật hãng"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "fluid_power/component/accumulator",
+   "type": "component",
+   "field": "fluid_power",
+   "name": {
+    "vi": "bình tích áp thuỷ lực",
+    "en": "hydraulic accumulator"
+   },
+   "summary": {
+    "vi": "Bình chịu áp chứa dầu thuỷ lực bị nén bởi khí nitơ (qua túi cao su, piston hoặc màng); khi bơm nạp, dầu ép khí lại, khi cần thì khí giãn đẩy dầu ra cấp lưu lượng lớn tức thời hoặc dự phòng khi mất bơm. Ứng dụng tiêu biểu: bộ đóng BOP trên giàn khoan.",
+    "en": "Pressure vessel where nitrogen (behind a bladder, piston or diaphragm) stores energy in hydraulic oil for peak flow or emergency supply, e.g. BOP closing units."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "bop_closing_unit",
+     "value": "bình tích áp chứa dầu thuỷ lực nén bằng nitơ để đóng BOP",
+     "src": "osha_etool_well_control"
+    },
+    {
+     "key": "dwh_stack_accumulators",
+     "value": "bình tích áp gắn trên cụm BOP cấp dầu khi khẩn cấp",
+     "src": "csb_macondo_vol2"
+    },
+    {
+     "key": "annular_close_volume_example",
+     "value": 25.56,
+     "unit": "gal",
+     "src": "nov_onshore_product_guide",
+     "note": "lượng dầu mà bình tích áp phải cấp để đóng annular Spherical 13-5/8\" 5M"
+    },
+    {
+     "key": "annular_hydraulic_pressure_example",
+     "value": 1500,
+     "unit": "psi",
+     "src": "nov_onshore_product_guide"
+    },
+    {
+     "key": "bladder_pressure_ratio_max",
+     "value": 4,
+     "unit": ":1",
+     "src": "hydac_accumulators_overview",
+     "note": "tỉ số áp tối đa p2:p1 của bình túi; bình màng 8:1 (tới 10:1), bình piston không giới hạn"
+    },
+    {
+     "key": "parker_p2_over_p1_limit",
+     "value": 4,
+     "unit": "lần",
+     "src": "parker_bae_accumulators",
+     "note": "p2 < 4 x p1 (p1 áp làm việc nhỏ nhất); datasheet Parker BAE lưu trong thư viện nhà phân phối"
+    },
+    {
+     "key": "precharge_energy_storage",
+     "value": 90,
+     "unit": "% áp làm việc nhỏ nhất",
+     "src": "parker_bae_accumulators"
+    },
+    {
+     "key": "precharge_pulsation_damping",
+     "value": 60,
+     "unit": "% áp làm việc lớn nhất",
+     "src": "parker_bae_accumulators"
+    },
+    {
+     "key": "sb330_mawp",
+     "value": 210,
+     "unit": "bar",
+     "src": "hydac_sb_bladder_catalog",
+     "note": "HYDAC SB330 (3000 psi); SB600 là 345 bar"
+    },
+    {
+     "key": "sb330_size_range",
+     "range": [
+      1,
+      54
+     ],
+     "unit": "L",
+     "src": "hydac_sb_bladder_catalog"
+    },
+    {
+     "key": "sb330_20l_length",
+     "value": 876,
+     "unit": "mm",
+     "src": "hydac_sb_bladder_catalog",
+     "note": "HYDAC SB330-20: dài 876 mm, vỏ Ø231 mm, nặng 63 kg"
+    },
+    {
+     "key": "sb330_20l_shell_diameter",
+     "value": 231,
+     "unit": "mm",
+     "src": "hydac_sb_bladder_catalog"
+    },
+    {
+     "key": "sb330_20l_mass",
+     "value": 63,
+     "unit": "kg",
+     "src": "hydac_sb_bladder_catalog"
+    },
+    {
+     "key": "sb330_54l_length",
+     "value": 1990,
+     "unit": "mm",
+     "src": "hydac_sb_bladder_catalog",
+     "note": "SB330-54: vỏ Ø231 mm, nặng 150 kg"
+    },
+    {
+     "key": "sb330_4l_length",
+     "value": 415,
+     "unit": "mm",
+     "src": "hydac_sb_bladder_catalog",
+     "note": "SB330-4: vỏ Ø168 mm"
+    },
+    {
+     "key": "sb330_4l_shell_diameter",
+     "value": 168,
+     "unit": "mm",
+     "src": "hydac_sb_bladder_catalog"
+    },
+    {
+     "key": "nbr_bladder_temp_range",
+     "range": [
+      5,
+      180
+     ],
+     "unit": "°F",
+     "src": "hydac_sb_bladder_catalog",
+     "note": "túi NBR chuẩn với dầu khoáng"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc bình kiểu túi: vỏ thép trụ đầu bán cầu, túi cao su chứa nitơ ở trên (van nạp khí đỉnh), dầu ở dưới qua van nấm chống đùn túi",
+    "parts_order": [
+     "vỏ thép liền khối",
+     "van nạp khí đỉnh",
+     "túi cao su (hoặc piston/màng)",
+     "khí nitơ",
+     "dầu thuỷ lực",
+     "van nấm và cửa dầu đáy"
+    ],
+    "lod": {
+     "<80px": "bình trụ đứng đầu tròn",
+     "80-400px": "cắt thấy túi khí và dầu",
+     ">400px": "van nạp, van nấm, dãy bình trên giá (bộ đóng BOP)"
+    },
+    "motion": "bơm nạp: dầu vào, túi khí bị ép nhỏ lại (áp tăng); xả: túi nở, đẩy dầu ra",
+    "colors": "vỏ thép sơn (thường đỏ, đen hoặc xám); nitơ để trắng/không màu; dầu vàng hổ phách",
+    "pitfalls": [
+     "khí nitơ luôn ở phía đầu có van nạp khí, dầu ở phía cửa dầu",
+     "không dùng không khí/oxy để nạp (nguy cơ cháy nổ) – chỉ nitơ",
+     "bình túi lắp đứng, cổng dầu ở dưới; bình lớn rất dài so với đường kính (54 L: dài gấp ~8,6 lần đường kính vỏ)",
+     "bình túi dùng cho tỉ số áp tối đa khoảng 4:1; muốn tỉ số cao hơn thì dùng bình màng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "oil_gas_mining/component/blowout_preventer",
+    "fluid_power/component/hydraulic_pump",
+    "fluid_power/incident/water_hammer",
+    "core/law/ideal_gas"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "osha_etool_well_control",
+    "csb_macondo_vol2",
+    "nov_onshore_product_guide",
+    "hydac_sb_bladder_catalog",
+    "hydac_accumulators_overview",
+    "parker_bae_accumulators"
+   ],
+   "tags": [
+    "bình tích áp",
+    "bình tích năng",
+    "accumulator",
+    "bladder accumulator",
+    "nitơ",
+    "bộ đóng BOP"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "length_to_shell_diameter": {
+     "range": [
+      2.5,
+      8.6
+     ],
+     "default": 3.8,
+     "unit": "",
+     "src": "hydac_sb_bladder_catalog",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo HYDAC SB330: dài A / đường kính ØD = 415/168 (4 L) ≈ 2,5; 876/231 (20 L) ≈ 3,8; 1990/231 (54 L) ≈ 8,6; không phải dải chung của ngành"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "HYDAC",
+     "model": "SB330 (bình túi, 1 đến 54 L)",
+     "src": "hydac_sb_bladder_catalog"
+    },
+    {
+     "maker": "Parker",
+     "model": "BAE bladder accumulator",
+     "src": "parker_bae_accumulators"
+    }
+   ]
+  },
+  {
+   "id": "fluid_power/component/compressor_reciprocating",
+   "type": "component",
+   "field": "fluid_power",
+   "name": {
+    "vi": "máy nén khí piston",
+    "en": "reciprocating air compressor"
+   },
+   "summary": {
+    "vi": "Máy nén thể tích: piston chạy trong xi lanh nhờ trục khuỷu–tay biên, hút khí qua van hút ở hành trình xuống và nén, đẩy qua van xả ở hành trình lên vào bình chứa. Máy hai cấp nén qua hai xi lanh có làm mát giữa cấp; công tắc áp ngắt/chạy máy theo áp bình.",
+    "en": "Positive-displacement compressor: a crank-driven piston draws air through suction valves and pushes it through discharge valves into a receiver; two-stage units intercool between cylinders."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "single_stage_discharge_pressure",
+     "range": [
+      25,
+      125
+     ],
+     "unit": "psig",
+     "src": "doe_compressed_air_sourcebook",
+     "note": "máy piston tác động đơn một cấp"
+    },
+    {
+     "key": "two_stage_discharge_pressure",
+     "range": [
+      125,
+      175
+     ],
+     "unit": "psig",
+     "src": "doe_compressed_air_sourcebook",
+     "note": "hai cấp, 'hoặc cao hơn'"
+    },
+    {
+     "key": "reciprocating_power_range",
+     "range": [
+      1,
+      600
+     ],
+     "unit": "hp",
+     "src": "doe_compressed_air_sourcebook",
+     "note": "từ dưới 1 hp tới hơn 600 hp; tác động đơn trên 30 hp hiếm"
+    },
+    {
+     "key": "single_acting_common_max_power",
+     "value": 30,
+     "unit": "hp",
+     "src": "doe_compressed_air_sourcebook"
+    },
+    {
+     "key": "compressed_air_share_manufacturing",
+     "value": 10,
+     "unit": "%",
+     "src": "wermac_compressor",
+     "note": "khoảng 10% điện dùng trong sản xuất là cho khí nén (tier 3)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc xi lanh: piston, xéc măng, tay biên, trục khuỷu trong cácte; đầu xi lanh có van hút và van xả dạng lá",
+    "parts_order": [
+     "bình chứa nằm ngang có bánh xe/chân",
+     "động cơ điện và dây đai, bánh đà có cánh quạt",
+     "cácte, trục khuỷu, tay biên",
+     "xi lanh có cánh tản nhiệt",
+     "đầu xi lanh với van hút/xả",
+     "ống làm mát giữa cấp (hai cấp)",
+     "công tắc áp, đồng hồ, van an toàn, van xả đáy"
+    ],
+    "lod": {
+     "<80px": "bình nằm + khối máy chữ V trên lưng",
+     "80-400px": "thấy cánh tản nhiệt, dây đai, đồng hồ",
+     ">400px": "cắt thấy piston, van lá, ống làm mát giữa cấp"
+    },
+    "motion": "trục khuỷu quay đều, piston tịnh tiến; van hút mở ở hành trình xuống, van xả mở cuối hành trình nén; khí nóng lên khi nén (xanh → cam) rồi nguội trong ống làm mát",
+    "colors": "xi lanh gang sơn; bình thép sơn đỏ/xanh; khí nén nóng = cam chỉ để minh hoạ nhiệt",
+    "pitfalls": [
+     "xi lanh cấp 2 nhỏ hơn cấp 1",
+     "van hút/xả là van lá tự động, không có trục cam",
+     "máy tác động đơn kiểu 'ô tô': piston full skirt, đáy piston thông cácte; máy tác động kép lớn mới dùng thanh piston và đầu trượt (crosshead)",
+     "chưa có số kích thước/tỉ lệ từ spec hãng (chỉ có dải áp và công suất)"
+    ]
+   },
+   "parts": [
+    "mechanical/component/connecting_rod",
+    "mechanical/mechanism/slider_crank"
+   ],
+   "related": [
+    "fluid_power/component/pneumatic_actuator",
+    "core/law/adiabatic_compression",
+    "core/law/ideal_gas",
+    "hvac_thermal/component/compressor_hvac"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/wear",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "doe_compressed_air_sourcebook",
+    "wermac_compressor"
+   ],
+   "tags": [
+    "máy nén khí",
+    "máy nén piston",
+    "air compressor",
+    "reciprocating compressor",
+    "hai cấp",
+    "bình khí nén"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "fluid_power/component/directional_valve",
+   "type": "component",
+   "field": "fluid_power",
+   "name": {
+    "vi": "van phân phối (van đảo chiều)",
+    "en": "directional control valve"
+   },
+   "summary": {
+    "vi": "Van định tuyến dòng dầu/khí giữa các cửa (P bơm, T bể, A, B tới cơ cấu chấp hành): con trượt (spool) có các vai và rãnh dịch chuyển trong thân để nối P→A, B→T hoặc ngược lại, hoặc chặn. Gọi theo số cửa/số vị trí (vd 4/3, 5/2); điều khiển bằng tay, điện từ (solenoid) hoặc pilot.",
+    "en": "Routes fluid between ports (P, T, A, B) by sliding a spool to set positions; named by ports/positions (4/3, 5/2) and actuated manually, by solenoid or pilot."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "max_operating_pressure_ports_ABP",
+     "value": 350,
+     "unit": "bar",
+     "src": "rexroth_we6_re23178",
+     "note": "Rexroth WE 6 (cỡ 6, series 6X)"
+    },
+    {
+     "key": "max_tank_port_pressure_dc",
+     "value": 210,
+     "unit": "bar",
+     "src": "rexroth_we6_re23178",
+     "note": "cổng T; 160 bar với nam châm AC"
+    },
+    {
+     "key": "max_flow_dc",
+     "value": 80,
+     "unit": "l/min",
+     "src": "rexroth_we6_re23178",
+     "note": "60 l/min với AC"
+    },
+    {
+     "key": "mass_single_solenoid",
+     "value": 1.45,
+     "unit": "kg",
+     "src": "rexroth_we6_re23178"
+    },
+    {
+     "key": "mass_double_solenoid",
+     "value": 1.95,
+     "unit": "kg",
+     "src": "rexroth_we6_re23178"
+    },
+    {
+     "key": "ambient_temp_range",
+     "range": [
+      -20,
+      50
+     ],
+     "unit": "°C",
+     "src": "rexroth_we6_re23178"
+    },
+    {
+     "key": "porting_pattern",
+     "value": "ISO 4401-03-02-0-05",
+     "src": "rexroth_we6_re23178",
+     "note": "mặt lắp cỡ 6 (còn gọi D03/NG6)"
+    },
+    {
+     "key": "mechanism_types",
+     "value": "con trượt (spool) hoặc nấm (poppet)",
+     "src": "wikipedia_solenoid_valve",
+     "note": "WE 6 là kiểu con trượt tác động trực tiếp"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt dọc thân van con trượt: lỗ khoan dọc chứa spool có vai; các rãnh vòng P, A, B, T; lò xo định tâm hai đầu, cuộn điện từ hai đầu",
+    "parts_order": [
+     "cuộn điện từ và đầu nối điện",
+     "lò xo định tâm",
+     "con trượt có vai",
+     "thân van với rãnh và cửa",
+     "mặt lắp (bệ đế) có 4 lỗ cửa"
+    ],
+    "lod": {
+     "<80px": "khối chữ nhật với hai 'tai' cuộn dây",
+     "80-400px": "ký hiệu ISO 1219: các ô vuông vị trí với mũi tên",
+     ">400px": "cắt thấy spool dịch, mũi tên dầu qua rãnh"
+    },
+    "motion": "cuộn A có điện → spool trượt sang phải → P nối A, B nối T; mất điện → lò xo đưa spool về giữa (chặn)",
+    "colors": "thân gang/thép xám; cuộn dây đen; dầu áp cao đỏ, dầu về bể xanh (quy ước sơ đồ thuỷ lực)",
+    "pitfalls": [
+     "ký hiệu ISO 1219: mỗi ô vuông là một vị trí, mũi tên chỉ đường nối trong ô",
+     "cửa P, T, A, B ở mặt đáy, không phải hai đầu như ống",
+     "van cỡ 6 nhỏ gọn: một nam châm nặng 1,45 kg, hai nam châm 1,95 kg",
+     "chưa có kích thước ngoài (dài x rộng x cao) lấy từ hình vẽ hãng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "fluid_power/component/hydraulic_cylinder",
+    "fluid_power/component/hydraulic_pump",
+    "fluid_power/component/pneumatic_actuator",
+    "chemical_process/component/control_valve"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/seal_failure"
+   ],
+   "sources": [
+    "rexroth_we6_re23178",
+    "wikipedia_solenoid_valve"
+   ],
+   "tags": [
+    "van phân phối",
+    "van đảo chiều",
+    "van điện từ",
+    "directional control valve",
+    "spool valve",
+    "4/3",
+    "5/2",
+    "solenoid valve"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Bosch Rexroth",
+     "model": "WE 6 6X (RE 23178)",
+     "src": "rexroth_we6_re23178"
+    }
+   ]
+  },
+  {
+   "id": "fluid_power/component/hydraulic_cylinder",
+   "type": "component",
+   "field": "fluid_power",
+   "name": {
+    "vi": "xi lanh thuỷ lực",
+    "en": "hydraulic cylinder"
+   },
+   "summary": {
+    "vi": "Cơ cấu chấp hành thẳng: dầu áp lực vào một khoang đẩy piston và cần ra (hoặc vào); lực ≈ áp × diện tích piston (phía cần nhỏ hơn vì trừ tiết diện cần). Số liệu hãng ở đây là xi lanh vi sai kiểu mill type của Bosch Rexroth (cần mạ crôm cứng); kiểu giằng ty (công nghiệp, kích thước chuẩn ISO 6020-2) và thân hàn (máy công trình) chưa có số liệu riêng.",
+    "en": "Linear actuator: oil pressure on the piston area gives force F ≈ p·A (less on the rod side); tie-rod (industrial) and welded (mobile) designs."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "force_formula",
+     "value": "F ≈ p × A_piston (lý thuyết, chưa trừ ma sát)",
+     "src": "rexroth_cdl2_re17327",
+     "note": "hãng ghi lực đẩy là lực tĩnh lý thuyết, chưa tính hiệu suất"
+    },
+    {
+     "key": "nominal_pressure_light_series",
+     "value": 160,
+     "unit": "bar",
+     "src": "rexroth_cdl2_re17327",
+     "note": "Rexroth CDL2, cần Ø14 đến 70 mm"
+    },
+    {
+     "key": "nominal_pressure_heavy_series",
+     "value": 250,
+     "unit": "bar",
+     "src": "rexroth_cdl2_re17327",
+     "note": "cần Ø25 đến 125 mm"
+    },
+    {
+     "key": "piston_diameter_range",
+     "range": [
+      25,
+      200
+     ],
+     "unit": "mm",
+     "src": "rexroth_cdl2_re17327"
+    },
+    {
+     "key": "rod_diameter_range",
+     "range": [
+      14,
+      125
+     ],
+     "unit": "mm",
+     "src": "rexroth_cdl2_re17327"
+    },
+    {
+     "key": "max_stroke",
+     "value": 3000,
+     "unit": "mm",
+     "src": "rexroth_cdl2_re17327"
+    },
+    {
+     "key": "max_stroke_speed",
+     "value": 0.5,
+     "unit": "m/s",
+     "src": "rexroth_cdl2_re17327"
+    },
+    {
+     "key": "example_piston_area_d100",
+     "value": 78.5,
+     "unit": "cm2",
+     "src": "rexroth_cdl2_re17327",
+     "note": "piston Ø100, cần Ø56"
+    },
+    {
+     "key": "example_push_force_d100_160bar",
+     "value": 125.6,
+     "unit": "kN",
+     "src": "rexroth_cdl2_re17327",
+     "note": "piston Ø100 ở 160 bar; kiểm: 16 MPa × 78,5 cm2 ≈ 125,6 kN"
+    },
+    {
+     "key": "example_pull_force_d100_rod56_160bar",
+     "value": 86.21,
+     "unit": "kN",
+     "src": "rexroth_cdl2_re17327"
+    },
+    {
+     "key": "example_area_ratio_d100_rod56",
+     "value": 1.46,
+     "unit": "",
+     "src": "rexroth_cdl2_re17327",
+     "note": "tỉ số diện tích piston/vành"
+    },
+    {
+     "key": "example_mass_d100_rod56_mp5",
+     "value": 15,
+     "unit": "kg",
+     "src": "rexroth_cdl2_re17327",
+     "note": "kiểu MP5, hành trình 1 mm; thêm 4,6 kg mỗi 100 mm hành trình"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc: ống xi lanh, piston có phớt, cần mạ crôm xuyên đầu cần (gland) có phớt và gạt bụi; hai cửa dầu ở hai đầu",
+    "parts_order": [
+     "ống xi lanh thép",
+     "nắp đáy với tai lắp (clevis/trunnion)",
+     "đầu cần (gland) với phớt và gạt bụi",
+     "piston và phớt piston",
+     "cần piston mạ crôm",
+     "giằng ty (nếu kiểu tie-rod)",
+     "cửa dầu A, B"
+    ],
+    "lod": {
+     "<80px": "ống to + cần nhỏ sáng",
+     "80-400px": "thấy cửa dầu, tai lắp, ty giằng",
+     ">400px": "cắt thấy piston, phớt, dầu hai khoang màu khác nhau"
+    },
+    "motion": "dầu áp cao vào khoang đáy → piston đẩy cần ra; dầu khoang cần thoát về bể; tốc độ = lưu lượng / diện tích",
+    "colors": "ống thép sơn (đen, đỏ, vàng theo máy); cần crôm sáng bạc; dầu áp cao đỏ, dầu về xanh (quy ước sơ đồ)",
+    "pitfalls": [
+     "cần piston luôn sáng bóng, nhỏ hơn hẳn ống (đường kính cần khoảng 0,56 đến 0,64 lần đường kính piston)",
+     "không vẽ cửa dầu ở giữa thân – cửa nằm gần hai đầu",
+     "cần dài, mảnh dễ oằn – chú ý khi giải thích hỏng",
+     "số ty giằng của kiểu tie-rod chưa có nguồn mở, chưa ghi"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "fluid_power/system/hydraulic_press",
+    "fluid_power/component/directional_valve",
+    "fluid_power/component/hydraulic_pump",
+    "core/law/pascal_hydraulics",
+    "oil_gas_mining/machine/excavator_mining"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/buckling",
+    "core/failure/wear",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "rexroth_cdl2_re17327"
+   ],
+   "tags": [
+    "xi lanh thuỷ lực",
+    "ben thuỷ lực",
+    "hydraulic cylinder",
+    "hydraulic ram",
+    "piston rod",
+    "tie-rod cylinder"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "rod_to_piston_diameter": {
+     "range": [
+      0.56,
+      0.64
+     ],
+     "default": 0.6,
+     "unit": "",
+     "src": "rexroth_cdl2_re17327",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Rexroth CDL2: cần/piston = 14/25, 56/100, 63/100, 125/200, 80/125…; không phải dải chung của ngành"
+    },
+    "area_ratio_piston_to_annulus": {
+     "range": [
+      1.43,
+      1.69
+     ],
+     "default": 1.46,
+     "unit": "",
+     "src": "rexroth_cdl2_re17327",
+     "basis": "reference_product",
+     "note": "theo Rexroth CDL2, bảng diện tích"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Bosch Rexroth",
+     "model": "CDL2 mill type (RE 17327)",
+     "src": "rexroth_cdl2_re17327"
+    }
+   ]
+  },
+  {
+   "id": "fluid_power/component/hydraulic_pump",
+   "type": "component",
+   "field": "fluid_power",
+   "name": {
+    "vi": "bơm thuỷ lực",
+    "en": "hydraulic pump"
+   },
+   "summary": {
+    "vi": "Bơm thể tích tạo dòng dầu cho hệ thuỷ lực: mỗi vòng quay đẩy một thể tích dầu gần như cố định (bánh răng, cánh gạt, piston hướng trục/hướng kính); áp suất do tải tạo ra, không do bơm. Bơm piston hướng trục có đĩa nghiêng chỉnh được để thay đổi lưu lượng.",
+    "en": "Positive-displacement pump (gear, vane, axial/radial piston) delivering a near-fixed volume per revolution; pressure is set by the load; swashplate piston pumps can vary displacement."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "a10vso_nominal_pressure",
+     "value": 280,
+     "unit": "bar",
+     "src": "rexroth_a10vso_re92711",
+     "note": "Rexroth A10VSO series 31: áp thiết kế tối đa"
+    },
+    {
+     "key": "a10vso_peak_pressure",
+     "value": 350,
+     "unit": "bar",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso_size_range",
+     "range": [
+      18,
+      100
+     ],
+     "unit": "cm3/vòng",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso45_nominal_speed",
+     "value": 2600,
+     "unit": "rpm",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso45_flow_at_nominal_speed",
+     "value": 117,
+     "unit": "l/min",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso45_power",
+     "value": 55,
+     "unit": "kW",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso45_mass",
+     "value": 23.5,
+     "unit": "kg",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso100_flow_at_nominal_speed",
+     "value": 200,
+     "unit": "l/min",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "a10vso100_mass",
+     "value": 49.5,
+     "unit": "kg",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "max_suction_pressure",
+     "value": 10,
+     "unit": "bar",
+     "src": "rexroth_a10vso_re92711"
+    },
+    {
+     "key": "flow_formula",
+     "value": "q = Vg × n × ηv / 1000 (l/min); M = Vg × Δp / (20π ηhm) (Nm)",
+     "src": "rexroth_a10vso_re92711"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "bơm bánh răng: cắt ngang thấy hai bánh răng ăn khớp trong vỏ hình số 8, dầu đi vòng theo khe răng sát vỏ (không qua giữa); bơm piston hướng trục: cắt dọc thấy khối xi lanh quay, piston tì lên đĩa nghiêng",
+    "parts_order": [
+     "vỏ bơm và mặt bích lắp",
+     "trục dẫn động, phớt trục",
+     "phần tử bơm (bánh răng / cánh gạt / piston + đĩa nghiêng)",
+     "tấm phân phối cửa hút–đẩy",
+     "cửa hút lớn, cửa đẩy nhỏ"
+    ],
+    "lod": {
+     "<80px": "khối nhỏ gắn đuôi động cơ, hai ống",
+     "80-400px": "cắt thấy hai bánh răng hoặc chùm piston",
+     ">400px": "đĩa nghiêng, đế trượt piston, rãnh tấm phân phối"
+    },
+    "motion": "bánh răng quay ngược chiều nhau; dầu bị nhốt trong khe răng mang từ phía hút sang phía đẩy theo vành ngoài; piston hướng trục đi ra–vào theo độ nghiêng đĩa",
+    "colors": "vỏ gang/nhôm đúc; dầu hút xanh, dầu đẩy đỏ (quy ước sơ đồ)",
+    "pitfalls": [
+     "ở bơm bánh răng ngoài, dầu đi quanh vành ngoài sát vỏ, không đi qua chỗ hai răng ăn khớp",
+     "cửa hút lớn hơn cửa đẩy",
+     "số liệu chỉ có cho bơm piston hướng trục A10VSO; bơm bánh răng và cánh gạt chưa có số hãng",
+     "bơm piston cỡ 45 chỉ nặng khoảng 23,5 kg nhưng đẩy 117 l/min ở 280 bar: khối nhỏ, đặc"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "fluid_power/component/hydraulic_cylinder",
+    "fluid_power/component/directional_valve",
+    "fluid_power/component/accumulator",
+    "chemical_process/component/centrifugal_pump"
+   ],
+   "failures": [
+    "core/failure/cavitation",
+    "core/failure/wear",
+    "core/failure/seal_failure"
+   ],
+   "sources": [
+    "rexroth_a10vso_re92711"
+   ],
+   "tags": [
+    "bơm thuỷ lực",
+    "bơm bánh răng",
+    "bơm piston hướng trục",
+    "hydraulic pump",
+    "gear pump",
+    "axial piston pump",
+    "swashplate"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Bosch Rexroth",
+     "model": "A10VSO series 31 (RE 92711)",
+     "src": "rexroth_a10vso_re92711"
+    }
+   ],
+   "to_verify": [
+    "Chưa có số liệu hãng cho bơm bánh răng và bơm cánh gạt (áp, lưu lượng, hiệu suất); chỉ có bơm piston hướng trục Rexroth A10VSO (280/350 bar, NG45 45 cm3, 2600 rpm, 117 l/min)"
+   ]
+  },
+  {
+   "id": "fluid_power/component/pneumatic_actuator",
+   "type": "component",
+   "field": "fluid_power",
+   "name": {
+    "vi": "xi lanh khí nén (cơ cấu chấp hành khí nén)",
+    "en": "pneumatic cylinder / actuator"
+   },
+   "summary": {
+    "vi": "Cơ cấu chấp hành chạy bằng khí nén: xi lanh tác động đơn (một cửa, lò xo đẩy về), tác động kép (hai cửa), không cần (khớp từ kéo con trượt ngoài) hoặc ống lồng; khí nén nhẹ, nhanh, sạch nhưng lực nhỏ hơn thuỷ lực và khó dừng chính xác giữa hành trình do khí nén được.",
+    "en": "Air-driven actuator: single-acting, double-acting, rodless or telescopic; fast and clean but lower force and less stiff than hydraulics."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "bore_range_iso15552",
+     "range": [
+      32,
+      320
+     ],
+     "unit": "mm",
+     "src": "norgren_ra8000_iso15552",
+     "note": "Norgren ISOLine; thân profile 32 đến 125 mm"
+    },
+    {
+     "key": "operating_pressure_profile_barrel",
+     "range": [
+      1,
+      12
+     ],
+     "unit": "bar",
+     "src": "norgren_ra8000_iso15552"
+    },
+    {
+     "key": "operating_temp_standard",
+     "range": [
+      -20,
+      80
+     ],
+     "unit": "°C",
+     "src": "norgren_ra8000_iso15552",
+     "note": "cỡ 32 đến 125 mm"
+    },
+    {
+     "key": "rod_diameter_bore32",
+     "value": 12,
+     "unit": "mm",
+     "src": "norgren_ra8000_iso15552"
+    },
+    {
+     "key": "rod_diameter_bore63",
+     "value": 20,
+     "unit": "mm",
+     "src": "norgren_ra8000_iso15552"
+    },
+    {
+     "key": "rod_diameter_bore125",
+     "value": 32,
+     "unit": "mm",
+     "src": "norgren_ra8000_iso15552"
+    },
+    {
+     "key": "thrust_bore32_6bar",
+     "value": 482,
+     "unit": "N",
+     "src": "norgren_ra8000_iso15552"
+    },
+    {
+     "key": "thrust_bore125_6bar",
+     "value": 7363,
+     "unit": "N",
+     "src": "norgren_ra8000_iso15552",
+     "note": "hành trình đẩy ra; kéo về 6882 N"
+    },
+    {
+     "key": "sizing_margin",
+     "value": 25,
+     "unit": "%",
+     "src": "norgren_ra8000_iso15552",
+     "note": "nên chọn lực lý thuyết dư thêm cho tải cao"
+    },
+    {
+     "key": "materials",
+     "value": "ống nhôm anốt hoá, nắp nhôm đúc, cần thép không gỉ",
+     "src": "norgren_ra8000_iso15552"
+    },
+    {
+     "key": "types",
+     "value": "tác động đơn, tác động kép, ống lồng, không cần",
+     "src": "wikipedia_pneumatic_cylinder",
+     "note": "tier 4"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc: ống nhôm định hình (thường vuông có rãnh cảm biến), piston có vòng từ, cần inox, hai nắp đầu có cửa khí và vít chỉnh giảm chấn",
+    "parts_order": [
+     "ống xi lanh nhôm định hình",
+     "nắp trước/sau, cửa khí, vít giảm chấn",
+     "piston + vòng nam châm + phớt",
+     "cần piston inox",
+     "cảm biến vị trí trong rãnh",
+     "van tiết lưu một chiều trên cửa khí"
+    ],
+    "lod": {
+     "<80px": "thanh hộp dài sáng màu + cần nhỏ",
+     "80-400px": "thấy hai cửa khí, nắp đầu, cảm biến",
+     ">400px": "cắt thấy piston, phớt, đệm giảm chấn cuối hành trình"
+    },
+    "motion": "khí vào khoang sau → cần vọt ra nhanh, chậm lại cuối hành trình nhờ giảm chấn; khí khoang kia xả qua van (tiếng xì)",
+    "colors": "nhôm anod bạc; cần inox; ống khí polyurethane xanh/xanh dương; khí không màu",
+    "pitfalls": [
+     "xi lanh khí nén mảnh, nhẹ hơn hẳn xi lanh thuỷ lực cùng đường kính; cần chỉ khoảng 0,25 đến 0,4 lần đường kính ống",
+     "ống dẫn khí là ống nhựa mềm, không phải ống thép",
+     "ống profile nhôm vuông có bốn thanh giằng ở góc (kiểu ISO 15552)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "fluid_power/component/compressor_reciprocating",
+    "fluid_power/component/directional_valve",
+    "fluid_power/component/hydraulic_cylinder"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "norgren_ra8000_iso15552",
+    "wikipedia_pneumatic_cylinder"
+   ],
+   "tags": [
+    "xi lanh khí nén",
+    "ben hơi",
+    "pneumatic cylinder",
+    "pneumatic actuator",
+    "rodless cylinder",
+    "khí nén"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "rod_to_bore_diameter": {
+     "range": [
+      0.25,
+      0.4
+     ],
+     "default": 0.32,
+     "unit": "",
+     "src": "norgren_ra8000_iso15552",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Norgren ISOLine cỡ 32 đến 125 mm: 12/32=0,375; 20/63≈0,32; 32/125≈0,26; không phải dải chung"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "IMI Norgren",
+     "model": "PRA/802000/M, RA/8000 ISOLine 15552",
+     "src": "norgren_ra8000_iso15552"
+    }
+   ]
+  },
+  {
+   "id": "fluid_power/incident/water_hammer",
+   "type": "incident",
+   "field": "fluid_power",
+   "name": {
+    "vi": "búa nước (va đập thuỷ lực)",
+    "en": "water hammer / hydraulic shock"
+   },
+   "summary": {
+    "vi": "Dòng chất lỏng trong ống bị dừng hoặc đổi tốc độ đột ngột (đóng van nhanh, bơm dừng, nút lỏng bị hơi đẩy, hơi ngưng tụ đột ngột) tạo sóng áp chạy dọc ống với vận tốc âm thanh trong chất lỏng; đỉnh áp có thể vượt xa áp làm việc, làm vỡ nắp bịt, van, mối hàn, giá đỡ. Độ tăng áp theo Joukowsky tỉ lệ khối lượng riêng × tốc độ sóng × độ giảm vận tốc (công thức chưa có nguồn mở, xem to_verify). Vụ có báo cáo chính thức: CSB, Millard Refrigerated Services, Alabama, 2010.",
+    "en": "Sudden deceleration of liquid in a pipe (fast valve closure, pump trip, vapour-propelled slug, condensation) sends a pressure wave along the line that can rupture caps, valves and welds."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "report",
+     "value": "CSB Safety Bulletin / Case Study 2010-13-A-AL (Millard Refrigerated Services, Theodore, Alabama, 23/8/2010)",
+     "src": "csb_millard_hydraulic_shock"
+    },
+    {
+     "key": "csb_mechanisms",
+     "value": "búa nước (dừng dòng đột ngột); nút lỏng bị hơi đẩy (VPLS); va đập do ngưng tụ (CIS)",
+     "src": "csb_millard_hydraulic_shock"
+    },
+    {
+     "key": "ammonia_condensation_volume_ratio",
+     "value": 1000,
+     "unit": "lần",
+     "src": "csb_millard_hydraulic_shock",
+     "note": "hơi amoniac ở -40 °F co ~1.000 lần khi ngưng"
+    },
+    {
+     "key": "millard_date",
+     "value": "2010-08-23",
+     "src": "csb_millard_hydraulic_shock"
+    },
+    {
+     "key": "millard_failed_pipe",
+     "value": 12,
+     "unit": "in",
+     "src": "csb_millard_hydraulic_shock",
+     "note": "nắp bịt đầu ống hút trên mái"
+    },
+    {
+     "key": "millard_release",
+     "value": 32100,
+     "unit": "lb NH3",
+     "src": "csb_millard_hydraulic_shock"
+    },
+    {
+     "key": "millard_system_max_pressure",
+     "value": 210,
+     "unit": "psig",
+     "src": "csb_millard_hydraulic_shock"
+    },
+    {
+     "key": "millard_hospitalized",
+     "value": 32,
+     "unit": "người",
+     "src": "csb_millard_hydraulic_shock"
+    },
+    {
+     "key": "millard_cloud_travel",
+     "value": 0.25,
+     "unit": "dặm",
+     "src": "csb_millard_hydraulic_shock"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc ống: cột lỏng chuyển động, van đóng; vẽ vùng nén (đậm) chạy ngược về nguồn",
+    "parts_order": [
+     "ống và nắp bịt/van cuối",
+     "cột lỏng chuyển động",
+     "van đóng nhanh hoặc nút lỏng + hơi",
+     "giá đỡ ống",
+     "vùng sóng áp"
+    ],
+    "lod": {
+     "<80px": "ống + vạch sóng + tia vỡ",
+     "80-400px": "chuỗi: dòng chảy → van đóng → vùng nén đi ngược → dội lại → ống rung/vỡ",
+     ">400px": "nút lỏng lao vào nắp bịt, nắp bật, ống giật khỏi giá"
+    },
+    "motion": "sau khi van đóng, mặt sóng áp chạy ngược dòng với tốc độ âm thanh trong chất lỏng, phản xạ ở bể/nguồn, lặp lại và tắt dần; ống giật theo nhịp",
+    "colors": "ống thép xám; chất lỏng xanh; vùng áp cao đỏ đậm dần",
+    "pitfalls": [
+     "sóng chạy NGƯỢC chiều dòng từ van về nguồn, không xuôi dòng",
+     "khác với xâm thực: búa nước là sóng áp toàn cột",
+     "CSB dùng thuật ngữ rộng 'hydraulic shock' – búa nước chỉ là một dạng; vụ Millard là nút lỏng bị hơi đẩy và va đập do ngưng tụ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/piping",
+    "oil_gas_mining/structure/pipeline",
+    "fluid_power/component/accumulator",
+    "core/law/wave_speed"
+   ],
+   "failures": [],
+   "sources": [
+    "csb_millard_hydraulic_shock"
+   ],
+   "tags": [
+    "búa nước",
+    "va đập thuỷ lực",
+    "water hammer",
+    "hydraulic shock",
+    "Joukowsky",
+    "đóng van đột ngột",
+    "Millard ammonia"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    "Công thức Joukowsky Δp = ρ·c·Δv: lấy từ kiến thức kỹ thuật chung, CHƯA mở nguồn tier 1–3 (các blog kỹ thuật tìm thấy là bên bán/nghiệp dư)",
+    "Vận tốc sóng c ≈ 1000–1400 m/s cho nước trong ống thép: CHƯA mở nguồn tier 1–3; phụ thuộc đường kính và chiều dày thành ống (hiệu chỉnh Korteweg)",
+    "Chỉ có một vụ có báo cáo chính thức (CSB Millard, 2010-13-A-AL); cần thêm một vụ ống nước/nhà máy điện có báo cáo cơ quan nhà nước"
+   ]
+  },
+  {
+   "id": "fluid_power/system/hydraulic_press",
+   "type": "system",
+   "field": "fluid_power",
+   "name": {
+    "vi": "máy ép thuỷ lực",
+    "en": "hydraulic press"
+   },
+   "summary": {
+    "vi": "Máy ép dùng nguyên lý Pascal: áp do bơm (hoặc bình tích áp) tạo ra truyền như nhau trong chất lỏng kín, tác dụng lên piston xi lanh lớn nên lực nhân theo tỉ lệ diện tích. Khung gồm dầm đỉnh chứa các xi lanh chính, các cột dẫn, dầm di động mang khuôn trên và bàn khuôn dưới. Máy ép rèn lớn thời Heavy Press Program (Mỹ, 1955) đạt 50.000 short ton với 8 cột Ø40 in dài 76 ft, bình tích áp 4500 psi.",
+    "en": "Press using Pascal's principle: pressure from a pump or small piston acts on a large ram, multiplying force by the area ratio; crown-mounted cylinders, columns, slide and bed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "principle",
+     "value": "F2 = F1 × A2/A1 (áp như nhau trong hệ kín); máy ép lớn dùng bình tích áp trữ áp cao rồi xả vào các xi lanh chính",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "nguyên lý Pascal; áp 4500 psi trong bình tích áp, 8 xi lanh chính Ø60 in"
+    },
+    {
+     "key": "alcoa_mesta_press_capacity",
+     "value": 50000,
+     "unit": "short ton",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "Mesta 'Super-Giant' ở Cleveland; 50.000 short ton ≈ 45.360 t"
+    },
+    {
+     "key": "alcoa_mesta_total_height",
+     "value": 87,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "36 ft dưới đất, 51 ft trên đất"
+    },
+    {
+     "key": "alcoa_mesta_height_below_ground",
+     "value": 36,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_height_above_ground",
+     "value": 51,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_weight",
+     "value": 8000,
+     "unit": "short ton",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "khoảng; khối lượng cả máy"
+    },
+    {
+     "key": "alcoa_mesta_die_table_width",
+     "value": 12,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_die_table_length",
+     "value": 26,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_max_stroke",
+     "value": 6,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "hành trình tối đa; hành trình làm việc 1 ft thì 30 chu kỳ/giờ"
+    },
+    {
+     "key": "alcoa_mesta_daylight",
+     "value": 15,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "khoảng hở giữa hai hàm trên bàn khuôn"
+    },
+    {
+     "key": "alcoa_mesta_cycles_per_hour",
+     "value": 30,
+     "unit": "chu kỳ/giờ",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "ở hành trình làm việc 1 ft"
+    },
+    {
+     "key": "alcoa_mesta_column_count",
+     "value": 8,
+     "unit": "cột",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "thép hợp kim, chạy suốt từ đỉnh xuống đáy"
+    },
+    {
+     "key": "alcoa_mesta_column_diameter",
+     "value": 40,
+     "unit": "in",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "đường kính hoàn thiện; khoan rỗng lõi Ø8 in"
+    },
+    {
+     "key": "alcoa_mesta_column_length",
+     "value": 76,
+     "unit": "ft",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_column_bore",
+     "value": 8,
+     "unit": "in",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "khoan rỗng suốt chiều dài để bỏ lõi"
+    },
+    {
+     "key": "alcoa_mesta_nut_diameter",
+     "value": 52,
+     "unit": "in",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "đai ốc cột; 4 đai ốc mỗi cột"
+    },
+    {
+     "key": "alcoa_mesta_main_cylinder_count",
+     "value": 8,
+     "unit": "xi lanh",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "đặt trong dầm đỉnh cố định"
+    },
+    {
+     "key": "alcoa_mesta_main_cylinder_diameter",
+     "value": 60,
+     "unit": "in",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_accumulator_pressure",
+     "value": 4500,
+     "unit": "psi",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "mỗi bình tích áp; chất lỏng là nước pha ít dầu tan"
+    },
+    {
+     "key": "alcoa_mesta_pump_motor",
+     "value": 1500,
+     "unit": "HP",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "2 bơm piston ngang, mỗi bơm một động cơ"
+    },
+    {
+     "key": "alcoa_mesta_moving_crosshead_mass",
+     "value": 1150,
+     "unit": "short ton",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "cụm dầm di động, tám khối đúc"
+    },
+    {
+     "key": "alcoa_mesta_control_valves",
+     "value": 23,
+     "unit": "van",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "note": "van điều khiển chính sau cải tạo 1974"
+    },
+    {
+     "key": "alcoa_mesta_flow_high_pressure",
+     "value": 11750,
+     "unit": "gpm",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "alcoa_mesta_flow_prefill",
+     "value": 26438,
+     "unit": "gpm",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "key": "wyman_gordon_press_force",
+     "value": 106,
+     "unit": "triệu lb lực",
+     "src": "asme_wyman_gordon_50000t_press",
+     "note": "106 million pounds = máy 50.000 tấn Grafton"
+    },
+    {
+     "key": "wyman_gordon_height_above_floor",
+     "value": 48,
+     "unit": "ft",
+     "src": "asme_wyman_gordon_50000t_press",
+     "note": "mười tầng; phần nổi trên sàn xưởng"
+    },
+    {
+     "key": "wyman_gordon_foundation_depth",
+     "value": 100,
+     "unit": "ft",
+     "src": "asme_wyman_gordon_50000t_press",
+     "note": "móng xuống tới đá gốc"
+    },
+    {
+     "key": "wyman_gordon_die_pair_mass",
+     "value": 50,
+     "unit": "short ton",
+     "src": "asme_wyman_gordon_50000t_press",
+     "note": "tối đa mỗi cặp khuôn mâm giữ được"
+    },
+    {
+     "key": "wyman_gordon_first_forgings",
+     "value": "1955-10",
+     "src": "asme_wyman_gordon_50000t_press",
+     "note": "máy 50.000 tấn bắt đầu ra sản phẩm tháng 10/1955"
+    },
+    {
+     "key": "alcoa_press_force_check",
+     "value": 50900,
+     "unit": "short ton",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "derived": true,
+     "note": "tự tính: 4500 psi × 8 × (π/4 × 60²) in² = 4500 × 22.619 ≈ 101,8 triệu lb ≈ 50.900 short ton, khớp 50.000 đã công bố"
+    },
+    {
+     "key": "alcoa_press_force_metric_derived",
+     "value": 45360,
+     "unit": "t",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "derived": true,
+     "note": "50.000 short ton × 0,9072"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc qua xi lanh chính: dầm đỉnh, xi lanh và piston lớn, bàn trượt, phôi, bàn dưới; sơ đồ bơm → van → xi lanh bên cạnh",
+    "parts_order": [
+     "dầm đỉnh (crown) với xi lanh chính",
+     "cột dẫn (2 hoặc 4) hoặc khung chữ C/H",
+     "bàn trượt (slide) mang khuôn trên",
+     "phôi",
+     "bàn máy (bolster) và khuôn dưới",
+     "cụm nguồn: bơm, bể dầu, van, bình tích áp"
+    ],
+    "lod": {
+     "<80px": "khung chữ nhật đứng với khối giữa đi xuống",
+     "80-400px": "thấy 4 cột, xi lanh trên đỉnh, phôi giữa hai khuôn",
+     ">400px": "đai ốc cột, ống dầu, đồng hồ áp, người đứng để so tỉ lệ (máy ép rèn lớn cao nhiều tầng)"
+    },
+    "motion": "bàn trượt hạ nhanh không tải, chậm lại khi chạm phôi (áp tăng), ép giữ, rồi lùi về; phôi biến dạng dẻo",
+    "colors": "khung thép sơn (xanh, xám, vàng); phôi rèn nóng cam–đỏ; dầu áp cao đỏ trên sơ đồ",
+    "pitfalls": [
+     "xi lanh chính thường ở dầm đỉnh, đẩy xuống",
+     "lực lớn thì khung phải rất dày – cột Ø40 in (khoảng 1 m) dài 76 ft, không mảnh như thanh",
+     "số tấn của máy ép rèn: phân biệt short ton (907 kg) và tấn mét",
+     "phần ngầm sâu cỡ phần nổi (Alcoa: 36 ft ngầm, 51 ft nổi; Wyman-Gordon: 100 ft móng, 48 ft nổi)",
+     "số liệu theo hai máy ép 50.000 tấn Mỹ thập niên 1950; máy ép xưởng nhỏ khác hẳn tỉ lệ"
+    ]
+   },
+   "parts": [
+    "fluid_power/component/hydraulic_cylinder",
+    "fluid_power/component/hydraulic_pump",
+    "fluid_power/component/directional_valve",
+    "fluid_power/component/accumulator"
+   ],
+   "related": [
+    "core/law/pascal_hydraulics",
+    "materials_manufacturing/process/forging"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "asme_alcoa_mesta_50000t_press",
+    "asme_wyman_gordon_50000t_press"
+   ],
+   "tags": [
+    "máy ép thuỷ lực",
+    "máy ép rèn",
+    "hydraulic press",
+    "Pascal",
+    "Bramah",
+    "forging press",
+    "lực ép"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "column_diameter_to_length": {
+     "range": [
+      0.043,
+      0.044
+     ],
+     "default": 0.0439,
+     "unit": "",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Mesta/Alcoa 50.000 t: 40 in / (76 ft × 12) ≈ 0,044; không phải dải chung"
+    },
+    "die_table_width_to_length": {
+     "range": [
+      0.46,
+      0.47
+     ],
+     "default": 0.46,
+     "unit": "",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "12 ft / 26 ft ≈ 0,46 (Mesta/Alcoa)"
+    },
+    "below_ground_to_total_height": {
+     "range": [
+      0.41,
+      0.42
+     ],
+     "default": 0.41,
+     "unit": "",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "36 ft / 87 ft ≈ 0,41 (Mesta/Alcoa; Wyman-Gordon thì 100 ft ngầm so với 48 ft nổi)"
+    },
+    "daylight_to_total_height": {
+     "range": [
+      0.17,
+      0.18
+     ],
+     "default": 0.17,
+     "unit": "",
+     "src": "asme_alcoa_mesta_50000t_press",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "15 ft / 87 ft ≈ 0,17 (Mesta/Alcoa)"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Mesta Machine Co. (cho Alcoa, Cleveland)",
+     "model": "máy ép rèn khuôn kín 50.000 short ton",
+     "src": "asme_alcoa_mesta_50000t_press"
+    },
+    {
+     "maker": "Loewy Construction Co. (cho Wyman-Gordon, Grafton)",
+     "model": "máy ép rèn 50.000 tấn",
+     "src": "asme_wyman_gordon_50000t_press"
+    }
+   ],
+   "to_verify": [
+    "Các máy ép rèn lớn hơn hiện nay (Giva ~90.718 t, Erzhong ~80.000 t, VSMPO ~75.000 t) lấy từ Wikipedia, chưa có tài liệu hãng/ASME – đã gỡ khỏi facts"
+   ]
+  }
+ ]
+}

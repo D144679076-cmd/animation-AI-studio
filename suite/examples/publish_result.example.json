@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "release_id": "ice-engine-20261130",
+  "recorded_at": "2026-11-30T19:05:00-05:00",
+  "results": [
+    {
+      "platform": "youtube",
+      "channel_ref": "howwhy-main",
+      "status": "published",
+      "idempotency_key": "ice-engine-20261130:youtube:howwhy-main",
+      "post_id": "EXAMPLE_ID",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE_ID",
+      "published_at": "2026-11-30T19:00:00-05:00"
+    },
+    {
+      "platform": "tiktok",
+      "channel_ref": "howwhy-tt",
+      "status": "failed",
+      "idempotency_key": "ice-engine-20261130:tiktok:howwhy-tt",
+      "error": { "code": "rate_limited", "message": "Vượt hạn mức đăng trong ngày.", "retryable": true }
+    }
+  ]
+}

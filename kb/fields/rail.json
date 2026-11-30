@@ -1,0 +1,2058 @@
+{
+ "group": "fields/rail",
+ "entries": [
+  {
+   "id": "rail/field",
+   "type": "field",
+   "field": "rail",
+   "name": {
+    "vi": "Đường sắt",
+    "en": "Railway engineering"
+   },
+   "summary": {
+    "vi": "Gói ngành Đường sắt."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "RAIB",
+    "FRA",
+    "NTSB (đường sắt)",
+    "UIC"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "rail/component/bogie",
+   "type": "component",
+   "field": "rail",
+   "name": {
+    "vi": "giá chuyển hướng",
+    "en": "bogie (truck)"
+   },
+   "summary": {
+    "vi": "Giá chuyển hướng là khung có bánh xe đặt dưới thân toa/đầu máy, quay được quanh chốt tâm để toa dài vẫn vào được đường cong; mang các bộ trục bánh, hộp trục, lò xo treo (bậc một giữa trục và khung, bậc hai giữa khung và thân), phanh và với đầu máy là động cơ kéo. Đa số có hai trục; đầu máy hàng Mỹ thường ba trục. Toa hàng phổ biến giá ba mảnh (hai khung bên + xà nhún, nêm ma sát) hoặc Y25 ở châu Âu.",
+    "en": "A wheeled frame under each end of a rail vehicle that pivots under the body, carrying wheelsets, axleboxes, suspension and brakes; most have two axles."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "ref_motor_bogie_wheelbase",
+     "value": 2200,
+     "unit": "mm",
+     "src": "siemens_sf7000_bogie_datasheet",
+     "note": "Siemens SF7000 giá dẫn động; giá kéo theo 2100 mm"
+    },
+    {
+     "key": "ref_trailer_bogie_wheelbase",
+     "value": 2100,
+     "unit": "mm",
+     "src": "siemens_sf7000_bogie_datasheet"
+    },
+    {
+     "key": "ref_wheel_diameter",
+     "range": [
+      760,
+      820
+     ],
+     "unit": "mm",
+     "src": "siemens_sf7000_bogie_datasheet",
+     "note": "mòn / mới"
+    },
+    {
+     "key": "ref_bogie_height",
+     "value": 880,
+     "unit": "mm",
+     "src": "siemens_sf7000_bogie_datasheet",
+     "note": "đến đỉnh lò xo khí"
+    },
+    {
+     "key": "ref_bogie_mass",
+     "range": [
+      4.1,
+      5.8
+     ],
+     "unit": "t",
+     "src": "siemens_sf7000_bogie_datasheet",
+     "note": "giá kéo theo ~4,1 t; giá dẫn động ~5,8 t (guốc hãm)"
+    },
+    {
+     "key": "ref_max_speed",
+     "value": 160,
+     "unit": "km/h",
+     "src": "siemens_sf7000_bogie_datasheet"
+    },
+    {
+     "key": "ref_gauge",
+     "value": 1435,
+     "unit": "mm",
+     "src": "siemens_sf7000_bogie_datasheet"
+    },
+    {
+     "key": "axles_common",
+     "value": 2,
+     "unit": "trục",
+     "src": "siemens_sf7000_bogie_datasheet",
+     "note": "giá hai trục; đầu máy hàng Mỹ SD70ACe dùng giá ba trục (C-C)"
+    },
+    {
+     "key": "y25_origin",
+     "value": 1948,
+     "src": "huddersfield_iwnicki_freight_dynamics_2015",
+     "note": "Y25 ra đời ở Pháp 1948, ORE chuẩn hoá 1967; giá toa hàng phổ biến nhất châu Âu"
+    },
+    {
+     "key": "three_piece_axle_load",
+     "range": [
+      7,
+      36
+     ],
+     "unit": "t",
+     "src": "huddersfield_iwnicki_freight_dynamics_2015",
+     "note": "tải trục tối đa của giá ba mảnh (AAR khổ 1435 mm, GOST khổ 1520 mm); xuất hiện thập niên 1930"
+    },
+    {
+     "key": "sd70ace_truck_wheelbase",
+     "value": "13 ft 7 in",
+     "src": "thedieselshop_emd_sd70ace",
+     "note": "giá HTCR-II ba trục (C-C), bánh Ø 42 in (thedieselshop) hoặc 40 in (american-rails) — hai nguồn lệch"
+    },
+    {
+     "key": "first_bogie_locomotive",
+     "value": 1812,
+     "src": "steamindex_chapman",
+     "note": "William Chapman, đầu máy tự kéo trên xích; sáng chế GB 1812"
+    },
+    {
+     "key": "winans_patent",
+     "value": 1834,
+     "src": "lawresource_winans_v_schenectady_1851",
+     "note": "bằng sáng chế Ross Winans 1/10/1834, toa tám bánh trên hai giá"
+    },
+    {
+     "key": "radial_truck_emd_htcr",
+     "value": 1993,
+     "src": "americanrails_emd_sd70",
+     "note": "SD70 vào sản xuất tháng 4/1993 với giá radial HTCR"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "front"
+    ],
+    "section": "Nhìn cạnh: khung bên (side frame), hai bánh, hộp trục ở đầu trục, lò xo bậc một trên hộp trục, xà nhún/đệm khí bậc hai ở giữa, chốt tâm; nhìn bằng: hình chữ H (hai khung bên + xà ngang).",
+    "parts_order": [
+     "thân toa",
+     "chốt tâm + gối đỡ bên",
+     "lò xo bậc hai / đệm khí",
+     "khung giá",
+     "lò xo bậc một",
+     "hộp trục",
+     "bộ trục bánh",
+     "guốc/đĩa hãm"
+    ],
+    "lod": {
+     "<80px": "hai vòng bánh dưới đầu toa",
+     "80-400px": "khung bên, lò xo xoắn, hộp trục",
+     ">400px": "giảm chấn, thanh kéo, cảm biến tốc độ, động cơ kéo treo mũi (đầu máy)"
+    },
+    "motion": "Cả giá quay quanh chốt tâm khi vào cong; bánh quay; lò xo nhún theo mấp mô ray; giá hướng tâm còn cho các trục xoay lệch để thẳng hàng bán kính cong.",
+    "colors": "thép đúc/hàn sơn đen hoặc xám; lò xo xoắn đen; hộp trục xám.",
+    "pitfalls": [
+     "gắn bánh cứng vào thân toa dài không có giá",
+     "vẽ toa khách hai trục mỗi giá thành ba trục",
+     "quên khoảng hở giữa giá và thân toa để giá quay"
+    ]
+   },
+   "parts": [
+    "rail/component/wheelset"
+   ],
+   "related": [
+    "rail/machine/diesel_electric_locomotive",
+    "rail/system/air_brake_train",
+    "mechanical/component/spring",
+    "mechanical/component/rolling_bearing"
+   ],
+   "failures": [
+    "rail/incident/derailment",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "siemens_sf7000_bogie_datasheet",
+    "huddersfield_iwnicki_freight_dynamics_2015",
+    "thedieselshop_emd_sd70ace",
+    "americanrails_emd_sd70ace",
+    "steamindex_chapman",
+    "lawresource_winans_v_schenectady_1851",
+    "americanrails_emd_sd70"
+   ],
+   "tags": [
+    "giá chuyển hướng",
+    "bogie",
+    "truck",
+    "giá xe",
+    "khung giá",
+    "secondary suspension"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "wheelbase_to_gauge": {
+     "range": [
+      1.46,
+      1.53
+     ],
+     "default": 1.53,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Siemens SF7000: 2200/1435 = 1,53 (giá dẫn động), 2100/1435 = 1,46 (giá kéo theo); không phải dải chung"
+    },
+    "wheel_diameter_to_gauge": {
+     "range": [
+      0.53,
+      0.57
+     ],
+     "default": 0.57,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo SF7000: 820/1435 = 0,57 mới, 760/1435 = 0,53 mòn; bánh toa hàng/đầu máy Mỹ (33–42 in) tương đối lớn hơn"
+    }
+   },
+   "to_verify": [],
+   "reference_products": [
+    {
+     "maker": "Siemens Mobility",
+     "model": "SF7000 (tàu điện khu vực, 160 km/h)",
+     "src": "siemens_sf7000_bogie_datasheet"
+    },
+    {
+     "maker": "EMD (Progress Rail)",
+     "model": "SD70ACe, giá HTCR-II 3 trục",
+     "src": "thedieselshop_emd_sd70ace"
+    }
+   ]
+  },
+  {
+   "id": "rail/component/pantograph",
+   "type": "component",
+   "field": "rail",
+   "name": {
+    "vi": "cần lấy điện (pantograph)",
+    "en": "pantograph"
+   },
+   "summary": {
+    "vi": "Cần lấy điện là khung gấp có bản lề và lò xo/xi lanh khí trên nóc tàu điện, ép dải than tiếp xúc lên dây tiếp xúc treo phía trên (dưới dây chịu lực qua các dây treo đứng) để lấy điện. Dây tiếp xúc đi zíc-zắc (stagger ±8 in ≈ 203 mm ở ví dụ cao tốc California) để dải than mòn đều; tuyến dài dùng 25 kV xoay chiều, đô thị thường dùng điện một chiều điện áp thấp hơn.",
+    "en": "A spring- or air-raised folding frame on the roof that presses a carbon strip against the overhead contact wire to collect current."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "ac_system_example",
+     "value": "25 kV, 60 Hz (hệ 2×25 kV tự biến áp, máy biến áp tự ngẫu cách ~5 dặm)",
+     "src": "chsra_tm321_ocs",
+     "note": "ví dụ tuyến cao tốc California; tốc độ tối đa 125 mph"
+    },
+    {
+     "key": "contact_wire_stagger",
+     "value": 8,
+     "unit": "in",
+     "src": "chsra_tm321_ocs",
+     "note": "±8 in (203 mm) luân phiên hai bên tim cần trên đường thẳng"
+    },
+    {
+     "key": "contact_wire_height_hsr",
+     "value": 5309,
+     "unit": "mm",
+     "src": "chsra_tm321_ocs",
+     "note": "17 ft 5 in, đoạn tốc độ rất cao; hành lang dùng chung với tàu hàng 5715 mm (18 ft 9 in)"
+    },
+    {
+     "key": "contact_wire_height_shared",
+     "value": 5715,
+     "unit": "mm",
+     "src": "chsra_tm321_ocs"
+    },
+    {
+     "key": "contact_wire_uplift_midspan",
+     "value": 175,
+     "unit": "mm",
+     "src": "chsra_tm321_ocs",
+     "note": "độ nâng dây khi cần lấy điện đi qua ở tốc độ tối đa, giữa nhịp"
+    },
+    {
+     "key": "tram_voltage",
+     "range": [
+      600,
+      750
+     ],
+     "unit": "V DC",
+     "src": "strath_smith_2017_lvdc_en50163_dc",
+     "note": "EN 50163 nêu mức 600 V và 750 V DC (metro, đường sắt nhẹ, tram); Wikipedia nêu 500–750 V: cận 500 V không có trong chuẩn; 1,5–3 kV chưa kiểm hết: 1500 V ở fact riêng"
+    },
+    {
+     "key": "dc_overhead_voltage",
+     "value": 1500,
+     "unit": "V DC",
+     "src": "strath_smith_2017_lvdc_en50163_dc",
+     "note": "EN 50163: 1500 V DC cho đường dây tiếp xúc trên cao; mức 3 kV DC chưa có nguồn trong thẻ"
+    },
+    {
+     "key": "ac_nominal_voltage",
+     "value": 25,
+     "unit": "kV",
+     "src": "strath_seferi_2019_25kv_en50163",
+     "note": "25 kV 50 Hz theo EN 50163"
+    },
+    {
+     "key": "ac_nominal_voltage_band",
+     "range": [
+      19,
+      27.5
+     ],
+     "unit": "kV",
+     "src": "strath_seferi_2019_25kv_en50163",
+     "note": "dải điện áp liên tục cho phép (EN 50163): 19 kV tới 27,5 kV"
+    },
+    {
+     "key": "ac_nonpermanent_voltage_band",
+     "range": [
+      17.5,
+      29
+     ],
+     "unit": "kV",
+     "src": "strath_seferi_2019_25kv_en50163",
+     "note": "giới hạn không liên tục: 17,5 kV tới 29 kV, kéo dài vài phút"
+    },
+    {
+     "key": "contact_wire_cross_section",
+     "range": [
+      80,
+      150
+     ],
+     "unit": "mm²",
+     "src": "afnor_nf_en_50149_summary",
+     "note": "EN 50149: tiết diện 80, 100, 107, 120, 150 mm²"
+    },
+    {
+     "key": "contact_wire_tension",
+     "value": 15,
+     "unit": "kN",
+     "src": "siemens_sicat_sx",
+     "note": "dây tiếp xúc AC-80 CuMg0.5 trong hệ Sicat SX; Wikipedia nêu 9–20 kN mỗi dây: 15 kN nằm trong dải"
+    },
+    {
+     "key": "catenary_wire_tension",
+     "value": 30,
+     "unit": "kN",
+     "src": "siemens_sicat_sx",
+     "note": "dây chịu lực nhôm/thép 95/55 trong hệ Sicat SX; cao hơn dải 9–20 kN của Wikipedia vì dây chịu lực gánh dây tiếp xúc"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "Nhìn cạnh cần một tay (chữ Z): đế cách điện trên nóc – tay dưới – khớp gối – tay trên – đầu cần với 1–2 dải than; dây tiếp xúc ngang phía trên, dây chịu lực và dây treo đứng.",
+    "parts_order": [
+     "dây chịu lực",
+     "dây treo đứng",
+     "dây tiếp xúc",
+     "dải than",
+     "đầu cần",
+     "tay trên",
+     "tay dưới",
+     "xi lanh nâng/lò xo",
+     "sứ cách điện",
+     "nóc tàu"
+    ],
+    "lod": {
+     "<80px": "chữ Z nhỏ trên nóc chạm đường dây",
+     "80-400px": "tay gấp, đầu cần, sứ",
+     ">400px": "dải than, sừng dẫn hai đầu cần, ống khí, dây tiếp xúc zíc-zắc"
+    },
+    "motion": "Nâng lên tới khi chạm dây và giữ lực ép gần đều khi dây lên xuống; điểm tiếp xúc trượt ngang qua lại theo zíc-zắc; tia hồ quang khi mất tiếp xúc.",
+    "colors": "khung thép/nhôm xám bạc; sứ cách điện nâu/trắng; dải than đen; dây đồng nâu đỏ hoặc xanh oxi hoá.",
+    "pitfalls": [
+     "vẽ dây tiếp xúc thẳng tuyệt đối dọc tim đường (thực tế zíc-zắc)",
+     "cần không chạm dây",
+     "vẽ cột cần kiểu xe điện bánh hơi (trolley pole) cho tàu cao tốc"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electrical_power/component/insulator",
+    "electrical_power/component/transformer",
+    "core/material/copper"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/electrical_short"
+   ],
+   "sources": [
+    "chsra_tm321_ocs",
+    "strath_smith_2017_lvdc_en50163_dc",
+    "strath_seferi_2019_25kv_en50163",
+    "afnor_nf_en_50149_summary",
+    "siemens_sicat_sx"
+   ],
+   "tags": [
+    "cần lấy điện",
+    "pantograph",
+    "dây tiếp xúc",
+    "catenary",
+    "overhead line",
+    "25 kV"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "rail/component/rail_track",
+   "type": "component",
+   "field": "rail",
+   "name": {
+    "vi": "đường ray (kết cấu tầng trên)",
+    "en": "railway track"
+   },
+   "summary": {
+    "vi": "Đường ray gồm hai ray thép giữ đúng khổ bằng tà vẹt (gỗ, bê tông) và phụ kiện kẹp, đặt trên lăng thể đá ba lát góc cạnh, dưới là lớp đệm và nền đường. Ray dẫn hướng bánh, tà vẹt chia tải, ba lát phân tải xuống nền, thoát nước và giữ tà vẹt không xê dịch ngang.",
+    "en": "Two steel rails held to gauge by sleepers and fastenings on a bed of angular ballast over sub-ballast and formation."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "standard_gauge",
+     "value": 1435,
+     "unit": "mm",
+     "derived": true,
+     "note": "4 ft 8½ in (UP fact sheet: khổ 4 ft 8½ in) × 25,4; FRA cho khổ cho phép 56–58 in tuỳ cấp đường"
+    },
+    {
+     "key": "fra_gage_limits_class4_5",
+     "range": [
+      56,
+      57.5
+     ],
+     "unit": "in",
+     "src": "ecfr_49cfr213_gage_crossties",
+     "note": "49 CFR 213.53: cấp 4–5 từ 4 ft 8 in đến 4 ft 9½ in; cấp 2–3 tới 4 ft 9¾ in; cấp 1 tới 4 ft 10 in. Sửa lại mục to_verify cũ (Wikipedia ghi 'tới 60 mph' tới 4 ft 9½ in — thực tế cấp 3, tới 60 mph, cho tới 4 ft 9¾ in)"
+    },
+    {
+     "key": "fra_gage_limits_class2_3",
+     "range": [
+      56,
+      57.75
+     ],
+     "unit": "in",
+     "src": "ecfr_49cfr213_gage_crossties"
+    },
+    {
+     "key": "min_ties_per_39ft_class4_5",
+     "range": [
+      12,
+      14
+     ],
+     "unit": "tà vẹt/đoạn 39 ft",
+     "src": "ecfr_49cfr213_gage_crossties",
+     "note": "12 đường thẳng, 14 ghi và cong >2°"
+    },
+    {
+     "key": "min_ties_per_39ft_class1",
+     "range": [
+      5,
+      6
+     ],
+     "unit": "tà vẹt/đoạn 39 ft",
+     "src": "ecfr_49cfr213_gage_crossties"
+    },
+    {
+     "key": "timber_tie_size",
+     "value": "7 in × 9 in × 8 ft 6 in",
+     "src": "txdot_rho_track_design",
+     "note": "tà vẹt gỗ thường dùng ở Mỹ"
+    },
+    {
+     "key": "concrete_tie_size",
+     "value": "11 in × 9 in × 8 ft 6 in",
+     "src": "txdot_rho_track_design"
+    },
+    {
+     "key": "tie_spacing_timber",
+     "range": [
+      18,
+      19.5
+     ],
+     "unit": "in",
+     "src": "txdot_rho_track_design"
+    },
+    {
+     "key": "tie_spacing_concrete",
+     "range": [
+      20,
+      24
+     ],
+     "unit": "in",
+     "src": "txdot_rho_track_design"
+    },
+    {
+     "key": "track_panel_length",
+     "value": 80,
+     "unit": "ft",
+     "src": "txdot_rho_track_design",
+     "note": "tấm ray–tà vẹt dựng sẵn"
+    },
+    {
+     "key": "ballast_depth_below_tie",
+     "range": [
+      9,
+      12
+     ],
+     "unit": "in",
+     "src": "txdot_rho_track_design"
+    },
+    {
+     "key": "ballast_shoulder_beyond_tie_end",
+     "range": [
+      6,
+      12
+     ],
+     "unit": "in",
+     "src": "txdot_rho_track_design",
+     "note": "mái dốc 2:1 xuống mặt đất"
+    },
+    {
+     "key": "rail_weight_example",
+     "value": 132,
+     "unit": "lb/yd",
+     "src": "txdot_rho_track_design",
+     "note": "ví dụ ghi trong tài liệu; ray nặng cho tuyến chính, nhẹ cho đường nhánh"
+    },
+    {
+     "key": "optimum_grade",
+     "value": 0.5,
+     "unit": "%",
+     "src": "txdot_rho_track_design",
+     "note": "chấp nhận tới 1,5%"
+    },
+    {
+     "key": "track_caused_derailment_share",
+     "value": 44.3,
+     "unit": "%",
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "đường, nền đường, kết cấu — nhóm nguyên nhân trật bánh lớn nhất, FRA 2005–2015; trong nhóm này ray/mối nối/neo ray chiếm 36%"
+    },
+    {
+     "key": "rail_weight_na",
+     "range": [
+      56.73,
+      67.4
+     ],
+     "unit": "kg/m",
+     "src": "arcelormittal_american_standard_rails",
+     "note": "ray tiêu chuẩn Mỹ của hãng: 115RE 56,73 và 136RE 67,40 kg/m; Wikipedia nêu 115–141 lb/yd (57–70 kg/m): 141 lb/yd không có trong danh mục hãng; số cũ vẫn gần"
+    },
+    {
+     "key": "rail_weight_eu",
+     "range": [
+      39.77,
+      60.21
+     ],
+     "unit": "kg/m",
+     "src": "arcelormittal_european_standard_rails",
+     "note": "ray EN 13674 của hãng: 39E1 (BS 80A) 39,77 tới 60E1 (UIC60) 60,21 kg/m"
+    },
+    {
+     "key": "ties_per_mile_wood",
+     "value": 3250,
+     "unit": "cái/dặm",
+     "derived": true,
+     "note": "5280 ft × 12 = 63360 in/dặm; ÷ 19,5 in tim–tim (thẻ TxDOT) = 3249 ≈ 3250 cái/dặm"
+    },
+    {
+     "key": "ballast_depth_artc",
+     "value": 300,
+     "unit": "mm",
+     "src": "artc_rts3430_track_reconditioning",
+     "note": "ARTC (Úc): 300 mm ba lát dưới tà vẹt trên lớp capping"
+    },
+    {
+     "key": "capping_layer_artc",
+     "value": 150,
+     "unit": "mm",
+     "src": "artc_rts3430_track_reconditioning",
+     "note": "lớp capping dày 150 mm dưới ba lát"
+    }
+   ],
+   "proportions": {
+    "sleeper_length_to_gauge": {
+     "range": [
+      1.8,
+      1.8
+     ],
+     "default": 1.8,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "tà vẹt Mỹ 8 ft 6 in = 102 in / khổ 56,5 in (4 ft 8½ in) = 1,81; theo thực hành Mỹ (TxDOT), không phải dải chung"
+    },
+    "tie_spacing_to_gauge": {
+     "range": [
+      0.32,
+      0.43
+     ],
+     "default": 0.34,
+     "unit": "",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "tim–tim 18–24 in / 56,5 in: gỗ 19,5/56,5 = 0,345; bê tông 24/56,5 = 0,425"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "top",
+     "side"
+    ],
+    "section": "Cắt ngang: hai ray chữ I đáy rộng (nấm ray – thân – đế) nghiêng nhẹ vào trong trên đệm/bản đệm, kẹp bằng clip hoặc đinh; tà vẹt chữ nhật; lăng thể ba lát hình thang có vai, mái dốc; lớp đệm và nền. Lăng thể ba lát dày 9–12 in dưới đáy tà vẹt, vai ba lát nhô 6–12 in ngoài đầu tà vẹt.",
+    "parts_order": [
+     "ray",
+     "phụ kiện kẹp + bản đệm",
+     "tà vẹt",
+     "đá ba lát",
+     "lớp đệm (sub-ballast)",
+     "nền đường"
+    ],
+    "lod": {
+     "<80px": "hai đường song song trên nền xám",
+     "80-400px": "tà vẹt cách đều ~1/3 khổ, ba lát lấm tấm",
+     ">400px": "mặt cắt ray, clip đàn hồi, mối hàn/mối nối"
+    },
+    "motion": "Ray võng nhẹ dưới bánh và đàn hồi lại; nóng giãn — ray hàn liền có thể cong ngang (sun kink) nếu thiếu ba lát vai.",
+    "colors": "mặt nấm ray sáng bạc, thân ray nâu gỉ; tà vẹt gỗ nâu sẫm, bê tông xám; ba lát xám.",
+    "pitfalls": [
+     "tà vẹt quá thưa hoặc quá ngắn (dài ~1,8 lần khổ, tà vẹt Mỹ 8 ft 6 in)",
+     "ray đặt trực tiếp trên đất",
+     "mặt ray gỉ như thân — mặt lăn luôn sáng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/railway_gauge",
+    "rail/component/railway_switch",
+    "rail/component/wheelset",
+    "core/law/thermal_expansion",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "rail/incident/derailment",
+    "core/failure/fatigue",
+    "core/failure/buckling",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "txdot_rho_track_design",
+    "ecfr_49cfr213_gage_crossties",
+    "udel_alsahli_turnout_derailments_2016",
+    "up_big_boy_4014_fact_sheet",
+    "arcelormittal_american_standard_rails",
+    "arcelormittal_european_standard_rails",
+    "artc_rts3430_track_reconditioning"
+   ],
+   "tags": [
+    "đường ray",
+    "ray",
+    "tà vẹt",
+    "đá ba lát",
+    "khổ ray",
+    "railway track",
+    "sleeper",
+    "tie",
+    "ballast",
+    "gauge"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "uk_sleeper_dims",
+     "note": "2,59 m × 0,25 m × 0,13 m (Anh)",
+     "src_claimed": "wikipedia_railroad_tie",
+     "value": "2,59 m × 0,25 m × 0,13 m"
+    },
+    {
+     "key": "ballast_depth_hs",
+     "note": "tốc độ cao tới 0,5 m (châu Âu)",
+     "src_claimed": "wikipedia_track_ballast",
+     "range": [
+      150,
+      500
+     ],
+     "unit": "mm"
+    }
+   ]
+  },
+  {
+   "id": "rail/component/railway_switch",
+   "type": "component",
+   "field": "rail",
+   "name": {
+    "vi": "ghi (bộ ghi, bẻ ghi)",
+    "en": "railway switch (turnout)"
+   },
+   "summary": {
+    "vi": "Ghi cho tàu chuyển từ đường này sang đường khác: hai lưỡi ghi thon, liên kết bằng thanh giằng, dịch ngang để một lưỡi áp sát ray cơ bản và dẫn gờ bánh sang hướng đã chọn; ở tâm ghi hai ray cắt nhau, có ray hộ bánh phía đối diện giữ bánh đi đúng rãnh. Máy chuyển ghi đẩy lưỡi, khoá ghi khoá chặt và báo vị trí cho hệ tín hiệu.",
+    "en": "A turnout whose tapered switch rails, linked by stretcher bars, move to guide wheel flanges onto the chosen route; a frog lets wheels cross the opposite rail, guarded by check rails."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "frog_angle_formula",
+     "value": "góc = 2·atan(0,5/N); N càng lớn góc càng nhỏ, ghi càng dài, tốc độ rẽ càng cao",
+     "src": "chsra_tm213_turnouts",
+     "note": "cách gọi Mỹ/Anh/Nhật; châu Âu dùng 1:N = 1/tan(góc)"
+    },
+    {
+     "key": "frog_angle_no12",
+     "value": 4.76,
+     "unit": "°",
+     "derived": true,
+     "note": "2·atan(0,5/12) = 4,76°"
+    },
+    {
+     "key": "turnout_no11_diverging_speed",
+     "value": 25,
+     "unit": "mph",
+     "src": "chsra_tm213_turnouts",
+     "note": "nối vào đường ga/chứa tàu, bán kính 950 ft"
+    },
+    {
+     "key": "turnout_no15_diverging_speed",
+     "value": 35,
+     "unit": "mph",
+     "src": "chsra_tm213_turnouts",
+     "note": "bán kính 1750 ft"
+    },
+    {
+     "key": "turnout_no20_diverging_speed",
+     "value": 50,
+     "unit": "mph",
+     "src": "chsra_tm213_turnouts",
+     "note": "bán kính 3275 ft; ghi số 20 lưỡi cong 39 ft thường hạn 40–45 mph, AREMA cho phép 50"
+    },
+    {
+     "key": "frog_flangeway_depth_min",
+     "range": [
+      1.375,
+      1.5
+     ],
+     "unit": "in",
+     "src": "ecfr_49cfr213_switches_frogs",
+     "note": "1 3/8 in cấp 1; 1½ in cấp 2–5"
+    },
+    {
+     "key": "frog_worn_speed_limit",
+     "value": 10,
+     "unit": "mph",
+     "src": "ecfr_49cfr213_switches_frogs",
+     "note": "mũi tâm ghi sứt/mòn quá 5/8 in xuống và 6 in về sau"
+    },
+    {
+     "key": "grayrigg_date",
+     "value": "23 February 2007",
+     "src": "raib_r20_2008_grayrigg"
+    },
+    {
+     "key": "grayrigg_speed",
+     "value": 95,
+     "unit": "mph",
+     "src": "raib_r20_2008_grayrigg"
+    },
+    {
+     "key": "grayrigg_deaths",
+     "value": 1,
+     "unit": "người",
+     "src": "raib_r20_2008_grayrigg",
+     "note": "28 hành khách + lái tàu + 1 nhân viên bị thương nặng"
+    },
+    {
+     "key": "grayrigg_residual_switch_opening",
+     "range": [
+      7,
+      10
+     ],
+     "unit": "mm",
+     "src": "raib_r20_2008_grayrigg",
+     "note": "độ hở dư thực tế; danh định thiết kế 1,5 mm"
+    },
+    {
+     "key": "grayrigg_cause",
+     "value": "bu lông nối thanh giằng thứ ba với lưỡi ghi phải hỏng + độ hở dư quá lớn + bỏ kiểm tra hằng tuần 18/2/2007; hư hỏng tăng ít nhất 11 ngày; cả ba yếu tố đều cần",
+     "src": "raib_r20_2008_grayrigg",
+     "note": "RAIB 20/2008; sửa mô tả cũ 'ba thanh giằng hỏng' của Wikipedia"
+    },
+    {
+     "key": "switch_point_share_of_turnout_derailments",
+     "value": 40,
+     "unit": "%",
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "lưỡi ghi mòn/gãy là nguyên nhân lớn nhất trong 1.543 vụ trật bánh tại ghi 2005–2015; ghi hỏng/lệch 14%, khe hở lưỡi 13%, tâm ghi 7%"
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "top",
+     "side",
+     "section"
+    ],
+    "section": "Nhìn bằng: ray cơ bản thẳng hai bên; hai lưỡi ghi thon nhọn nối bằng 2–3 thanh giằng; ray nối dẫn tới tâm ghi hình chữ V (mũi tâm ghi) với rãnh bánh; ray hộ bánh đặt song song ray cơ bản đối diện tâm ghi; máy chuyển ghi đặt bên đường nối thanh kéo.",
+    "parts_order": [
+     "máy chuyển ghi + thanh kéo",
+     "khoá ghi",
+     "lưỡi ghi + thanh giằng",
+     "ray cơ bản",
+     "ray nối",
+     "tâm ghi",
+     "ray hộ bánh",
+     "tà vẹt dài của ghi"
+    ],
+    "lod": {
+     "<80px": "chữ Y hai đường tách",
+     "80-400px": "lưỡi ghi, tâm ghi, ray hộ bánh",
+     ">400px": "thanh giằng, bu lông, gối trượt lưỡi ghi, máy chuyển ghi"
+    },
+    "motion": "Lưỡi ghi trượt ngang cùng nhau (một áp, một mở) khi máy chuyển ghi kéo; khoá ghi chốt; bánh đi vào khe giữa lưỡi mở và ray cơ bản.",
+    "colors": "ray thép, mặt sáng; tâm ghi thép mangan xám tối; máy chuyển ghi vỏ vàng hoặc xám.",
+    "pitfalls": [
+     "hai lưỡi ghi cùng áp hoặc cùng mở",
+     "quên ray hộ bánh đối diện tâm ghi",
+     "vẽ tâm ghi liền không có rãnh cho gờ bánh"
+    ]
+   },
+   "parts": [
+    "rail/component/rail_track"
+   ],
+   "related": [
+    "rail/system/railway_signalling",
+    "rail/incident/derailment"
+   ],
+   "failures": [
+    "rail/incident/derailment",
+    "core/failure/maintenance_error",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "chsra_tm213_turnouts",
+    "ecfr_49cfr213_switches_frogs",
+    "raib_r20_2008_grayrigg",
+    "udel_alsahli_turnout_derailments_2016"
+   ],
+   "tags": [
+    "ghi",
+    "bẻ ghi",
+    "lưỡi ghi",
+    "tâm ghi",
+    "railway switch",
+    "turnout",
+    "points",
+    "frog",
+    "Grayrigg"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "no26_5_diverging_speed",
+     "note": "No. 26,5 → 60 mph; No. 32,7 → 80 mph (FRA 63 FR 39343 qua Wikipedia)",
+     "src_claimed": "wikipedia_railroad_switch",
+     "value": 60,
+     "unit": "mph"
+    }
+   ]
+  },
+  {
+   "id": "rail/component/wheelset",
+   "type": "component",
+   "field": "rail",
+   "name": {
+    "vi": "bộ trục bánh",
+    "en": "wheelset"
+   },
+   "summary": {
+    "vi": "Bộ trục bánh là hai bánh thép ép cứng trên một trục, quay cùng nhau; mặt lăn hơi côn (to phía gờ, nhỏ phía ngoài) nên khi lệch ngang bánh phía ngoài lăn trên bán kính lớn hơn và bộ trục tự lái về giữa và vào cong. Gờ bánh phía trong chỉ là hàng rào cuối cùng; trên tốc độ tới hạn chuyển động lắc ngang (hunting) tăng dần.",
+    "en": "Two steel wheels rigidly pressed on one axle; coned treads make the set self-centre and steer through curves, with flanges as a backstop; above a critical speed it hunts."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "tread_taper",
+     "value": "1 in 20",
+     "src": "emd_wheels_axles_diesel_locomotives",
+     "note": "prôfin chuẩn AAR 1942 từ chỗ dốc của gờ; để bánh ngoài cong lăn trên đường kính lớn hơn"
+    },
+    {
+     "key": "locomotive_wheel_diameter_max",
+     "value": 40,
+     "unit": "in",
+     "src": "emd_wheels_axles_diesel_locomotives",
+     "note": "giới hạn do khoảng trống dưới thân; cỡ bánh H-33, F-36, A-40, C-42, BX-38, AX-40"
+    },
+    {
+     "key": "wheel_load_per_inch_diameter",
+     "range": [
+      750,
+      800
+     ],
+     "unit": "lb/in đường kính bánh",
+     "src": "emd_wheels_axles_diesel_locomotives"
+    },
+    {
+     "key": "back_to_back_standard_gauge_loco",
+     "range": [
+      53,
+      53.5
+     ],
+     "unit": "in",
+     "src": "ecfr_49cfr_wheel_limits",
+     "note": "khoảng cách giữa hai mặt trong gờ bánh, bánh gờ thường; bánh gờ rộng 53–53,25 in"
+    },
+    {
+     "key": "flange_worn_thickness_limit",
+     "value": 0.875,
+     "unit": "in",
+     "src": "ecfr_49cfr_wheel_limits",
+     "note": "toa hàng: gờ mòn còn 7/8 in hoặc mỏng hơn ở điểm cao 3/8 in trên mặt lăn là hỏng"
+    },
+    {
+     "key": "flange_height_limit",
+     "value": 1.5,
+     "unit": "in",
+     "src": "ecfr_49cfr_wheel_limits",
+     "note": "chiều cao gờ ≥ 1½ in là hỏng"
+    },
+    {
+     "key": "klingel_wavelength",
+     "value": "Λ = 2π·√(r0·L/λ)",
+     "src": "bristol_lewis_klingel_conicity_2019",
+     "note": "r0 bán kính bánh, L khoảng cách ngang giữa hai điểm tiếp xúc, λ độ côn"
+    },
+    {
+     "key": "equivalent_conicity_offset",
+     "value": 3,
+     "unit": "mm",
+     "src": "bristol_lewis_klingel_conicity_2019",
+     "note": "độ lệch ngang chuẩn khi cho độ côn tương đương ở Anh"
+    },
+    {
+     "key": "nadal_lv_new_aar1b",
+     "range": [
+      1.1,
+      1.8
+     ],
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "bánh AAR 1B mới, góc gờ 75°, ma sát 0,5→0,2"
+    },
+    {
+     "key": "wheel_diameter_new_ref",
+     "value": 820,
+     "unit": "mm",
+     "src": "siemens_sf7000_bogie_datasheet",
+     "note": "bánh giá SF7000 (tàu điện khu vực); mòn 760 mm"
+    },
+    {
+     "key": "klingel_year",
+     "value": 1883,
+     "src": "ekeving_organ_1883_klingel",
+     "note": "Klingel, Organ für die Fortschritte des Eisenbahnwesens, 1883"
+    },
+    {
+     "key": "eschede_deaths",
+     "value": 101,
+     "unit": "người",
+     "src": "deutschlandmuseum_eschede_1998",
+     "note": "tàu ICE trật bánh ngày 3/6/1998 ở 200 km/h, vành bánh gãy mỏi; báo cáo EBA/BAM chưa mở được, dùng bảo tàng Haus der Geschichte (tier 3)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section",
+     "side"
+    ],
+    "section": "Nhìn trước (dọc đường): trục thẳng, hai bánh, gờ bánh ở PHÍA TRONG khổ, mặt lăn dốc nhẹ xuống phía ngoài; hộp trục ở hai đầu ngoài bánh.",
+    "parts_order": [
+     "hộp trục + ổ lăn",
+     "cổ trục",
+     "mayơ bánh",
+     "đĩa bánh",
+     "vành (mặt lăn + gờ)",
+     "thân trục"
+    ],
+    "lod": {
+     "<80px": "hai vòng tròn nối bởi thanh",
+     "80-400px": "gờ bánh phía trong, mặt lăn côn",
+     ">400px": "đĩa hãm trên trục, lỗ ép dầu tháo bánh, nhãn hộp trục; mặt lăn dốc 1:20"
+    },
+    "motion": "Bánh và trục quay cùng tốc độ góc; trên đường thẳng bộ trục đi hình sin nhẹ quanh tim; vào cong dịch ra ngoài để bánh ngoài lăn bán kính lớn hơn.",
+    "colors": "thép xám; mặt lăn sáng bóng; hộp trục sơn.",
+    "pitfalls": [
+     "vẽ gờ bánh phía ngoài ray",
+     "mặt lăn trụ phẳng không côn",
+     "bánh quay độc lập trên trục như xe hơi"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "rail/component/bogie",
+    "rail/component/rail_track",
+    "mechanical/component/rolling_bearing",
+    "core/law/resonance"
+   ],
+   "failures": [
+    "rail/incident/derailment",
+    "core/failure/fatigue",
+    "core/failure/wear",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "emd_wheels_axles_diesel_locomotives",
+    "ecfr_49cfr_wheel_limits",
+    "bristol_lewis_klingel_conicity_2019",
+    "udel_alsahli_turnout_derailments_2016",
+    "siemens_sf7000_bogie_datasheet",
+    "ekeving_organ_1883_klingel",
+    "deutschlandmuseum_eschede_1998"
+   ],
+   "tags": [
+    "bộ trục bánh",
+    "bánh xe lửa",
+    "mặt lăn côn",
+    "gờ bánh",
+    "wheelset",
+    "conicity",
+    "hunting",
+    "flange"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "rail/incident/derailment",
+   "type": "incident",
+   "field": "rail",
+   "name": {
+    "vi": "trật bánh",
+    "en": "derailment"
+   },
+   "summary": {
+    "vi": "Trật bánh là khi bánh rời khỏi ray. Cơ chế chính: gãy ray/mối hàn, khổ đường mở rộng, gờ bánh leo ray khi lực ngang lớn so với lực đứng (L/V cao), ray cong do nhiệt, quá tốc độ vào đường cong làm toa lật, ghi hỏng hay đặt sai, hỏng bộ trục/ổ trục và va chạm.",
+    "en": "Wheels leaving the rails, from broken rails, gauge spreading, flange climb at high L/V, heat buckling, overspeed on curves, defective switches or wheel/bearing failure."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "nadal_lv_limit",
+     "value": "L/V = (tanδ − f)/(1 + f·tanδ)",
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "δ góc tiếp xúc gờ, f ma sát; rủi ro tăng khi ma sát tăng, giảm khi góc gờ tăng"
+    },
+    {
+     "key": "nadal_lv_new_wheel",
+     "range": [
+      1.1,
+      1.8
+     ],
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "bánh AAR 1B mới góc gờ 75°; ma sát 0,5→0,2. Ngưỡng 0,6 trong mục cũ (Wikipedia) chưa kiểm được — chuyển to_verify"
+    },
+    {
+     "key": "weinstock_axle_sum_limit",
+     "value": 1.0,
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "không leo ray nếu tổng L/V hai bánh cùng trục < 1,0"
+    },
+    {
+     "key": "track_caused_share",
+     "value": 44.3,
+     "unit": "%",
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "FRA 2005–2015, 7.797 vụ do đường/nền/kết cấu; lỗi thao tác 29,4%; cơ khí/điện 12,8%"
+    },
+    {
+     "key": "avg_cars_derailed_per_derailment",
+     "value": 6.8,
+     "unit": "toa",
+     "src": "udel_alsahli_turnout_derailments_2016",
+     "note": "so với 2,3 toa ở vụ va chạm"
+    },
+    {
+     "key": "amtrak188_date",
+     "value": "12 May 2015",
+     "src": "ntsb_rar_16_02_amtrak188"
+    },
+    {
+     "key": "amtrak188_entry_speed",
+     "value": 106,
+     "unit": "mph",
+     "src": "ntsb_rar_16_02_amtrak188",
+     "note": "vào đường cong Frankford Junction hạn 50 mph; 3 giây sau hãm khẩn còn 102 mph"
+    },
+    {
+     "key": "amtrak188_speed_limit",
+     "value": 50,
+     "unit": "mph",
+     "src": "ntsb_rar_16_02_amtrak188"
+    },
+    {
+     "key": "amtrak188_deaths",
+     "value": 8,
+     "unit": "người",
+     "src": "ntsb_rar_16_02_amtrak188",
+     "note": "185 người nhập viện; 245 hành khách"
+    },
+    {
+     "key": "grayrigg_speed",
+     "value": 95,
+     "unit": "mph",
+     "src": "raib_r20_2008_grayrigg",
+     "note": "ghi hỏng; RAIB 20/2008; 1 chết"
+    },
+    {
+     "key": "gb_buckles_2000_2009",
+     "value": 429,
+     "unit": "vụ",
+     "derived": true,
+     "note": "tổng bảng RAIB R06/2010 Phụ lục D, năm tài chính 2000/01–2008/09: 29+49+21+137+32+55+85+4+17 = 429; thêm 16 vụ 2009/10 (đến 6/2009) thì tổng 445"
+    },
+    {
+     "key": "eschede_deaths",
+     "value": 101,
+     "unit": "người",
+     "src": "deutschlandmuseum_eschede_1998",
+     "note": "3/6/1998; báo cáo EBA/BAM chưa mở được, dùng bảo tàng Haus der Geschichte (tier 3)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side",
+     "top"
+    ],
+    "section": "Nhìn dọc đường (front) để thấy cơ chế leo ray: gờ bánh ép vào má ray, mũi tên L (ngang) và V (đứng); bánh trèo lên đỉnh ray rồi rơi ra ngoài.",
+    "parts_order": [
+     "toa",
+     "giá chuyển hướng",
+     "bộ trục bánh",
+     "ray",
+     "tà vẹt",
+     "ba lát"
+    ],
+    "lod": {
+     "<80px": "toa nghiêng lệch khỏi hai đường ray",
+     "80-400px": "bánh nằm trên tà vẹt, ray xoắn, ba lát văng",
+     ">400px": "vết gờ bánh trên đỉnh ray, tà vẹt vỡ, khớp nối toa gãy"
+    },
+    "motion": "Leo ray: gờ trèo dần trong vài mét rồi rơi. Quá tốc độ vào cong: lực ly tâm v²/R → toa nghiêng ra ngoài, bánh trong nhấc, lật. Gãy ray: bánh rơi vào khe, các toa sau xếp chữ chi (accordion).",
+    "colors": "bụi ba lát xám; ray thép; tia lửa vàng cam khi kim loại cào thép; không dùng màu máu.",
+    "pitfalls": [
+     "toa bay khỏi ray mà không có cơ chế dẫn trước",
+     "đoàn tàu dừng tức thì — thực tế trượt dài và xếp chữ chi",
+     "nhầm hướng lật trong đường cong (lật ra phía ngoài)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "rail/component/rail_track",
+    "rail/component/wheelset",
+    "rail/component/railway_switch",
+    "rail/system/railway_signalling",
+    "core/law/newton_second_law"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/buckling",
+    "core/failure/maintenance_error",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "udel_alsahli_turnout_derailments_2016",
+    "ntsb_rar_16_02_amtrak188",
+    "raib_r20_2008_grayrigg",
+    "ecfr_49cfr236_signal_definitions",
+    "raib_r06_2010_cummersdale",
+    "deutschlandmuseum_eschede_1998"
+   ],
+   "tags": [
+    "trật bánh",
+    "tàu trật đường ray",
+    "leo ray",
+    "gãy ray",
+    "derailment",
+    "flange climb",
+    "L/V",
+    "Amtrak 188",
+    "Grayrigg"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "lv_hazard_threshold",
+     "note": "L/V > 0,6 coi là nguy hiểm (Wikipedia) — mâu thuẫn Nadal 1,1–1,8; ngưỡng 0,6 có thể là tiêu chí an toàn thiết kế khác",
+     "src_claimed": "wikipedia_derailment",
+     "value": 0.6
+    }
+   ]
+  },
+  {
+   "id": "rail/machine/diesel_electric_locomotive",
+   "type": "machine",
+   "field": "rail",
+   "name": {
+    "vi": "đầu máy diesel điện",
+    "en": "diesel-electric locomotive"
+   },
+   "summary": {
+    "vi": "Động cơ diesel (máy chính) quay máy phát; điện qua chỉnh lưu/biến tần tới các động cơ kéo gắn trên từng trục — không có nối cơ khí từ động cơ tới bánh. Khi xuống dốc, động cơ kéo làm máy phát, điện đốt ở lưới điện trở trên nóc (hãm điện động).",
+    "en": "A diesel prime mover drives an alternator whose output feeds axle-hung traction motors; no mechanical link to the wheels; dynamic braking dumps motor-generated power into roof resistor grids."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "sd70ace_power",
+     "value": 4300,
+     "unit": "hp",
+     "src": "thedieselshop_emd_sd70ace",
+     "note": "Tier 3 4.500 hp theo Wikipedia — chưa kiểm"
+    },
+    {
+     "key": "sd70ace_engine",
+     "value": "EMD 710G3C 16 xi lanh, Ø 9,02 in × hành trình 11 in",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_cylinders",
+     "value": 16,
+     "unit": "xi lanh",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_starting_te",
+     "value": 191000,
+     "unit": "lbf",
+     "src": "thedieselshop_emd_sd70ace",
+     "note": "ở hệ số bám 35%; liên tục 157.000 lbf ở 12 mph"
+    },
+    {
+     "key": "sd70ace_continuous_te",
+     "value": 157000,
+     "unit": "lbf",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_length",
+     "value": "74 ft 3 in",
+     "src": "thedieselshop_emd_sd70ace",
+     "note": "≈ 22,6 m; sửa mục cũ (72 ft 4 in là SD70 gốc, không phải SD70ACe); american-rails cũng ghi 74 ft 3 in"
+    },
+    {
+     "key": "sd70ace_height",
+     "value": "15 ft 11 in",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_mass",
+     "value": 408000,
+     "unit": "lb",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_fuel",
+     "value": 4900,
+     "unit": "gal",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_truck_centres",
+     "value": "47 ft 10 in",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_truck_wheelbase",
+     "value": "13 ft 7 in",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "sd70ace_wheel_diameter",
+     "value": 42,
+     "unit": "in",
+     "src": "thedieselshop_emd_sd70ace",
+     "note": "american-rails ghi 40 in — hai nguồn lệch"
+    },
+    {
+     "key": "max_speed",
+     "value": 70,
+     "unit": "mph",
+     "src": "thedieselshop_emd_sd70ace"
+    },
+    {
+     "key": "wheel_arrangement",
+     "value": "C-C",
+     "note": "3 trục mỗi giá, 6 động cơ kéo (thedieselshop)"
+    },
+    {
+     "key": "dynamic_brake_fade_below",
+     "value": 10,
+     "unit": "mph",
+     "src": "uiuc_painter_2006_dynamic_brake",
+     "note": "hãm điện động tiêu chuẩn: lực đỉnh ở khoảng 20 mph, giảm tuyến tính về 0 ở 0 mph; ở 10 mph còn nửa lực đỉnh (Painter, UIUC)"
+    },
+    {
+     "key": "dynamic_brake_peak_speed",
+     "value": 20,
+     "unit": "mph",
+     "src": "uiuc_painter_2006_dynamic_brake",
+     "note": "tốc độ ở lực hãm điện động cực đại"
+    },
+    {
+     "key": "throttle_notches_na",
+     "value": 8,
+     "unit": "nấc",
+     "src": "uiuc_painter_2006_dynamic_brake",
+     "note": "Painter: hãm điện động có 8 nấc giống tay ga"
+    }
+   ],
+   "proportions": {
+    "length_to_gauge": {
+     "range": [
+      15.8,
+      15.8
+     ],
+     "default": 15.8,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo EMD SD70ACe 74 ft 3 in (891 in) / khổ 56,5 in; sửa 15,4 cũ (SD70 gốc)"
+    },
+    "height_to_gauge": {
+     "range": [
+      3.38,
+      3.38
+     ],
+     "default": 3.38,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo SD70ACe 15 ft 11 in (191 in) / 56,5 in"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "Cắt dọc thân: ca-bin trước – tủ điện – máy diesel 16 xi lanh chữ V – máy phát chính nối thẳng – két làm mát + quạt ở đuôi; lưới điện trở hãm trên nóc; hai giá chuyển hướng 3 trục với động cơ kéo; két nhiên liệu dưới khung giữa hai giá.",
+    "parts_order": [
+     "ca-bin",
+     "tủ điện/biến tần",
+     "máy diesel",
+     "máy phát chính",
+     "két làm mát + quạt",
+     "lưới điện trở hãm",
+     "khung chính",
+     "két nhiên liệu",
+     "giá chuyển hướng + động cơ kéo"
+    ],
+    "lod": {
+     "<80px": "hộp dài trên sáu bánh, ca-bin một đầu",
+     "80-400px": "lưới quạt nóc, cửa thăm dọc hông, két nhiên liệu",
+     ">400px": "khớp nối, đèn, ống xả, lò xo giá, cửa lưới hãm"
+    },
+    "motion": "Máy diesel chạy tốc độ theo nấc tay ga; điện → động cơ kéo → bánh răng → trục; hãm: dòng ngược về lưới điện trở, khí nóng thoát từ quạt nóc.",
+    "colors": "vỏ thép sơn màu hãng; khung đen; khí xả xám; nóng = cam ở lưới hãm và ống xả.",
+    "pitfalls": [
+     "vẽ hộp số/trục các-đăng nối máy với bánh",
+     "đặt máy diesel ngay trên trục bánh",
+     "thiếu két nhiên liệu dưới khung"
+    ]
+   },
+   "parts": [
+    "rail/component/bogie",
+    "rail/component/wheelset"
+   ],
+   "related": [
+    "automotive/mechanism/diesel_cycle",
+    "electrical_power/machine/induction_motor",
+    "electrical_power/machine/synchronous_generator",
+    "rail/system/air_brake_train"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "EMD (Progress Rail)",
+     "model": "SD70ACe",
+     "src": "thedieselshop_emd_sd70ace"
+    }
+   ],
+   "sources": [
+    "thedieselshop_emd_sd70ace",
+    "americanrails_emd_sd70ace",
+    "emd_wheels_axles_diesel_locomotives",
+    "uiuc_painter_2006_dynamic_brake"
+   ],
+   "tags": [
+    "đầu máy diesel",
+    "diesel điện",
+    "đầu máy hàng",
+    "SD70ACe",
+    "diesel-electric",
+    "traction motor",
+    "dynamic braking"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "dc_generator_below",
+     "note": "≥ ~3.000 hp dùng máy phát xoay chiều + chỉnh lưu",
+     "src_claimed": "wikipedia_diesel_locomotive",
+     "value": 3000,
+     "unit": "hp"
+    },
+    {
+     "key": "inverter_motor_voltage",
+     "note": "1200 V (DC cũ 600 V)",
+     "src_claimed": "wikipedia_diesel_locomotive",
+     "value": 1200,
+     "unit": "V"
+    },
+    {
+     "key": "adhesion_tractive_limit",
+     "note": "~0,3 × trọng lượng bám",
+     "src_claimed": "wikipedia_diesel_locomotive",
+     "value": 0.3
+    },
+    {
+     "key": "sd70ace_dynamic_brake_te",
+     "note": "hãm điện động 106.000 lbf; Tier 3 4.500 hp",
+     "src_claimed": "wikipedia_emd_sd70_series",
+     "value": 106000,
+     "unit": "lbf"
+    }
+   ]
+  },
+  {
+   "id": "rail/machine/steam_locomotive",
+   "type": "machine",
+   "field": "rail",
+   "name": {
+    "vi": "đầu máy hơi nước",
+    "en": "steam locomotive"
+   },
+   "summary": {
+    "vi": "Lửa trong hộp lửa đun nước trong nồi hơi ống lửa; hơi qua van tiết lưu, bộ quá nhiệt tới xi lanh tác dụng kép; piston đẩy con trượt, tay biên quay chốt khuỷu trên bánh phát động, thanh nối truyền sang các bánh khác. Hơi xả qua ống thổi ở hộp khói tạo hút gió cho lửa; toa than nước kéo theo sau.",
+    "en": "Fire in the firebox boils water in a fire-tube boiler; steam drives double-acting cylinders whose rods turn the coupled driving wheels; exhaust through the blastpipe draws the fire."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "big_boy_wheel_arrangement",
+     "value": "4-8-8-4 khớp nối (khung bản lề)",
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "big_boy_length_with_tender",
+     "value": "132 ft 9 7/8 in",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "đầu máy + toa than nước; UP ghi ~133 ft; Wikipedia 132 ft 9¼ in — chọn số UP"
+    },
+    {
+     "key": "big_boy_height",
+     "value": "16 ft 4 in",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "≈ 4,98 m; mục cũ 4,94 m (Wikipedia) — chọn số UP"
+    },
+    {
+     "key": "big_boy_driver_diameter",
+     "value": 68,
+     "unit": "in",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "1727 mm"
+    },
+    {
+     "key": "big_boy_cylinders",
+     "value": "4 xi lanh 23¾ in × hành trình 32 in",
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "big_boy_boiler_pressure",
+     "value": 300,
+     "unit": "psi",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "UP ghi 300 lbs"
+    },
+    {
+     "key": "big_boy_grate_area",
+     "value": 150,
+     "unit": "ft²",
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "big_boy_tractive_effort",
+     "value": 135375,
+     "unit": "lbf",
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "big_boy_adhesion_factor",
+     "value": 4.0,
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "big_boy_mass_engine",
+     "value": 762000,
+     "unit": "lb",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "đầu máy làm việc; toa than nước đầy 427.500 lb; tổng 1,2 triệu lb"
+    },
+    {
+     "key": "big_boy_tender_mass_loaded",
+     "value": 427500,
+     "unit": "lb",
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "big_boy_total_heating_surface",
+     "value": 5889,
+     "unit": "ft²",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "ống tuýp 967, ống lớn 4.218, hộp lửa 593; bộ quá nhiệt thêm 2.466 ft²"
+    },
+    {
+     "key": "big_boy_built",
+     "value": 25,
+     "unit": "chiếc",
+     "src": "up_big_boy_4014_fact_sheet",
+     "note": "đặt riêng cho Union Pacific, chiếc đầu giao 1941"
+    },
+    {
+     "key": "gauge",
+     "value": "4 ft 8½ in",
+     "src": "up_big_boy_4014_fact_sheet"
+    },
+    {
+     "key": "mallard_record",
+     "value": 126,
+     "unit": "mph",
+     "src": "sciencemuseum_mallard_record_blog",
+     "note": "LNER A4 Mallard, 3/7/1938; IMechE nghi vấn sai số của con số này"
+    },
+    {
+     "key": "big_boy_width",
+     "value": 3.5,
+     "unit": "m",
+     "src": "oldmachinepress_union_pacific_big_boy",
+     "note": "11 ft 6 in; Wikipedia nêu 3,35 m: dùng số có nguồn"
+    },
+    {
+     "key": "big_boy_power_drawbar",
+     "value": 6290,
+     "unit": "hp",
+     "src": "oldmachinepress_union_pacific_big_boy",
+     "note": "công suất tại móc kéo ở 41 mph; American-Rails cũng nêu 6290 hp"
+    },
+    {
+     "key": "big_boy_power_cylinder",
+     "value": 7157,
+     "unit": "hp",
+     "src": "oldmachinepress_union_pacific_big_boy",
+     "note": "công suất tại xi lanh"
+    },
+    {
+     "key": "big_boy_power_true",
+     "range": [
+      7000,
+      7500
+     ],
+     "unit": "hp",
+     "src": "americanrails_union_pacific_big_boy",
+     "note": "công suất thực (true horsepower); Wikipedia nêu 6290–7000 hp ở móc kéo: cận 7000 hp ứng với công suất thực chứ không phải móc kéo"
+    },
+    {
+     "key": "big_boy_engine_length",
+     "value": 26.2,
+     "unit": "m",
+     "src": "oldmachinepress_union_pacific_big_boy",
+     "note": "85 ft 9.5 in, đầu máy không tính toa than nước; Wikipedia nêu 25,99 m: dùng số có nguồn"
+    }
+   ],
+   "proportions": {
+    "driver_diameter_to_gauge": {
+     "range": [
+      1.2,
+      1.2
+     ],
+     "default": 1.2,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "Big Boy 68 in / 56,5 in (đầu máy hàng; đầu máy khách bánh lớn hơn)"
+    },
+    "height_to_gauge": {
+     "range": [
+      3.47,
+      3.47
+     ],
+     "default": 3.47,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "16 ft 4 in (196 in) / 56,5 in"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "Cắt dọc: hộp lửa (sau, dưới ca-bin) – nồi hơi trụ với các ống lửa – hộp khói (trước) có ống thổi và ống khói; vòm hơi trên nồi hơi; xi lanh ở phía trước dưới hộp khói.",
+    "parts_order": [
+     "ống khói",
+     "hộp khói",
+     "nồi hơi + ống lửa",
+     "vòm hơi / vòm cát",
+     "hộp lửa",
+     "ca-bin",
+     "xi lanh + van trượt",
+     "con trượt + tay biên",
+     "bánh phát động + thanh nối",
+     "bánh dẫn/đỡ",
+     "toa than nước"
+    ],
+    "lod": {
+     "<80px": "trụ đen nằm ngang trên dãy bánh, ống khói phía trước, khói trắng",
+     "80-400px": "đếm đúng bánh theo Whyte, thanh truyền ngoài bánh",
+     ">400px": "cơ cấu Walschaerts, van an toàn, ống cát, đinh tán nồi hơi"
+    },
+    "motion": "Piston tịnh tiến → tay biên → bánh quay (cơ cấu tay quay–con trượt); thanh nối hai bên lệch pha 90°; nhịp xả hơi 'chuff' 4 lần mỗi vòng bánh (2 xi lanh tác dụng kép).",
+    "colors": "thép sơn đen bóng; đồng thau ở chi tiết nhỏ; lửa cam trong hộp lửa; hơi trắng, khói xám đen.",
+    "pitfalls": [
+     "đặt ống khói phía sau",
+     "sai số bánh so với ký hiệu Whyte",
+     "thanh nối hai bên cùng pha",
+     "vẽ khói trắng đặc thay vì hơi nước tan nhanh"
+    ]
+   },
+   "parts": [
+    "rail/component/wheelset"
+   ],
+   "related": [
+    "hvac_thermal/machine/steam_boiler",
+    "mechanical/mechanism/slider_crank",
+    "mechanical/component/connecting_rod",
+    "core/law/carnot_efficiency"
+   ],
+   "failures": [
+    "hvac_thermal/incident/boiler_explosion",
+    "core/failure/fatigue"
+   ],
+   "period_traits": [
+    "nồi hơi ống lửa nằm ngang",
+    "xi lanh và thanh truyền lộ ngoài bánh",
+    "đinh tán",
+    "toa than nước riêng",
+    "ống khói phía trước",
+    "đèn pha tròn ở mũi"
+   ],
+   "reference_products": [
+    {
+     "maker": "ALCO cho Union Pacific",
+     "model": "Big Boy 4-8-8-4 (No. 4014)",
+     "src": "up_big_boy_4014_fact_sheet"
+    }
+   ],
+   "sources": [
+    "up_big_boy_4014_fact_sheet",
+    "sciencemuseum_mallard_record_blog",
+    "oldmachinepress_union_pacific_big_boy",
+    "americanrails_union_pacific_big_boy"
+   ],
+   "tags": [
+    "đầu máy hơi nước",
+    "tàu hơi nước",
+    "Big Boy",
+    "Mallard",
+    "steam locomotive",
+    "Whyte",
+    "firebox"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "rail/system/air_brake_train",
+   "type": "system",
+   "field": "rail",
+   "name": {
+    "vi": "phanh hơi tự động đoàn tàu",
+    "en": "automatic train air brake"
+   },
+   "summary": {
+    "vi": "Máy nén trên đầu máy nạp khí vào ống hãm chạy dọc đoàn tàu; khi ống hãm đủ áp, van ba ngả mỗi toa nạp bình phụ và nhả phanh. Lái tàu giảm áp ống hãm → van ba ngả cho khí từ bình phụ vào xi lanh hãm ép guốc. Đứt ống hay tách toa làm mất áp nên phanh khẩn tự động — thiết kế an toàn khi hỏng của Westinghouse (phanh tự động, bằng sáng chế 1872; bằng 1869 mới là phanh trực tiếp).",
+    "en": "Brake-pipe pressure keeps brakes released; a reduction makes each car's triple valve feed reservoir air to its brake cylinder; a parted train applies emergency brakes automatically."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "emergency_on_parting",
+     "value": "mọi đoàn tàu phải tự phanh khẩn khi ống hãm tách ngoài ý muốn hoặc mất liên lạc phanh",
+     "src": "ecfr_49cfr232_brake_systems",
+     "note": "49 CFR 232.103(i)"
+    },
+    {
+     "key": "brake_pipe_min_road_service",
+     "value": 90,
+     "unit": "psi",
+     "src": "ecfr_49cfr232_brake_systems",
+     "note": "áp suất ống hãm tối thiểu của bộ điều áp đầu máy; 60 psi khi dồn"
+    },
+    {
+     "key": "brake_pipe_min_switch_service",
+     "value": 60,
+     "unit": "psi",
+     "src": "ecfr_49cfr232_brake_systems"
+    },
+    {
+     "key": "brake_pipe_vs_main_reservoir_min_diff",
+     "value": 15,
+     "unit": "psi",
+     "src": "ecfr_49cfr232_brake_systems",
+     "note": "chênh áp tối thiểu giữa bình chứa chính và ống hãm khi van lái ở vị trí chạy"
+    },
+    {
+     "key": "service_reduction_test",
+     "value": 20,
+     "unit": "psi",
+     "src": "ecfr_49cfr232_brake_systems",
+     "note": "giảm áp phục vụ 20 psi phải làm phanh mọi toa"
+    },
+    {
+     "key": "brake_pipe_leak_limit",
+     "value": 5,
+     "unit": "psi/phút",
+     "src": "ecfr_49cfr232_brake_systems"
+    },
+    {
+     "key": "westinghouse_first_patent",
+     "value": "13 April 1869 (US 88,929) — phanh khí nén trực tiếp, van ba ngả, chưa tự hãm khi đứt toa",
+     "src": "google_patents_us88929_westinghouse_1869",
+     "note": "Sửa mục cũ: bằng 1869 chưa phải phanh tự động"
+    },
+    {
+     "key": "westinghouse_automatic_patent",
+     "value": "5 March 1872 (US 124,404) — bình phụ mỗi toa, tự phanh khi toa tách khỏi đoàn",
+     "src": "google_patents_us124404_westinghouse_1872",
+     "note": "nguồn gốc nguyên lý an toàn khi hỏng"
+    },
+    {
+     "key": "auxiliary_reservoir_pressure_patent",
+     "value": 100,
+     "unit": "psi",
+     "src": "google_patents_us124404_westinghouse_1872",
+     "note": "bình phụ chịu ~100 psi theo bằng sáng chế"
+    },
+    {
+     "key": "brake_pipe_freight_us",
+     "value": 90,
+     "unit": "psi",
+     "src": "ntsb_amtrak_air_brake_instructions",
+     "note": "ống hãm dịch vụ không phải khách (hàng); FRA 49 CFR 232 nêu tối thiểu 90 psi (đã có ở fact brake_pipe_min_road_service)"
+    },
+    {
+     "key": "brake_pipe_passenger_us",
+     "value": 110,
+     "unit": "psi",
+     "src": "ntsb_amtrak_air_brake_instructions",
+     "note": "ống hãm dịch vụ khách (Amtrak)"
+    },
+    {
+     "key": "main_reservoir",
+     "range": [
+      130,
+      140
+     ],
+     "unit": "psi",
+     "src": "ntsb_amtrak_air_brake_instructions",
+     "note": "bình chứa chính 130–140 psi; Wikipedia nêu 125–140 psi: dùng số có nguồn"
+    },
+    {
+     "key": "closed_angle_cock_example",
+     "value": "15/1/1953",
+     "src": "americanrails_federal_express_1953",
+     "note": "PRR Federal Express vào ga Washington Union, van góc sau toa thứ ba đóng; kết luận ICC qua American-Rails"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Sơ đồ khí: máy nén → bình chính → van lái → ống hãm dọc tàu (ống mềm + van góc ở mỗi đầu toa) → van ba ngả → bình phụ/khẩn → xi lanh hãm → đòn hãm → guốc trên mặt lăn bánh.",
+    "parts_order": [
+     "máy nén",
+     "bình chính",
+     "van lái tàu",
+     "ống hãm + ống mềm + van góc",
+     "van ba ngả",
+     "bình phụ",
+     "xi lanh hãm",
+     "đòn hãm",
+     "guốc hãm"
+    ],
+    "lod": {
+     "<80px": "ống mềm nối giữa các toa",
+     "80-400px": "bình khí và xi lanh dưới khung toa",
+     ">400px": "van ba ngả, đòn bẩy, guốc áp vào bánh"
+    },
+    "motion": "Giảm áp lan dọc ống hãm từ đầu tới đuôi trong vài giây (phanh thường); phanh khẩn lan nhanh hơn vì mỗi van ba ngả tự xả. Guốc ép vào mặt lăn; nhả khi nạp lại áp.",
+    "colors": "khí nén: xanh nhạt cho áp cao, nhạt dần khi xả; ống mềm đen; bình thép đen/xám; guốc nóng cam khi phanh dài.",
+    "pitfalls": [
+     "vẽ tăng áp để phanh (ngược — giảm áp mới phanh)",
+     "phanh tác dụng đồng thời tức thì trên cả đoàn dài",
+     "quên van góc ở đầu toa"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/brake",
+    "fluid_power/component/compressor_reciprocating",
+    "fluid_power/component/accumulator",
+    "core/law/pascal_hydraulics",
+    "rail/component/bogie"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/maintenance_error",
+    "rail/incident/derailment"
+   ],
+   "sources": [
+    "ecfr_49cfr232_brake_systems",
+    "google_patents_us88929_westinghouse_1869",
+    "google_patents_us124404_westinghouse_1872",
+    "ntsb_amtrak_air_brake_instructions",
+    "americanrails_federal_express_1953"
+   ],
+   "tags": [
+    "phanh hơi",
+    "phanh gió",
+    "ống hãm",
+    "van ba ngả",
+    "air brake",
+    "Westinghouse",
+    "brake pipe",
+    "triple valve"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "rail/system/railway_signalling",
+   "type": "system",
+   "field": "rail",
+   "name": {
+    "vi": "tín hiệu đường sắt",
+    "en": "railway signalling"
+   },
+   "summary": {
+    "vi": "Tín hiệu đường sắt giữ các tàu cách nhau vì tàu cần hàng km để dừng: tuyến chia thành phân khu, mỗi phân khu chỉ một tàu. Mạch điện đường ray (trục bánh nối tắt hai ray) hoặc bộ đếm trục phát hiện tàu; đèn đỏ–vàng–xanh báo trước; khoá liên động cấm mở tín hiệu khi ghi chưa đúng tuyến; hệ bảo vệ tàu (ATP, PTC) tự hãm nếu lái tàu không tuân thủ.",
+    "en": "Keeps trains apart by dividing the line into blocks, detecting occupancy by track circuits or axle counters, displaying aspects, interlocking points and signals, and enforcing with train protection (ATP/PTC)."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "block_definition",
+     "value": "đoạn đường có giới hạn xác định, tàu sử dụng do tín hiệu phân khu/ca-bin điều khiển; phân khu tuyệt đối: không vào khi có tàu khác",
+     "src": "ecfr_49cfr236_signal_definitions"
+    },
+    {
+     "key": "track_circuit",
+     "value": "mạch điện có hai ray là một phần; mối nối ray cách điện chia phân khu",
+     "src": "ecfr_49cfr236_signal_definitions"
+    },
+    {
+     "key": "closed_circuit_principle",
+     "value": "mạch thường có điện; mất điện → chức năng rơi về trạng thái hạn chế nhất (an toàn khi hỏng)",
+     "src": "ecfr_49cfr236_signal_definitions"
+    },
+    {
+     "key": "ptc_must_prevent",
+     "value": "va chạm tàu–tàu; trật bánh do quá tốc độ (kể cả qua ghi); vào vùng thi công chưa phép; đi qua ghi chính sai vị trí",
+     "src": "ecfr_49cfr236_signal_definitions",
+     "note": "49 CFR 236.1005(a)"
+    },
+    {
+     "key": "ptc_speed_cap_no_broken_rail_detection",
+     "range": [
+      49,
+      59
+     ],
+     "unit": "mph",
+     "src": "ecfr_49cfr236_signal_definitions",
+     "note": "tàu hàng 49 mph, tàu khách 59 mph ở nơi không phát hiện gãy ray"
+    },
+    {
+     "key": "rsia_ptc_deadline",
+     "value": "Rail Safety Improvement Act 2008: kế hoạch PTC, triển khai trước 31/12/2015",
+     "src": "ntsb_rar_10_01_chatsworth"
+    },
+    {
+     "key": "chatsworth_date",
+     "value": "12 September 2008",
+     "src": "ntsb_rar_10_01_chatsworth"
+    },
+    {
+     "key": "chatsworth_deaths",
+     "value": 25,
+     "unit": "người",
+     "src": "ntsb_rar_10_01_chatsworth",
+     "note": "Metrolink 111 vượt tín hiệu đỏ CP Topanga khi lái tàu nhắn tin; thiếu PTC là yếu tố góp phần; 102 người bị thương"
+    },
+    {
+     "key": "uk_min_overlap",
+     "value": 200,
+     "unit": "yd",
+     "src": "railengineer_demystifying_safe_braking",
+     "note": "quãng chồng lấn chuẩn Anh 200 yard ≈ 183 m; Wikipedia nêu 180 m: số đó là của hệ khác (Đức), dùng 200 yd"
+    },
+    {
+     "key": "braking_125mph_full_service",
+     "value": 1713,
+     "unit": "m",
+     "src": "hansard_2002_hst_stopping_distances",
+     "note": "tàu diesel 125 mph, hãm phục vụ đầy đủ; Hansard/HSE 2002 (thay cho mốc 100 mph chưa có nguồn)"
+    },
+    {
+     "key": "braking_125mph_emergency",
+     "value": 1283,
+     "unit": "m",
+     "src": "hansard_2002_hst_stopping_distances",
+     "note": "tàu diesel 125 mph, hãm khẩn"
+    },
+    {
+     "key": "braking_125mph_prudent",
+     "value": 2568,
+     "unit": "m",
+     "src": "hansard_2002_hst_stopping_distances",
+     "note": "tàu diesel 125 mph, hãm thận trọng"
+    },
+    {
+     "key": "braking_70mph_full_service",
+     "value": 544,
+     "unit": "m",
+     "src": "hansard_2002_hst_stopping_distances",
+     "note": "tàu diesel 70 mph, hãm phục vụ đầy đủ; hãm khẩn 408 m, thận trọng 816 m"
+    },
+    {
+     "key": "absolute_block_mandatory_uk",
+     "value": 1889,
+     "src": "hansard_1891_gnr_ireland_1889_act",
+     "note": "Đạo luật Regulation of Railways Act 1889 cho Board of Trade quyền buộc phân khu, khoá liên động và phanh liên tục; Hansard 1891"
+    },
+    {
+     "key": "ptc_radio",
+     "value": 220,
+     "unit": "MHz",
+     "src": "fcc_da_17_234_ptc220",
+     "note": "I-ETMS dùng dải 220-222 MHz (PTC-220 LLC, FCC)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "front"
+    ],
+    "section": "Sơ đồ tuyến (top): đường ray chia phân khu bằng mối cách điện; mỗi phân khu có nguồn và rơ-le mạch ray; cột tín hiệu ở đầu phân khu. Cột đèn (front): 3–4 đèn tròn trên bảng đen có mái che.",
+    "parts_order": [
+     "cột tín hiệu + đèn",
+     "mối cách điện ray",
+     "nguồn + rơ-le mạch ray",
+     "máy chuyển ghi",
+     "trạm khoá liên động",
+     "thiết bị ATP/PTC trên tàu"
+    ],
+    "lod": {
+     "<80px": "chấm đèn đỏ/vàng/xanh bên đường",
+     "80-400px": "cột đèn có mái che, ray chia đoạn bằng vạch",
+     ">400px": "rơ-le, dây nối ray, balise/ăng-ten, màn hình ca-bin"
+    },
+    "motion": "Tàu vào phân khu → trục bánh nối tắt ray → rơ-le nhả → tín hiệu sau chuyển đỏ, tín hiệu trước nữa vàng (hai vàng với 4 đèn), rồi xanh dần khi tàu đi khỏi; khi mất điện rơ-le nhả → đỏ (an toàn khi hỏng).",
+    "colors": "đèn đỏ/vàng/xanh lá theo đúng nghĩa; bảng nền đen; cột xám; dòng điện mạch ray vàng.",
+    "pitfalls": [
+     "vẽ tín hiệu như đèn giao thông đường bộ đổi theo giờ",
+     "phân khu ngắn hơn quãng hãm",
+     "đặt tín hiệu bên trái/phải tuỳ tiện — theo chiều chạy của từng nước"
+    ]
+   },
+   "parts": [
+    "rail/component/railway_switch"
+   ],
+   "related": [
+    "rail/incident/derailment",
+    "robotics_control/system/feedback_loop",
+    "electrical_power/component/circuit_breaker"
+   ],
+   "failures": [
+    "core/failure/design_error",
+    "core/failure/electrical_short",
+    "core/failure/maintenance_error"
+   ],
+   "sources": [
+    "ecfr_49cfr236_signal_definitions",
+    "ntsb_rar_10_01_chatsworth",
+    "ntsb_rar_16_02_amtrak188",
+    "railengineer_demystifying_safe_braking",
+    "hansard_2002_hst_stopping_distances",
+    "hansard_1891_gnr_ireland_1889_act",
+    "fcc_da_17_234_ptc220"
+   ],
+   "tags": [
+    "tín hiệu đường sắt",
+    "đóng đường",
+    "phân khu",
+    "mạch điện đường ray",
+    "khoá liên động",
+    "PTC",
+    "railway signalling",
+    "block",
+    "track circuit",
+    "interlocking"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "braking_distance_100mph",
+     "note": "2000 m quãng hãm chuẩn ở 160 km/h (Anh)",
+     "src_claimed": "wikipedia_railway_signalling",
+     "value": 2000,
+     "unit": "m"
+    },
+    {
+     "key": "max_signal_spacing",
+     "note": "1,5 × quãng hãm",
+     "src_claimed": "wikipedia_railway_signalling",
+     "value": 1.5
+    }
+   ]
+  }
+ ]
+}

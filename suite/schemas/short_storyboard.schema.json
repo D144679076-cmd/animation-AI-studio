@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-studio.local/schemas/short_storyboard.schema.json",
+  "title": "Storyboard Short 9:16 (Remotion)",
+  "description": "Một file mô tả cả Short: lời theo câu, phụ đề theo cụm, shot theo giây, lớp hình trong từng shot. Composition Remotion ShortFromStoryboard đọc đúng file này. Thời gian tính bằng giây.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "lang", "fps", "width", "height", "duration_s", "palette", "sentences", "shots"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$" },
+    "fps": { "enum": [24, 25, 30, 60] },
+    "width": { "const": 1080 },
+    "height": { "const": 1920 },
+    "duration_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+    "audio": { "$ref": "#/$defs/publicPath", "description": "File giọng, tính từ thư mục public (thư mục dự án), vd vo/vo.mp3. Bỏ trống khi dựng không tiếng." },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "ink", "accent"],
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "ink": { "$ref": "#/$defs/color" },
+        "accent": { "$ref": "#/$defs/color" },
+        "paper": { "$ref": "#/$defs/color" }
+      }
+    },
+    "sentences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start", "end", "text", "chunks"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "text": { "type": "string", "minLength": 1, "maxLength": 400, "description": "Lời đọc nguyên văn." },
+          "chunks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "start", "end"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Cụm phụ đề ngắn; *từ* để nhấn." },
+                "start": { "type": "number", "minimum": 0 },
+                "end": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          },
+          "speaker": { "enum": ["how", "why"], "description": "Người nói (kênh có nhân vật)." }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start", "end", "sents", "kind", "purpose", "layers"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "sents": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "id các câu shot này phủ." },
+          "kind": { "enum": ["photo", "title", "number", "characters"], "description": "Kiểu shot, dùng để kiểm nhịp." },
+          "purpose": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["claim", "status"],
+              "properties": {
+                "claim": { "type": "string", "minLength": 1, "maxLength": 300 },
+                "status": { "enum": ["verified", "check"] },
+                "source_url": { "type": "string", "pattern": "^https?://\\S+$" }
+              }
+            }
+          },
+          "layers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/layer" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "publicPath": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^(?![/\\\\])(?![A-Za-z]:)(?!.*\\.\\.)[^\\\\]+$" },
+    "layer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "file", "rights_id"],
+          "properties": {
+            "type": { "const": "photo" },
+            "file": { "$ref": "#/$defs/publicPath" },
+            "rights_id": { "type": "string", "minLength": 1, "maxLength": 100, "description": "id trong rights.json; ảnh không có giấy phép đã kiểm sẽ bị chặn khi giao." },
+            "credit": { "type": "string", "maxLength": 200 },
+            "zoom_from": { "type": "number", "minimum": 0.5, "maximum": 3 },
+            "zoom_to": { "type": "number", "minimum": 0.5, "maximum": 3 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "text"],
+          "properties": {
+            "type": { "const": "title" },
+            "text": { "type": "string", "minLength": 1, "maxLength": 120, "description": "Chuỗi nguyên vẹn; *từ* để nhấn." },
+            "y": { "type": "number", "minimum": 100, "maximum": 1560 },
+            "size": { "type": "number", "minimum": 28, "maximum": 220 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "from", "to", "label"],
+          "properties": {
+            "type": { "const": "number" },
+            "from": { "type": "number" },
+            "to": { "type": "number" },
+            "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "prefix": { "type": "string", "maxLength": 8 },
+            "suffix": { "type": "string", "maxLength": 16 },
+            "y": { "type": "number", "minimum": 100, "maximum": 1560 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "who"],
+          "properties": {
+            "type": { "const": "character" },
+            "who": { "enum": ["how", "why"] },
+            "x": { "type": "number", "minimum": 0, "maximum": 1080 },
+            "y": { "type": "number", "minimum": 100, "maximum": 1700, "description": "Vị trí chân nhân vật." },
+            "height_px": { "type": "number", "minimum": 200, "maximum": 1500 },
+            "view": { "enum": ["front", "side", "back"] },
+            "needle": { "type": "number", "minimum": 0, "maximum": 1 },
+            "lamps": { "type": "number", "minimum": 0, "maximum": 1 },
+            "piston": { "type": "number", "minimum": 0, "maximum": 1 },
+            "iris": { "type": "number", "minimum": 1.5, "maximum": 8 },
+            "tilt": { "type": "number", "minimum": -30, "maximum": 30 },
+            "pendulum": { "type": "number", "minimum": -1, "maximum": 1 },
+            "year": { "type": "integer", "minimum": 0, "maximum": 9999 },
+            "armR": { "enum": ["down", "point", "up", "hold", "write", "raise"] },
+            "armL": { "enum": ["down", "point", "up", "hold", "write", "raise"] }
+          }
+        }
+      ]
+    }
+  }
+}

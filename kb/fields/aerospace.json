@@ -1,0 +1,2964 @@
+{
+ "group": "fields/aerospace",
+ "entries": [
+  {
+   "id": "aerospace/field",
+   "type": "field",
+   "field": "aerospace",
+   "name": {
+    "vi": "Hàng không – vũ trụ",
+    "en": "Aerospace"
+   },
+   "summary": {
+    "vi": "Gói ngành Hàng không – vũ trụ."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "EASA / FAA TCDS",
+    "NTSB",
+    "BEA",
+    "AAIB",
+    "ATSB",
+    "NASA"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "aerospace/component/combustor",
+   "type": "component",
+   "field": "aerospace",
+   "name": {
+    "vi": "buồng đốt (động cơ tuabin khí)",
+    "en": "combustor (burner)"
+   },
+   "summary": {
+    "vi": "Khoang nằm giữa máy nén và tuabin, nơi nhiên liệu phun vào khí nén và cháy liên tục; nhiệt độ khí tăng mạnh còn áp suất chỉ giảm nhẹ. Chỉ một phần nhỏ không khí tham gia cháy ở vùng sơ cấp, phần lớn còn lại đi quanh ống lót để làm mát và pha loãng trước khi vào tuabin.",
+    "en": "The section between compressor and turbine where fuel burns continuously in compressed air; temperature rises sharply with a small pressure loss, and most of the air is used for liner cooling and dilution."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "types",
+     "value": "annular (hình khuyên), can (ống), can-annular (ống–khuyên)",
+     "src": "nasa_glenn_burner",
+     "note": "annular phổ biến nhất hiện nay; cả ba còn gặp"
+    },
+    {
+     "key": "stoichiometric_fuel_air_ratio_jet_fuel",
+     "value": 0.067,
+     "unit": "",
+     "src": "gatech_seitzman_combustors"
+    },
+    {
+     "key": "fuel_heat_of_reaction",
+     "value": 43.4,
+     "unit": "MJ/kg",
+     "src": "gatech_seitzman_combustors"
+    },
+    {
+     "key": "combustor_exit_temperature_max_design",
+     "range": [
+      1400,
+      1900
+     ],
+     "unit": "K",
+     "src": "gatech_seitzman_combustors",
+     "note": "T4,max mong muốn"
+    },
+    {
+     "key": "residence_time",
+     "value": "vài mili giây",
+     "unit": "ms",
+     "src": "gatech_seitzman_combustors"
+    },
+    {
+     "key": "flame_temperature_turboprop_example",
+     "value": 4000,
+     "unit": "°F",
+     "src": "faa_afh_ch15_turboprop",
+     "note": "sau khi trộn khí làm mát còn 1600–2400 °F"
+    },
+    {
+     "key": "gas_after_dilution",
+     "range": [
+      1600,
+      2400
+     ],
+     "unit": "°F",
+     "src": "faa_afh_ch15_turboprop"
+    },
+    {
+     "key": "share_of_intake_air_burned",
+     "value": 10,
+     "unit": "%",
+     "src": "faa_afh_ch15_turboprop",
+     "note": "khoảng 10% khí hút vào dùng để đốt (bối cảnh turboprop)"
+    },
+    {
+     "key": "pressure_loss_by_type",
+     "value": "can ~6%, can-annular ~5%, annular ~7%",
+     "unit": "% áp suất vào",
+     "src": "gatech_seitzman_combustors",
+     "note": "bố cục slide khó đọc, ánh xạ gần đúng; NETL: hệ đốt có thể dùng tới 7% áp suất máy nén"
+    },
+    {
+     "key": "pressure_loss_max",
+     "value": 7,
+     "unit": "%",
+     "src": "netl_turbine_blade_cooling"
+    },
+    {
+     "key": "egt_takeoff_limit_leap1a",
+     "value": 1060,
+     "unit": "°C",
+     "src": "easa_tcds_e110_leap1a",
+     "note": "đo ở cửa vào tuabin thấp áp, sau tuabin cao áp — khí trong buồng đốt nóng hơn"
+    },
+    {
+     "key": "jumo_004_cans",
+     "value": 6,
+     "unit": "ống",
+     "src": "wikipedia_jumo_004",
+     "note": "ví dụ kiểu can thời 1944 (tier 4)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc nửa trên trục: vỏ ngoài (đỏ) – ống lót (cam) – vỏ trong; gạch 45° cho kim loại vỏ, ống lót để rỗng có lỗ",
+    "parts_order": [
+     "vỏ ngoài buồng đốt",
+     "khe khí làm mát ngoài",
+     "ống lót đục lỗ (liner)",
+     "vòi phun + bộ tạo xoáy ở đầu",
+     "vùng sơ cấp (lửa)",
+     "lỗ pha loãng",
+     "vỏ trong",
+     "trục động cơ đi xuyên lỗ giữa"
+    ],
+    "lod": {
+     "<80px": "một vành khuyên đỏ–cam giữa máy nén và tuabin",
+     "80-400px": "thấy vòi phun, ống lót, hàng lỗ pha loãng, ngọn lửa ở 1/3 đầu",
+     ">400px": "lỗ làm mát màng thành hàng, swirler, bugi, vùng hồi lưu hình xuyến"
+    },
+    "motion": "dòng khí đi từ trái sang phải; xoáy hồi lưu quay tại chỗ sau swirler; tia khí pha loãng bắn vuông góc vào lõi; màu chuyển cam→đỏ ở lõi rồi nhạt dần về cuối",
+    "colors": "vỏ thép/niken xám; ống lót niken xám sáng có ánh nhiệt; khí nóng cam–đỏ, khí làm mát xanh nhạt (chỉ cho khí)",
+    "pitfalls": [
+     "Không vẽ lửa kín toàn ống lót: lửa chỉ ở vùng đầu, phần sau là khí pha loãng",
+     "Annular là vòng liền quanh trục, không phải nhiều ống rời (đó là can)",
+     "Không vẽ lửa phụt ra khỏi buồng đốt vào tuabin",
+     "Không vẽ trục động cơ bị chặn: trục đi xuyên tâm vành khuyên"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "aerospace/component/compressor_stage",
+    "aerospace/component/turbine_blade",
+    "aerospace/machine/turbofan",
+    "aerospace/machine/turbojet",
+    "core/material/nickel_superalloy"
+   ],
+   "failures": [
+    "core/failure/thermal_shock",
+    "core/failure/creep",
+    "core/failure/overheating"
+   ],
+   "reference_products": [
+    {
+     "maker": "CFM International",
+     "model": "LEAP-1A (buồng đốt hình khuyên)",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "maker": "Junkers",
+     "model": "Jumo 004 (6 buồng ống)",
+     "src": "wikipedia_jumo_004"
+    }
+   ],
+   "sources": [
+    "nasa_glenn_burner",
+    "gatech_seitzman_combustors",
+    "faa_afh_ch15_turboprop",
+    "netl_turbine_blade_cooling",
+    "easa_tcds_e110_leap1a",
+    "wikipedia_jumo_004"
+   ],
+   "tags": [
+    "buồng đốt",
+    "buồng cháy",
+    "ống lửa",
+    "combustor",
+    "burner",
+    "annular",
+    "can-annular",
+    "liner",
+    "swirler",
+    "động cơ phản lực"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/component/compressor_stage",
+   "type": "component",
+   "field": "aerospace",
+   "name": {
+    "vi": "tầng máy nén dọc trục",
+    "en": "axial compressor stage"
+   },
+   "summary": {
+    "vi": "Một tầng gồm một hàng cánh quay (rotor) gắn trục và một hàng cánh tĩnh (stator) gắn vỏ; rotor cấp động năng và tăng áp, stator nắn dòng và tăng áp tiếp. Mỗi tầng chỉ tăng áp ít (khoảng 1,15–1,6 lần ở máy hàng không) nên cần nhiều tầng nối tiếp, cánh ngắn dần về phía sau.",
+    "en": "One rotor row plus one stator row; each stage raises pressure modestly (about 1.15–1.6 in aero engines), so many stages are stacked with blades shrinking toward the rear."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "stage_pressure_ratio_aero",
+     "range": [
+      1.15,
+      1.6
+     ],
+     "unit": "",
+     "src": "netl_boyce_axial_compressors",
+     "note": "công nghiệp 1,05–1,2; nghiên cứu 1,8–2,2"
+    },
+    {
+     "key": "stage_efficiency_aero",
+     "range": [
+      80,
+      85
+     ],
+     "unit": "%",
+     "src": "netl_boyce_axial_compressors"
+    },
+    {
+     "key": "inlet_relative_mach_aero",
+     "range": [
+      0.7,
+      1.1
+     ],
+     "unit": "",
+     "src": "netl_boyce_axial_compressors"
+    },
+    {
+     "key": "overall_pressure_ratio_aero_max",
+     "value": 40,
+     "unit": "",
+     "src": "netl_boyce_axial_compressors",
+     "note": "LEAP-1A 40:1 theo Wikipedia"
+    },
+    {
+     "key": "compressor_power_share_of_turbine",
+     "range": [
+      55,
+      65
+     ],
+     "unit": "%",
+     "src": "netl_boyce_axial_compressors",
+     "note": "FAA AFH: hơn nửa công suất động cơ quay máy nén"
+    },
+    {
+     "key": "blade_aspect_ratio_typical_max",
+     "value": 4,
+     "unit": "",
+     "src": "netl_boyce_axial_compressors",
+     "note": "tầng đầu/IGV từ ~4 giảm tới ~0,5"
+    },
+    {
+     "key": "tip_clearance",
+     "range": [
+      20,
+      50
+     ],
+     "unit": "mil",
+     "src": "netl_boyce_axial_compressors",
+     "note": "= 0,51–1,27 mm"
+    },
+    {
+     "key": "tip_clearance_mm",
+     "range": [
+      0.51,
+      1.27
+     ],
+     "unit": "mm",
+     "derived": true,
+     "note": "20–50 mil × 0,0254"
+    },
+    {
+     "key": "rotating_stall_cell_speed",
+     "value": 0.5,
+     "unit": "× tốc độ rotor",
+     "src": "netl_boyce_axial_compressors",
+     "note": "ví dụ trong bài"
+    },
+    {
+     "key": "leap1a_stages",
+     "value": "1 quạt + 3 LPC + 10 HPC",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_hp_rotor_speed_100pct",
+     "value": 16645,
+     "unit": "vòng/phút",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_hpc_pressure_ratio",
+     "value": 22,
+     "unit": "",
+     "src": "wikipedia_cfm_leap"
+    },
+    {
+     "key": "leap1a_hpc_mean_stage_ratio",
+     "value": 1.36,
+     "unit": "",
+     "derived": true,
+     "note": "22^(1/10) ≈ 1,36 — nằm trong dải 1,15–1,6 của Boyce"
+    }
+   ],
+   "proportions": {
+    "blade_aspect_ratio": {
+     "range": [
+      0.5,
+      4
+     ],
+     "default": 2,
+     "unit": "chiều cao/dây cung",
+     "src": "netl_boyce_axial_compressors",
+     "basis": "industry_range",
+     "note": "tầng đầu ~4 (mảnh), tầng cuối thấp; default 2 là ước cho tầng giữa"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "front",
+     "top"
+    ],
+    "section": "cắt dọc trục: rotor (trống/đĩa) gạch 45°, vỏ gạch ngược chiều; cánh vẽ như dải mỏng đứng",
+    "parts_order": [
+     "vỏ máy nén",
+     "vành chân stator",
+     "cánh tĩnh (stator)",
+     "cánh quay (rotor)",
+     "đĩa/trống rotor",
+     "trục"
+    ],
+    "lod": {
+     "<80px": "hình nón cụt có vạch đứng xen kẽ",
+     "80-400px": "hàng rotor và stator xen kẽ, cánh ngắn dần về sau",
+     ">400px": "nhìn từ trên (top) thấy tiết diện cánh cong, rotor và stator cong ngược nhau; khe hở đầu cánh"
+    },
+    "motion": "rotor quay đều (hàng chục nghìn vòng/phút ở HPC → dùng mờ chuyển động/hiệu ứng bánh xe); stator đứng yên; mũi tên dòng khí xoắn sau rotor, thẳng lại sau stator; áp suất tăng dần (tô đậm dần)",
+    "colors": "cánh đầu titan xám ánh xanh, cánh sau thép/niken xám; vỏ nhôm/titan; khí lạnh xanh nhạt ấm dần về sau",
+    "pitfalls": [
+     "Không vẽ cánh cùng chiều dài suốt máy nén — đường kính ống dòng thu hẹp về sau",
+     "Stator gắn vỏ, không gắn trục",
+     "Tiết diện rotor và stator cong ngược chiều nhau",
+     "Không vẽ khe lớn giữa đầu cánh và vỏ (thực tế cỡ 1 mm)"
+    ]
+   },
+   "related": [
+    "aerospace/machine/turbofan",
+    "aerospace/machine/turbojet",
+    "aerospace/component/combustor",
+    "core/law/adiabatic_compression",
+    "core/animation/wagon_wheel",
+    "core/material/titanium_alloy"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/erosion",
+    "core/failure/resonance_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "CFM International",
+     "model": "LEAP-1A",
+     "src": "easa_tcds_e110_leap1a"
+    }
+   ],
+   "sources": [
+    "nasa_glenn_axial_compressor",
+    "netl_boyce_axial_compressors",
+    "easa_tcds_e110_leap1a",
+    "wikipedia_cfm_leap",
+    "faa_afh_ch15_turboprop"
+   ],
+   "tags": [
+    "máy nén dọc trục",
+    "tầng máy nén",
+    "rotor",
+    "stator",
+    "cánh tĩnh",
+    "axial compressor",
+    "compressor stage",
+    "stall",
+    "surge"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/component/flaps_slats",
+   "type": "component",
+   "field": "aerospace",
+   "name": {
+    "vi": "cánh tà (flap) và cánh trước (slat)",
+    "en": "flaps and slats (high-lift devices)"
+   },
+   "summary": {
+    "vi": "Thiết bị tăng lực nâng ở mép sau (cánh tà) và mép trước (slat) của cánh, thả ra khi cất/hạ cánh để bay chậm hơn mà không thất tốc. Cánh tà tăng độ cong và (với Fowler) diện tích; slat mở khe dẫn khí năng lượng cao lên mặt trên, trì hoãn tách dòng ở góc tấn lớn.",
+    "en": "Trailing-edge flaps and leading-edge slats raise maximum lift for slow flight; flaps add camber/area, slats open a slot that delays separation at high angle of attack."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "trailing_edge_flap_types",
+     "value": "plain, split, slotted (1–3 khe), Fowler, slotted Fowler",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "leading_edge_devices",
+     "value": "khe cố định, slat di động trên ray, cánh tà mép trước, cuff",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "fowler_behavior",
+     "value": "đoạn đầu thêm lực nâng ít cản; đoạn cuối thêm cản nhiều",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "flap_pitching_moment",
+     "value": "thả cánh tà sinh mô-men chúc mũi, cần chỉnh trim",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "vref_over_vso",
+     "value": 1.3,
+     "unit": "",
+     "src": "faa_afh_ch16_jet",
+     "note": "tốc độ tham chiếu hạ cánh = 1,3 × tốc độ thất tốc cấu hình hạ cánh"
+    },
+    {
+     "key": "spoiler_location",
+     "value": "trước cánh tà trên mặt trên cánh",
+     "src": "faa_afh_ch16_jet"
+    },
+    {
+     "key": "a320_config_1_slat_flap",
+     "value": "slat 18°/flap 0° (VFE 230 kt) và 18°/10° (VFE 215 kt, cất cánh)",
+     "src": "easa_tcds_a064_a320_flaps",
+     "note": "cấu hình 1 của A320; tự thu flap ở 210 kt khi cất cánh"
+    },
+    {
+     "key": "a320_config_2_slat_deg",
+     "value": 22,
+     "unit": "độ",
+     "src": "easa_tcds_a064_a320_flaps",
+     "note": "cấu hình 2: slat 22°/flap 15°, VFE 200 kt; cấu hình 3: slat 22°/flap 20°, VFE 185 kt"
+    },
+    {
+     "key": "a320_config_2_flap_deg",
+     "value": 15,
+     "unit": "độ",
+     "src": "easa_tcds_a064_a320_flaps"
+    },
+    {
+     "key": "a320_config_3_flap_deg",
+     "value": 20,
+     "unit": "độ",
+     "src": "easa_tcds_a064_a320_flaps"
+    },
+    {
+     "key": "a320_full_slat_deg",
+     "value": 27,
+     "unit": "độ",
+     "src": "easa_tcds_a064_a320_flaps",
+     "note": "cấu hình Full: slat 27°, VFE 177 kt"
+    },
+    {
+     "key": "a320_full_flap_deg",
+     "range": [
+      35,
+      40
+     ],
+     "unit": "độ",
+     "src": "easa_tcds_a064_a320_flaps",
+     "note": "35° hoặc 40° (40° với A320 lắp IAE hoặc LEAP-1A)"
+    },
+    {
+     "key": "a320_vfe_full",
+     "value": 177,
+     "unit": "kt",
+     "src": "easa_tcds_a064_a320_flaps"
+    },
+    {
+     "key": "b737_100_flap_settings",
+     "value": "15, 25, 30, 40 độ; Fowler ba khe; mép trước Krueger (trong) + slat (ngoài)",
+     "src": "nasa_aiaa_92_4103_tsrv_high_lift"
+    },
+    {
+     "key": "b737_100_max_flap_deg",
+     "value": 40,
+     "unit": "độ",
+     "src": "nasa_aiaa_92_4103_tsrv_high_lift"
+    },
+    {
+     "key": "b737_100_wing_span",
+     "value": 93,
+     "unit": "ft",
+     "src": "nasa_aiaa_92_4103_tsrv_high_lift"
+    },
+    {
+     "key": "b737_100_aspect_ratio",
+     "value": 8.82,
+     "unit": "",
+     "src": "nasa_aiaa_92_4103_tsrv_high_lift"
+    },
+    {
+     "key": "b737_100_slat_outboard_extension",
+     "value": "ở nấc 30° và 40°, hai slat ngoài cùng mở hết và lệch thêm; ở 15°/25° chỉ có khe rất nhỏ",
+     "src": "nasa_aiaa_92_4103_tsrv_high_lift"
+    },
+    {
+     "key": "cessna172_flap_takeoff_max",
+     "value": 10,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "máy bay nhẹ, cánh tà trơn/có khe đơn giản"
+    },
+    {
+     "key": "cessna172_flap_landing_max",
+     "value": 30,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "hạ cánh 0–30°"
+    }
+   ],
+   "proportions": {
+    "flap_outboard_end_fraction_of_semispan": {
+     "range": [
+      0.4,
+      0.6
+     ],
+     "default": 0.5,
+     "unit": "phần nửa sải",
+     "src": "faa_phak_ch3_aircraft_construction",
+     "basis": "industry_range",
+     "note": "ƯỚC LƯỢNG: PHAK (không số) chỉ nói cánh tà từ thân ra 'gần giữa cánh', cánh liệng từ giữa cánh ra đầu cánh; dải ±0,1 là ước tính cho máy bay nhẹ, chưa có số hãng. Máy bay vận tải thường có cánh tà trong + ngoài, cánh liệng ngoài và spoiler; chưa có nguồn số cho sải cánh tà."
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "top",
+     "side"
+    ],
+    "section": "cắt tiết diện cánh theo dây cung: thân cánh, slat tách ra phía trước–xuống tạo khe, cánh tà trượt ra sau–xuống trên ray; gạch kim loại 45°",
+    "parts_order": [
+     "slat",
+     "thân cánh chính (hộp dầm)",
+     "spoiler (mặt trên)",
+     "cánh tà trước (vane) nếu có",
+     "cánh tà sau",
+     "ray + bộ dẫn động trong bao fairing"
+    ],
+    "lod": {
+     "<80px": "mép sau cánh gãy xuống một nấc",
+     "80-400px": "slat tách khe, cánh tà Fowler trượt ra sau với 1–2 khe; fairing ray dưới cánh",
+     ">400px": "ray cong, con lăn, vít me/actuator, tia khí qua khe"
+    },
+    "motion": "slat trượt trên ray cong ra trước–xuống; cánh tà Fowler đi theo cung: lùi ra sau trước rồi mới chúc xuống; dòng khí qua khe bám mặt trên",
+    "colors": "nhôm xám bạc (vỏ), ray thép; khí qua khe xanh nhạt",
+    "pitfalls": [
+     "Fowler không chỉ gập xuống tại chỗ — nó trượt ra sau làm tăng dây cung",
+     "Slat phải để hở khe với thân cánh khi thả",
+     "Cánh liệng nằm ngoài cánh tà (phía đầu cánh), không trùng chỗ",
+     "Đừng thả cánh tà khi vẽ máy bay đang bay hành trình",
+     "Góc điển hình: cất cánh flap 10–20°, hạ cánh 35–40° (A320, 737); slat mở tối đa ~27° (A320). Máy bay nhẹ: flap tối đa ~30° (Cessna 172).",
+     "Ở nấc thấp slat gần như áp sát thân cánh (khe rất nhỏ); chỉ nấc cao mới có khe rõ."
+    ]
+   },
+   "related": [
+    "aerospace/component/wing",
+    "aerospace/system/flight_controls",
+    "core/law/lift_equation",
+    "core/scale/narrow_body_airliner"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "faa_phak_ch6_flight_controls",
+    "faa_phak_ch3_aircraft_construction",
+    "faa_afh_ch16_jet",
+    "easa_tcds_a064_a320_flaps",
+    "nasa_aiaa_92_4103_tsrv_high_lift",
+    "easa_tcds_ima051_cessna172_controls"
+   ],
+   "tags": [
+    "cánh tà",
+    "flap",
+    "slat",
+    "cánh trước",
+    "thiết bị tăng lực nâng",
+    "high-lift",
+    "Fowler",
+    "spoiler",
+    "hạ cánh"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Airbus",
+     "model": "A320 (cấu hình slat/flap theo TCDS EASA.A.064)",
+     "src": "easa_tcds_a064_a320_flaps"
+    },
+    {
+     "maker": "Boeing",
+     "model": "737-100 (NASA TSRV: Fowler ba khe)",
+     "src": "nasa_aiaa_92_4103_tsrv_high_lift"
+    },
+    {
+     "maker": "Cessna",
+     "model": "172R/S (flap 0–30°)",
+     "src": "easa_tcds_ima051_cessna172_controls"
+    }
+   ]
+  },
+  {
+   "id": "aerospace/component/landing_gear",
+   "type": "component",
+   "field": "aerospace",
+   "name": {
+    "vi": "càng đáp",
+    "en": "landing gear (undercarriage)"
+   },
+   "summary": {
+    "vi": "Hệ đỡ máy bay trên mặt đất, hấp thụ va chạm khi hạ cánh và cho phép lăn, phanh, lái. Máy bay chở khách dùng kiểu ba bánh: càng mũi lái được và hai càng chính dưới cánh/thân chịu hơn 90% trọng lượng, có giảm chấn dầu–khí và thu vào khoang khi bay.",
+    "en": "Supports the aircraft on the ground, absorbs landing loads and allows taxi, braking and steering; airliners use tricycle gear with the mains carrying over 90% of the weight."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "configurations",
+     "value": "ba bánh (bánh mũi) / bánh đuôi; cố định / thu vào; phao, ván trượt",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "a320_main_tire",
+     "value": "1168,4 × 431,8 R20 (46×17R20)",
+     "unit": "mm",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_nose_tire",
+     "value": "762 × 233,52 R15 (30×8.8R15)",
+     "unit": "mm",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_wheelbase",
+     "value": 12.64,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "nhãn suy từ hình vết bánh 7-2-0, khớp thẻ a05"
+    },
+    {
+     "key": "a320_main_gear_track",
+     "value": 7.59,
+     "unit": "m",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_retraction",
+     "value": "càng chính thu ngang vào trong; càng mũi thu về trước",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_brakes",
+     "value": "phanh carbon nhiều đĩa trên 4 bánh chính",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_main_tire_diameter",
+     "value": 1.168,
+     "unit": "m",
+     "note": "điều phối: số không có trong thẻ airbus_a320_ac, cần kiểm lại",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_twin_wheel_spacing",
+     "value": 0.927,
+     "unit": "m",
+     "note": "điều phối: số không có trong thẻ airbus_a320_ac, cần kiểm lại",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_main_tire_pressure",
+     "range": [
+      9.2,
+      14.4
+     ],
+     "unit": "bar",
+     "note": "ceo 9,2–13,8; neo 13,8–14,4",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_nose_tire_pressure",
+     "range": [
+      11.4,
+      12.3
+     ],
+     "unit": "bar",
+     "note": "điều phối: số không có trong thẻ airbus_a320_ac, cần kiểm lại",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "weight_on_main_gear",
+     "range": [
+      91.6,
+      95.0
+     ],
+     "unit": "%",
+     "note": "điều phối: số không có trong thẻ airbus_a320_ac, cần kiểm lại",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "a320_mtow",
+     "value": 73500,
+     "unit": "kg",
+     "note": "neo tới 79.000 kg",
+     "src": "airbus_a320_ac"
+    }
+   ],
+   "proportions": {
+    "track_to_wheelbase": {
+     "value": 0.6,
+     "range": [
+      0.6,
+      0.6
+     ],
+     "default": 0.6,
+     "unit": "",
+     "src": "airbus_a320_ac",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Airbus A320, không phải dải chung: 7,59/12,64 = 0,60"
+    },
+    "main_tire_width_to_diameter": {
+     "range": [
+      0.37,
+      0.37
+     ],
+     "default": 0.37,
+     "unit": "",
+     "src": "airbus_a320_ac",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Airbus A320: 431,8/1168,4 = 0,37"
+    },
+    "twin_spacing_to_tire_diameter": {
+     "range": [
+      0.79,
+      0.79
+     ],
+     "default": 0.79,
+     "unit": "",
+     "src": "airbus_a320_ac",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "0,927/1,168 = 0,79 — hai bánh gần chạm nhau"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc trụ giảm chấn dầu–khí (oleo): xi lanh ngoài, piston trong, lỗ tiết lưu, khoang khí nitơ trên, dầu dưới",
+    "parts_order": [
+     "cửa khoang càng",
+     "trụ chính (xi lanh ngoài)",
+     "thanh giằng/thanh chống gập",
+     "piston trượt (ống trong, mạ crôm sáng)",
+     "khớp chữ kéo (torque link)",
+     "trục bánh",
+     "vành + phanh đĩa carbon",
+     "lốp"
+    ],
+    "lod": {
+     "<80px": "hai bánh đen dưới cánh, một cặp nhỏ dưới mũi",
+     "80-400px": "trụ, torque link, thanh chống, cặp lốp",
+     ">400px": "ống piston crôm, đường ống thuỷ lực, đĩa phanh, cảm biến"
+    },
+    "motion": "chạm đất: lốp bẹp nhẹ, piston lún vào xi lanh (giảm chấn), torque link gập; thu càng: càng chính quay ngang vào trong quanh chốt trên, càng mũi gập về trước, cửa khoang đóng sau",
+    "colors": "thép cường độ cao sơn xám/trắng; ống piston crôm sáng; lốp đen; vành nhôm",
+    "pitfalls": [
+     "Càng chính A320 thu ngang vào trong, không thu về sau",
+     "Lốp chính đường kính ~1,17 m — gần ngang hông người lớn, đừng vẽ quá nhỏ",
+     "Hai bánh trên một trục gần như sát nhau (khe nhỏ)",
+     "Torque link (chữ V gập) nối xi lanh với piston để chống xoay — hay bị quên"
+    ]
+   },
+   "related": [
+    "core/scale/narrow_body_airliner",
+    "aerospace/component/wing",
+    "fluid_power/component/hydraulic_cylinder",
+    "mechanical/component/brake"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/wear"
+   ],
+   "reference_products": [
+    {
+     "maker": "Airbus",
+     "model": "A320-200 / A320neo",
+     "src": "airbus_a320_ac"
+    }
+   ],
+   "sources": [
+    "faa_phak_ch7_aircraft_systems",
+    "faa_phak_ch3_aircraft_construction",
+    "airbus_a320_ac"
+   ],
+   "tags": [
+    "càng đáp",
+    "càng máy bay",
+    "bánh xe máy bay",
+    "landing gear",
+    "undercarriage",
+    "oleo strut",
+    "giảm chấn",
+    "lốp máy bay",
+    "A320"
+   ],
+   "checked": "2026-11-28",
+   "to_verify": []
+  },
+  {
+   "id": "aerospace/component/turbine_blade",
+   "type": "component",
+   "field": "aerospace",
+   "name": {
+    "vi": "cánh tuabin (cao áp)",
+    "en": "turbine blade (high-pressure)"
+   },
+   "summary": {
+    "vi": "Cánh quay ngay sau buồng đốt, biến năng lượng khí nóng thành công quay để kéo máy nén và quạt. Khí ở đây nóng hơn nhiệt độ kim loại chịu được, nên cánh đúc đơn tinh thể siêu hợp kim niken, rỗng bên trong cho khí làm mát chạy qua, phụt ra qua hàng lỗ thành lớp màng mát và phủ gốm cách nhiệt.",
+    "en": "Rotating airfoil just downstream of the combustor; gas runs hotter than the metal can bear, so blades are single-crystal nickel superalloy, internally air-cooled with film-cooling holes and a ceramic thermal barrier coating."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "modern_first_stage_gas_temperature",
+     "value": 1370,
+     "unit": "°C",
+     "src": "wikipedia_turbine_blade",
+     "note": "~2500 °F theo Flack 2005 (tier 4 dẫn lại); động cơ sớm ~820 °C"
+    },
+    {
+     "key": "superalloy_service_temperature_max",
+     "value": 1100,
+     "unit": "°C",
+     "src": "springer_wei2022_tbc",
+     "note": "phần lớn siêu hợp kim tiên tiến làm việc dưới 1100 °C"
+    },
+    {
+     "key": "egt_takeoff_leap1a",
+     "value": 1060,
+     "unit": "°C",
+     "src": "easa_tcds_e110_leap1a",
+     "note": "đo sau tuabin cao áp (cửa vào LPT)"
+    },
+    {
+     "key": "tbc_temperature_drop",
+     "range": [
+      100,
+      300
+     ],
+     "unit": "°C",
+     "src": "cambridge_superalloys",
+     "note": "Wikipedia (Koff 2003) nói TBC nâng khả năng chịu nhiệt ~90 °C — hai cách đo khác nhau; chọn nguồn tier 2"
+    },
+    {
+     "key": "cooling_air_per_main_flow",
+     "range": [
+      1,
+      3
+     ],
+     "unit": "%",
+     "src": "wikipedia_turbine_blade",
+     "note": "Yahya 2011; giảm nhiệt độ cánh 200–300 °C"
+    },
+    {
+     "key": "hpt_cooling_air_share_of_compressor_flow",
+     "range": [
+      20,
+      30
+     ],
+     "unit": "%",
+     "src": "netl_turbine_blade_cooling",
+     "note": "bối cảnh tuabin khí công nghiệp; vùng đỉnh cánh có thể dùng tới 20% khí làm mát của cánh"
+    },
+    {
+     "key": "ysz_thermal_conductivity",
+     "range": [
+      2.0,
+      2.4
+     ],
+     "unit": "W/(m·K)",
+     "src": "springer_wei2022_tbc"
+    },
+    {
+     "key": "ysz_melting_point",
+     "value": 2700,
+     "unit": "°C",
+     "src": "springer_wei2022_tbc"
+    },
+    {
+     "key": "rhenium_content",
+     "value": "thế hệ 2 ~3%, thế hệ 3 ~6% khối lượng",
+     "src": "cambridge_superalloys"
+    },
+    {
+     "key": "crystal_orientation",
+     "value": "⟨001⟩ dọc trục cánh",
+     "src": "wikipedia_turbine_blade"
+    },
+    {
+     "key": "cooling_history",
+     "value": "cánh rỗng làm mát khí từ 1945 (NACA); thêm làm mát màng + va đập từ thập niên 1970",
+     "src": "nasa_turbine_cooling_history"
+    },
+    {
+     "key": "leap1a_hpt_stages",
+     "value": 2,
+     "unit": "tầng",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_hp_rotor_max_speed",
+     "value": 19391,
+     "unit": "vòng/phút",
+     "src": "easa_tcds_e110_leap1a"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "cắt ngang tiết diện cánh: vách kim loại mỏng, các kênh làm mát (rắn bò) có gân, lớp TBC mỏng màu kem bên ngoài; mặt cắt dọc thấy kênh đi từ chân lên đỉnh và lỗ phụt",
+    "parts_order": [
+     "lớp phủ gốm TBC (kem/trắng ngà)",
+     "lớp liên kết + TGO (rất mỏng)",
+     "vách siêu hợp kim",
+     "kênh làm mát bên trong (gân nhiễu)",
+     "đỉnh cánh (squealer tip)",
+     "bệ cánh (platform)",
+     "cổ cánh (shank)",
+     "chân cây thông (fir-tree) cắm vào đĩa"
+    ],
+    "lod": {
+     "<80px": "lá cong ngắn dày trên vành đĩa",
+     "80-400px": "thấy bệ cánh, chân cây thông, hàng lỗ ở mép trước",
+     ">400px": "lỗ màng hàng 'vòi sen' mép trước, khe phụt mép sau, kênh trong khi cắt, lớp TBC"
+    },
+    "motion": "đĩa quay rất nhanh (dùng mờ chuyển động); tia khí mát nhỏ phụt khỏi lỗ, ôm sát mặt cánh rồi trôi về sau; khí nóng cam đỏ đập vào mép trước",
+    "colors": "siêu hợp kim niken xám đậm; TBC trắng ngà/kem; khí nóng cam–đỏ; khí làm mát xanh nhạt",
+    "pitfalls": [
+     "Cánh tuabin ngắn, dày, rất cong — không vẽ giống cánh máy nén mảnh",
+     "Lỗ làm mát rất nhỏ và thành hàng, không vẽ thành lỗ to",
+     "Chân cây thông nằm dưới bệ cánh, khoá vào rãnh đĩa — không hàn",
+     "Cánh tầng 1 tuabin đứng sau một hàng cánh hướng dòng tĩnh (NGV), không đặt sát buồng đốt"
+    ]
+   },
+   "related": [
+    "aerospace/component/combustor",
+    "aerospace/machine/turbofan",
+    "core/material/nickel_superalloy",
+    "core/material/technical_ceramic"
+   ],
+   "failures": [
+    "core/failure/creep",
+    "core/failure/fatigue",
+    "core/failure/thermal_shock",
+    "core/failure/corrosion",
+    "core/failure/erosion",
+    "aerospace/incident/uncontained_engine_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "CFM International",
+     "model": "LEAP-1A (HPT 2 tầng)",
+     "src": "easa_tcds_e110_leap1a"
+    }
+   ],
+   "sources": [
+    "wikipedia_turbine_blade",
+    "springer_wei2022_tbc",
+    "cambridge_superalloys",
+    "netl_turbine_blade_cooling",
+    "nasa_turbine_cooling_history",
+    "easa_tcds_e110_leap1a"
+   ],
+   "tags": [
+    "cánh tuabin",
+    "tuabin cao áp",
+    "đơn tinh thể",
+    "siêu hợp kim",
+    "làm mát màng",
+    "TBC",
+    "turbine blade",
+    "film cooling",
+    "fir-tree",
+    "single crystal"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/component/wing",
+   "type": "component",
+   "field": "aerospace",
+   "name": {
+    "vi": "cánh máy bay",
+    "en": "wing"
+   },
+   "summary": {
+    "vi": "Bề mặt nâng chính: tiết diện cong (airfoil) đặt ở góc tấn tạo chênh áp trên–dưới sinh lực nâng tỉ lệ diện tích cánh và bình phương vận tốc. Bên trong là hộp dầm (dầm trước–sau, sườn, xà dọc, vỏ) đồng thời là bình nhiên liệu; mép trước gắn slat, mép sau gắn cánh tà và cánh liệng.",
+    "en": "Main lifting surface; an airfoil at angle of attack produces lift proportional to area and speed squared. Internally a spar–rib–stringer–skin box that also serves as the fuel tank."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "structure",
+     "value": "dầm (spar), sườn (rib), xà dọc (stringer), vỏ chịu lực",
+     "src": "faa_phak_ch3_aircraft_construction"
+    },
+    {
+     "key": "critical_angle_of_attack",
+     "range": [
+      16,
+      20
+     ],
+     "unit": "°",
+     "src": "faa_phak_ch5_aerodynamics"
+    },
+    {
+     "key": "lift_vs_speed",
+     "value": "lực nâng ∝ V²: 200 kt gấp 4 lần 100 kt",
+     "src": "faa_phak_ch5_aerodynamics"
+    },
+    {
+     "key": "sweep_effective_dihedral",
+     "value": "10° xuôi sau ≈ 1° nhị diện hiệu dụng",
+     "src": "faa_phak_ch5_aerodynamics"
+    },
+    {
+     "key": "high_wing_effective_dihedral",
+     "value": 5,
+     "unit": "°",
+     "src": "faa_phak_ch5_aerodynamics",
+     "note": "so với cánh thấp"
+    },
+    {
+     "key": "ground_effect_induced_drag_reduction_h_eq_b_over_10",
+     "value": 47.6,
+     "unit": "%",
+     "src": "faa_phak_ch5_aerodynamics",
+     "note": "h=b/4: 23,5%; h=b: 1,4%"
+    },
+    {
+     "key": "ice_0_8mm_lift_loss",
+     "value": 25,
+     "unit": "%",
+     "src": "faa_phak_ch5_aerodynamics"
+    },
+    {
+     "key": "cfrp_weight_saving_vs_aluminium",
+     "value": 30,
+     "unit": "% (tới)",
+     "src": "faa_phak_ch3_aircraft_construction"
+    },
+    {
+     "key": "epoxy_softening",
+     "value": 150,
+     "unit": "°F",
+     "src": "faa_phak_ch3_aircraft_construction",
+     "note": "cánh sơn đen trên sân nóng tới ~220 °F, sơn trắng ~140 °F"
+    },
+    {
+     "key": "aileron_position",
+     "value": "mép sau, từ khoảng giữa cánh ra đầu cánh",
+     "src": "faa_phak_ch3_aircraft_construction"
+    },
+    {
+     "key": "a320_main_gear_track",
+     "value": 7.59,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "càng chính gắn dưới hộp cánh; sải cánh A320 xem core/scale/narrow_body_airliner"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "front",
+     "section"
+    ],
+    "section": "cắt theo dây cung: tiết diện airfoil, hai dầm chữ I (≈ 15% và 60% dây cung là ước lượng thường gặp, chưa có nguồn), sườn có lỗ giảm nhẹ, nhiên liệu trong hộp dầm; gạch 45° cho dầm",
+    "parts_order": [
+     "vỏ trên/dưới",
+     "xà dọc",
+     "dầm trước",
+     "dầm sau",
+     "sườn",
+     "bình nhiên liệu tích hợp",
+     "slat (mép trước)",
+     "cánh tà + cánh liệng + spoiler (mép sau)",
+     "winglet/sharklet"
+    ],
+    "lod": {
+     "<80px": "hình thang xuôi sau, mỏng dần ra đầu",
+     "80-400px": "thấy đường bản lề cánh tà/cánh liệng, động cơ treo dưới, winglet",
+     ">400px": "đường đinh tán theo dầm/sườn, nắp kiểm tra, fairing ray cánh tà"
+    },
+    "motion": "đầu cánh uốn cong lên khi bay (tải nâng), võng xuống khi đỗ đầy nhiên liệu; dòng khí mặt trên nhanh hơn, xoáy đầu cánh cuộn từ dưới lên trên",
+    "colors": "nhôm xám bạc hoặc sơn; vỏ composite xám đen khi cắt; nhiên liệu vàng nhạt trong mặt cắt",
+    "pitfalls": [
+     "Cánh chở khách hiện đại xuôi sau và mỏng dần ra đầu, không phải hình chữ nhật",
+     "Cánh liệng ở phía ngoài, cánh tà ở phía trong",
+     "Hộp dầm là kết cấu chịu lực chính — đừng vẽ cánh rỗng",
+     "Góc tấn thất tốc chỉ ~16–20°: không vẽ máy bay bay bình thường với góc tấn lớn"
+    ]
+   },
+   "parts": [
+    "aerospace/component/flaps_slats"
+   ],
+   "related": [
+    "aerospace/system/flight_controls",
+    "core/law/lift_equation",
+    "core/law/bernoulli",
+    "core/law/drag_equation",
+    "core/scale/narrow_body_airliner",
+    "core/material/aluminium_alloy",
+    "core/material/cfrp"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "civil/incident/aeroelastic_flutter",
+    "aerospace/incident/icing"
+   ],
+   "reference_products": [
+    {
+     "maker": "Airbus",
+     "model": "A320",
+     "src": "airbus_a320_ac"
+    }
+   ],
+   "sources": [
+    "faa_phak_ch3_aircraft_construction",
+    "faa_phak_ch5_aerodynamics",
+    "airbus_a320_ac"
+   ],
+   "tags": [
+    "cánh máy bay",
+    "cánh",
+    "lực nâng",
+    "dầm cánh",
+    "wing",
+    "airfoil",
+    "spar",
+    "rib",
+    "góc tấn",
+    "thất tốc"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/incident/icing",
+   "type": "incident",
+   "field": "aerospace",
+   "name": {
+    "vi": "đóng băng thân máy bay",
+    "en": "airframe icing"
+   },
+   "summary": {
+    "vi": "Giọt nước quá lạnh va vào mép trước cánh, đuôi, cảm biến và đông lại thành băng, làm biến dạng tiết diện cánh: lực nâng giảm, lực cản tăng, dòng khí tách sớm nên thất tốc ở góc tấn nhỏ hơn bình thường; băng trong ống pitot làm sai tốc độ. Chống bằng ủng cao su bơm phồng, khí nóng trích máy nén, dung dịch chống đông và sưởi điện.",
+    "en": "Supercooled droplets freeze on leading edges and probes, distorting the airfoil (less lift, more drag, earlier stall) and blocking air-data sensors; countered by pneumatic boots, bleed-air or electric heating and fluid systems."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "ice_thickness_for_25pct_lift_loss",
+     "value": 0.8,
+     "unit": "mm",
+     "src": "faa_phak_ch5_aerodynamics",
+     "note": "0,8 mm trên mặt trên cánh làm tăng cản và giảm lực nâng ~25%"
+    },
+    {
+     "key": "lift_loss_from_0_8mm_ice",
+     "value": 25,
+     "unit": "%",
+     "src": "faa_phak_ch5_aerodynamics"
+    },
+    {
+     "key": "stall_with_ice",
+     "value": "tách dòng ở góc tấn nhỏ hơn góc tới hạn",
+     "src": "faa_phak_ch5_aerodynamics"
+    },
+    {
+     "key": "icing_altitude_typical_max",
+     "value": 18000,
+     "unit": "ft",
+     "src": "faa_phak_ch5_aerodynamics",
+     "note": "đôi khi cao hơn"
+    },
+    {
+     "key": "deice_boots",
+     "value": "ủng cao su mép trước, bơm phồng theo chu kỳ bằng bơm khí nén hoặc bleed air",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "thermal_anti_ice",
+     "value": "khí nóng máy nén sưởi mép trước (máy bay tuabin)",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "heated_sensors",
+     "value": "pitot, cổng tĩnh, cảm biến báo thất tốc sưởi điện",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "windscreen_heat_compass_deviation",
+     "value": 40,
+     "unit": "° (tới)",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "light_aircraft_certification",
+     "value": "đa số máy bay nhẹ chỉ có pitot sưởi, không được chứng nhận bay trong băng",
+     "src": "faa_phak_ch7_aircraft_systems"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "cắt tiết diện cánh: lớp băng ở mép trước — băng trong (glaze) dạng sừng kép, băng xốp (rime) dạng mũi nhọn trắng đục; ủng cao su đen bọc mép trước",
+    "parts_order": [
+     "giọt nước quá lạnh",
+     "lớp băng",
+     "ủng cao su (khi có)",
+     "vỏ mép trước",
+     "hộp cánh"
+    ],
+    "lod": {
+     "<80px": "viền trắng ở mép trước cánh và đuôi",
+     "80-400px": "gờ băng sau vùng ủng, dòng khí tách sớm phía sau gờ",
+     ">400px": "hình sừng băng, ủng phồng nứt băng, ống pitot bị bịt"
+    },
+    "motion": "giai đoạn 1: giọt bay theo dòng va mép trước, đông lại; giai đoạn 2: băng dày dần, dòng mặt trên tách sớm, kim tốc độ/thất tốc; giai đoạn 3: ủng phồng → băng nứt rơi; gờ băng sau ủng vẫn còn",
+    "colors": "băng trong: trắng xanh trong suốt; băng xốp: trắng đục; ủng: đen; khí lạnh xanh",
+    "pitfalls": [
+     "Băng bám ở mép trước và mặt hướng gió, không phủ đều cả cánh",
+     "Không vẽ băng như tuyết đọng mặt trên khi đang bay",
+     "Ủng chỉ phủ mép trước — gờ băng có thể mọc phía sau vùng ủng",
+     "Đóng băng xảy ra trong mây/mưa phùn quá lạnh, không phải trời quang khô"
+    ]
+   },
+   "related": [
+    "aerospace/component/wing",
+    "aerospace/system/flight_controls",
+    "core/law/lift_equation"
+   ],
+   "failures": [
+    "core/failure/design_error",
+    "core/failure/maintenance_error"
+   ],
+   "incidents_to_check": [
+    {
+     "case": "American Eagle 4184, ATR 72, Roselawn, Indiana, 31/10/1994 — băng mưa phùn quá lạnh tạo gờ sau ủng, lăn ngoài kiểm soát",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-96/01 (1996)",
+     "status": "chưa mở được báo cáo trong phiên này"
+    },
+    {
+     "case": "Air France 447, A330, 1/6/2009 — tinh thể băng làm ống pitot mất tín hiệu tốc độ",
+     "agency": "BEA",
+     "report": "Final Report, 7/2012",
+     "status": "chưa mở được báo cáo trong phiên này"
+    }
+   ],
+   "sources": [
+    "faa_phak_ch5_aerodynamics",
+    "faa_phak_ch7_aircraft_systems"
+   ],
+   "tags": [
+    "đóng băng",
+    "băng trên cánh",
+    "icing",
+    "airframe icing",
+    "ủng phá băng",
+    "deicing boot",
+    "anti-ice",
+    "pitot",
+    "thất tốc",
+    "supercooled"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/incident/uncontained_engine_failure",
+   "type": "incident",
+   "field": "aerospace",
+   "name": {
+    "vi": "hỏng động cơ văng mảnh (không giữ được mảnh vỡ)",
+    "en": "uncontained engine failure"
+   },
+   "summary": {
+    "vi": "Một bộ phận quay năng lượng cao (đĩa, cánh quạt, cánh tuabin) gãy và mảnh văng xuyên qua vỏ động cơ, có thể đâm vào cánh, bình nhiên liệu, thân hay đường thuỷ lực. Vỏ quạt được thiết kế giữ được một cánh gãy, nhưng mảnh đĩa rotor mang động năng quá lớn để chặn — nên đĩa được giới hạn tuổi thọ và kiểm tra nứt.",
+    "en": "A high-energy rotating part (disk, fan or turbine blade) breaks and fragments exit the engine case, possibly hitting wings, tanks, fuselage or hydraulics; disk fragments are generally too energetic to contain."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "leap1a_fan_speed_100pct",
+     "value": 3856,
+     "unit": "vòng/phút",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_hp_rotor_max_speed",
+     "value": 19391,
+     "unit": "vòng/phút",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_fan_tip_speed",
+     "value": 400,
+     "unit": "m/s",
+     "derived": true,
+     "note": "π × 1,98 m × 3856/60 ≈ 400 m/s; đường kính quạt 1,98 m (78 in) lấy từ CFM qua thẻ wikipedia_cfm_leap — chưa mở được trang CFM/Safran chính thức (bị chặn), nên chỉ coi là cỡ độ lớn"
+    },
+    {
+     "key": "ac20128_one_third_disc_spread",
+     "value": 3,
+     "unit": "độ (±)",
+     "src": "faa_ac_20_128a_rotor_burst",
+     "note": "mảnh một phần ba đĩa; mảnh trung gian ±5°, mảnh nhỏ và mảnh cánh quạt ±15°"
+    },
+    {
+     "key": "ac20128_intermediate_spread",
+     "value": 5,
+     "unit": "độ (±)",
+     "src": "faa_ac_20_128a_rotor_burst",
+     "note": "khối lượng mảnh trung gian = 1/30 đĩa có cánh, bay ở tốc độ vành"
+    },
+    {
+     "key": "ac20128_small_fragment_spread",
+     "value": 15,
+     "unit": "độ (±)",
+     "src": "faa_ac_20_128a_rotor_burst"
+    },
+    {
+     "key": "ual232_fan_disk_diameter",
+     "value": 32,
+     "unit": "in",
+     "src": "ntsb_aar_90_06_ual232_report",
+     "note": "đĩa quạt tầng 1 CF6-6, titan, 370 lb"
+    },
+    {
+     "key": "ual232_containment_ring_diameter",
+     "value": 86,
+     "unit": "in",
+     "src": "ntsb_aar_90_06_ual232_report",
+     "note": "vòng chứa thép không gỉ chỉ thiết kế cho một cánh gãy, không giữ được mảnh đĩa"
+    },
+    {
+     "key": "ual232_hard_alpha_cavity_size",
+     "value": 0.055,
+     "unit": "in",
+     "src": "ntsb_aar_90_06_ual232_report",
+     "note": "hốc nơi khởi nứt mỏi ở mặt lỗ tâm đĩa; vùng mỏi 1.24 × 0.56 in"
+    },
+    {
+     "key": "ual232_disk_cycles",
+     "value": 15503,
+     "unit": "chu kỳ",
+     "src": "ntsb_aar_90_06_ual232_report",
+     "note": "41,009 giờ; thăm xưởng cuối 760 chu kỳ trước tai nạn"
+    },
+    {
+     "key": "ual232_fatalities",
+     "value": 111,
+     "unit": "người",
+     "src": "ntsb_aar_90_06_ual232_report",
+     "note": "1 tiếp viên + 110 hành khách / 296 người"
+    },
+    {
+     "key": "qf32_disc_fragments",
+     "value": 3,
+     "unit": "mảnh chính",
+     "src": "atsb_ao_2010_089_qf32",
+     "note": "đĩa tuabin IP Trent 900 vỡ ba mảnh; mảnh lớn nhất ~40% chu vi"
+    },
+    {
+     "key": "qf32_stub_pipe_min_wall",
+     "value": 0.5,
+     "unit": "mm",
+     "src": "atsb_ao_2010_089_qf32",
+     "note": "giới hạn tối thiểu Rolls-Royce đặt sau sự cố"
+    },
+    {
+     "key": "qf32_altitude_at_failure",
+     "value": 7000,
+     "unit": "ft",
+     "src": "atsb_ao_2010_089_qf32",
+     "note": "~4 phút sau cất cánh từ Changi"
+    },
+    {
+     "key": "swa1380_fan_speed_drop",
+     "value": "quạt 99.5% → 61.5%; lõi 97.8% → 89.8%",
+     "src": "ntsb_aar_19_03_swa1380"
+    },
+    {
+     "key": "swa1380_fan_blades",
+     "value": 24,
+     "unit": "cánh",
+     "src": "ntsb_aar_19_03_swa1380",
+     "note": "CFM56-7B; cánh rộng ~11 in, nặng ~10.83 lb"
+    },
+    {
+     "key": "swa1380_altitude",
+     "value": 32648,
+     "unit": "ft",
+     "src": "ntsb_aar_19_03_swa1380"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "cắt dọc động cơ, đánh dấu tầng hỏng; vẽ đường bay mảnh theo phương tiếp tuyến/hướng kính trong mặt phẳng quay của tầng đó",
+    "parts_order": [
+     "vỏ quạt/vỏ chứa",
+     "cánh quạt hoặc đĩa hỏng",
+     "vỏ động cơ",
+     "nacelle",
+     "cánh/thân máy bay bị trúng"
+    ],
+    "lod": {
+     "<80px": "tia khói + mảnh bắn ra từ một vòng của động cơ",
+     "80-400px": "lỗ thủng trên nacelle, mảnh bay ngang mặt phẳng quay, vệt nhiên liệu rò",
+     ">400px": "mặt gãy mỏi có vết sóng (beach marks) trên chân cánh/đĩa, mép vỏ rách hướng ra ngoài"
+    },
+    "motion": "giai đoạn 1: vết nứt mỏi lớn dần qua hàng nghìn chu kỳ (UAL 232: 15.503 chu kỳ; vết sóng); giai đoạn 2: gãy tức thời, mảnh văng theo phương tiếp tuyến với tốc độ vành/đầu cánh (cỡ 400 m/s ở quạt LEAP — số tính, chỉ để chỉ độ lớn) trong dải góc hẹp quanh mặt phẳng quay (±3° mảnh 1/3 đĩa, ±5° trung gian, ±15° mảnh nhỏ theo AC 20-128A); giai đoạn 3: rotor mất cân bằng rung mạnh, nacelle vỡ, mảnh trúng kết cấu",
+    "colors": "titan/niken xám; vết gãy mới sáng, vùng mỏi cũ xỉn có vân; lửa cam nếu cháy nhiên liệu",
+    "pitfalls": [
+     "Mảnh văng nằm trong mặt phẳng quay của tầng hỏng, không bắn thẳng về trước/sau",
+     "Vết thủng vỏ mép rách hướng ra ngoài",
+     "Mặt gãy mỏi phẳng có vân sóng, vùng gãy cuối thô — không vẽ gãy như cắt bằng dao",
+     "Không phải cháy động cơ nào cũng là văng mảnh",
+     "Vỏ quạt chỉ được thiết kế giữ một cánh gãy; đĩa vỡ (UAL 232, QF32) xé vòng chứa — vẽ mảnh đĩa lớn khác mảnh cánh.",
+     "Vòng chứa/vỏ quạt có thể giữ được mảnh cánh (SWA 1380) mà nắp động cơ và cửa hút vẫn vỡ — hỏng thứ cấp cũng nguy hiểm."
+    ]
+   },
+   "related": [
+    "aerospace/component/turbine_blade",
+    "aerospace/component/compressor_stage",
+    "aerospace/machine/turbofan"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/creep",
+    "core/failure/maintenance_error",
+    "core/failure/fretting"
+   ],
+   "sources": [
+    "easa_tcds_e110_leap1a",
+    "wikipedia_cfm_leap",
+    "faa_ac_20_128a_rotor_burst",
+    "ntsb_aar_90_06_ual232_report",
+    "atsb_ao_2010_089_qf32",
+    "ntsb_aar_19_03_swa1380"
+   ],
+   "tags": [
+    "văng mảnh",
+    "nổ động cơ",
+    "hỏng động cơ",
+    "uncontained engine failure",
+    "rotor burst",
+    "đĩa tuabin",
+    "cánh quạt gãy",
+    "fan blade out"
+   ],
+   "checked": "2026-11-30",
+   "cases": [
+    {
+     "name": "United 232, DC-10, Sioux City — đĩa quạt tầng 1 CF6-6 vỡ, mất ba hệ thuỷ lực",
+     "date": "1989-07-19",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-90/06",
+     "src": "ntsb_aar_90_06_ual232_report",
+     "note": ""
+    },
+    {
+     "name": "Qantas 32, A380 Trent 900 — ống dầu nứt mỏi → cháy dầu → đĩa tuabin IP vỡ",
+     "date": "2010-11-04",
+     "agency": "ATSB",
+     "report": "AO-2010-089 (Final, 27/6/2013)",
+     "src": "atsb_ao_2010_089_qf32",
+     "note": ""
+    },
+    {
+     "name": "Southwest 1380, 737-700 CFM56-7B — cánh quạt gãy ở chân, vỏ động cơ vỡ, cửa sổ bật",
+     "date": "2018-04-17",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-19/03",
+     "src": "ntsb_aar_19_03_swa1380",
+     "note": "vỏ quạt giữ được mảnh cánh nhưng nắp quạt/cửa hút vỡ; không phải đĩa vỡ"
+    }
+   ]
+  },
+  {
+   "id": "aerospace/machine/liquid_rocket_engine",
+   "type": "machine",
+   "field": "aerospace",
+   "name": {
+    "vi": "động cơ tên lửa nhiên liệu lỏng",
+    "en": "liquid-propellant rocket engine"
+   },
+   "summary": {
+    "vi": "Bơm (hoặc đẩy bằng áp) nhiên liệu và chất oxy hoá lỏng từ bồn qua kim phun vào buồng đốt áp cao; khí cháy nóng thoát qua ống phụt hội tụ–phân kỳ (de Laval), tăng tốc lên siêu âm và tạo lực đẩy. Không cần không khí bên ngoài; vách buồng đốt và ống phụt được làm mát bằng chính nhiên liệu chạy trong kênh (làm mát tái sinh).",
+    "en": "Pumps or pressure-feeds liquid fuel and oxidizer through an injector into a high-pressure chamber; hot gas expands through a converging–diverging nozzle to supersonic speed. Walls are usually regeneratively cooled by the fuel."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "isp_vacuum_lox_lh2_rs25",
+     "value": 452.3,
+     "unit": "s",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "RS-25 (SSME) mức 109%; Wikipedia ghi 453 s — lấy số chính thức của nhà chế tạo"
+    },
+    {
+     "key": "isp_vacuum_lox_rp1_f1",
+     "value": 304.1,
+     "unit": "s",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "F-1 Saturn V tầng 1; mực nước biển 265.4 s"
+    },
+    {
+     "key": "isp_sea_level_lox_rp1_f1",
+     "value": 265.4,
+     "unit": "s",
+     "src": "nasa_msfc_f1_waking_a_giant"
+    },
+    {
+     "key": "rs25_chamber_pressure",
+     "value": 2994,
+     "unit": "psia",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "mức công suất 109%; đối chiếu một nguồn đại học cho 3260 psia ở 109% — chưa mở được nguồn đó nên chỉ dùng số L3Harris"
+    },
+    {
+     "key": "rs25_chamber_pressure_bar",
+     "value": 206.4,
+     "unit": "bar",
+     "derived": true,
+     "note": "2994 psia × 0,0689476 bar/psi ≈ 206 bar"
+    },
+    {
+     "key": "f1_chamber_pressure",
+     "value": 982,
+     "unit": "psia",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "Wikipedia ghi 70 bar (~1015 psi); lấy số NASA"
+    },
+    {
+     "key": "f1_chamber_pressure_bar",
+     "value": 67.7,
+     "unit": "bar",
+     "derived": true,
+     "note": "982 psia × 0,0689476 ≈ 67,7 bar"
+    },
+    {
+     "key": "rs25_h2_pump_discharge",
+     "value": 6276,
+     "unit": "psia",
+     "src": "l3harris_rs25_spec_sheet"
+    },
+    {
+     "key": "rs25_o2_pump_discharge",
+     "value": 7268,
+     "unit": "psia",
+     "src": "l3harris_rs25_spec_sheet"
+    },
+    {
+     "key": "rs25_h2_pump_power",
+     "value": 71140,
+     "unit": "hp",
+     "src": "l3harris_rs25_spec_sheet"
+    },
+    {
+     "key": "rs25_o2_pump_power",
+     "value": 23260,
+     "unit": "hp",
+     "src": "l3harris_rs25_spec_sheet"
+    },
+    {
+     "key": "rs25_nozzle_area_ratio",
+     "value": 69,
+     "unit": "",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "cửa ra/cổ họng, 69:1"
+    },
+    {
+     "key": "rs25_mixture_ratio_ox_fuel",
+     "value": 6.03,
+     "unit": "",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "khối lượng chất oxy hoá/nhiên liệu"
+    },
+    {
+     "key": "f1_mixture_ratio_ox_fuel",
+     "value": 2.27,
+     "unit": "",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "LOX/RP-1"
+    },
+    {
+     "key": "rs25_operating_temperature_range_F",
+     "range": [
+      -423,
+      6000
+     ],
+     "unit": "°F",
+     "src": "nasa_rs25_fact_sheet_2020",
+     "note": "từ nhiên liệu hydro lạnh đến khí đốt nóng nhất"
+    },
+    {
+     "key": "rs25_hot_gas_temperature_K",
+     "value": 3589,
+     "unit": "K",
+     "derived": true,
+     "note": "(6000 °F − 32)/1,8 + 273,15 ≈ 3589 K, từ giới hạn trên 6000 °F của tờ NASA"
+    },
+    {
+     "key": "rs25_dry_mass",
+     "value": 7774,
+     "unit": "lb",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "≈ 3.526 t; NASA ghi 3.49 t (7,800 lb); Wikipedia ghi 3177 kg — lệch, dùng số nhà chế tạo/NASA"
+    },
+    {
+     "key": "rs25_size",
+     "value": "168 in dài × 96 in rộng (4.2 m × 2.4 m)",
+     "src": "nasa_rs25_fact_sheet_2020"
+    },
+    {
+     "key": "rs25_thrust_vacuum",
+     "value": 512300,
+     "unit": "lb",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "mức 109%"
+    },
+    {
+     "key": "rs25_thrust_sea_level",
+     "value": 418000,
+     "unit": "lb",
+     "src": "l3harris_rs25_spec_sheet",
+     "note": "NASA ghi 416,300 lb; hai nguồn lệch nhỏ, độ lớn như nhau"
+    },
+    {
+     "key": "rs25_throttle_range",
+     "range": [
+      67,
+      109
+     ],
+     "unit": "% RPL",
+     "src": "nasa_haer_tx116_ssme_throttle",
+     "note": "SSME giảm ga 67–109% lực đẩy định mức (RPL), bước 1%. Thay cho 'khoảng 2 lần' (Wikipedia, chưa kiểm); đây là số của một động cơ, không phải dải chung"
+    },
+    {
+     "key": "f1_thrust_sea_level",
+     "value": 1522000,
+     "unit": "lbf",
+     "src": "nasa_msfc_f1_waking_a_giant"
+    },
+    {
+     "key": "f1_thrust_vacuum",
+     "value": 1748200,
+     "unit": "lbf",
+     "src": "nasa_msfc_f1_waking_a_giant"
+    },
+    {
+     "key": "f1_mass",
+     "value": 18616,
+     "unit": "lb",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "Wikipedia ghi 8391 kg — lệch; lấy số NASA"
+    },
+    {
+     "key": "f1_propellant_flow",
+     "value": 5737,
+     "unit": "lb/s",
+     "src": "nasa_msfc_f1_waking_a_giant"
+    },
+    {
+     "key": "f1_size",
+     "value": "18.4 ft cao × 12 ft rộng",
+     "src": "nasa_msfc_f1_waking_a_giant"
+    },
+    {
+     "key": "f1_nozzle_regen_cooled_to_expansion",
+     "value": 10,
+     "unit": ":1",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "đoạn nối dài làm mát màng bằng khí xả tuabin đến 16:1"
+    },
+    {
+     "key": "f1_injector_compartments",
+     "value": 13,
+     "unit": "ngăn",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "kim phun va chạm có vách ngăn"
+    },
+    {
+     "key": "power_cycle_examples",
+     "value": "RS-25: đốt tầng (staged combustion); F-1: máy tạo khí (gas generator); ngoài ra có đẩy bằng áp suất và trích khí buồng đốt (tapoff) trong SP-125",
+     "src": "nasa_sp125_liquid_rocket_design",
+     "note": "chưa mở nguồn nào liệt kê đủ bảy chu trình như Wikipedia"
+    },
+    {
+     "key": "injector_pressure_drop_rule_of_thumb",
+     "range": [
+      15,
+      20
+     ],
+     "unit": "% áp buồng đốt",
+     "src": "nasa_sp125_liquid_rocket_design",
+     "note": "áp rơi qua kim phun giữ đủ lớn để tách dòng cấp khỏi dao động buồng"
+    },
+    {
+     "key": "chugging_frequency_max",
+     "value": 180,
+     "unit": "cps",
+     "src": "nasa_sp125_liquid_rocket_design",
+     "note": "dao động tần số thấp (chugging) dưới khoảng 180 cps; hay xảy ra lúc khởi động, tắt máy, mức đẩy thấp"
+    },
+    {
+     "key": "buzzing_frequency",
+     "range": [
+      200,
+      1000
+     ],
+     "unit": "cps",
+     "src": "nasa_sp125_liquid_rocket_design",
+     "note": "dao động tần số trung gian (buzzing)"
+    },
+    {
+     "key": "wall_heat_flux_location",
+     "value": "lớn nhất gần cổ họng",
+     "src": "nasa_sp125_liquid_rocket_design",
+     "note": "không có số cụ thể đã kiểm"
+    },
+    {
+     "key": "f1_instability_engine_loss_date",
+     "value": "28/6/1962",
+     "src": "nasa_sp4206_ch4_f1_instability",
+     "note": "dao động cháy làm mất hoàn toàn một động cơ F-1 khi thử"
+    },
+    {
+     "key": "f1_instability_duration_early_ms",
+     "value": 1600,
+     "unit": "ms",
+     "src": "nasa_sp4206_ch4_f1_instability",
+     "note": "dao động tự kích kéo dài hơn mức này ở thiết kế đầu"
+    },
+    {
+     "key": "f1_instability_recovery_final_ms",
+     "value": 100,
+     "unit": "ms",
+     "src": "nasa_sp4206_ch4_f1_instability",
+     "note": "thiết kế cuối hồi phục dưới mức này sau khi bị kích bằng bom nhỏ"
+    },
+    {
+     "key": "first_flight",
+     "value": "Goddard 16/3/1926, Auburn (Massachusetts): bay 2.5 s, cao 41 ft, hạ cách 184 ft",
+     "src": "nasa_goddard_first_liquid_rocket_1926",
+     "note": "một trang NASA Science khác ghi 4.2 s; số 2.5 s được nhiều trang NASA/Smithsonian lặp lại"
+    },
+    {
+     "key": "lh2_vs_rp1_tank_size",
+     "value": "RP đặc hơn liquid hydrogen nên bồn nhỏ hơn dù xung lực riêng thấp hơn",
+     "src": "nasa_msfc_f1_waking_a_giant",
+     "note": "không có số mật độ đã kiểm"
+    },
+    {
+     "key": "rs25_chamber_pressure_rated",
+     "value": 3006,
+     "unit": "psia",
+     "src": "nasa_ntrs_19970028362_ssme_chamber",
+     "note": "áp suất buồng đốt chính định mức SSME 3006 psia (≈ 207 bar); thử 100% RPL"
+    },
+    {
+     "key": "lh2_density",
+     "value": 71.265,
+     "unit": "kg/m³",
+     "src": "nist_webbook_hydrogen_saturation",
+     "note": "NIST: 71.265 kg/m³ ở 20 K (bão hoà), 70.115 kg/m³ ở 21 K; số cũ 70 kg/m³ (Wikipedia) là làm tròn. RP-1 ~820 kg/m³ chưa có nguồn tier 1–3 (chỉ có bảng Dunn 1997 trên trang NSS, tier 4)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc trục: buồng đốt trụ → cổ họng thắt → loa phụt; thành ống phụt có kênh/ống làm mát; kim phun dạng tấm đục lỗ ở đầu; bơm tuabin đặt cạnh",
+    "parts_order": [
+     "ống nhiên liệu/oxy hoá từ bồn",
+     "van chính",
+     "bơm tuabin (turbopump) + máy tạo khí/tiền buồng đốt",
+     "tấm kim phun",
+     "buồng đốt",
+     "cổ họng",
+     "loa phụt (có kênh làm mát)",
+     "khớp cardan (gimbal) phía trên"
+    ],
+    "lod": {
+     "<80px": "chuông loe + ngọn lửa",
+     "80-400px": "thấy buồng đốt, cổ họng, loa, bơm tuabin và ống dẫn",
+     ">400px": "ống làm mát chạy dọc loa, ống xả máy tạo khí (kiểu F-1/Merlin), kim phun"
+    },
+    "motion": "nhiên liệu xanh (lạnh) chảy ngược dọc vách loa lên buồng đốt (làm mát tái sinh), khí nóng cam phụt ra; ở khí quyển thấp ngọn lửa bó hẹp, lên cao loe rộng; gimbal lắc vài độ để lái",
+    "colors": "loa phụt đồng/niken đỏ sẫm–nâu, thép ống; LOX/LH2 xanh lạnh; khí cháy LOX/LH2 gần trong suốt có đĩa sốc, RP-1 cam vàng có khói",
+    "pitfalls": [
+     "Cổ họng là chỗ hẹp nhất — không vẽ ống phụt thẳng như ống khói",
+     "Kiểu máy tạo khí có ống xả phụ khói đen (F-1); kiểu đốt tầng (RS-25) thì không",
+     "Lửa LOX/LH2 gần như không màu, không vẽ cam đặc",
+     "Đĩa sốc (Mach diamonds) nằm trong luồng phụt, không vẽ ngoài",
+     "Kim phun F-1 chia 13 ngăn có vách ngăn (baffle) — vách ngăn chống dao động cháy ngang, vẽ như cánh nan gắn mặt kim phun.",
+     "Tỉ lệ nở ống phụt RS-25 là 69:1 so với cổ họng — loa phụt rất dài và loe; không vẽ buồng đốt và loa cỡ ngang nhau."
+    ]
+   },
+   "related": [
+    "core/law/newton_second_law",
+    "core/law/conservation_of_mass_continuity",
+    "core/law/ideal_gas",
+    "aerospace/component/combustor"
+   ],
+   "failures": [
+    "core/failure/thermal_shock",
+    "core/failure/resonance_failure",
+    "core/failure/overheating",
+    "core/failure/seal_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "Aerojet Rocketdyne (nay L3Harris)",
+     "model": "RS-25",
+     "src": "l3harris_rs25_spec_sheet"
+    },
+    {
+     "maker": "Rocketdyne",
+     "model": "F-1",
+     "src": "nasa_msfc_f1_waking_a_giant"
+    }
+   ],
+   "sources": [
+    "l3harris_rs25_spec_sheet",
+    "nasa_rs25_fact_sheet_2020",
+    "nasa_msfc_f1_waking_a_giant",
+    "nasa_sp125_liquid_rocket_design",
+    "nasa_sp4206_ch4_f1_instability",
+    "nasa_goddard_first_liquid_rocket_1926",
+    "nasa_haer_tx116_ssme_throttle",
+    "nasa_ntrs_19970028362_ssme_chamber",
+    "nist_webbook_hydrogen_saturation"
+   ],
+   "tags": [
+    "động cơ tên lửa",
+    "tên lửa nhiên liệu lỏng",
+    "rocket engine",
+    "liquid rocket",
+    "RS-25",
+    "F-1",
+    "Merlin",
+    "ống phụt de Laval",
+    "bơm tuabin",
+    "xung lực riêng"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "chamber_pressure_typical",
+     "range": [
+      10,
+      200
+     ],
+     "unit": "bar",
+     "src_claimed": "wikipedia_rocket_engine",
+     "note": "dải 10–200 bar chỉ có Wikipedia; chưa có nguồn tier 1–3 cho dải chung. Lưu ý SSME đã có nguồn NASA áp suất buồng 3006 psia (≈ 207 bar) nằm ngoài 200 bar nên dải 'điển hình' có thể không bao hết động cơ chu trình đốt tầng"
+    },
+    {
+     "key": "hot_gas_sound_speed_min",
+     "value": 1700,
+     "unit": "m/s",
+     "note": "tốc độ âm khí nóng > 1700 m/s và ống phụt tăng vận tốc thêm 1,5–2 lần: đã thử tìm nguồn NASA/NTRS, chưa thấy nguồn tier 1–3 nêu đúng số này; số gốc Wikipedia",
+     "src_claimed": "wikipedia_rocket_engine"
+    },
+    {
+     "key": "wall_heat_flux",
+     "range": [
+      0.8,
+      80
+     ],
+     "unit": "MW/m²",
+     "note": "dòng nhiệt vách 0,8–80 MW/m², lớn nhất ở cổ họng: NASA NTRS chỉ có số của từng động cơ (vd Li/F2/H2 khoảng 16 MW/m² ở buồng, 27 MW/m² ở cổ họng), chưa có dải chung tier 1–3; số gốc Wikipedia",
+     "src_claimed": "wikipedia_rocket_engine"
+    },
+    {
+     "key": "merlin1d_mass_thrust",
+     "value": "467 kg; 825 kN",
+     "src_claimed": "wikipedia_rocket_engine",
+     "note": "467 kg; 825 kN chỉ có Wikipedia; các nguồn thứ cấp khác ghi Merlin 1D 470 kg và 845 kN mực nước biển (bản FT); chưa mở được trang kỹ thuật tier 1 của SpaceX (trang JS)"
+    }
+   ]
+  },
+  {
+   "id": "aerospace/machine/turbofan",
+   "type": "machine",
+   "field": "aerospace",
+   "name": {
+    "vi": "động cơ phản lực cánh quạt đẩy (turbofan)",
+    "en": "turbofan engine"
+   },
+   "summary": {
+    "vi": "Động cơ tuabin khí có quạt lớn phía trước do tuabin thấp áp kéo qua trục trong; phần lớn khí qua quạt đi vòng ngoài lõi (nhánh vòng), chỉ một phần nhỏ đi qua máy nén, buồng đốt, tuabin của lõi. Đẩy nhiều không khí với vận tốc vừa phải nên tiết kiệm nhiên liệu hơn turbojet; động cơ chở khách hiện nay có tỉ số nhánh vòng khoảng 10–12.",
+    "en": "Gas turbine with a large front fan driven by the low-pressure turbine; most fan air bypasses the core, giving much better fuel efficiency than a turbojet. Modern airliner engines have bypass ratios around 10–12."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "layout_leap1a",
+     "value": "1 quạt + 3 LPC + 10 HPC, buồng đốt hình khuyên, 2 HPT + 7 LPT, hai trục",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_length",
+     "value": 3328,
+     "unit": "mm",
+     "src": "easa_tcds_e110_leap1a",
+     "note": "từ mặt bích vỏ quạt tới khung sau tuabin, không gồm nacelle"
+    },
+    {
+     "key": "leap1a_envelope_width",
+     "value": 2543,
+     "unit": "mm",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_envelope_height",
+     "value": 2368,
+     "unit": "mm",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_mass",
+     "value": 2990,
+     "unit": "kg",
+     "src": "easa_tcds_e110_leap1a",
+     "note": "kèm dầu và nhiên liệu"
+    },
+    {
+     "key": "leap1a_takeoff_thrust",
+     "range": [
+      10680,
+      14305
+     ],
+     "unit": "daN",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_n1_100pct",
+     "value": 3856,
+     "unit": "vòng/phút",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_n2_100pct",
+     "value": 16645,
+     "unit": "vòng/phút",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_egt_takeoff",
+     "value": 1060,
+     "unit": "°C",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "key": "leap1a_fan_diameter",
+     "value": 1.98,
+     "unit": "m",
+     "src": "wikipedia_cfm_leap",
+     "note": "78 in; tier 4, khớp với bao cao 2,368 m của TCDS"
+    },
+    {
+     "key": "leap1a_bypass_ratio",
+     "value": 11,
+     "unit": "",
+     "src": "wikipedia_cfm_leap"
+    },
+    {
+     "key": "leap1a_overall_pressure_ratio",
+     "value": 40,
+     "unit": "",
+     "src": "wikipedia_cfm_leap"
+    },
+    {
+     "key": "bypass_ratio_examples",
+     "value": "Conway 0,3; JT8D ~1; CFM56 5–6,6; GE90 8,7–9,9; PW1000G 12,5",
+     "src": "wikipedia_turbofan"
+    },
+    {
+     "key": "bypass_thrust_share",
+     "range": [
+      30,
+      70
+     ],
+     "unit": "%",
+     "src": "wikipedia_turbofan",
+     "note": "dẫn FAA AFH 2004"
+    },
+    {
+     "key": "leap1a_fan_tip_speed",
+     "value": 400,
+     "unit": "m/s",
+     "derived": true,
+     "note": "π × 1,98 × 3856/60 ≈ 400 m/s"
+    },
+    {
+     "key": "spool_up_time_max",
+     "value": 10,
+     "unit": "s",
+     "src": "faa_afh_ch16_jet",
+     "note": "từ không tải lên toàn lực, có thể tới ~10 s"
+    },
+    {
+     "key": "leap1b_dims",
+     "value": "3147 × 2421 × 2256 mm, khô ≤2780 kg, 5 tầng LPT",
+     "src": "easa_tcds_e115_leap1b"
+    }
+   ],
+   "proportions": {
+    "length_to_fan_diameter": {
+     "range": [
+      1.68,
+      1.68
+     ],
+     "default": 1.68,
+     "unit": "",
+     "src": "easa_tcds_e110_leap1a",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo CFM LEAP-1A, không phải dải chung: 3328/1980 (quạt từ wikipedia_cfm_leap); chiều dài TCDS không gồm cửa hút và ống xả nacelle"
+    },
+    "fan_diameter_to_envelope_height": {
+     "range": [
+      0.84,
+      0.84
+     ],
+     "default": 0.84,
+     "unit": "",
+     "src": "easa_tcds_e110_leap1a",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "1980/2368 — vỏ quạt dày khoảng 0,19 m mỗi bên"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "cắt dọc nửa trên trục (kiểu cutaway): nacelle – ống nhánh vòng – lõi; gạch 45° cho vỏ, trục trong và trục ngoài khác màu",
+    "parts_order": [
+     "nacelle + cửa hút",
+     "quạt (cánh composite)",
+     "stator quạt (OGV) trong ống vòng",
+     "booster (LPC 3 tầng)",
+     "HPC 10 tầng",
+     "buồng đốt hình khuyên",
+     "HPT 2 tầng",
+     "LPT 7 tầng",
+     "ống phụt lõi + chóp xả",
+     "ống phụt nhánh vòng"
+    ],
+    "lod": {
+     "<80px": "ống tròn to phía trước thon về sau, chóp xả nhô ra",
+     "80-400px": "quạt lớn chiếm gần hết đường kính; lõi nhỏ ở giữa; hai luồng xả lồng nhau",
+     ">400px": "đủ tầng máy nén/tuabin, hai trục đồng tâm, hộp phụ kiện dưới vỏ quạt, bộ đảo chiều lực đẩy"
+    },
+    "motion": "quạt và LPT quay cùng trục (~64 vòng/s ở 100% N1), lõi HPC/HPT quay nhanh hơn ~4,3 lần (16645/3856); luồng vòng xanh lạnh bao quanh luồng lõi cam nóng; quạt quay nhanh → dùng mờ/bánh xe ngược",
+    "colors": "nacelle nhôm trắng/xám; cánh quạt composite xám đen viền titan; lõi niken xám; khí lạnh xanh, khí nóng cam",
+    "pitfalls": [
+     "Lõi nhỏ hơn quạt nhiều (BPR ~11) — không vẽ lõi to bằng quạt",
+     "Trục quạt chạy xuyên trong trục lõi: hai trục đồng tâm",
+     "Quạt và LPT quay cùng tốc độ, HPC/HPT quay nhanh hơn",
+     "Không vẽ lửa phụt ra ống xả động cơ dân dụng (không có đốt sau)"
+    ]
+   },
+   "parts": [
+    "aerospace/component/compressor_stage",
+    "aerospace/component/combustor",
+    "aerospace/component/turbine_blade"
+   ],
+   "related": [
+    "aerospace/machine/turbojet",
+    "aerospace/machine/turboprop",
+    "core/law/newton_second_law",
+    "core/drawing/cutaway",
+    "core/animation/wagon_wheel"
+   ],
+   "failures": [
+    "aerospace/incident/uncontained_engine_failure",
+    "core/failure/fatigue",
+    "core/failure/creep",
+    "core/failure/erosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "CFM International",
+     "model": "LEAP-1A",
+     "src": "easa_tcds_e110_leap1a"
+    },
+    {
+     "maker": "CFM International",
+     "model": "LEAP-1B",
+     "src": "easa_tcds_e115_leap1b"
+    }
+   ],
+   "sources": [
+    "nasa_glenn_turbofan",
+    "faa_phak_ch7_aircraft_systems",
+    "easa_tcds_e110_leap1a",
+    "easa_tcds_e115_leap1b",
+    "wikipedia_cfm_leap",
+    "wikipedia_turbofan",
+    "faa_afh_ch16_jet"
+   ],
+   "tags": [
+    "turbofan",
+    "động cơ phản lực",
+    "động cơ máy bay",
+    "tỉ số nhánh vòng",
+    "bypass ratio",
+    "quạt",
+    "LEAP",
+    "CFM",
+    "jet engine",
+    "động cơ A320"
+   ],
+   "review_by": "2027-11-28",
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/machine/turbojet",
+   "type": "machine",
+   "field": "aerospace",
+   "name": {
+    "vi": "động cơ tuabin phản lực (turbojet)",
+    "en": "turbojet"
+   },
+   "summary": {
+    "vi": "Kiểu tuabin khí đầu tiên và đơn giản nhất: toàn bộ không khí đi qua máy nén, buồng đốt và tuabin; tuabin chỉ lấy đủ công để quay máy nén, phần năng lượng còn lại tăng tốc khí qua ống phụt thành luồng phản lực nhanh. Mạnh ở tốc độ và độ cao lớn nhưng tốn nhiên liệu và ồn, nên máy bay chở khách đã chuyển sang turbofan.",
+    "en": "The first and simplest gas turbine: all air passes through compressor, burner and turbine; the turbine drives the compressor and the remaining energy accelerates a fast exhaust jet."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "sections",
+     "value": "cửa hút, máy nén, buồng đốt, tuabin, ống phụt",
+     "src": "nasa_glenn_turbojet"
+    },
+    {
+     "key": "air_to_fuel_mass_flow_example",
+     "value": "~100 lb/s không khí : ~2 lb/s nhiên liệu",
+     "src": "nasa_glenn_turbojet"
+    },
+    {
+     "key": "throttle_response",
+     "value": "chậm ở vòng quay thấp; tầm bay và thời gian bay hạn chế",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "idle_rpm",
+     "range": [
+      55,
+      60
+     ],
+     "unit": "%",
+     "src": "faa_afh_ch16_jet"
+    },
+    {
+     "key": "pressure_ratio_typical_range",
+     "range": [
+      3,
+      12
+     ],
+     "unit": "lần",
+     "src": "nasa_glenn_ueet_engines",
+     "note": "tỉ số nén của máy nén turbojet theo NASA Glenn; thay số 'đầu ~5, sau ≥15' của Wikipedia"
+    },
+    {
+     "key": "combustor_exit_temperature_range",
+     "range": [
+      1100,
+      1300
+     ],
+     "unit": "°F",
+     "src": "nasa_glenn_ueet_engines",
+     "note": "nhiệt độ hỗn hợp sau buồng đốt theo trang NASA mô tả chung"
+    },
+    {
+     "key": "afterburner_thrust_gain_takeoff",
+     "value": 40,
+     "unit": "%",
+     "src": "nasa_glenn_ueet_engines",
+     "note": "đốt sau tăng khoảng 40% lực đẩy lúc cất cánh, nhiều hơn ở tốc độ cao; tốn nhiều nhiên liệu hơn (thay số 'gấp 4 nhiên liệu' của Wikipedia không có nguồn)"
+    },
+    {
+     "key": "afterburner_location",
+     "value": "buồng đốt thứ hai sau tuabin, trước ống phụt, có vòng giữ lửa",
+     "src": "nasa_glenn_ueet_engines"
+    },
+    {
+     "key": "first_turbojet_flight",
+     "value": "Heinkel He 178, 27/8/1939",
+     "src": "planesoffame_he178",
+     "note": "nguồn tier 3 (bảo tàng); Britannica không mở được (403)"
+    },
+    {
+     "key": "jumo004b_thrust",
+     "value": 8807,
+     "unit": "N",
+     "src": "nasm_jumo_004b_turbojet",
+     "note": "1,980 lb ở 8,700 vòng/phút"
+    },
+    {
+     "key": "jumo004b_rpm_rated",
+     "value": 8700,
+     "unit": "vòng/phút",
+     "src": "nasm_jumo_004b_turbojet"
+    },
+    {
+     "key": "jumo004b_length",
+     "value": 387.3,
+     "unit": "cm",
+     "src": "nasm_jumo_004b_turbojet",
+     "note": "NASM; Wikipedia ghi 3860 mm"
+    },
+    {
+     "key": "jumo004b_mass",
+     "value": 739.4,
+     "unit": "kg",
+     "src": "nasm_jumo_004b_turbojet",
+     "note": "1630 lb theo hồ sơ NASM; Wikipedia ghi 719 kg khô — dùng số bảo tàng, chênh ~3%"
+    },
+    {
+     "key": "jumo004b_layout",
+     "value": "máy nén dọc trục 8 tầng, 6 buồng đốt thẳng (ống rời), tuabin dọc trục 1 tầng",
+     "src": "nasm_jumo_004b_turbojet"
+    },
+    {
+     "key": "jumo004_production",
+     "value": 6000,
+     "unit": "chiếc",
+     "src": "nasm_jumo_004b_turbojet",
+     "note": "'gần 6,000'; bảo tàng đặt trần nhỏ hơn dải 5.000–8.000 của Wikipedia"
+    },
+    {
+     "key": "jumo004_service_life_preproduction",
+     "value": 10,
+     "unit": "giờ",
+     "src": "raf_aspr_price_me262_jumo004",
+     "note": "bản tiền sản xuất hiếm khi vượt 10 giờ; creep cánh tuabin, ống lửa cong"
+    },
+    {
+     "key": "jumo004_service_life_spring_1944",
+     "value": 20,
+     "unit": "giờ",
+     "src": "raf_aspr_price_me262_jumo004",
+     "note": "dưới 20 giờ mùa xuân 1944"
+    },
+    {
+     "key": "jumo004_service_life_nominal_june_1944",
+     "value": 25,
+     "unit": "giờ",
+     "src": "raf_aspr_price_me262_jumo004",
+     "note": "danh định tháng 6/1944"
+    },
+    {
+     "key": "jumo004_failure_modes",
+     "value": "cánh tuabin creep (hợp kim ít nickel/crôm), ống lửa thép mềm phủ nhôm cong vênh, tăng ga chậm",
+     "src": "raf_aspr_price_me262_jumo004"
+    },
+    {
+     "key": "jumo004_preproduction_thrust",
+     "value": 1850,
+     "unit": "lb",
+     "src": "raf_aspr_price_me262_jumo004"
+    },
+    {
+     "key": "jumo004_pressure_ratio",
+     "value": 3.1,
+     "unit": "",
+     "src": "deutsches_museum_jumo_004",
+     "note": "Deutsches Museum ghi tỉ số nén 3,1; số cũ 3,14 (Wikipedia/Meher-Homji qua diễn đàn) khớp sau làm tròn"
+    }
+   ],
+   "proportions": {
+    "length_to_diameter": {
+     "range": [
+      4.76,
+      4.76
+     ],
+     "default": 4.76,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "387.3/81.3 theo hồ sơ NASM Jumo 004B (81.3 cm được giả định là đường kính); không phải dải chung cho turbojet"
+    }
+   },
+   "period_traits": [
+    "1939–1950: máy nén ly tâm (Whittle, de Havilland) hoặc dọc trục ít tầng (Jumo 004: 8 tầng)",
+    "buồng đốt kiểu ống rời (can) quanh trục",
+    "chóp mũi có máy khởi động nhỏ (Jumo 004: máy hai kỳ Riedel)",
+    "ống phụt có côn điều chỉnh (Jumo 004 'Zwiebel')",
+    "thân dài, đường kính nhỏ, treo dưới cánh (Me 262) hoặc trong thân"
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc: vỏ – máy nén – buồng đốt – tuabin – ống phụt, một trục duy nhất; gạch 45°",
+    "parts_order": [
+     "cửa hút",
+     "máy nén",
+     "buồng đốt",
+     "tuabin",
+     "ống phụt (có thể có đốt sau)"
+    ],
+    "lod": {
+     "<80px": "ống dài thon, luồng lửa/khói sau",
+     "80-400px": "thấy dãy cánh máy nén, các ống buồng đốt, tuabin 1–2 tầng",
+     ">400px": "trục, ổ đỡ, côn ống phụt, máy khởi động ở chóp"
+    },
+    "motion": "một trục quay đều; khí đi thẳng một luồng duy nhất, tăng tốc mạnh ở ống phụt; luồng xả nhanh, nóng, hẹp",
+    "colors": "thép/niken xám; khí nóng cam; đốt sau xanh–cam với đĩa sốc",
+    "pitfalls": [
+     "Turbojet không có quạt lớn hay ống nhánh vòng",
+     "Chỉ một luồng xả — không vẽ hai luồng lồng nhau",
+     "Jumo 004 dùng 6 ống đốt rời, không phải buồng khuyên",
+     "Không lẫn với turboprop: turbojet không có hộp số/cánh quạt",
+     "Jumo 004B thật chỉ có tuabin 1 tầng và máy nén 8 tầng; cánh tuabin giãn dài (creep) và ống lửa cong là hỏng hóc chính, tuổi thọ chỉ chục giờ."
+    ]
+   },
+   "parts": [
+    "aerospace/component/compressor_stage",
+    "aerospace/component/combustor",
+    "aerospace/component/turbine_blade"
+   ],
+   "related": [
+    "aerospace/machine/turbofan",
+    "aerospace/machine/turboprop",
+    "core/law/newton_second_law"
+   ],
+   "failures": [
+    "aerospace/incident/uncontained_engine_failure",
+    "core/failure/creep",
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "Junkers",
+     "model": "Jumo 004B (1944)",
+     "src": "nasm_jumo_004b_turbojet"
+    }
+   ],
+   "sources": [
+    "nasa_glenn_turbojet",
+    "faa_phak_ch7_aircraft_systems",
+    "faa_afh_ch16_jet",
+    "nasa_glenn_ueet_engines",
+    "nasm_jumo_004b_turbojet",
+    "raf_aspr_price_me262_jumo004",
+    "planesoffame_he178",
+    "deutsches_museum_jumo_004"
+   ],
+   "tags": [
+    "turbojet",
+    "động cơ phản lực",
+    "phản lực thuần",
+    "Jumo 004",
+    "Whittle",
+    "He 178",
+    "jet engine",
+    "đốt sau",
+    "afterburner"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "jumo004_diameter",
+     "value": 813,
+     "unit": "mm",
+     "src_claimed": "wikipedia_jumo_004",
+     "note": "813 mm chỉ có Wikipedia (và bản sao trên trang WRG); NASM ghi 81.3 cm trong dãy kích thước tổng thể nhưng không nêu rõ là đường kính; Deutsches Museum không nêu đường kính; chưa có nguồn tier 1–3"
+    }
+   ]
+  },
+  {
+   "id": "aerospace/machine/turboprop",
+   "type": "machine",
+   "field": "aerospace",
+   "name": {
+    "vi": "động cơ tuabin cánh quạt (turboprop)",
+    "en": "turboprop engine"
+   },
+   "summary": {
+    "vi": "Lõi tuabin khí lấy gần hết năng lượng khí nóng bằng tuabin để quay cánh quạt qua hộp giảm tốc; cánh quạt tạo khoảng 90% lực đẩy, luồng xả dưới 10%. Rất tiết kiệm ở tốc độ 250–400 mph, nên dùng cho máy bay vận tải và đường bay ngắn; nhanh hơn thì cánh quạt kém hiệu quả.",
+    "en": "A gas-turbine core whose turbine extracts most of the gas energy to turn a propeller through a reduction gearbox; the propeller gives about 90% of the thrust. Efficient at 250–400 mph."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "propeller_thrust_share",
+     "value": 90,
+     "unit": "%",
+     "src": "faa_afh_ch15_turboprop",
+     "note": "mực nước biển, ngày chuẩn; luồng xả <10%"
+    },
+    {
+     "key": "efficient_speed",
+     "range": [
+      250,
+      400
+     ],
+     "unit": "mph",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "efficient_altitude",
+     "range": [
+      18000,
+      30000
+     ],
+     "unit": "ft",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "free_turbine_propeller_rpm",
+     "range": [
+      1500,
+      1900
+     ],
+     "unit": "vòng/phút",
+     "src": "faa_afh_ch15_turboprop"
+    },
+    {
+     "key": "fixed_shaft_rpm_flight",
+     "range": [
+      96,
+      100
+     ],
+     "unit": "%",
+     "src": "faa_afh_ch15_turboprop",
+     "note": "khoảng 70% trên mặt đất"
+    },
+    {
+     "key": "pt6_gas_generator_rpm_100pct",
+     "value": 37000,
+     "unit": "vòng/phút",
+     "src": "faa_afh_ch15_turboprop",
+     "note": "tối đa liên tục 38.100 (101,5%)"
+    },
+    {
+     "key": "pt6_reverse_blade_angle",
+     "value": -11,
+     "unit": "°",
+     "src": "faa_afh_ch15_turboprop"
+    },
+    {
+     "key": "compressor_power_share",
+     "value": "hơn một nửa công suất động cơ",
+     "src": "faa_afh_ch15_turboprop"
+    },
+    {
+     "key": "max_mach_common_use",
+     "range": [
+      0.6,
+      0.7
+     ],
+     "unit": "",
+     "src": "wikipedia_turboprop"
+    },
+    {
+     "key": "pw127_power_mass",
+     "value": "2051 kW; 481 kg (ATR 72)",
+     "src": "wikipedia_turboprop"
+    },
+    {
+     "key": "pt6_power_range",
+     "range": [
+      430,
+      1500
+     ],
+     "unit": "kW",
+     "src": "wikipedia_turboprop",
+     "note": "khô 149–260 kg"
+    },
+    {
+     "key": "gearbox_ratio_derived",
+     "value": "≈ 37000/1700 ≈ 22 giữa máy tạo khí và cánh quạt (PT6)",
+     "derived": true,
+     "note": "chỉ để hình dung chênh tốc độ; tuabin công suất của PT6 là trục riêng, tỉ số hộp số thật chưa có nguồn"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc: cánh quạt – hộp giảm tốc hành tinh – trục tuabin công suất – lõi (máy nén, buồng đốt, tuabin máy nén) – ống xả; PT6 bố trí ngược: khí vào ở phía sau, xả ra hai ống bên gần mũi",
+    "parts_order": [
+     "chóp + cánh quạt (bước thay đổi)",
+     "hộp giảm tốc",
+     "tuabin công suất (tự do) hoặc trục chung",
+     "máy nén (dọc trục + ly tâm)",
+     "buồng đốt",
+     "tuabin máy nén",
+     "ống xả"
+    ],
+    "lod": {
+     "<80px": "nacelle dài trên cánh + đĩa cánh quạt mờ",
+     "80-400px": "hộp số phình sau chóp, ống xả bên, cửa hút dưới",
+     ">400px": "hộp số hành tinh, tầng ly tâm, trục tuabin tự do tách khỏi trục lõi"
+    },
+    "motion": "cánh quạt quay chậm (1500–1900 vòng/phút) so với lõi (~37.000); lá cánh quạt xoay bước: dương khi kéo, âm (beta) khi đảo chiều",
+    "colors": "cánh quạt nhôm/composite đen đầu vàng cảnh báo; lõi niken xám; khí xả cam nhạt",
+    "pitfalls": [
+     "Không vẽ luồng phản lực mạnh — lực đẩy chủ yếu từ cánh quạt",
+     "Có hộp giảm tốc giữa cánh quạt và tuabin",
+     "PT6 khí vào từ phía sau, ống xả ở trước — không vẽ như turbojet thẳng",
+     "Cánh quạt quay chậm hơn lõi hàng chục lần"
+    ]
+   },
+   "parts": [
+    "aerospace/component/compressor_stage",
+    "aerospace/component/combustor",
+    "aerospace/component/turbine_blade"
+   ],
+   "related": [
+    "aerospace/machine/turbofan",
+    "aerospace/machine/turbojet",
+    "mechanical/mechanism/planetary_gear",
+    "core/law/torque_power"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/wear",
+    "aerospace/incident/icing"
+   ],
+   "reference_products": [
+    {
+     "maker": "Pratt & Whitney Canada",
+     "model": "PT6A",
+     "src": "faa_afh_ch15_turboprop"
+    },
+    {
+     "maker": "Pratt & Whitney Canada",
+     "model": "PW127 (ATR 72)",
+     "src": "wikipedia_turboprop"
+    }
+   ],
+   "sources": [
+    "nasa_glenn_turboprop",
+    "faa_phak_ch7_aircraft_systems",
+    "faa_afh_ch15_turboprop",
+    "wikipedia_turboprop"
+   ],
+   "tags": [
+    "turboprop",
+    "động cơ tuabin cánh quạt",
+    "cánh quạt",
+    "hộp giảm tốc",
+    "PT6",
+    "PW127",
+    "ATR 72",
+    "free turbine",
+    "beta"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "aerospace/system/flight_controls",
+   "type": "system",
+   "field": "aerospace",
+   "name": {
+    "vi": "hệ điều khiển bay (bề mặt điều khiển)",
+    "en": "flight control surfaces and system"
+   },
+   "summary": {
+    "vi": "Cánh liệng (lăn), cánh lái độ cao (chúc–ngóc) và cánh lái hướng (đảo hướng) là các tấm có bản lề ở mép sau bề mặt cố định, lệch đi để đổi lực khí động và tạo mô-men quanh ba trục qua trọng tâm. Điều khiển phụ gồm cánh tà, slat, spoiler, tab cân chỉnh; tín hiệu đi bằng cáp–thanh đẩy, thuỷ lực trợ lực hoặc fly-by-wire.",
+    "en": "Ailerons (roll), elevator (pitch) and rudder (yaw) are hinged trailing-edge surfaces creating moments about three axes; secondary controls are flaps, slats, spoilers and trim tabs, driven mechanically, hydraulically or by wire."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "axes",
+     "value": "lăn – trục dọc (cánh liệng); chúc ngóc – trục ngang (cánh lái độ cao); đảo hướng – trục đứng (cánh lái hướng)",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "adverse_yaw_fixes",
+     "value": "cánh liệng vi sai, Frise, liên động cánh liệng–lái hướng, flaperon",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "actuation",
+     "value": "cơ khí (cáp, thanh, ròng rọc), thuỷ–cơ, trợ lực, fly-by-wire",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "trim_tab_direction",
+     "value": "tab cân chỉnh lệch ngược chiều mặt điều khiển; antiservo lệch cùng chiều",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "adjustable_stabilizer",
+     "value": "bộ ổn định ngang xoay quanh dầm sau bằng vít me",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "spoilers",
+     "value": "giảm lực nâng, tăng cản; điều khiển lăn hoặc phanh khí; sau chạm đất dồn tải lên bánh",
+     "src": "faa_phak_ch6_flight_controls"
+    },
+    {
+     "key": "stick_shaker_onset",
+     "value": 107,
+     "unit": "% tốc độ thất tốc",
+     "src": "faa_afh_ch16_jet"
+    },
+    {
+     "key": "cessna172_aileron_up",
+     "value": 20,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "±1°; xuống 15° ± 1° — hành trình cánh liệng không đối xứng (máy bay nhẹ Cessna 172R/S)"
+    },
+    {
+     "key": "cessna172_aileron_down",
+     "value": 15,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls"
+    },
+    {
+     "key": "cessna172_elevator_up",
+     "value": 28,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "+1/-0"
+    },
+    {
+     "key": "cessna172_elevator_down",
+     "value": 23,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls"
+    },
+    {
+     "key": "cessna172_elevator_tab_up",
+     "value": 22,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls"
+    },
+    {
+     "key": "cessna172_elevator_tab_down",
+     "value": 19,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls"
+    },
+    {
+     "key": "cessna172_rudder_each_side",
+     "value": 16,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "16°10' ± 1° mỗi bên, đo song song đường nước; đo vuông góc bản lề là 17°44'"
+    },
+    {
+     "key": "cessna172_flap_landing_max",
+     "value": 30,
+     "unit": "độ",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "cất cánh 0–10°"
+    },
+    {
+     "key": "cessna172_wing_span",
+     "value": 10.9982,
+     "unit": "m",
+     "src": "easa_tcds_ima051_cessna172_controls",
+     "note": "cùng bảng: dài 8.20522 m, cao 2.35661 m, diện tích cánh 16.3045 m²"
+    },
+    {
+     "key": "a320_vmo",
+     "value": 350,
+     "unit": "kt",
+     "src": "easa_tcds_a064_a320_flaps"
+    },
+    {
+     "key": "a320_flap_full_range",
+     "range": [
+      35,
+      40
+     ],
+     "unit": "độ",
+     "src": "easa_tcds_a064_a320_flaps",
+     "note": "flap thứ cấp của máy bay vận tải; slat tối đa 27°"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "side",
+     "front"
+    ],
+    "section": "cắt tiết diện đuôi/cánh qua bản lề: mặt cố định – khe bản lề – mặt điều khiển; mũi tên lệch góc",
+    "parts_order": [
+     "cần lái/bàn đạp",
+     "cáp–ròng rọc hoặc dây điện (FBW) tới máy tính",
+     "bộ chấp hành thuỷ lực",
+     "mặt điều khiển (cánh liệng, lái độ cao, lái hướng)",
+     "tab"
+    ],
+    "lod": {
+     "<80px": "đường bản lề rõ ở mép sau cánh và đuôi",
+     "80-400px": "mặt điều khiển lệch góc, mũi tên chuyển động máy bay quanh trục",
+     ">400px": "bản lề, khối cân bằng, tab, bộ chấp hành"
+    },
+    "motion": "cánh liệng trái–phải lệch ngược nhau → máy bay lăn; cánh lái độ cao lên → mũi ngóc; lái hướng trái → mũi sang trái; tab lệch ngược chiều mặt chính",
+    "colors": "cùng màu cánh/đuôi; tô màu nhấn (vàng/xanh) cho mặt đang lệch khi giải thích",
+    "pitfalls": [
+     "Hai cánh liệng lệch ngược chiều nhau, không cùng chiều (cùng chiều là flaperon/cánh tà)",
+     "Kéo cần về sau → mép sau cánh lái độ cao đi LÊN",
+     "Tab cân chỉnh lệch ngược chiều mặt điều khiển",
+     "Góc lệch tham chiếu (Cessna 172R/S, EASA TCDS): cánh liệng lên 20°/xuống 15°, lái độ cao lên 28°/xuống 23°, lái hướng ~16° mỗi bên; mặt điều khiển không lệch quá khoảng 30° — vẽ phóng đại nhẹ vẫn trong dải này. Máy bay vận tải lớn lệch ít hơn khi bay nhanh (chưa có số TCDS)."
+    ]
+   },
+   "parts": [
+    "aerospace/component/flaps_slats"
+   ],
+   "related": [
+    "aerospace/component/wing",
+    "core/law/lift_equation",
+    "fluid_power/component/hydraulic_cylinder",
+    "mechanical/mechanism/screw_drive"
+   ],
+   "failures": [
+    "core/failure/maintenance_error",
+    "core/failure/fatigue",
+    "civil/incident/aeroelastic_flutter",
+    "aerospace/incident/icing"
+   ],
+   "sources": [
+    "faa_phak_ch6_flight_controls",
+    "faa_phak_ch3_aircraft_construction",
+    "faa_afh_ch16_jet",
+    "easa_tcds_ima051_cessna172_controls",
+    "easa_tcds_a064_a320_flaps"
+   ],
+   "tags": [
+    "điều khiển bay",
+    "cánh liệng",
+    "cánh lái độ cao",
+    "cánh lái hướng",
+    "aileron",
+    "elevator",
+    "rudder",
+    "fly-by-wire",
+    "trim tab",
+    "spoiler"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Cessna (Textron Aviation)",
+     "model": "172R / 172S",
+     "src": "easa_tcds_ima051_cessna172_controls"
+    }
+   ]
+  },
+  {
+   "id": "aerospace/system/pressurization",
+   "type": "system",
+   "field": "aerospace",
+   "name": {
+    "vi": "hệ điều áp khoang",
+    "en": "cabin pressurization system"
+   },
+   "summary": {
+    "vi": "Bơm khí (thường là khí trích từ máy nén động cơ) vào thân máy bay kín và điều tiết lượng khí thoát qua van xả để giữ áp suất khoang tương đương khoảng 8.000 ft khi bay ở độ cao lớn. Thân chịu chênh áp trong–ngoài mỗi chuyến bay một lần, nên kết cấu chịu tải chu kỳ; van an toàn chống quá áp và chống chân không.",
+    "en": "Feeds air (usually engine bleed) into the sealed fuselage and meters it out through an outflow valve to hold a cabin altitude near 8,000 ft; the fuselage sees one pressure cycle per flight."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cabin_altitude_typical",
+     "value": 8000,
+     "unit": "ft",
+     "src": "faa_phak_ch7_aircraft_systems",
+     "note": "tại độ cao hành trình thiết kế lớn nhất"
+    },
+    {
+     "key": "example_differential",
+     "value": 6.1,
+     "unit": "psid",
+     "src": "faa_phak_ch7_aircraft_systems",
+     "note": "ví dụ trong sách, không phải giá trị điển hình máy bay phản lực"
+    },
+    {
+     "key": "ambient_pressure_28000ft",
+     "value": 4.8,
+     "unit": "psi",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "cabin_pressure_example",
+     "value": 10.9,
+     "unit": "psi",
+     "src": "faa_phak_ch7_aircraft_systems",
+     "note": "4,8 + 6,1 ≈ khoang 8.000 ft"
+    },
+    {
+     "key": "air_source",
+     "value": "khí trích máy nén (tuabin); turbo + venturi tiết lưu (piston)",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "valves",
+     "value": "van xả (outflow); van an toàn = xả quá áp + chống chân không + xả khẩn (dump)",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "explosive_decompression_threshold",
+     "value": 0.5,
+     "unit": "s",
+     "src": "faa_phak_ch7_aircraft_systems",
+     "note": "giảm áp nhanh hơn 0,5 s coi là bùng nổ"
+    },
+    {
+     "key": "useful_consciousness_reduction",
+     "value": "còn 1/3–1/4 bình thường khi giảm áp nhanh",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "instruments",
+     "value": "đồng hồ chênh áp, độ cao khoang, tốc độ lên xuống khoang",
+     "src": "faa_phak_ch7_aircraft_systems"
+    },
+    {
+     "key": "oxygen_mask_altitude",
+     "value": 35000,
+     "unit": "ft",
+     "src": "faa_phak_ch7_oxygen_35000ft",
+     "note": "FAA PHAK: nên đeo mặt nạ oxy khi bay ở độ cao rất lớn (35.000 ft trở lên)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc thân: vách chịu áp hình chỏm cầu ở đuôi, vỏ thân tròn chịu kéo vòng; mũi tên áp suất đều hướng ra ngoài",
+    "parts_order": [
+     "khí trích động cơ",
+     "bộ làm mát/điều hoà (pack)",
+     "ống phân phối khoang",
+     "khoang kín",
+     "van xả (outflow valve) gần đuôi",
+     "van an toàn",
+     "vách chịu áp sau"
+    ],
+    "lod": {
+     "<80px": "thân máy bay với mũi tên khí vào–ra",
+     "80-400px": "pack dưới sàn giữa cánh, van xả ở đuôi, vách chịu áp",
+     ">400px": "cửa van xả hé mở/đóng, mặt cắt khung–vỏ, cửa sổ góc bo tròn"
+    },
+    "motion": "leo cao: van xả khép dần, chênh áp tăng; hạ: van mở dần; giảm áp: sương mù khoang ngưng tụ tức thì, mặt nạ rơi",
+    "colors": "khí trích nóng cam → qua pack thành xanh lạnh; thân nhôm xám",
+    "pitfalls": [
+     "Khoang không giữ áp mặt biển — chỉ tương đương ~8.000 ft",
+     "Khí vào từ động cơ qua pack, ra chủ yếu qua van xả ở đuôi",
+     "Cửa sổ máy bay có góc bo tròn (tập trung ứng suất)",
+     "Thân phồng rất ít khi điều áp — không vẽ phồng như bóng bay"
+    ]
+   },
+   "related": [
+    "core/law/ideal_gas",
+    "core/law/pascal_hydraulics",
+    "core/scale/narrow_body_airliner"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "core/failure/seal_failure"
+   ],
+   "incidents_to_check": [
+    {
+     "case": "Aloha 243, 737-200, 28/4/1988 — mất một mảng vỏ thân trên do mỏi + ăn mòn mối ghép",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-89/03 (1989)",
+     "status": "chưa mở được báo cáo trong phiên này"
+    }
+   ],
+   "sources": [
+    "faa_phak_ch7_aircraft_systems",
+    "faa_phak_ch7_oxygen_35000ft"
+   ],
+   "tags": [
+    "điều áp khoang",
+    "áp suất cabin",
+    "cabin altitude",
+    "pressurization",
+    "outflow valve",
+    "giảm áp",
+    "decompression",
+    "bleed air",
+    "mặt nạ oxy"
+   ],
+   "checked": "2026-11-30"
+  }
+ ]
+}

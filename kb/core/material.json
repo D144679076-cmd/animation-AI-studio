@@ -1,0 +1,2672 @@
+{
+ "group": "core/material",
+ "entries": [
+  {
+   "id": "core/material/aluminium_alloy",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "hợp kim nhôm",
+    "en": "aluminium alloy"
+   },
+   "summary": {
+    "vi": "Nhôm pha Mg, Si, Cu, Zn…; nhẹ bằng khoảng 1/3 thép, dẫn nhiệt tốt, dễ đúc, ép đùn và gia công. Hợp kim hoá bền nhiệt (6061-T6, 7075-T6, 2014-T6) đạt giới hạn chảy 250–500 MPa nhưng mất bền nhanh trên khoảng 150–250 °C. Dùng cho piston, nắp máy, vỏ hộp số, khung và vỏ máy bay.",
+    "en": "Light Al alloys (~1/3 the density of steel) with good thermal conductivity; age-hardened grades reach 250–500 MPa yield but soften above ~150–250 °C."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density",
+     "range": [
+      2710,
+      2790
+     ],
+     "unit": "kg/m³",
+     "src": "ucdavis_mom_properties_si",
+     "note": "6061-T6 2,71; 2014-T6 2,79 Mg/m³; Onshape 6061: 2720"
+    },
+    {
+     "key": "youngs_modulus",
+     "range": [
+      68.9,
+      73.1
+     ],
+     "unit": "GPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "6061-T6 68,9; 2014-T6 73,1; ETB hợp kim ~70"
+    },
+    {
+     "key": "yield_strength_6061_t6",
+     "value": 255,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "Onshape ghi 241 MPa"
+    },
+    {
+     "key": "tensile_strength_6061_t6",
+     "value": 290,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "ETB ghi 270 MPa"
+    },
+    {
+     "key": "yield_strength_2014_t6",
+     "value": 414,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si"
+    },
+    {
+     "key": "tensile_strength_7075_t6",
+     "value": 570,
+     "unit": "MPa",
+     "src": "mit_ocw_391_props"
+    },
+    {
+     "key": "yield_strength_range_all_alloys",
+     "range": [
+      5,
+      70
+     ],
+     "unit": "ksi",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "cả nhóm, từ ủ mềm đến hoá bền; ≈ 34–483 MPa (derived ×6,895)"
+    },
+    {
+     "key": "thermal_expansion",
+     "range": [
+      23,
+      24
+     ],
+     "unit": "10⁻⁶/°C",
+     "src": "ucdavis_mom_properties_si"
+    },
+    {
+     "key": "melting_range",
+     "range": [
+      463,
+      671
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_melting_metals",
+     "note": "nhôm nguyên chất 660 °C; hợp kim chảy trong một khoảng"
+    },
+    {
+     "key": "thermal_conductivity",
+     "range": [
+      150,
+      190
+     ],
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_metals",
+     "note": "đúc 360: 150; 3003 cán, 2014 ủ: 190; nhôm nguyên chất ~236–240; Wood Handbook ghi 'nhôm' 216"
+    },
+    {
+     "key": "max_service_temperature_6061_t6",
+     "range": [
+      150,
+      250
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_materials_properties"
+    },
+    {
+     "key": "density_ratio_to_steel",
+     "value": 0.35,
+     "derived": true,
+     "note": "2,71/7,85 (6061-T6 / A36, cùng bảng UC Davis)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "gạch 45° thưa, nét mảnh (quy ước chung core/drawing/section_hatching); thành vỏ đúc dày đều, có gân",
+    "parts_order": [
+     "lớp ôxit/sơn",
+     "thân đúc hoặc ép đùn"
+    ],
+    "lod": {
+     "<80px": "khối bạc sáng một màu",
+     "80-400px": "thêm gân tản nhiệt, mặt gia công sáng hơn mặt đúc",
+     ">400px": "vân phay, lỗ ren, mép vát; mặt đúc hơi sần"
+    },
+    "motion": "không tự chuyển động; khi nóng giãn nở gần gấp đôi thép (α 23–24 so với 12)",
+    "colors": "nhôm: bạc sáng, ngả trắng hơn thép; mặt đúc xám nhạt mờ; mặt anod có thể nhuộm màu. Nóng chỉ thể hiện bằng màu khí/viền nhiệt cam, không đổi màu kim loại (nhôm không phát sáng đỏ trước khi chảy)",
+    "pitfalls": [
+     "vẽ nhôm xám tối như gang",
+     "vẽ nhôm đỏ rực khi quá nhiệt — hợp kim chảy ở ~460–670 °C, chưa kịp phát sáng rõ",
+     "quên rằng nhôm nhẹ: chi tiết nhôm thường dày thành hơn chi tiết thép cùng chức năng"
+    ]
+   },
+   "parts": [
+    "automotive/component/piston",
+    "aerospace/component/wing"
+   ],
+   "related": [
+    "core/law/thermal_expansion",
+    "core/law/fourier_conduction",
+    "core/law/hookes_law",
+    "materials_manufacturing/process/casting",
+    "materials_manufacturing/process/rolling_extrusion",
+    "materials_manufacturing/process/heat_treatment",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/overheating",
+    "core/failure/creep"
+   ],
+   "sources": [
+    "ucdavis_mom_properties_si",
+    "mit_ocw_391_props",
+    "mst_gere_timoshenko_properties",
+    "engineeringtoolbox_melting_metals",
+    "engineeringtoolbox_thermal_conductivity_metals",
+    "engineeringtoolbox_materials_properties"
+   ],
+   "tags": [
+    "nhôm",
+    "hợp kim nhôm",
+    "aluminium",
+    "aluminum",
+    "6061",
+    "7075",
+    "duralumin",
+    "đura",
+    "piston nhôm",
+    "nắp máy",
+    "vỏ máy bay"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/brass",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "đồng thau",
+    "en": "brass"
+   },
+   "summary": {
+    "vi": "Hợp kim đồng–kẽm (thường 60–70% Cu). Màu vàng sáng, đúc và gia công cắt gọt tốt, chống ăn mòn khá, ma sát thấp. Dùng cho van, ống nối, ốc vít, vỏ đạn, két tản nhiệt và đồ trang trí, dụng cụ cổ.",
+    "en": "Copper–zinc alloy (~60–70% Cu); bright yellow, easy to machine and form; valves, fittings, cartridge cases, radiators."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "composition_c26000_cu",
+     "range": [
+      68.5,
+      71.5
+     ],
+     "unit": "%",
+     "src": "australwright_c26000",
+     "note": "C26000 (70/30, cartridge brass), còn lại Zn"
+    },
+    {
+     "key": "density",
+     "value": 8580,
+     "unit": "kg/m³",
+     "src": "australwright_c26000",
+     "note": "Concast/CDA ghi 8530; Onshape 'brass' 8490"
+    },
+    {
+     "key": "youngs_modulus",
+     "value": 110,
+     "unit": "GPa",
+     "src": "australwright_c26000",
+     "note": "ETB dải đồng thau 102–125; Gere 14 000–16 000 ksi ≈ 97–110 GPa"
+    },
+    {
+     "key": "yield_strength_c26000_rod",
+     "range": [
+      140,
+      345
+     ],
+     "unit": "MPa",
+     "src": "concast_c26000",
+     "note": "tối thiểu ASTM B927, từ 1/4 cứng (H01) đến cứng (H04); MIT: 70/30 ủ chảy 75 MPa"
+    },
+    {
+     "key": "tensile_strength_c26000",
+     "range": [
+      280,
+      420
+     ],
+     "unit": "MPa",
+     "src": "australwright_c26000",
+     "note": "tối thiểu: thanh ủ 280, tấm cứng ≤2 mm 420; Concast H04 thanh đến 485"
+    },
+    {
+     "key": "melting_range",
+     "range": [
+      910,
+      965
+     ],
+     "unit": "°C",
+     "src": "australwright_c26000",
+     "note": "Concast/CDA: 916–954 °C; ETB: đồng thau vàng 930, đỏ 1000"
+    },
+    {
+     "key": "thermal_conductivity",
+     "value": 120,
+     "unit": "W/(m·K)",
+     "src": "australwright_c26000",
+     "note": "ETB: 111–120 (vàng/cartridge); bảng trao đổi nhiệt ETB: 99"
+    },
+    {
+     "key": "electrical_conductivity",
+     "value": 28,
+     "unit": "% IACS",
+     "src": "australwright_c26000",
+     "note": "đồng nguyên chất ~100–101% IACS"
+    },
+    {
+     "key": "thermal_expansion",
+     "value": 20.0,
+     "unit": "10⁻⁶/°C",
+     "src": "australwright_c26000",
+     "note": "20–300 °C"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "gạch 45° như kim loại chung; thân van đúc có thành dày, ren trong/ngoài",
+    "parts_order": [
+     "lớp xỉn/patina (nếu cũ)",
+     "thân đồng thau"
+    ],
+    "lod": {
+     "<80px": "khối vàng ánh kim",
+     "80-400px": "lục giác cờ lê, ren, mép vát sáng",
+     ">400px": "vết xỉn nâu ở chỗ ít chạm, chỗ hay cầm bóng sáng"
+    },
+    "motion": "không; thường là chi tiết tĩnh (van, đầu nối) hoặc quay chậm (tay van)",
+    "colors": "đồng thau: vàng sáng (vàng chanh–vàng mật ong), highlight gần trắng; cũ thì xỉn nâu–ô liu. Khác đồng đỏ (cam–hồng) và đồng thanh (nâu vàng sẫm)",
+    "pitfalls": [
+     "nhầm màu đồng thau với vàng kim (gold) — đồng thau ngả xanh lục nhẹ hơn",
+     "vẽ dây điện bằng đồng thau (dây điện là đồng đỏ)",
+     "dùng màu cam đồng đỏ cho van đồng thau"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/copper",
+    "core/law/thermal_expansion",
+    "materials_manufacturing/process/casting",
+    "materials_manufacturing/process/machining_cnc"
+   ],
+   "failures": [
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/corrosion",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "australwright_c26000",
+    "concast_c26000"
+   ],
+   "tags": [
+    "đồng thau",
+    "brass",
+    "C26000",
+    "70/30",
+    "đồng vàng",
+    "van đồng",
+    "vỏ đạn",
+    "cartridge brass"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/carbon_steel",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "thép cacbon",
+    "en": "carbon steel"
+   },
+   "summary": {
+    "vi": "Sắt + 0,05–~1% cacbon; rẻ, cứng (E ≈ 200 GPa), bền vừa đến cao, dễ hàn và rèn. Lượng cacbon và nhiệt luyện quyết định độ bền: thép kết cấu A36 chảy 250 MPa, thép 1045 bền kéo ~585 MPa. Gỉ khi không được bảo vệ.",
+    "en": "Iron with up to ~1% carbon; stiff (E ≈ 200 GPa), cheap, weldable; strength set by carbon content and heat treatment; rusts unless protected."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density",
+     "value": 7850,
+     "unit": "kg/m³",
+     "src": "ucdavis_mom_properties_si",
+     "note": "A36; Onshape 1020: 7870; ETB 1045: 7700–8030"
+    },
+    {
+     "key": "youngs_modulus",
+     "value": 200,
+     "unit": "GPa",
+     "src": "engineeringtoolbox_young_modulus",
+     "note": "A36; Onshape 1020: 205; ETB 1045: 205; MIT 1020: 210"
+    },
+    {
+     "key": "poisson_ratio",
+     "value": 0.32,
+     "src": "ucdavis_mom_properties_si",
+     "note": "Onshape ghi 0,29; Gere thép chung 0,27–0,30"
+    },
+    {
+     "key": "yield_strength_a36",
+     "value": 250,
+     "unit": "MPa",
+     "src": "engineeringtoolbox_young_modulus",
+     "note": "UC Davis cùng 250"
+    },
+    {
+     "key": "tensile_strength_a36",
+     "value": 400,
+     "unit": "MPa",
+     "src": "engineeringtoolbox_young_modulus"
+    },
+    {
+     "key": "yield_strength_1020",
+     "value": 205,
+     "unit": "MPa",
+     "src": "onshape_material_library"
+    },
+    {
+     "key": "tensile_strength_1020",
+     "value": 380,
+     "unit": "MPa",
+     "src": "mit_ocw_391_props",
+     "note": "Onshape cũng 380"
+    },
+    {
+     "key": "tensile_strength_1045",
+     "value": 585,
+     "unit": "MPa",
+     "src": "engineeringtoolbox_materials_properties"
+    },
+    {
+     "key": "yield_strength_structural_range",
+     "range": [
+      30,
+      100
+     ],
+     "unit": "ksi",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "≈ 207–690 MPa (derived ×6,895)"
+    },
+    {
+     "key": "melting_range",
+     "range": [
+      1425,
+      1540
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_melting_metals"
+    },
+    {
+     "key": "thermal_conductivity",
+     "value": 45,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_heat_exchanger_k",
+     "note": "ETB kim loại: thép 1% C 43; Wood Handbook: thép 45"
+    },
+    {
+     "key": "thermal_expansion",
+     "value": 12,
+     "unit": "10⁻⁶/°C",
+     "src": "ucdavis_mom_properties_si",
+     "note": "MIT 1020: 14"
+    },
+    {
+     "key": "max_service_temperature_1045",
+     "range": [
+      500,
+      650
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_materials_properties"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front",
+     "top"
+    ],
+    "section": "gạch 45° đều (quy ước kim loại chung); mặt cắt dầm chữ I/U thể hiện độ dày cánh–bụng",
+    "parts_order": [
+     "sơn/lớp mạ",
+     "gỉ (nếu hỏng)",
+     "thép nền"
+    ],
+    "lod": {
+     "<80px": "khối xám xanh trung tính",
+     "80-400px": "mép phản quang sáng, mối hàn, bu lông",
+     ">400px": "vân cán, vảy cán xanh đen trên thép cán nóng, vệt gỉ chảy từ bu lông"
+    },
+    "motion": "không; khi tải: đàn hồi tuyến tính rồi chảy dẻo, thắt cổ trước khi đứt",
+    "colors": "thép: xám xanh trung tính, tối hơn nhôm, sáng hơn gang; cán nóng có vảy xanh đen; gỉ: nâu cam–nâu đỏ. Thép nung: đỏ sẫm → cam → vàng theo nhiệt độ (chỉ dùng khi cảnh rèn/hàn)",
+    "pitfalls": [
+     "vẽ thép bóng như inox",
+     "gỉ phủ đều cả bề mặt — gỉ bắt đầu ở mép, mối hàn, khe đọng nước",
+     "vẽ thép gãy giòn ở nhiệt độ thường (thép mềm thường hỏng dẻo, trừ lạnh sâu/mỏi)"
+    ]
+   },
+   "parts": [
+    "mechanical/component/connecting_rod"
+   ],
+   "related": [
+    "core/law/hookes_law",
+    "core/law/thermal_expansion",
+    "core/law/euler_buckling",
+    "materials_manufacturing/process/blast_furnace",
+    "materials_manufacturing/process/forging",
+    "materials_manufacturing/process/heat_treatment",
+    "materials_manufacturing/process/welding_arc",
+    "core/material/stainless_steel",
+    "core/material/cast_iron"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/fatigue",
+    "core/failure/ductile_overload",
+    "core/failure/brittle_fracture",
+    "core/failure/hydrogen_embrittlement",
+    "core/failure/buckling"
+   ],
+   "sources": [
+    "ucdavis_mom_properties_si",
+    "engineeringtoolbox_young_modulus",
+    "onshape_material_library",
+    "mit_ocw_391_props",
+    "engineeringtoolbox_materials_properties",
+    "mst_gere_timoshenko_properties",
+    "engineeringtoolbox_melting_metals",
+    "engineeringtoolbox_heat_exchanger_k"
+   ],
+   "tags": [
+    "thép",
+    "thép cacbon",
+    "thép kết cấu",
+    "carbon steel",
+    "mild steel",
+    "thép mềm",
+    "A36",
+    "1020",
+    "1045",
+    "CT3",
+    "gỉ sét"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/cast_iron",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "gang",
+    "en": "cast iron"
+   },
+   "summary": {
+    "vi": "Hợp kim sắt nhiều cacbon (gang xám ~2,6–3,75% C, 1,8–3% Si); cacbon kết thành tấm graphit làm gang đúc rất tốt, giảm chấn tốt, dẫn nhiệt khá nhưng giòn khi kéo (dãn dài 0–1%). Chịu nén gấp khoảng 3–4 lần chịu kéo. Dùng cho khối động cơ, đĩa phanh, băng máy công cụ, bánh đà và cột, dầm cầu thế kỷ 19.",
+    "en": "High-carbon iron with graphite flakes (grey iron): casts easily, damps vibration, strong in compression but brittle in tension."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "composition_gray_iron_carbon",
+     "range": [
+      2.6,
+      3.75
+     ],
+     "unit": "%",
+     "src": "alro_durabar_g2",
+     "note": "Dura-Bar G2 (gốc ASTM A48 Class 40); Si 1,80–3,00%"
+    },
+    {
+     "key": "density",
+     "value": 7190,
+     "unit": "kg/m³",
+     "src": "ucdavis_mom_properties_si",
+     "note": "gang xám ASTM 20; ETB grade 20: 7150; Onshape 'cast iron' 6975; Gere 435–460 lb/ft³ ≈ 6970–7370"
+    },
+    {
+     "key": "youngs_modulus",
+     "value": 67.0,
+     "unit": "GPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "gang xám ASTM 20. Lệch nhiều: ETB grade 20 = 100; ETB 'grey cast iron' = 130; Gere 12 000–25 000 ksi ≈ 83–172 GPa. E tăng theo mác (graphit mịn hơn)"
+    },
+    {
+     "key": "tensile_strength_class20",
+     "value": 179,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "ETB grade 20: 140; ETB ASTM A-48: 170"
+    },
+    {
+     "key": "compressive_strength_class20",
+     "value": 669,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si"
+    },
+    {
+     "key": "compressive_to_tensile_ratio",
+     "value": 3.7,
+     "derived": true,
+     "note": "669/179 (UC Davis, gang xám ASTM 20)"
+    },
+    {
+     "key": "elongation",
+     "range": [
+      0,
+      1
+     ],
+     "unit": "%",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "khi kéo — gãy giòn"
+    },
+    {
+     "key": "melting_range_gray",
+     "range": [
+      1127,
+      1204
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_melting_metals",
+     "note": "thấp hơn thép ~300 °C → dễ đúc"
+    },
+    {
+     "key": "thermal_conductivity",
+     "value": 52,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_metals"
+    },
+    {
+     "key": "thermal_expansion",
+     "value": 12,
+     "unit": "10⁻⁶/°C",
+     "src": "ucdavis_mom_properties_si",
+     "note": "Gere: 9,9–12"
+    },
+    {
+     "key": "max_service_temperature_grade20",
+     "range": [
+      230,
+      300
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_materials_properties"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "gạch 45° đều (ký hiệu kim loại chung); thành đúc dày, góc lượn lớn, có lõi rỗng (áo nước khối máy)",
+    "parts_order": [
+     "lớp sơn/gỉ",
+     "vỏ đúc sần",
+     "thân gang"
+    ],
+    "lod": {
+     "<80px": "khối xám đậm mờ",
+     "80-400px": "mặt đúc sần, gân, đường phân khuôn; mặt gia công sáng phẳng",
+     ">400px": "mặt gãy: xám mịn dạng hạt (gang xám), không thắt cổ; ở phóng đại vi mô: tấm graphit đen cong trong nền"
+    },
+    "motion": "không; đứt đột ngột khi kéo, vết nứt không có biến dạng dẻo",
+    "colors": "gang: xám đậm, mờ, hơi ấm hơn thép; mặt đúc sần; gỉ nâu đỏ phủ nhanh trên mặt gia công khô; mặt gãy gang xám màu xám (nên mới gọi 'gang xám')",
+    "pitfalls": [
+     "vẽ gang uốn cong hay thắt cổ khi gãy — gang xám gãy giòn, mép gãy sắc",
+     "vẽ thành mỏng sắc cạnh như tấm thép — vật đúc có góc lượn, thành dày",
+     "dùng gang cho thanh chịu kéo/uốn lớn trong máy hiện đại (bánh đà, dầm gang cổ hỏng vì thế)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/casting",
+    "core/law/hookes_law",
+    "core/material/carbon_steel",
+    "core/law/stress_intensity"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/thermal_shock",
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "core/failure/wear"
+   ],
+   "reference_products": [
+    {
+     "maker": "Dura-Bar",
+     "model": "G2 gray iron (ASTM A48 Class 40)",
+     "src": "alro_durabar_g2"
+    }
+   ],
+   "sources": [
+    "alro_durabar_g2",
+    "ucdavis_mom_properties_si",
+    "mst_gere_timoshenko_properties",
+    "engineeringtoolbox_melting_metals",
+    "engineeringtoolbox_thermal_conductivity_metals",
+    "engineeringtoolbox_materials_properties"
+   ],
+   "tags": [
+    "gang",
+    "gang xám",
+    "gang cầu",
+    "cast iron",
+    "grey iron",
+    "gray iron",
+    "ASTM A48",
+    "khối động cơ",
+    "đĩa phanh",
+    "bánh đà",
+    "graphit"
+   ],
+   "checked": "2026-11-28",
+   "period_traits": [
+    "gang đúc dùng làm dầm, cột cầu và nhà xưởng thế kỷ 19; sau dần thay bằng thép (không có số liệu niên đại có nguồn trong mục này)"
+   ]
+  },
+  {
+   "id": "core/material/cfrp",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "nhựa cốt sợi cacbon",
+    "en": "carbon fibre reinforced polymer"
+   },
+   "summary": {
+    "vi": "Composite gồm sợi cacbon (cứng, bền) trong nền nhựa (thường epoxy). Theo phương sợi rất cứng và bền so với khối lượng (UD: E ~140–150 GPa, bền ~1,7 GPa ở khối lượng riêng ~1,6 g/cm³), nhưng ngang sợi yếu hẳn; nhiệt độ làm việc bị nền nhựa giới hạn (~80–215 °C). Dùng cho thân, cánh máy bay hiện đại, khung xe đua, cánh tuabin gió, xe đạp.",
+    "en": "Carbon fibres in a polymer (usually epoxy) matrix; very stiff and strong along the fibres per unit weight, weak across them; service temperature limited by the resin."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density_ud_carbon_epoxy",
+     "value": 1600,
+     "unit": "kg/m³",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "Onshape carbon/epoxy 61% sợi: 1600"
+    },
+    {
+     "key": "youngs_modulus_ud_along_fibre",
+     "value": 142,
+     "unit": "GPa",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "ETB trang E chung ghi CFRP 150. Chỉ theo phương sợi; laminate nhiều hướng thấp hơn nhiều (chưa có nguồn số)"
+    },
+    {
+     "key": "tensile_strength_ud_along_fibre",
+     "value": 1730,
+     "unit": "MPa",
+     "src": "engineeringtoolbox_materials_properties"
+    },
+    {
+     "key": "max_service_temperature",
+     "range": [
+      80,
+      215
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "do nền epoxy quyết định"
+    },
+    {
+     "key": "specific_stiffness_vs_steel",
+     "value": 3.5,
+     "derived": true,
+     "note": "(142/1,6)/(200/7,85) ≈ 88,8/25,5 ≈ 3,5 lần — chỉ theo phương sợi"
+    },
+    {
+     "key": "compare_gfrp_ud_modulus",
+     "value": 39.5,
+     "unit": "GPa",
+     "src": "engineeringtoolbox_composites_modulus_table",
+     "note": "S-glass/epoxy một chiều (45% sợi), mô-đun kéo 39,5 GPa, để so sánh: sợi thuỷ tinh mềm hơn ~3,6 lần"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "mặt cắt nhiều lớp (ply) mỏng xếp chồng, mỗi lớp ghi hướng sợi (0°, ±45°, 90°); thường có lõi tổ ong hoặc xốp giữa hai da (sandwich)",
+    "parts_order": [
+     "sơn/clearcoat",
+     "lớp vải dệt ngoài",
+     "các lớp UD",
+     "lõi (tổ ong/xốp) nếu có",
+     "lớp trong"
+    ],
+    "lod": {
+     "<80px": "khối đen bóng",
+     "80-400px": "vân dệt chéo 2×2 lờ mờ dưới lớp bóng",
+     ">400px": "ô vân dệt rõ, mép cắt lộ các lớp; mặt hỏng: tách lớp, sợi xơ tưa"
+    },
+    "motion": "không; khi quá tải thường gãy đột ngột hoặc tách lớp, không thắt cổ như kim loại",
+    "colors": "CFRP: đen than, bóng dưới clearcoat, vân dệt ô cờ xám–đen đổi sáng theo góc nhìn; chi tiết máy bay thường được sơn phủ nên nhìn ngoài không thấy vân",
+    "pitfalls": [
+     "vẽ CFRP uốn dẻo hoặc móp như nhôm",
+     "vẽ sợi một hướng cho chi tiết chịu tải nhiều phương",
+     "vẽ vân dệt quá to so với chi tiết (mỗi ô chỉ vài mm)",
+     "bỏ qua lõi tổ ong trong mặt cắt tấm sandwich"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/hookes_law",
+    "core/material/polymer_plastic",
+    "core/material/aluminium_alloy",
+    "renewable/component/wind_blade",
+    "aerospace/component/wing"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/brittle_fracture",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "engineeringtoolbox_materials_properties",
+    "engineeringtoolbox_composites_modulus_table"
+   ],
+   "tags": [
+    "sợi cacbon",
+    "carbon",
+    "CFRP",
+    "composite",
+    "vật liệu composite",
+    "carbon fibre",
+    "carbon fiber",
+    "cốt sợi",
+    "vân carbon",
+    "delamination",
+    "tách lớp"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/material/concrete",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "bê tông",
+    "en": "concrete"
+   },
+   "summary": {
+    "vi": "Hỗn hợp xi măng Portland, nước, cát và đá dăm đóng rắn thành đá nhân tạo. Chịu nén tốt (bê tông thường 20–40 MPa) nhưng chịu kéo chỉ khoảng 1/10 (2–5 MPa) và rất giòn, nên kết cấu chịu kéo/uốn phải đặt cốt thép. Dùng cho móng, đập trọng lực, mặt đường, cột, tường.",
+    "en": "Portland cement, water, sand and gravel hardened into artificial stone; good in compression (20–40 MPa) but only ~1/10 of that in tension, and brittle."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "compressive_strength_normal",
+     "range": [
+      20,
+      40
+     ],
+     "unit": "MPa",
+     "src": "engineeringtoolbox_concrete",
+     "note": "UC Davis: thấp 12, cao 38; ETB cường độ cao 40"
+    },
+    {
+     "key": "tensile_strength",
+     "range": [
+      2,
+      5
+     ],
+     "unit": "MPa",
+     "src": "engineeringtoolbox_concrete",
+     "note": "MIT: 3 MPa"
+    },
+    {
+     "key": "flexural_strength",
+     "range": [
+      3,
+      5
+     ],
+     "unit": "MPa",
+     "src": "engineeringtoolbox_concrete"
+    },
+    {
+     "key": "tension_to_compression_ratio",
+     "range": [
+      0.05,
+      0.25
+     ],
+     "derived": true,
+     "note": "(2–5)/(20–40) theo ETB; xấp xỉ 1/10 ở giữa dải"
+    },
+    {
+     "key": "youngs_modulus",
+     "range": [
+      14,
+      41
+     ],
+     "unit": "GPa",
+     "src": "engineeringtoolbox_concrete",
+     "note": "UC Davis 22,1 (thấp)–29,0 (cao); ETB trang E: 17 và 30; MIT 48"
+    },
+    {
+     "key": "density",
+     "range": [
+      2240,
+      2400
+     ],
+     "unit": "kg/m³",
+     "src": "engineeringtoolbox_concrete",
+     "note": "UC Davis 2380; Onshape 2300; Gere bê tông thường 145 lb/ft³ ≈ 2320"
+    },
+    {
+     "key": "poisson_ratio",
+     "range": [
+      0.2,
+      0.21
+     ],
+     "src": "engineeringtoolbox_concrete",
+     "note": "UC Davis 0,15; Gere 0,1–0,2"
+    },
+    {
+     "key": "thermal_expansion",
+     "value": 10,
+     "unit": "10⁻⁶/°C",
+     "src": "engineeringtoolbox_concrete",
+     "note": "UC Davis 11; Gere 7–14"
+    },
+    {
+     "key": "thermal_conductivity_dense",
+     "range": [
+      1.0,
+      1.8
+     ],
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_common",
+     "note": "bê tông nhẹ 0,1–0,3"
+    },
+    {
+     "key": "fracture_toughness",
+     "value": 0.75,
+     "unit": "MPa·m^0.5",
+     "src": "mit_ocw_391_props",
+     "note": "rất thấp so với thép (~80–100) → nứt giòn"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "mặt cắt bê tông: nền xám nhạt điểm chấm và hạt đá góc cạnh (quy ước kiến trúc phổ biến), không dùng gạch 45° kim loại",
+    "parts_order": [
+     "lớp mặt (vữa, rêu, vết ố)",
+     "bê tông",
+     "đá dăm/cốt liệu bên trong"
+    ],
+    "lod": {
+     "<80px": "khối xám nhạt phẳng",
+     "80-400px": "vệt ván khuôn, lỗ rỗ khí, mép sứt",
+     ">400px": "mặt vỡ lộ đá dăm, vết nứt mạng chân chim, vệt ố gỉ chảy từ cốt thép"
+    },
+    "motion": "không; khi quá tải kéo/uốn: nứt vuông góc với phương ứng suất kéo, mở rộng đột ngột",
+    "colors": "bê tông: xám nhạt–xám be, mờ; mặt cắt có đá dăm xám đậm hơn; ẩm thì sẫm màu. Nhiệt chỉ thể hiện bằng màu khí/viền, không đổi màu bê tông",
+    "pitfalls": [
+     "vẽ bê tông không cốt thép làm dầm chịu uốn",
+     "vẽ vết nứt song song với phương ứng suất kéo (đúng là vuông góc)",
+     "vẽ bê tông uốn cong dẻo",
+     "dùng gạch 45° kim loại cho mặt cắt bê tông"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/reinforced_concrete",
+    "civil/structure/gravity_dam",
+    "civil/structure/arch_dam",
+    "civil/component/foundation_pile",
+    "core/law/stress_intensity"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/corrosion",
+    "core/failure/erosion",
+    "core/failure/thermal_shock"
+   ],
+   "sources": [
+    "engineeringtoolbox_concrete",
+    "engineeringtoolbox_thermal_conductivity_common",
+    "mit_ocw_391_props"
+   ],
+   "tags": [
+    "bê tông",
+    "concrete",
+    "xi măng",
+    "cement",
+    "mác bê tông",
+    "cường độ nén",
+    "nứt bê tông",
+    "Portland"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/copper",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "đồng đỏ",
+    "en": "copper"
+   },
+   "summary": {
+    "vi": "Kim loại màu đỏ cam, dẫn điện và dẫn nhiệt tốt nhất trong các kim loại kỹ thuật thông dụng (≈ 100% IACS, ~390 W/(m·K)); dẻo, dễ kéo sợi, uốn và hàn vảy. Dùng cho dây điện, thanh cái, cuộn dây động cơ, ống trao đổi nhiệt, két nước, mái nhà.",
+    "en": "Reddish metal with the best electrical and thermal conductivity among common engineering metals; ductile; wires, busbars, windings, heat exchangers."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density",
+     "value": 8910,
+     "unit": "kg/m³",
+     "src": "copper_org_c11000",
+     "note": "C11000; Onshape 8940"
+    },
+    {
+     "key": "youngs_modulus",
+     "value": 117,
+     "unit": "GPa",
+     "src": "copper_org_c11000",
+     "note": "ETB 117; Onshape 110"
+    },
+    {
+     "key": "yield_strength",
+     "range": [
+      70,
+      365
+     ],
+     "unit": "MPa",
+     "src": "copper_org_c11000",
+     "note": "từ cán nóng (70) đến cứng lò xo (365); ETB 70"
+    },
+    {
+     "key": "tensile_strength",
+     "range": [
+      220,
+      455
+     ],
+     "unit": "MPa",
+     "src": "copper_org_c11000",
+     "note": "ETB 220"
+    },
+    {
+     "key": "melting_range",
+     "range": [
+      1065,
+      1083
+     ],
+     "unit": "°C",
+     "src": "copper_org_c11000",
+     "note": "ETB: đồng 1084"
+    },
+    {
+     "key": "thermal_conductivity",
+     "value": 391,
+     "unit": "W/(m·K)",
+     "src": "copper_org_c11000",
+     "note": "ETB: ETP 390; bảng trao đổi nhiệt 386"
+    },
+    {
+     "key": "electrical_conductivity",
+     "value": 101,
+     "unit": "% IACS",
+     "src": "copper_org_c11000",
+     "note": "tối thiểu 100% khi ủ"
+    },
+    {
+     "key": "thermal_expansion",
+     "value": 16.9,
+     "unit": "10⁻⁶/°C",
+     "src": "copper_org_c11000",
+     "note": "20–100 °C"
+    },
+    {
+     "key": "specific_heat",
+     "value": 385,
+     "unit": "J/(kg·K)",
+     "src": "copper_org_c11000"
+    },
+    {
+     "key": "conductivity_ratio_to_stainless",
+     "value": 24,
+     "derived": true,
+     "note": "391/16,2 (CDA C11000 / Cleveland-Cliffs 304) ≈ 24"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "mặt cắt dây: lõi đồng tròn trong vỏ cách điện (vòng màu); cuộn dây vẽ mặt cắt thành lưới chấm tròn",
+    "parts_order": [
+     "vỏ cách điện/sơn men (dây điện từ)",
+     "lớp ôxit",
+     "lõi đồng"
+    ],
+    "lod": {
+     "<80px": "nét cam đồng",
+     "80-400px": "bó dây, vòng cuộn, highlight hồng sáng",
+     ">400px": "sợi bện, vết ôxit nâu; mái/ống cũ có patina xanh"
+    },
+    "motion": "không; khi có dòng: dùng hạt/chấm chạy dọc dây cho dòng điện, không đổi màu đồng",
+    "colors": "đồng đỏ: cam hồng ánh kim, highlight hồng nhạt; ôxi hoá: nâu sẫm; ngoài trời lâu năm: patina xanh lục (verdigris). Khác đồng thau (vàng)",
+    "pitfalls": [
+     "vẽ dây đồng màu vàng như đồng thau",
+     "vẽ dây điện cao thế bằng đồng — dây trần truyền tải trên không thường là nhôm lõi thép (ghi chú chung, kiểm lại trong mục ngành điện)",
+     "dùng màu đỏ 'nóng' cho đồng làm người xem tưởng đang nóng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/ohms_law",
+    "core/law/joule_heating",
+    "core/law/fourier_conduction",
+    "core/material/brass",
+    "hvac_thermal/machine/heat_pump"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/fatigue",
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "sources": [
+    "copper_org_c11000"
+   ],
+   "tags": [
+    "đồng",
+    "đồng đỏ",
+    "copper",
+    "Cu",
+    "dây đồng",
+    "C11000",
+    "ETP",
+    "dẫn điện",
+    "thanh cái",
+    "busbar"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/glass",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "thuỷ tinh",
+    "en": "glass"
+   },
+   "summary": {
+    "vi": "Chất rắn vô định hình, phổ biến nhất là thuỷ tinh soda-vôi (kính cửa, chai lọ). Trong suốt, cứng (E 50–90 GPa) nhưng rất giòn: không biến dạng dẻo, độ dai phá huỷ thấp, vết xước nhỏ đủ làm nứt; chịu nén tốt hơn chịu kéo nhiều. Dẫn nhiệt kém (~1 W/(m·K)) nên dễ nứt do sốc nhiệt; thuỷ tinh borosilicat (Pyrex) giãn nở ít hơn.",
+    "en": "Amorphous solid (mostly soda-lime glass); transparent and stiff but very brittle, with near-zero ductility and low thermal conductivity, so prone to thermal shock."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density",
+     "value": 2500,
+     "unit": "kg/m³",
+     "src": "mit_ocw_391_props",
+     "note": "thuỷ tinh soda; Onshape 2500; Gere 150–180 lb/ft³ ≈ 2400–2880"
+    },
+    {
+     "key": "youngs_modulus",
+     "range": [
+      50,
+      90
+     ],
+     "unit": "GPa",
+     "src": "engineeringtoolbox_young_modulus",
+     "note": "MIT soda: 65; Gere 7 000–12 000 ksi ≈ 48–83 GPa"
+    },
+    {
+     "key": "tensile_strength_soda",
+     "value": 35,
+     "unit": "MPa",
+     "src": "mit_ocw_391_props",
+     "note": "phụ thuộc mạnh vào vết xước bề mặt; ETB ghi 50 MPa (nén)"
+    },
+    {
+     "key": "elongation_at_break",
+     "value": 0.0,
+     "unit": "%",
+     "src": "mit_ocw_391_props"
+    },
+    {
+     "key": "poisson_ratio",
+     "range": [
+      0.17,
+      0.27
+     ],
+     "src": "mst_gere_timoshenko_properties"
+    },
+    {
+     "key": "thermal_expansion_soda",
+     "value": 8.8,
+     "unit": "10⁻⁶/°C",
+     "src": "mit_ocw_391_props",
+     "note": "Gere: 5–11"
+    },
+    {
+     "key": "thermal_conductivity_window",
+     "value": 0.96,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_common",
+     "note": "Pyrex (borosilicat) 1,005"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side",
+     "section"
+    ],
+    "section": "mặt cắt kính: dải mỏng, mép hơi xanh lục; kính hộp: hai tấm + khe khí + nẹp",
+    "parts_order": [
+     "mặt kính ngoài",
+     "(khe khí / lớp PVB nếu kính dán)",
+     "mặt kính trong"
+    ],
+    "lod": {
+     "<80px": "mảng sáng bán trong, một vệt phản chiếu chéo",
+     "80-400px": "mép kính xanh lục đậm hơn, phản chiếu môi trường",
+     ">400px": "vết nứt: tia toả từ điểm va chạm + vòng đồng tâm; kính cường lực vỡ thành hạt nhỏ, kính dán nứt mạng nhện vẫn dính"
+    },
+    "motion": "không; nứt lan rất nhanh (gần như tức thời trong 1 khung hình)",
+    "colors": "thuỷ tinh: trong suốt, ám xanh lục nhạt ở mép dày (thuỷ tinh soda thường); highlight trắng sắc; không tô kín màu",
+    "pitfalls": [
+     "vẽ kính cong/móp như nhựa",
+     "vẽ vết nứt kính cường lực thành mảng lớn sắc (đúng là hạt nhỏ)",
+     "quên mép xanh lục khi nhìn cạnh",
+     "vẽ kính dẫn nhiệt tốt — kính cách nhiệt kém hơn kim loại nhưng dẫn nhiệt hơn nhựa xốp"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/thermal_expansion",
+    "core/law/stress_intensity",
+    "core/material/technical_ceramic"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/thermal_shock"
+   ],
+   "sources": [
+    "mit_ocw_391_props",
+    "engineeringtoolbox_young_modulus",
+    "mst_gere_timoshenko_properties",
+    "engineeringtoolbox_thermal_conductivity_common"
+   ],
+   "tags": [
+    "thuỷ tinh",
+    "thủy tinh",
+    "kính",
+    "glass",
+    "kính cường lực",
+    "soda-lime",
+    "borosilicate",
+    "Pyrex",
+    "sốc nhiệt"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/nickel_superalloy",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "siêu hợp kim niken",
+    "en": "nickel superalloy"
+   },
+   "summary": {
+    "vi": "Hợp kim nền niken (kèm Cr, Co, Al, Ti, Mo, Nb…) giữ độ bền và chống ôxi hoá ở nhiệt độ rất cao, dùng cho cánh và đĩa tuabin khí, buồng đốt, van xả. Mác tham chiếu để vẽ và tính là Inconel 718 (khối lượng riêng 8220 kg/m³, nóng chảy 1210–1344 °C, chảy 1172 MPa ở 93 °C nhưng chỉ còn 758 MPa ở 760 °C); các số 'nickel alloys' chung bên dưới là proxy. Cánh tuabin thực tế chạy trong khí nóng hơn nhiệt độ nóng chảy kim loại nhờ kênh làm mát và lớp phủ gốm.",
+    "en": "Nickel-base alloys (with Cr, Co, Al, Ti, Mo…) that keep strength and oxidation resistance at very high temperature; gas-turbine blades and discs. Values below are generic nickel-alloy/Inconel proxies."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density_generic_nickel_alloy",
+     "value": 8500,
+     "unit": "kg/m³",
+     "src": "mit_ocw_391_props",
+     "note": "'nickel alloys' chung (proxy); Onshape niken nguyên chất 8908"
+    },
+    {
+     "key": "youngs_modulus_generic_nickel_alloy",
+     "value": 180,
+     "unit": "GPa",
+     "src": "mit_ocw_391_props",
+     "note": "'nickel alloys' chung; ETB Inconel 214; ETB niken 170; Onshape niken 207"
+    },
+    {
+     "key": "yield_strength_generic_nickel_alloy",
+     "value": 900,
+     "unit": "MPa",
+     "src": "mit_ocw_391_props",
+     "note": "'nickel alloys' chung ở nhiệt độ phòng (proxy)"
+    },
+    {
+     "key": "tensile_strength_generic_nickel_alloy",
+     "value": 1200,
+     "unit": "MPa",
+     "src": "mit_ocw_391_props",
+     "note": "proxy"
+    },
+    {
+     "key": "fracture_toughness_generic_nickel_alloy",
+     "value": 93,
+     "unit": "MPa·m^0.5",
+     "src": "mit_ocw_391_props"
+    },
+    {
+     "key": "thermal_expansion_generic_nickel_alloy",
+     "value": 13,
+     "unit": "10⁻⁶/°C",
+     "src": "mit_ocw_391_props"
+    },
+    {
+     "key": "melting_range_inconel",
+     "range": [
+      1390,
+      1425
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_melting_metals",
+     "note": "Inconel (không ghi mác); Hastelloy C 1320–1350; niken 1453"
+    },
+    {
+     "key": "thermal_conductivity_inconel",
+     "value": 15,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_metals",
+     "note": "21–100 °C; bảng trao đổi nhiệt ETB ghi 19"
+    },
+    {
+     "key": "inconel_718_density",
+     "value": 8220,
+     "unit": "kg/m³",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "0.293 lb/in³; mác tham chiếu Inconel 718; số 8500 'nickel alloys' chung ở trên là proxy"
+    },
+    {
+     "key": "inconel_718_melting_range",
+     "range": [
+      1210,
+      1344
+     ],
+     "unit": "°C",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "2200–2450 °F; ETB cho 'Inconel' chung 1390–1425 °C — lệch ~100 °C do khác mác; chọn số theo mác 718 cho 718"
+    },
+    {
+     "key": "inconel_718_youngs_modulus_21C",
+     "value": 208,
+     "unit": "GPa",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "giảm còn 172 GPa ở 649 °C và 78 GPa ở 954 °C"
+    },
+    {
+     "key": "inconel_718_yield_93C",
+     "value": 1172,
+     "unit": "MPa",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "0.2%, đã hoá già; gần nhiệt độ phòng"
+    },
+    {
+     "key": "inconel_718_yield_760C",
+     "value": 758,
+     "unit": "MPa",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "độ bền tụt khi nóng"
+    },
+    {
+     "key": "inconel_718_tensile_93C",
+     "value": 1407,
+     "unit": "MPa",
+     "src": "hightempmetals_inconel_718_data"
+    },
+    {
+     "key": "inconel_718_expansion_to_93C",
+     "value": 12.8,
+     "unit": "10⁻⁶/°C",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "14.4 đến 538 °C; 16.0 đến 760 °C"
+    },
+    {
+     "key": "inconel_718_rupture_stress_649C_100h",
+     "value": 758,
+     "unit": "MPa",
+     "src": "hightempmetals_inconel_718_data",
+     "note": "ở 760 °C chỉ 303 MPa sau 100 giờ; rão là kiểu hỏng chính của cánh nóng"
+    },
+    {
+     "key": "inconel_718_service_limit",
+     "value": 704,
+     "unit": "°C",
+     "note": "1300 °F → 704 °C (đổi (1300−32)/1.8); nguồn ghi 1300 °F; mác 718 chịu lực đến mức này, các mác đúc đơn tinh thể cho cánh chịu cao hơn",
+     "derived": true,
+     "src": "hightempmetals_inconel_718_data"
+    },
+    {
+     "key": "compressor_air_for_hpt_cooling",
+     "range": [
+      20,
+      30
+     ],
+     "unit": "%",
+     "src": "netl_gas_turbine_handbook_cooling",
+     "note": "phần khí nén dùng làm mát tuabin cao áp"
+    },
+    {
+     "key": "firing_above_melting",
+     "value": "nhiệt độ khí vào tuabin hiện đại vượt giới hạn nóng chảy của vật liệu cánh; sống được nhờ TBC (YSZ) và làm mát",
+     "src": "netl_gas_turbine_handbook_cooling"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "cánh tuabin: mặt cắt biên dạng cánh có các kênh làm mát rỗng bên trong và lớp phủ gốm mỏng bên ngoài (xem aerospace/component/turbine_blade)",
+    "parts_order": [
+     "lớp phủ chắn nhiệt gốm (nếu có)",
+     "lớp liên kết",
+     "thân siêu hợp kim",
+     "kênh làm mát"
+    ],
+    "lod": {
+     "<80px": "cánh xám bạc sẫm",
+     "80-400px": "lỗ làm mát hàng dọc mép trước, bệ chân cánh dạng cây thông",
+     ">400px": "đổi màu nhiệt (vàng rơm–xanh tím–xám) gần đầu cánh, vết ôxi hoá"
+    },
+    "motion": "cánh quay theo rôto; nhiệt thể hiện bằng màu khí cam/trắng quanh cánh, không làm cánh đỏ rực",
+    "colors": "siêu hợp kim niken: xám bạc hơi ấm, mờ sau vận hành; vùng nóng đổi màu nhiệt; lớp phủ gốm màu trắng ngà–be",
+    "pitfalls": [
+     "vẽ cánh tuabin đặc (thực tế có kênh làm mát)",
+     "vẽ cánh đỏ rực như sắt nung",
+     "nhầm với thép không gỉ bóng",
+     "vẽ cánh tuabin chịu nhiệt bằng cách đốt đỏ kim loại: thực tế 20–30% khí nén chạy trong cánh để giữ kim loại dưới nhiệt độ nóng chảy"
+    ]
+   },
+   "parts": [
+    "aerospace/component/turbine_blade"
+   ],
+   "related": [
+    "aerospace/component/turbine_blade",
+    "aerospace/machine/turbofan",
+    "core/material/technical_ceramic",
+    "core/material/titanium_alloy"
+   ],
+   "failures": [
+    "core/failure/creep",
+    "core/failure/fatigue",
+    "core/failure/overheating",
+    "core/failure/thermal_shock"
+   ],
+   "sources": [
+    "engineeringtoolbox_melting_metals",
+    "engineeringtoolbox_thermal_conductivity_metals",
+    "hightempmetals_inconel_718_data",
+    "mit_ocw_391_props",
+    "netl_gas_turbine_handbook_cooling"
+   ],
+   "tags": [
+    "siêu hợp kim",
+    "superalloy",
+    "Inconel",
+    "niken",
+    "nickel",
+    "cánh tuabin",
+    "turbine blade",
+    "Hastelloy",
+    "chịu nhiệt"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Special Metals (số liệu qua nhà phân phối)",
+     "model": "Inconel 718",
+     "src": "hightempmetals_inconel_718_data"
+    }
+   ]
+  },
+  {
+   "id": "core/material/polymer_plastic",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "nhựa",
+    "en": "polymer / plastic"
+   },
+   "summary": {
+    "vi": "Vật liệu chuỗi phân tử dài. Nhựa nhiệt dẻo (PE, PP, PVC, ABS, nylon, PC) chảy mềm khi nóng, đúc phun được; nhựa nhiệt rắn (epoxy) đóng rắn vĩnh viễn. Nhẹ (0,9–1,4 g/cm³), cách điện và cách nhiệt, nhưng mềm (E chỉ 0,1–4 GPa, khoảng 1/100 thép), giãn nở nhiệt lớn và chỉ dùng được đến khoảng 65–100 °C (đa số).",
+    "en": "Long-chain polymers: thermoplastics (PE, PP, PVC, ABS, nylon, PC) soften on heating; thermosets (epoxy) cure permanently. Light, insulating, but ~100× less stiff than steel and limited to ~65–100 °C."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density_range",
+     "range": [
+      890,
+      1400
+     ],
+     "unit": "kg/m³",
+     "src": "mit_ocw_391_props",
+     "note": "PP 0,89; HDPE 0,95; nylon 1,1; PC/epoxy 1,2; PVC 1,4 Mg/m³"
+    },
+    {
+     "key": "youngs_modulus_hdpe",
+     "value": 0.7,
+     "unit": "GPa",
+     "src": "mit_ocw_391_props",
+     "note": "ETB 0,8; Gere PE 100–200 ksi ≈ 0,7–1,4 GPa"
+    },
+    {
+     "key": "youngs_modulus_pp",
+     "range": [
+      1.5,
+      2.0
+     ],
+     "unit": "GPa",
+     "src": "engineeringtoolbox_young_modulus",
+     "note": "MIT 0,9; ETB tính chất vật liệu 1,4"
+    },
+    {
+     "key": "youngs_modulus_abs",
+     "range": [
+      1.4,
+      3.1
+     ],
+     "unit": "GPa",
+     "src": "engineeringtoolbox_young_modulus",
+     "note": "Onshape 2,31; ETB nhiệt dẻo 340 ksi ≈ 2,34"
+    },
+    {
+     "key": "youngs_modulus_nylon",
+     "value": 3.0,
+     "unit": "GPa",
+     "src": "mit_ocw_391_props",
+     "note": "ETB nylon-6: 2–4; Onshape 2,95"
+    },
+    {
+     "key": "youngs_modulus_pc",
+     "value": 2.7,
+     "unit": "GPa",
+     "src": "mit_ocw_391_props",
+     "note": "ETB 2,6; Onshape 2,36"
+    },
+    {
+     "key": "tensile_strength_range",
+     "range": [
+      33,
+      77
+     ],
+     "unit": "MPa",
+     "src": "mit_ocw_391_props",
+     "note": "HDPE 33, PP 45, nylon 55, PVC 60, PC 77"
+    },
+    {
+     "key": "elongation_hdpe_pp",
+     "value": 90,
+     "unit": "%",
+     "src": "mit_ocw_391_props"
+    },
+    {
+     "key": "thermal_expansion_range",
+     "range": [
+      60,
+      225
+     ],
+     "unit": "10⁻⁶/°C",
+     "src": "mit_ocw_391_props",
+     "note": "epoxy 60 – HDPE 225; thép ~12"
+    },
+    {
+     "key": "thermal_conductivity_range",
+     "range": [
+      0.1,
+      0.51
+     ],
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_common",
+     "note": "PP 0,1–0,22; PC/PVC 0,19; nylon 0,25; epoxy 0,35; HDPE 0,42–0,51"
+    },
+    {
+     "key": "max_temperature_pvc",
+     "value": 65,
+     "unit": "°C",
+     "src": "engineeringtoolbox_thermoplastics"
+    },
+    {
+     "key": "max_temperature_abs",
+     "value": 80,
+     "unit": "°C",
+     "src": "engineeringtoolbox_thermoplastics"
+    },
+    {
+     "key": "max_service_temperature_nylon66",
+     "range": [
+      75,
+      100
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_materials_properties"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "vỏ đúc phun: thành mỏng đều (vài mm), gân tăng cứng, trụ bắt vít rỗng; gạch mặt cắt nhựa khác kim loại (thưa hơn hoặc tô phẳng)",
+    "parts_order": [
+     "mặt ngoài (bóng/nhám vân)",
+     "thành vỏ",
+     "gân và trụ bắt vít bên trong"
+    ],
+    "lod": {
+     "<80px": "khối màu phẳng, góc bo",
+     "80-400px": "đường ghép vỏ, lỗ thông gió, gân",
+     ">400px": "vết điểm phun, vết đẩy (ejector) tròn mặt trong, đường hàn chảy"
+    },
+    "motion": "mềm: uốn/xoắn thấy được dưới tải; khi nóng quá giới hạn thì võng, chảy sệ",
+    "colors": "nhựa: màu tuỳ ý theo sản phẩm, thường đồng màu trong cả khối; bóng mềm (không ánh kim); PE/PP tự nhiên trắng đục mờ; PC trong suốt",
+    "pitfalls": [
+     "vẽ nhựa ánh kim như kim loại",
+     "vẽ vỏ nhựa dày đặc như khối kim loại",
+     "để chi tiết nhựa sát nguồn nhiệt cao (ống xả) không có che chắn",
+     "quên nhựa giãn nở nhiệt gấp 5–20 lần thép"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/injection_moulding",
+    "core/material/rubber_elastomer",
+    "core/material/cfrp",
+    "core/law/thermal_expansion"
+   ],
+   "failures": [
+    "core/failure/creep",
+    "core/failure/overheating",
+    "core/failure/fatigue",
+    "core/failure/wear",
+    "core/failure/insulation_breakdown"
+   ],
+   "sources": [
+    "mit_ocw_391_props",
+    "engineeringtoolbox_young_modulus",
+    "engineeringtoolbox_thermal_conductivity_common",
+    "engineeringtoolbox_thermoplastics",
+    "engineeringtoolbox_materials_properties"
+   ],
+   "tags": [
+    "nhựa",
+    "plastic",
+    "polymer",
+    "polyme",
+    "PE",
+    "PP",
+    "PVC",
+    "ABS",
+    "nylon",
+    "PA",
+    "polycarbonate",
+    "PC",
+    "epoxy",
+    "nhựa nhiệt dẻo",
+    "thermoplastic",
+    "nhựa nhiệt rắn",
+    "đúc phun"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/reinforced_concrete",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "bê tông cốt thép",
+    "en": "reinforced concrete"
+   },
+   "summary": {
+    "vi": "Bê tông có thanh thép (cốt thép) đặt trong vùng chịu kéo: bê tông chịu nén, thép chịu kéo. Hai vật liệu làm việc chung được vì giãn nở nhiệt gần bằng nhau (~10–12 ×10⁻⁶/°C) và bê tông bọc bảo vệ thép khỏi gỉ. Dùng cho dầm, sàn, cột, cầu, đập, móng cọc.",
+    "en": "Concrete with embedded steel bars carrying tension; works because both expand almost equally with temperature and the concrete cover protects the steel."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density",
+     "value": 150,
+     "unit": "lb/ft³",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "≈ 2400 kg/m³ (derived ×16,02); bê tông thường 145 lb/ft³"
+    },
+    {
+     "key": "thermal_expansion_concrete",
+     "value": 10,
+     "unit": "10⁻⁶/°C",
+     "src": "engineeringtoolbox_concrete",
+     "note": "UC Davis 11"
+    },
+    {
+     "key": "thermal_expansion_steel",
+     "value": 12,
+     "unit": "10⁻⁶/°C",
+     "src": "ucdavis_mom_properties_si",
+     "note": "thép A36"
+    },
+    {
+     "key": "concrete_tensile_strength",
+     "range": [
+      2,
+      5
+     ],
+     "unit": "MPa",
+     "src": "engineeringtoolbox_concrete",
+     "note": "lý do cần cốt thép"
+    },
+    {
+     "key": "steel_yield_a36_reference",
+     "value": 250,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "thép kết cấu A36 để so sánh; thép cốt dùng grade 60 (xem steel_yield_grade_60)"
+    },
+    {
+     "key": "modular_ratio_steel_to_concrete",
+     "range": [
+      4.9,
+      14.3
+     ],
+     "derived": true,
+     "note": "E_thép 200 / E_bê tông 14–41 GPa (ETB) → 4,9–14,3"
+    },
+    {
+     "key": "steel_yield_grade_60",
+     "value": 60,
+     "unit": "ksi",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "≈ 414 MPa (derived: 60 × 6.895); ASTM A615 Grade 60 ghi 420 MPa (kết quả tìm kiếm, chưa mở trang ASTM); grade ghi giới hạn chảy tối thiểu"
+    },
+    {
+     "key": "steel_youngs_modulus",
+     "value": 29000,
+     "unit": "ksi",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "= 29,000,000 psi ≈ 200 GPa (derived: 29000 × 6.895 MPa/ksi = 200 GPa)"
+    },
+    {
+     "key": "concrete_ec_formula",
+     "value": "Ec = 57,000·√f'c (psi) cho w_c = 144 lb/ft³",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "tổng quát Ec = 33·w_c^1.5·√f'c"
+    },
+    {
+     "key": "concrete_crushing_strain",
+     "value": 0.003,
+     "unit": "",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "biến dạng nén giới hạn giả định trong thiết kế uốn; đỉnh ứng suất ở khoảng 0.002"
+    },
+    {
+     "key": "concrete_tensile_fraction_of_compressive",
+     "range": [
+      10,
+      15
+     ],
+     "unit": "%",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "cường độ kéo khi uốn so với nén, theo chú giải ACI"
+    },
+    {
+     "key": "cover_beam_column_not_exposed",
+     "value": 1.5,
+     "unit": "in",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "≈ 38 mm (derived: 1.5 × 25.4); dầm và cột không tiếp xúc thời tiết hay đất, ACI 318-14"
+    },
+    {
+     "key": "cover_exposed_no6_to_no18",
+     "value": 2,
+     "unit": "in",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "≈ 51 mm; thanh No. 6 trở lên tiếp xúc thời tiết hoặc đất; No. 5 trở xuống 1.5 in"
+    },
+    {
+     "key": "cover_cast_against_soil",
+     "value": 3,
+     "unit": "in",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "≈ 76 mm; móng, giằng móng đổ sát đất"
+    },
+    {
+     "key": "rebar_no8_diameter",
+     "value": 1,
+     "unit": "in",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "số hiệu No. 3–8 là đường kính theo phần tám inch: No. 3 = 3/8 in; No. 8 = 1 in = 25.4 mm"
+    },
+    {
+     "key": "strength_gain_7_days",
+     "value": 70,
+     "unit": "%",
+     "src": "pearson_rc_textbook_ch1_materials",
+     "note": "phần cường độ 28 ngày đạt sau 7 ngày; 85–90% sau 14 ngày"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "mặt cắt dầm: nền bê tông (chấm + hạt đá), cốt dọc là chấm tròn đen đặc ở đáy (vùng kéo), vài thanh ở đỉnh, đai chữ nhật bao quanh; lớp bê tông bảo vệ giữa thanh và mép (1.5 in ≈ 38 mm cho dầm trong nhà, 2 in ≈ 51 mm nếu tiếp xúc thời tiết)",
+    "parts_order": [
+     "lớp bê tông bảo vệ",
+     "cốt đai",
+     "cốt dọc",
+     "lõi bê tông"
+    ],
+    "lod": {
+     "<80px": "khối xám nhạt",
+     "80-400px": "mặt cắt lộ chấm cốt thép đáy dầm",
+     ">400px": "gân trên thanh thép, đai móc 135°, vết nứt uốn nhỏ ở đáy, vệt gỉ nâu nếu hư; thanh No. 8 đường kính 1 in ≈ 25 mm so với cover 38 mm"
+    },
+    "motion": "dầm võng: đáy giãn (kéo) → vết nứt nhỏ thẳng đứng ở đáy giữa nhịp; gần gối: nứt xiên 45° (cắt)",
+    "colors": "bê tông xám nhạt; cốt thép xám đậm/đen trong mặt cắt; gỉ cốt thép: nâu cam chảy ra mặt bê tông; nhiệt không đổi màu vật liệu",
+    "pitfalls": [
+     "đặt cốt thép ở đỉnh dầm đơn giản (vùng nén) thay vì đáy",
+     "vẽ cốt thép sát mép không có lớp bảo vệ",
+     "vẽ dầm gãy đôi giòn ngay — dầm BTCT thiết kế đúng võng và nứt nhiều trước khi sập",
+     "vẽ thanh cốt thép trơn nhẵn: thanh cốt thép thật là thanh vằn có gờ dọc và gờ ngang"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/concrete",
+    "core/material/carbon_steel",
+    "civil/structure/beam_bridge",
+    "civil/structure/high_rise",
+    "civil/component/foundation_pile",
+    "core/law/thermal_expansion"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/brittle_fracture",
+    "core/failure/fatigue",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "engineeringtoolbox_concrete",
+    "mst_gere_timoshenko_properties",
+    "pearson_rc_textbook_ch1_materials",
+    "ucdavis_mom_properties_si"
+   ],
+   "tags": [
+    "bê tông cốt thép",
+    "BTCT",
+    "reinforced concrete",
+    "RC",
+    "cốt thép",
+    "rebar",
+    "thép cây",
+    "dầm bê tông",
+    "sàn bê tông"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/material/rubber_elastomer",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "cao su",
+    "en": "rubber / elastomer"
+   },
+   "summary": {
+    "vi": "Polymer có mạch liên kết lưu hoá thưa, kéo dãn được vài trăm phần trăm rồi trở về hình cũ. Rất mềm (E cỡ 1–100 MPa), gần như không nén thể tích (ν ≈ 0,5), giãn nở nhiệt lớn, cách nhiệt. Loại cao su chọn theo nhiệt độ và môi chất: NBR cho dầu, EPDM cho nước làm mát, silicone/FKM chịu nóng. Dùng cho lốp, gioăng, phớt, ống mềm, đệm chống rung.",
+    "en": "Lightly cross-linked polymers that stretch hundreds of percent and recover; very soft, nearly incompressible (ν≈0.5); grade chosen by temperature and fluid."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "youngs_modulus_small_strain",
+     "range": [
+      0.01,
+      0.1
+     ],
+     "unit": "GPa",
+     "src": "engineeringtoolbox_young_modulus",
+     "note": "= 10–100 MPa. Lệch: Gere 0,1–0,6 ksi ≈ 0,7–4,1 MPa; MIT polybutadien 1,6 MPa, polyurethane 25 MPa"
+    },
+    {
+     "key": "density",
+     "range": [
+      60,
+      80
+     ],
+     "unit": "lb/ft³",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "≈ 960–1280 kg/m³ (derived ×16,02); MIT polybutadien 910, PU 1200"
+    },
+    {
+     "key": "poisson_ratio",
+     "range": [
+      0.45,
+      0.5
+     ],
+     "src": "mst_gere_timoshenko_properties",
+     "note": "MIT: 0,50"
+    },
+    {
+     "key": "tensile_strength",
+     "range": [
+      1,
+      3
+     ],
+     "unit": "ksi",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "≈ 6,9–20,7 MPa (derived); MIT PU 30 MPa, polybutadien 2,1 MPa"
+    },
+    {
+     "key": "elongation_at_break",
+     "range": [
+      100,
+      800
+     ],
+     "unit": "%",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "MIT: 500"
+    },
+    {
+     "key": "thermal_expansion",
+     "range": [
+      130,
+      200
+     ],
+     "unit": "10⁻⁶/°C",
+     "src": "mst_gere_timoshenko_properties",
+     "note": "MIT 125–140"
+    },
+    {
+     "key": "thermal_conductivity_natural",
+     "value": 0.13,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_common",
+     "note": "neoprene 0,05"
+    },
+    {
+     "key": "operating_temp_nbr",
+     "range": [
+      -30,
+      100
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_elastomers_temp"
+    },
+    {
+     "key": "operating_temp_epdm",
+     "range": [
+      -40,
+      150
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_elastomers_temp"
+    },
+    {
+     "key": "operating_temp_silicone",
+     "range": [
+      -50,
+      200
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_elastomers_temp"
+    },
+    {
+     "key": "operating_temp_fkm",
+     "range": [
+      -20,
+      200
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_elastomers_temp"
+    },
+    {
+     "key": "operating_temp_sbr",
+     "range": [
+      -40,
+      110
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_elastomers_temp",
+     "note": "lốp, đai V"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "mặt cắt O-ring: tròn đặc trong rãnh chữ nhật, bị ép dẹt khi lắp; lốp: lớp cao su + lớp bố (sợi) + tanh thép",
+    "parts_order": [
+     "lớp cao su ngoài",
+     "lớp bố/cốt sợi (nếu có)",
+     "lõi"
+    ],
+    "lod": {
+     "<80px": "khối đen mờ",
+     "80-400px": "đường gân, gờ, chữ nổi trên lốp",
+     ">400px": "vết nứt lão hoá nhỏ song song, mòn bóng ở chỗ ma sát"
+    },
+    "motion": "biến dạng lớn, đàn hồi về hình cũ; khi nén thì phình ngang (thể tích gần không đổi)",
+    "colors": "cao su: đen mờ (có muội than), ít phản quang, highlight rộng và mờ; silicone thường đỏ cam/xanh/trong mờ; FKM thường nâu/xanh lá",
+    "pitfalls": [
+     "vẽ cao su nén lại mà không phình ngang (sai ν≈0,5)",
+     "vẽ cao su bóng như nhựa",
+     "dùng gioăng thường ở vùng quá 150–200 °C"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/polymer_plastic",
+    "core/law/hookes_law",
+    "core/law/thermal_expansion"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/wear",
+    "core/failure/overheating",
+    "core/failure/creep",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "engineeringtoolbox_young_modulus",
+    "mst_gere_timoshenko_properties",
+    "engineeringtoolbox_thermal_conductivity_common",
+    "engineeringtoolbox_elastomers_temp"
+   ],
+   "tags": [
+    "cao su",
+    "rubber",
+    "elastomer",
+    "gioăng",
+    "gasket",
+    "phớt",
+    "seal",
+    "O-ring",
+    "lốp",
+    "tyre",
+    "tire",
+    "NBR",
+    "EPDM",
+    "silicone",
+    "Viton",
+    "FKM",
+    "neoprene"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/stainless_steel",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "thép không gỉ",
+    "en": "stainless steel"
+   },
+   "summary": {
+    "vi": "Thép có ít nhất khoảng 10,5% Cr (304: 18–20% Cr, 8–12% Ni) tạo màng ôxit crôm mỏng tự lành nên không gỉ trong đa số môi trường. Loại austenit 304 dẻo dai (dãn dài ~55%), gần như không nhiễm từ, nhưng dẫn nhiệt kém (~16 W/(m·K), khoảng 1/3 thép cacbon). Dùng cho thiết bị bếp, bồn hoá chất, thực phẩm, ống, nẹp kiến trúc.",
+    "en": "Steel with ≥~10.5% Cr forming a self-healing chromium-oxide film; austenitic 304 is ductile, nearly non-magnetic, and a poor heat conductor."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "composition_304_cr",
+     "range": [
+      18.0,
+      20.0
+     ],
+     "unit": "%",
+     "src": "clevelandcliffs_304_304l"
+    },
+    {
+     "key": "composition_304_ni",
+     "range": [
+      8.0,
+      12.0
+     ],
+     "unit": "%",
+     "src": "clevelandcliffs_304_304l"
+    },
+    {
+     "key": "density",
+     "value": 8030,
+     "unit": "kg/m³",
+     "src": "clevelandcliffs_304_304l",
+     "note": "UC Davis 7860; Onshape 8030"
+    },
+    {
+     "key": "youngs_modulus",
+     "value": 193,
+     "unit": "GPa",
+     "src": "clevelandcliffs_304_304l",
+     "note": "UC Davis 193; ETB AISI 302: 180; MIT 210"
+    },
+    {
+     "key": "yield_strength_304",
+     "value": 290,
+     "unit": "MPa",
+     "src": "clevelandcliffs_304_304l",
+     "note": "điển hình; UC Davis/Onshape (ủ) 207"
+    },
+    {
+     "key": "tensile_strength_304",
+     "value": 655,
+     "unit": "MPa",
+     "src": "clevelandcliffs_304_304l",
+     "note": "UC Davis/Onshape 517; MIT 590"
+    },
+    {
+     "key": "elongation",
+     "value": 55,
+     "unit": "%",
+     "src": "clevelandcliffs_304_304l"
+    },
+    {
+     "key": "melting_range",
+     "range": [
+      1399,
+      1454
+     ],
+     "unit": "°C",
+     "src": "clevelandcliffs_304_304l",
+     "note": "ETB ghi 1510"
+    },
+    {
+     "key": "thermal_conductivity_100c",
+     "value": 16.2,
+     "unit": "W/(m·K)",
+     "src": "clevelandcliffs_304_304l",
+     "note": "ETB 304: 14,4 (gần nhiệt độ phòng); bảng trao đổi nhiệt: 16"
+    },
+    {
+     "key": "thermal_expansion_0_100c",
+     "value": 16.9,
+     "unit": "10⁻⁶/K",
+     "src": "clevelandcliffs_304_304l",
+     "note": "UC Davis 17"
+    },
+    {
+     "key": "max_continuous_service_oxidation",
+     "value": 899,
+     "unit": "°C",
+     "src": "clevelandcliffs_304_304l",
+     "note": "gián đoạn chu kỳ ~816 °C"
+    },
+    {
+     "key": "magnetic_permeability_annealed",
+     "value": 1.02,
+     "src": "clevelandcliffs_304_304l",
+     "note": "tối đa ở 200 Oe — gần như không nhiễm từ"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "gạch 45° kim loại; bồn/ống thành mỏng (vài mm) so với thép cacbon cùng chức năng",
+    "parts_order": [
+     "màng ôxit crôm (vô hình)",
+     "thép không gỉ"
+    ],
+    "lod": {
+     "<80px": "khối bạc sáng lạnh",
+     "80-400px": "phản chiếu môi trường rõ, vân xước chải một hướng",
+     ">400px": "mối hàn có vệt màu nhiệt vàng rơm–xanh tím, vết ố trà ở khe"
+    },
+    "motion": "không; hỏng dẻo: dãn dài lớn, thắt cổ trước khi đứt",
+    "colors": "inox: bạc sáng hơi lạnh (ngả xanh nhẹ), phản chiếu mạnh hơn thép cacbon; mặt chải có vân song song; quanh mối hàn: dải màu nhiệt vàng rơm–nâu–xanh tím",
+    "pitfalls": [
+     "vẽ inox gỉ đỏ toàn bề mặt (thường chỉ rỗ điểm hoặc ố ở khe)",
+     "coi inox dẫn nhiệt tốt như đồng/nhôm",
+     "vẽ nam châm hút mạnh vào inox 304"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/carbon_steel",
+    "core/law/fourier_conduction",
+    "materials_manufacturing/process/welding_arc"
+   ],
+   "failures": [
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/corrosion",
+    "core/failure/fatigue",
+    "core/failure/ductile_overload"
+   ],
+   "reference_products": [
+    {
+     "maker": "Cleveland-Cliffs",
+     "model": "Type 304/304L (product data bulletin 2021)",
+     "src": "clevelandcliffs_304_304l"
+    }
+   ],
+   "sources": [
+    "clevelandcliffs_304_304l"
+   ],
+   "tags": [
+    "inox",
+    "thép không gỉ",
+    "stainless",
+    "stainless steel",
+    "304",
+    "304L",
+    "316",
+    "18/8",
+    "thép crôm niken"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/material/structural_timber",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "gỗ kết cấu",
+    "en": "structural timber"
+   },
+   "summary": {
+    "vi": "Gỗ xẻ dùng chịu lực (dầm, cột, giàn, cầu gỗ). Vật liệu trực hướng: dọc thớ cứng và bền (Douglas-fir E ~13 GPa, MOR ~85 MPa ở 12% ẩm) nhưng ngang thớ mềm hơn khoảng 15–20 lần. Nhẹ (tỉ trọng 0,4–0,7), cách nhiệt tốt; tính chất đổi theo độ ẩm, mắt gỗ và loài.",
+    "en": "Sawn wood used as load-bearing members; orthotropic — stiff and strong along the grain, much weaker across it; light and insulating."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "specific_gravity_douglas_fir",
+     "value": 0.48,
+     "src": "usda_fpl_wood_handbook_2010",
+     "note": "12% ẩm, theo thể tích ở 12% và khối lượng khô kiệt"
+    },
+    {
+     "key": "modulus_of_elasticity_douglas_fir",
+     "value": 13.4,
+     "unit": "GPa",
+     "src": "usda_fpl_wood_handbook_2010",
+     "note": "ETB 13; UC Davis 13,1"
+    },
+    {
+     "key": "modulus_of_rupture_douglas_fir",
+     "value": 85,
+     "unit": "MPa",
+     "src": "usda_fpl_wood_handbook_2010"
+    },
+    {
+     "key": "compression_parallel_douglas_fir",
+     "value": 49.9,
+     "unit": "MPa",
+     "src": "usda_fpl_wood_handbook_2010"
+    },
+    {
+     "key": "shear_parallel_douglas_fir",
+     "value": 7.8,
+     "unit": "MPa",
+     "src": "usda_fpl_wood_handbook_2010"
+    },
+    {
+     "key": "specific_gravity_range_common_species",
+     "range": [
+      0.4,
+      0.68
+     ],
+     "src": "usda_fpl_wood_handbook_2010",
+     "note": "Sitka spruce 0,40 – sồi trắng 0,68"
+    },
+    {
+     "key": "modulus_of_elasticity_range_common_species",
+     "range": [
+      10.8,
+      13.7
+     ],
+     "unit": "GPa",
+     "src": "usda_fpl_wood_handbook_2010",
+     "note": "Sitka spruce 10,8; sồi trắng 12,3; sồi đỏ 12,5; thông longleaf 13,7"
+    },
+    {
+     "key": "modulus_of_rupture_range_common_species",
+     "range": [
+      70,
+      105
+     ],
+     "unit": "MPa",
+     "src": "usda_fpl_wood_handbook_2010"
+    },
+    {
+     "key": "e_tangential_to_longitudinal_douglas_fir",
+     "value": 0.05,
+     "src": "usda_fpl_wood_handbook_2010"
+    },
+    {
+     "key": "e_radial_to_longitudinal_douglas_fir",
+     "value": 0.068,
+     "src": "usda_fpl_wood_handbook_2010"
+    },
+    {
+     "key": "thermal_conductivity_softwood_12pct",
+     "range": [
+      0.1,
+      0.14
+     ],
+     "unit": "W/(m·K)",
+     "src": "usda_fpl_wood_handbook_2010",
+     "note": "ETB: sồi 0,17; gỗ mềm 0,12"
+    },
+    {
+     "key": "thermal_expansion_parallel",
+     "range": [
+      3.1,
+      4.5
+     ],
+     "unit": "10⁻⁶/K",
+     "src": "usda_fpl_wood_handbook_2010",
+     "note": "ngang thớ lớn gấp 5 đến >10 lần"
+    },
+    {
+     "key": "density_douglas_fir_approx",
+     "value": 540,
+     "unit": "kg/m³",
+     "derived": true,
+     "note": "≈ 0,48 × 1000 × 1,12 (tỉ trọng × nước × thêm 12% ẩm); gần đúng, bỏ qua co ngót"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front",
+     "top"
+    ],
+    "section": "đầu cắt ngang thớ: vòng năm đồng tâm (cung tròn), tia gỗ xuyên tâm; mặt dọc: vân thớ song song; quy ước gạch gỗ khác kim loại",
+    "parts_order": [
+     "vỏ/lớp sơn, dầu",
+     "gỗ dác (sáng)",
+     "gỗ lõi (sẫm)"
+    ],
+    "lod": {
+     "<80px": "thanh nâu vàng",
+     "80-400px": "vân thớ dọc, mắt gỗ, đầu thanh có vòng năm",
+     ">400px": "vết nứt khô dọc thớ ở đầu thanh, chốt/bu lông, vết mục nâu xám ở chỗ đọng nước"
+    },
+    "motion": "dầm gỗ võng rõ hơn thép; gãy uốn: thớ đáy bị kéo đứt tua tủa (dăm), không phải mặt gãy phẳng",
+    "colors": "gỗ: nâu vàng đến nâu đỏ (Douglas-fir hồng nâu, sồi nâu vàng xám); gỗ cũ ngoài trời xám bạc; mục: nâu sẫm–xám",
+    "pitfalls": [
+     "vẽ vân gỗ chạy ngang dầm (thớ phải dọc theo chiều dài thanh)",
+     "vẽ vết gãy gỗ phẳng như kính",
+     "vẽ dầm gỗ cùng tiết diện với dầm thép cho cùng nhịp (gỗ cần tiết diện lớn hơn nhiều)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/structure/truss_bridge",
+    "civil/structure/arch_bridge",
+    "core/law/hookes_law",
+    "core/law/euler_buckling"
+   ],
+   "failures": [
+    "core/failure/buckling",
+    "core/failure/creep",
+    "core/failure/brittle_fracture",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "usda_fpl_wood_handbook_2010"
+   ],
+   "tags": [
+    "gỗ",
+    "gỗ kết cấu",
+    "timber",
+    "lumber",
+    "wood",
+    "Douglas-fir",
+    "thông",
+    "sồi",
+    "oak",
+    "pine",
+    "spruce",
+    "vân gỗ",
+    "thớ gỗ",
+    "dầm gỗ"
+   ],
+   "checked": "2026-11-28",
+   "period_traits": [
+    "cầu và khung nhà cổ dùng gỗ nguyên khối hoặc ghép mộng/chốt; kết cấu gỗ dán (glulam) là kỹ thuật muộn hơn — không có số niên đại có nguồn trong mục này"
+   ]
+  },
+  {
+   "id": "core/material/technical_ceramic",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "gốm kỹ thuật",
+    "en": "technical ceramic"
+   },
+   "summary": {
+    "vi": "Gốm tinh khiết cao như alumina (Al₂O₃), SiC, zirconia: rất cứng, rất cứng vững (alumina E 350–390 GPa, gần gấp đôi thép), chịu nhiệt rất cao (alumina dùng an toàn đến ~1350–1540 °C), cách điện, nhưng giòn (không chảy dẻo). Dùng cho sứ cách điện bugi, lớp phủ chắn nhiệt, ổ bi gốm, dao cắt, áo giáp.",
+    "en": "High-purity ceramics (alumina, SiC, zirconia): very hard and stiff, refractory and electrically insulating, but brittle; spark-plug insulators, thermal-barrier coatings, cutting tools."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density_alumina",
+     "value": 3800,
+     "unit": "kg/m³",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "MIT 3900; Onshape 3848"
+    },
+    {
+     "key": "youngs_modulus_alumina",
+     "value": 350,
+     "unit": "GPa",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "MIT 390; Onshape 370; sứ alumina (ETB) 15–52 ×10⁶ psi ≈ 103–359 GPa"
+    },
+    {
+     "key": "tensile_strength_alumina",
+     "value": 170,
+     "unit": "MPa",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "Onshape 300; MIT 35 — lệch lớn, gốm nhạy khuyết tật"
+    },
+    {
+     "key": "max_service_temperature_alumina",
+     "range": [
+      1425,
+      1540
+     ],
+     "unit": "°C",
+     "src": "engineeringtoolbox_materials_properties",
+     "note": "sứ alumina (ETB gốm): 1350–1500"
+    },
+    {
+     "key": "thermal_conductivity_alumina",
+     "range": [
+      30,
+      36
+     ],
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_common"
+    },
+    {
+     "key": "thermal_expansion_alumina",
+     "value": 8.1,
+     "unit": "10⁻⁶/°C",
+     "src": "mit_ocw_391_props",
+     "note": "sứ alumina ETB: 5,5–8,1"
+    },
+    {
+     "key": "youngs_modulus_sic",
+     "value": 450,
+     "unit": "GPa",
+     "src": "engineeringtoolbox_young_modulus"
+    },
+    {
+     "key": "thermal_conductivity_sic",
+     "value": 120,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_thermal_conductivity_common"
+    },
+    {
+     "key": "flexural_strength_alumina_porcelain",
+     "range": [
+      20000,
+      45000
+     ],
+     "unit": "psi",
+     "src": "engineeringtoolbox_ceramics",
+     "note": "≈ 138–310 MPa (derived ×0,006895)"
+    },
+    {
+     "key": "porcelain_max_safe_temperature",
+     "value": 400,
+     "unit": "°C",
+     "src": "engineeringtoolbox_ceramics",
+     "note": "sứ thường, để so sánh với sứ alumina 1350–1500"
+    },
+    {
+     "key": "fracture_toughness_sic",
+     "value": 4.2,
+     "unit": "MPa·m^0.5",
+     "src": "mit_ocw_391_sic_toughness",
+     "note": "MIT 3.91: SiC Kc = 4,2 MN m^-3/2; thép 4340 Kc 100 → kim loại ~80–100, gốm giòn"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "sứ bugi: ống gốm trắng bao điện cực giữa; lớp phủ chắn nhiệt: lớp mỏng trên kim loại; gạch mặt cắt gốm khác kim loại (thưa/đổi kiểu)",
+    "parts_order": [
+     "men/bề mặt bóng",
+     "thân gốm",
+     "(kim loại nền nếu là lớp phủ)"
+    ],
+    "lod": {
+     "<80px": "khối trắng ngà",
+     "80-400px": "gân chống phóng điện (sứ bugi), mép bo",
+     ">400px": "vết mẻ vỏ sò ở mép, vết nứt thẳng không biến dạng"
+    },
+    "motion": "không; vỡ đột ngột thành mảnh sắc, không cong",
+    "colors": "alumina: trắng–trắng ngà, bóng nhẹ nếu tráng men; zirconia trắng; SiC xám đen ánh kim; lớp phủ chắn nhiệt be/ngà",
+    "pitfalls": [
+     "vẽ gốm cong/móp",
+     "nhầm sứ bugi với nhựa trắng",
+     "vẽ gốm dẫn điện (alumina cách điện)"
+    ]
+   },
+   "parts": [
+    "automotive/component/spark_plug"
+   ],
+   "related": [
+    "core/material/glass",
+    "core/material/nickel_superalloy",
+    "automotive/component/spark_plug",
+    "core/law/stress_intensity"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/thermal_shock",
+    "core/failure/insulation_breakdown",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "engineeringtoolbox_materials_properties",
+    "engineeringtoolbox_thermal_conductivity_common",
+    "mit_ocw_391_props",
+    "engineeringtoolbox_young_modulus",
+    "engineeringtoolbox_ceramics",
+    "mit_ocw_391_sic_toughness"
+   ],
+   "tags": [
+    "gốm",
+    "gốm kỹ thuật",
+    "ceramic",
+    "alumina",
+    "Al2O3",
+    "ôxit nhôm",
+    "silicon carbide",
+    "SiC",
+    "zirconia",
+    "sứ bugi",
+    "lớp phủ chắn nhiệt",
+    "TBC"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/material/titanium_alloy",
+   "type": "material",
+   "field": null,
+   "name": {
+    "vi": "hợp kim titan",
+    "en": "titanium alloy"
+   },
+   "summary": {
+    "vi": "Hợp kim titan phổ biến nhất là Ti-6Al-4V (Grade 5): bền gần bằng thép tôi (chảy ~880–925 MPa) nhưng khối lượng riêng chỉ ~4,4–4,5 g/cm³, chống ăn mòn rất tốt. E ~100–120 GPa (khoảng một nửa thép), dẫn nhiệt kém. Dùng cho cánh quạt và đĩa máy nén động cơ phản lực, khung càng và kết cấu máy bay, cấy ghép y tế.",
+    "en": "Mainly Ti-6Al-4V: strength near quenched steel at ~57% of its density, excellent corrosion resistance, half the stiffness of steel; jet-engine fan/compressor parts, airframes, implants."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "density_ti6al4v",
+     "value": 4430,
+     "unit": "kg/m³",
+     "src": "ucdavis_mom_properties_si",
+     "note": "Onshape Grade 5: 4500; MIT 4500; Gere 280 lb/ft³ ≈ 4490"
+    },
+    {
+     "key": "youngs_modulus_ti6al4v",
+     "value": 120,
+     "unit": "GPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "Onshape 114; ETB 105–120; MIT 100"
+    },
+    {
+     "key": "yield_strength_ti6al4v",
+     "value": 924,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "Onshape 880; MIT 910; ETB 730"
+    },
+    {
+     "key": "tensile_strength_ti6al4v",
+     "value": 1000,
+     "unit": "MPa",
+     "src": "ucdavis_mom_properties_si",
+     "note": "Onshape/MIT 950; ETB 900"
+    },
+    {
+     "key": "poisson_ratio",
+     "value": 0.36,
+     "src": "ucdavis_mom_properties_si"
+    },
+    {
+     "key": "thermal_expansion",
+     "value": 9.4,
+     "unit": "10⁻⁶/°C",
+     "src": "ucdavis_mom_properties_si",
+     "note": "MIT 9,4; Gere 8,1–11"
+    },
+    {
+     "key": "fracture_toughness",
+     "value": 85,
+     "unit": "MPa·m^0.5",
+     "src": "mit_ocw_391_props"
+    },
+    {
+     "key": "melting_point_titanium",
+     "value": 1670,
+     "unit": "°C",
+     "src": "engineeringtoolbox_melting_metals",
+     "note": "titan nguyên chất; chưa có nguồn cho khoảng chảy của Ti-6Al-4V"
+    },
+    {
+     "key": "thermal_conductivity_titanium",
+     "value": 19,
+     "unit": "W/(m·K)",
+     "src": "engineeringtoolbox_heat_exchanger_k",
+     "note": "titan (không rõ mác); ETB kim loại: 22,4 ở 0 °C. Ti-6Al-4V thấp hơn nữa — chưa có nguồn"
+    },
+    {
+     "key": "specific_strength_vs_a36",
+     "value": 6.6,
+     "derived": true,
+     "note": "(924/4,43)/(250/7,85) = 208,6/31,8 ≈ 6,6 (UC Davis cùng bảng)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "gạch 45° kim loại; cánh quạt đặc hoặc rỗng có lõi (tuỳ đời động cơ — kiểm mục aerospace)",
+    "parts_order": [
+     "lớp ôxit/màu nhiệt",
+     "thân titan"
+    ],
+    "lod": {
+     "<80px": "xám bạc trung tính, tối hơn nhôm",
+     "80-400px": "mặt gia công mờ satin",
+     ">400px": "dải màu nhiệt vàng rơm–tím–xanh ở mối hàn/ống xả, tia lửa trắng sáng khi mài"
+    },
+    "motion": "không; cánh quạt quay theo rôto",
+    "colors": "titan: xám bạc hơi tối và ấm hơn nhôm, ít bóng; vùng chịu nhiệt (ống xả, mối hàn) có màu nhiệt vàng rơm–tím–xanh lam",
+    "pitfalls": [
+     "vẽ titan bóng gương như inox",
+     "vẽ titan nặng như thép (chi tiết titan nhẹ hơn ~43%)",
+     "nhầm màu nhiệt titan với sơn"
+    ]
+   },
+   "parts": [
+    "aerospace/component/compressor_stage"
+   ],
+   "related": [
+    "core/material/aluminium_alloy",
+    "core/material/nickel_superalloy",
+    "aerospace/machine/turbofan",
+    "aerospace/component/compressor_stage",
+    "aerospace/component/landing_gear"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/fretting",
+    "core/failure/creep",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "ucdavis_mom_properties_si",
+    "mit_ocw_391_props",
+    "engineeringtoolbox_melting_metals",
+    "engineeringtoolbox_heat_exchanger_k"
+   ],
+   "tags": [
+    "titan",
+    "titanium",
+    "Ti-6Al-4V",
+    "Ti64",
+    "Grade 5",
+    "hợp kim titan",
+    "cánh quạt",
+    "fan blade"
+   ],
+   "checked": "2026-11-28"
+  }
+ ]
+}

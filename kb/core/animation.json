@@ -1,0 +1,76 @@
+{
+ "group": "core/animation",
+ "entries": [
+  {
+   "id": "core/animation/parallax_multiplane",
+   "type": "animation",
+   "name": {
+    "vi": "thị sai nhiều lớp",
+    "en": "multiplane parallax"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Nhiều lớp nền ở khoảng cách khác nhau, lớp càng xa chạy càng chậm; dùng 3–5 lớp."
+   },
+   "sources": [
+    "parallax_atmosphere"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/animation/twelve_principles",
+   "type": "animation",
+   "name": {
+    "vi": "12 nguyên tắc animation",
+    "en": "12 principles of animation"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Thomas & Johnston 1981: squash & stretch, anticipation, staging, straight ahead/pose to pose, follow through, slow in/out, arcs, secondary action, timing, exaggeration, solid drawing, appeal."
+   },
+   "facts": [
+    {
+     "key": "action_parts",
+     "value": "chuẩn bị → hành động → phản ứng",
+     "src": "animation_principles"
+    },
+    {
+     "key": "drawings_per_second_2d",
+     "value": 12,
+     "note": "on twos",
+     "src": "animation_principles"
+    }
+   ],
+   "sources": [
+    "animation_principles"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/animation/wagon_wheel",
+   "type": "animation",
+   "name": {
+    "vi": "hiệu ứng bánh xe quay ngược",
+    "en": "wagon-wheel effect"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Răng cưa thời gian khi lấy mẫu theo khung; ở 12 hình/giây, nếu góc quay mỗi khung > nửa góc giữa hai nan thì bánh trông sai chiều → vẽ nan mờ."
+   },
+   "facts": [
+    {
+     "key": "rule",
+     "value": "Δθ = ω/12; lỗi khi Δθ > (360/n)/2",
+     "derived": true
+    }
+   ],
+   "sources": [
+    "wagon_wheel"
+   ],
+   "field": null
+  }
+ ]
+}

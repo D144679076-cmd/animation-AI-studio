@@ -1,0 +1,1918 @@
+{
+ "group": "fields/renewable",
+ "entries": [
+  {
+   "id": "renewable/field",
+   "type": "field",
+   "field": "renewable",
+   "name": {
+    "vi": "Năng lượng tái tạo",
+    "en": "Renewable energy"
+   },
+   "summary": {
+    "vi": "Gói ngành Năng lượng tái tạo."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "NREL",
+    "IEA",
+    "IRENA",
+    "trang kỹ thuật hãng"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "renewable/component/solar_pv_cell",
+   "type": "component",
+   "field": "renewable",
+   "name": {
+    "vi": "tế bào quang điện (pin mặt trời)",
+    "en": "solar photovoltaic (PV) cell"
+   },
+   "summary": {
+    "vi": "Tấm bán dẫn (thường là silic) mỏng; photon bị hấp thụ đánh bật electron, mặt trước được xử lý để thu electron nên giữa mặt trước và mặt sau có hiệu điện thế như hai cực pin, nối mạch ngoài thì có dòng một chiều. Tế bào silic thương mại hiện nay là wafer vuông cạnh khoảng 182 mm (khoảng 8 W mỗi tế bào), nên ghép khoảng 144 tế bào cắt đôi thành một module 580–605 W; module lại ghép thành dàn.",
+    "en": "Thin semiconductor device in which absorbed photons free electrons that collect at the front surface, giving a DC voltage. Current commercial cells are ~182 mm square wafers (~8 W each); ~144 half-cut cells make a 580–605 W module."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "mechanism",
+     "value": "không bộ phận chuyển động; photon bị hấp thụ trong bán dẫn đánh bật electron, mặt trước thu electron tự do → hiệu điện thế giữa hai mặt, dòng một chiều khi nối mạch ngoài",
+     "src": "eia_pv_electricity"
+    },
+    {
+     "key": "wafer_edge_length_mainstream",
+     "value": 182,
+     "unit": "mm",
+     "src": "fraunhofer_m10_topcon_news_2024",
+     "note": "wafer vuông cỡ M10; năm 2018 chủ yếu 156,75 mm"
+    },
+    {
+     "key": "wafer_edge_length_2018",
+     "value": 156.75,
+     "unit": "mm",
+     "src": "fraunhofer_m10_topcon_news_2024",
+     "note": "chiếm 80 % thị trường năm 2018"
+    },
+    {
+     "key": "cell_thickness_lab_m10",
+     "value": 120,
+     "unit": "µm",
+     "src": "fraunhofer_m10_topcon_news_2024",
+     "note": "tế bào TOPCon M10 của Fraunhofer; wafer sản xuất khoảng 140 µm theo Fraunhofer Photovoltaics Report"
+    },
+    {
+     "key": "wafer_thickness_production",
+     "value": 140,
+     "unit": "µm",
+     "src": "fraunhofer_ise_photovoltaics_report_2026"
+    },
+    {
+     "key": "cell_power_estimate",
+     "value": 8.06,
+     "unit": "W",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "ước: 580 W / 72 tế bào nguyên = 8,06 W (Jinko JKM580, 144 tế bào cắt đôi); EIA cũ ghi 1–2 W mỗi tế bào là số của thế hệ trước",
+     "derived": true
+    },
+    {
+     "key": "cells_per_module",
+     "value": 144,
+     "unit": "tế bào cắt đôi",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "72×2; mẫu Jinko, không phải dải chung"
+    },
+    {
+     "key": "module_dimensions_ref",
+     "value": "2278×1134×30 mm, 27,0 kg",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "mẫu Jinko JKM580-605N"
+    },
+    {
+     "key": "module_power_ref",
+     "range": [
+      580,
+      605
+     ],
+     "unit": "W",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "STC"
+    },
+    {
+     "key": "module_power_max_industry",
+     "value": 750,
+     "unit": "W",
+     "src": "fraunhofer_ise_photovoltaics_report_2026",
+     "note": "theo Fraunhofer: module lớn tới 750 W"
+    },
+    {
+     "key": "commercial_module_efficiency_avg",
+     "value": 22.7,
+     "unit": "%",
+     "src": "fraunhofer_ise_photovoltaics_report_2026",
+     "note": "trung bình có trọng số module silic tinh thể Q4-2024; thấp nhất 18.9 %, cao nhất 24.8 %"
+    },
+    {
+     "key": "commercial_module_efficiency_range",
+     "range": [
+      18.9,
+      24.8
+     ],
+     "unit": "%",
+     "src": "fraunhofer_ise_photovoltaics_report_2026",
+     "note": "module silic của 10 nhà sản xuất lớn nhất, dữ liệu 9/2025"
+    },
+    {
+     "key": "ref_module_efficiency",
+     "range": [
+      22.45,
+      23.42
+     ],
+     "unit": "%",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "Jinko JKM580-605N"
+    },
+    {
+     "key": "record_silicon_cell_efficiency",
+     "value": 28.1,
+     "unit": "%",
+     "src": "fraunhofer_ise_photovoltaics_report_2026",
+     "note": "kỷ lục phòng thí nghiệm, silic đơn tinh thể, 5/2026"
+    },
+    {
+     "key": "record_multijunction_cell_efficiency",
+     "value": 47.6,
+     "unit": "%",
+     "src": "fraunhofer_ise_photovoltaics_report_2026",
+     "note": "tế bào nhiều tiếp giáp dưới ánh sáng hội tụ"
+    },
+    {
+     "key": "record_perovskite_silicon_tandem",
+     "value": 35.2,
+     "unit": "%",
+     "src": "fraunhofer_ise_photovoltaics_report_2026"
+    },
+    {
+     "key": "stc",
+     "value": "1000 W/m², AM1.5, 25 °C",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "điều kiện thử chuẩn ghi trong datasheet"
+    },
+    {
+     "key": "temp_coefficient_pmax",
+     "value": -0.29,
+     "unit": "%/°C",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "công suất giảm khi nóng"
+    },
+    {
+     "key": "degradation_per_year",
+     "value": 0.4,
+     "unit": "%/năm",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "datasheet Jinko; năm đầu 1 %; Fraunhofer dùng 0,70 %/năm trong LCA"
+    },
+    {
+     "key": "degradation_lca_assumption",
+     "value": 0.7,
+     "unit": "%/năm",
+     "src": "fraunhofer_ise_photovoltaics_report_2026"
+    },
+    {
+     "key": "warranty_power",
+     "value": 30,
+     "unit": "năm",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "bảo hành công suất tuyến tính"
+    },
+    {
+     "key": "first_practical_cell",
+     "value": 1954,
+     "unit": "năm",
+     "src": "eia_pv_electricity",
+     "note": "Bell Labs"
+    },
+    {
+     "key": "glass_thickness",
+     "value": 3.2,
+     "unit": "mm",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "kính cường lực chống phản xạ mặt trước"
+    }
+   ],
+   "proportions": {
+    "module_length_to_width": {
+     "range": [
+      2.0,
+      2.02
+     ],
+     "default": 2.01,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "derived: 2278/1134 = 2.009 (Jinko JKM580-605N 144 half-cell); module cỡ khác (tế bào 210 mm) có tỉ lệ khác, chưa kiểm",
+     "derived": true
+    },
+    "module_thickness_to_width": {
+     "range": [
+      0.026,
+      0.027
+     ],
+     "default": 0.0265,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "derived: 30/1134 = 0.0265",
+     "derived": true
+    },
+    "cell_to_module_width": {
+     "range": [
+      0.15,
+      0.17
+     ],
+     "default": 0.16,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "jinko_tiger_neo_72hl4_datasheet",
+     "note": "derived: 182 mm (Fraunhofer, wafer phổ biến) / 1134 mm (Jinko) = 0.16: module rộng ≈ 6 tế bào nguyên; ước vì hãng không công bố cỡ tế bào trong datasheet",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "Cắt lớp tấm (từ trên xuống): kính, lớp keo trong, tế bào có lưới ngón bạc mảnh + thanh cái, lớp keo, tấm nền; khung nhôm chữ C hai bên. Trong tế bào: lớp n mỏng ở trên, lớp p dày ở dưới, tiếp điểm kim loại mặt sau.",
+    "parts_order": [
+     "kính",
+     "lớp phủ chống phản xạ",
+     "lưới ngón + thanh cái",
+     "lớp n",
+     "lớp p",
+     "tiếp điểm mặt sau",
+     "tấm nền",
+     "hộp đấu nối + điốt bypass",
+     "khung nhôm"
+    ],
+    "lod": {
+     "<80px": "ô chữ nhật xanh đậm có lưới ô vuông trắng mảnh",
+     "80-400px": "thấy từng tế bào và vạch thanh cái",
+     ">400px": "ngón bạc li ti, góc vát tế bào đơn tinh thể, hộp đấu nối mặt sau, đầu MC4"
+    },
+    "motion": "Photon (chấm vàng) đi vào, electron (chấm xanh) bật ra trôi lên mặt trước, lỗ trống xuống mặt sau, dòng chạy vòng qua bóng đèn ngoài; mây che làm dòng giảm.",
+    "colors": "tế bào xanh đậm/đen; ngón bạc; khung nhôm xám bạc; kính phản chiếu trời",
+    "pitfalls": [
+     "Không vẽ tấm pin có bộ phận chuyển động",
+     "Tấm cho điện một chiều — biến tần ở ngoài mới đổi ra xoay chiều",
+     "Tế bào ghép thành tấm; đừng gọi cả tấm là 'một tế bào'",
+     "Tế bào silic hiện nay là wafer vuông cạnh ~182 mm, không phải 'ô nhỏ vài cm' như số cũ của EIA (0,5–4 in)",
+     "Module thương mại ~2,28 × 1,13 m, dày ~30 mm: tỉ lệ dài/rộng ≈ 2:1, rất mỏng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "renewable/system/solar_farm",
+    "electrical_power/system/power_grid"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "eia_pv_electricity",
+    "fraunhofer_ise_photovoltaics_report_2026",
+    "fraunhofer_m10_topcon_news_2024",
+    "jinko_tiger_neo_72hl4_datasheet"
+   ],
+   "tags": [
+    "pin mặt trời",
+    "tế bào quang điện",
+    "solar cell",
+    "PV",
+    "tấm pin",
+    "solar panel",
+    "quang điện"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-06-30",
+   "to_verify": [
+    {
+     "key": "cell_size_of_jinko_module",
+     "value": 182,
+     "unit": "mm",
+     "note": "datasheet Jinko không nêu cỡ tế bào; 182 mm suy từ Fraunhofer (cỡ phổ biến) và kích thước module"
+    }
+   ],
+   "reference_products": [
+    {
+     "maker": "JinkoSolar",
+     "model": "Tiger Neo JKM580-605N-72HL4-(V), 2278×1134×30 mm",
+     "src": "jinko_tiger_neo_72hl4_datasheet"
+    }
+   ]
+  },
+  {
+   "id": "renewable/component/wind_blade",
+   "type": "component",
+   "field": "renewable",
+   "name": {
+    "vi": "cánh tuabin gió",
+    "en": "wind turbine blade"
+   },
+   "summary": {
+    "vi": "Cánh rỗng bằng composite: vỏ sợi thuỷ tinh–nhựa epoxy, lõi xốp, hai dầm chịu lực (spar cap, có thể gia cường sợi carbon) nối bởi hai vách đứng (shear web) thành hộp; mặt cắt là profin cánh máy bay thay đổi và xoắn dọc chiều dài. Gió tạo lực nâng làm rôto quay. Cánh lớn nhất đang bán dài hơn 115 m; mẫu tham chiếu 117 m nặng khoảng 65 t.",
+    "en": "Hollow composite blade: glass/epoxy skins, foam core, two spar caps (carbon-reinforced in large blades) joined by two shear webs; airfoil profile varies and twists along span. Reference 117 m blade weighs about 65 t."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "ref_blade_length",
+     "value": 117,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "mẫu tham chiếu NREL/DTU 15 MW"
+    },
+    {
+     "key": "ref_blade_mass",
+     "value": 65250,
+     "unit": "kg",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "≈ 65 t; tâm khối cách chân 26.8 m"
+    },
+    {
+     "key": "ref_root_diameter",
+     "value": 5.2,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "ref_root_cylinder_length",
+     "value": 2.34,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "đoạn hình trụ gần chân cánh"
+    },
+    {
+     "key": "ref_max_chord",
+     "value": 5.77,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "tại vị trí 27.2 m tính từ chân (khoảng 23 % chiều dài)"
+    },
+    {
+     "key": "ref_max_chord_position",
+     "value": 27.2,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "ref_tip_prebend",
+     "value": 4.0,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "cánh uốn cong ra xa tháp để tăng khoảng hở đầu cánh; bị giới hạn bởi khuôn đúc"
+    },
+    {
+     "key": "ref_max_tip_speed",
+     "value": 95,
+     "unit": "m/s",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "ref_design_tsr",
+     "value": 9,
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "structure_ref",
+     "value": "hai dầm chịu lực gia cường sợi carbon, hai vách đứng, mép trước/sau gia cường sợi thuỷ tinh, lõi xốp",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "mẫu NREL 15 MW"
+    },
+    {
+     "key": "airfoil_family",
+     "value": "DTU FFA-W3 (dày 21 % đến 50 % từ đầu tới chân)",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "đoạn chuyển từ tròn sang biên dạng dày nhất trong khoảng 2–15 % chiều dài"
+    },
+    {
+     "key": "vestas_v236_blade_length",
+     "value": 115.5,
+     "unit": "m",
+     "src": "vestas_v236_15mw",
+     "note": "sản phẩm đang bán"
+    },
+    {
+     "key": "vestas_v236_rotor_diameter",
+     "value": 236,
+     "unit": "m",
+     "src": "vestas_v236_15mw"
+    },
+    {
+     "key": "land_based_blade_length_estimate",
+     "value": 60,
+     "unit": "m",
+     "src": "doe_wind_turbines_bigger_better",
+     "note": "ước: ≈ nửa đường kính rôto trung bình 133,8 m trừ bán kính moay-ơ ≈ 67 − 3–4 m",
+     "derived": true
+    },
+    {
+     "key": "design_life_typical",
+     "value": 20,
+     "unit": "năm",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "tuổi thiết kế điển hình; Vestas V236 công bố 30 năm"
+    },
+    {
+     "key": "pitch_axis_note",
+     "value": "trục pitch qua tâm khí động của các biên dạng",
+     "src": "nrel_iea_15mw_reference_turbine"
+    }
+   ],
+   "proportions": {
+    "root_diameter_to_length": {
+     "range": [
+      0.043,
+      0.046
+     ],
+     "default": 0.0444,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "derived: 5.20/117 = 0.0444 (mẫu NREL 15 MW)",
+     "derived": true
+    },
+    "max_chord_to_length": {
+     "range": [
+      0.048,
+      0.05
+     ],
+     "default": 0.0493,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "derived: 5.77/117 = 0.0493",
+     "derived": true
+    },
+    "max_chord_position_to_length": {
+     "range": [
+      0.22,
+      0.24
+     ],
+     "default": 0.233,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "derived: 27.2/117 = 0.233",
+     "derived": true
+    },
+    "tip_prebend_to_length": {
+     "range": [
+      0.033,
+      0.036
+     ],
+     "default": 0.034,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "derived: 4/117 = 0.034",
+     "derived": true
+    },
+    "blade_length_to_rotor_diameter": {
+     "range": [
+      0.48,
+      0.49
+     ],
+     "default": 0.49,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "vestas_v236_15mw",
+     "note": "derived: 115.5/236 = 0.489 (Vestas V236); 117/240 = 0.4875 (NREL)",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "Mặt cắt ngang giữa cánh: vỏ profin mỏng (lớp sandwich: sợi – lõi xốp/gỗ balsa – sợi), hai dầm dày ở mặt trên/dưới (spar cap) nối bằng một hoặc hai vách đứng (shear web) tạo hộp; mép sau mỏng nhọn. Gần gốc mặt cắt chuyển dần sang tròn.",
+    "parts_order": [
+     "gốc tròn + vòng bu lông",
+     "vai (chỗ dây cung lớn nhất)",
+     "thân xoắn",
+     "đầu cánh",
+     "dây thu sét bên trong"
+    ],
+    "lod": {
+     "<80px": "lá mảnh trắng thon dần",
+     "80-400px": "thấy gốc tròn, vai rộng, xoắn nhẹ",
+     ">400px": "điểm thu sét ở đầu cánh, băng chống mòn mép trước, vạch dầm trong mặt cắt"
+    },
+    "motion": "Rôto quay chậm (lớn: vài vòng/phút tới ~20 vg/ph); cánh võng về phía tháp khi gió mạnh; pitch xoay quanh trục dọc cánh để giảm lực.",
+    "colors": "trắng/xám nhạt; đầu cánh có thể sơn đỏ cảnh báo; composite cắt lộ màu vàng xanh nhạt",
+    "pitfalls": [
+     "Cánh không phải tấm phẳng: có profin và xoắn; chân cánh tròn, dây cung lớn nhất ở khoảng 1/4 chiều dài tính từ chân",
+     "Chiều dài cánh khoảng 0,49 đường kính rôto; tháp tới trục chỉ cao khoảng 1,3–1,6 lần chiều dài cánh",
+     "Cánh rỗng, không đặc; cánh rất thon: dây cung lớn nhất chỉ khoảng 5 % chiều dài",
+     "Cánh lớn có cong nhẹ ra xa tháp (prebend ~3–4 % chiều dài)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "renewable/machine/wind_turbine",
+    "core/material/cfrp"
+   ],
+   "failures": [
+    "renewable/incident/blade_failure",
+    "core/failure/fatigue",
+    "core/failure/erosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "Vestas",
+     "model": "V236-15.0 MW (cánh 115,5 m)",
+     "src": "vestas_v236_15mw"
+    },
+    {
+     "maker": "NREL/DTU (tham chiếu nghiên cứu)",
+     "model": "IEA Wind 15-MW (cánh 117 m, 65 t)",
+     "src": "nrel_iea_15mw_reference_turbine"
+    }
+   ],
+   "sources": [
+    "nrel_iea_15mw_reference_turbine",
+    "vestas_v236_15mw",
+    "doe_wind_turbines_bigger_better",
+    "sandia_brc_defect_damage_2013"
+   ],
+   "tags": [
+    "cánh tuabin gió",
+    "wind blade",
+    "composite",
+    "sợi thuỷ tinh",
+    "spar cap",
+    "pitch"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-06-30",
+   "to_verify": [
+    {
+     "key": "lift_to_drag",
+     "value": 120,
+     "note": "bản cũ ghi từ wiki_wind_turbine_design; chưa kiểm"
+    },
+    {
+     "key": "mass_scaling",
+     "note": "bản cũ: khối lượng ∝ L³, công suất ∝ L² (wiki); thực tế khối lượng cánh tăng chậm hơn L³ nhờ vật liệu tốt hơn — chưa có nguồn tier 1–3"
+    },
+    {
+     "key": "glass_fraction_75pct",
+     "note": "bản cũ ghi 75 % khối lượng là sợi thuỷ tinh (wiki); chưa kiểm"
+    },
+    {
+     "key": "max_offshore_length_153m",
+     "note": "bản cũ ghi 153 m (wiki); chưa kiểm bằng trang hãng"
+    },
+    {
+     "key": "pitch_range",
+     "note": "bản cũ ghi 0–30° (wiki); chưa kiểm"
+    }
+   ]
+  },
+  {
+   "id": "renewable/incident/blade_failure",
+   "type": "incident",
+   "field": "renewable",
+   "name": {
+    "vi": "hỏng / gãy cánh tuabin gió",
+    "en": "wind turbine blade failure"
+   },
+   "summary": {
+    "vi": "Hỏng cánh là nguồn hỏng đáng kể của tuabin gió: khuyết tật chế tạo (mối dán hở, lớp composite gợn sóng, rỗng khí), sét đánh, mòn mép trước ở đoạn ngoài cùng, mỏi gây nứt và tách lớp; nặng nhất là gãy rời một đoạn cánh. Số liệu Sandia: thời gian trung bình giữa hai lần hỏng của cánh khoảng 12–14 năm; tới 80 % cánh thợ sửa gặp là chưa từng chạy. Vụ Vineyard Wind (13/7/2024) là ví dụ mới nhất có hồ sơ cơ quan quản lý.",
+    "en": "Blade failure sources: manufacturing defects (bond lines, wrinkles, voids), lightning, leading-edge erosion, fatigue. Sandia: mean time between blade failures about 12-14 years; up to 80% of blades repaired had never operated. Vineyard Wind blade failure, 13 July 2024."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "blade_mtbf",
+     "range": [
+      12,
+      14
+     ],
+     "unit": "năm",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "thời gian trung bình giữa hai lần hỏng của cánh, đo trước 2013"
+    },
+    {
+     "key": "annual_blade_failure_rate",
+     "value": 6,
+     "unit": "%/năm",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "trung bình, thấp hơn thiết kế 20 năm"
+    },
+    {
+     "key": "repaired_blades_never_operated",
+     "value": 80,
+     "unit": "% (tối đa)",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "theo thợ sửa cánh cho chủ điện gió Mỹ: lỗi từ chế tạo/vận chuyển"
+    },
+    {
+     "key": "example_farm_failed_blades",
+     "value": "khoảng 30 trên 100 cánh hỏng từ 2001, nguyên nhân chế tạo (lớp composite gợn sóng)",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "trang trại Trent Wind Farm; tức tỉ lệ 30/100"
+    },
+    {
+     "key": "erosion_zone_length",
+     "value": 10,
+     "unit": "m",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "mòn mép trước chủ yếu ở 10 m ngoài cùng của cánh (Trent)"
+    },
+    {
+     "key": "lightning_storm_damage_share",
+     "value": 28,
+     "unit": "% số cánh",
+     "src": "sandia_brc_defect_damage_2013",
+     "note": "một cơn bão sét ở một trang trại; cánh chủ yếu bằng sợi thuỷ tinh"
+    },
+    {
+     "key": "design_life",
+     "value": 20,
+     "unit": "năm",
+     "src": "sandia_brc_defect_damage_2013"
+    },
+    {
+     "key": "mechanisms",
+     "value": "mối dán hở (mép trước/sau, vách đứng), tách lớp, rỗng khí, lớp gợn sóng, nứt da, mòn mép trước, sét đánh",
+     "src": "sandia_brc_defect_damage_2013"
+    },
+    {
+     "key": "vineyard_wind_failure_date",
+     "value": "13/7/2024 (turbine AW-38, cánh GE Vernova): một đoạn cánh rơi xuống biển, mảnh dạt vào bờ Nantucket, Muskeget, Tuckernuck",
+     "src": "bsee_vineyard_wind_blade_failure_2024",
+     "note": "BOEM; BSEE ra lệnh đình chỉ phát điện toàn trang trại"
+    },
+    {
+     "key": "vineyard_wind_status",
+     "value": "BSEE điều tra độc lập, chưa thấy báo cáo kết luận công khai (2026-11-30); nguyên nhân do hãng nêu (khuyết tật chế tạo) chưa được cơ quan xác nhận",
+     "src": "bsee_vineyard_wind_blade_failure_2024"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Mặt cắt hộp dầm: vết nứt bắt đầu ở mối dán mép sau hoặc giữa dầm–vỏ, lan dọc; tách lớp là các lớp sợi tách nhau như trang sách.",
+    "parts_order": [
+     "vỏ composite",
+     "dầm (spar cap)",
+     "vách (shear web)",
+     "mối dán mép trước/mép sau",
+     "điểm thu sét"
+    ],
+    "lod": {
+     "<80px": "cánh gãy gập hoặc thiếu một cánh trên rôto",
+     "80-400px": "vết nứt, mảng vỏ bong, mép trước rỗ",
+     ">400px": "sợi thuỷ tinh tua ra ở mặt gãy, vệt cháy sét đen ở đầu cánh"
+    },
+    "motion": "Giai đoạn: (1) vết rỗ mép trước / nứt nhỏ; (2) nứt lan theo mỗi vòng quay (tải lặp mỗi lần cánh qua tháp); (3) cánh gập tại chỗ yếu, mảnh rơi theo quỹ đạo quán tính; với sét: chớp → nổ áp hơi trong lòng cánh → tách vỏ.",
+    "colors": "composite trắng; mặt gãy lộ sợi vàng nhạt; vệt cháy đen",
+    "pitfalls": [
+     "Cánh composite gãy xơ tua, không gãy gọn như kim loại",
+     "Không thể hiện vết 'beach marks' kiểu kim loại một cách lẫn lộn — composite hỏng mỏi bằng nứt nền và tách lớp"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "renewable/component/wind_blade",
+    "renewable/machine/wind_turbine"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/erosion",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "sandia_brc_defect_damage_2013",
+    "bsee_vineyard_wind_blade_failure_2024",
+    "nrel_iea_15mw_reference_turbine"
+   ],
+   "tags": [
+    "gãy cánh tuabin gió",
+    "blade failure",
+    "sét đánh cánh",
+    "mòn mép trước",
+    "leading edge erosion",
+    "tách lớp",
+    "delamination"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "repair_interval_2_5_years",
+     "note": "bản cũ: cánh phải sửa sau 2–5 năm (wiki); không kiểm được; Sandia cho MTBF 12–14 năm"
+    },
+    {
+     "key": "survival_wind_40_72",
+     "note": "bản cũ (wiki); chưa kiểm"
+    }
+   ]
+  },
+  {
+   "id": "renewable/machine/geothermal_plant",
+   "type": "machine",
+   "field": "renewable",
+   "name": {
+    "vi": "nhà máy điện địa nhiệt",
+    "en": "geothermal power plant"
+   },
+   "summary": {
+    "vi": "Khoan giếng vào vỉa nước nóng/hơi (~150–370 °C, sâu tới ~3 km), đưa hơi chạy tuabin–máy phát rồi bơm nước trả về vỉa. Ba kiểu: hơi khô (hơi từ vỉa vào thẳng tuabin), hơi chớp (nước nóng áp cao giảm áp hoá hơi, phổ biến nhất) và binary (nước nóng đun một môi chất sôi thấp qua bộ trao đổi nhiệt).",
+    "en": "Wells tap hot water or steam (~150–370 °C) to drive turbines; dry-steam, flash-steam and binary-cycle plants, with fluids reinjected."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "resource_temperature",
+     "range": [
+      300,
+      700
+     ],
+     "unit": "°F",
+     "src": "eia_geothermal_power_plants",
+     "note": "≈ 150–370 °C; Wikipedia: binary dùng được tới 57 °C — hai nguồn lệch, EIA (tier 1) nói chung cho nhà máy thường"
+    },
+    {
+     "key": "well_depth_max",
+     "value": 2,
+     "unit": "dặm",
+     "src": "eia_geothermal_power_plants",
+     "note": "≈ 3,2 km; Wikipedia: hiếm khi >3 km"
+    },
+    {
+     "key": "most_common_type",
+     "value": "hơi chớp (flash steam)",
+     "src": "eia_geothermal_power_plants"
+    },
+    {
+     "key": "dry_steam_min",
+     "value": 150,
+     "unit": "°C",
+     "src": "wiki_geothermal_power"
+    },
+    {
+     "key": "flash_min",
+     "value": 180,
+     "unit": "°C",
+     "src": "wiki_geothermal_power"
+    },
+    {
+     "key": "binary_min_record",
+     "value": 57,
+     "unit": "°C",
+     "src": "wiki_geothermal_power",
+     "note": "Chena Hot Springs 2006"
+    },
+    {
+     "key": "thermal_efficiency",
+     "range": [
+      7,
+      13
+     ],
+     "unit": "%",
+     "src": "wiki_geothermal_power",
+     "note": "7–10 % nói chung, binary 10–13 %"
+    },
+    {
+     "key": "capacity_factor_avg_2008",
+     "value": 74.5,
+     "unit": "%",
+     "src": "wiki_geothermal_power",
+     "note": "tới 96 %"
+    },
+    {
+     "key": "geysers_capacity_2008",
+     "value": 725,
+     "unit": "MW",
+     "src": "wiki_geothermal_power",
+     "note": "15 trạm; EIA: mỏ hơi khô lớn nhất, chạy từ 1960"
+    },
+    {
+     "key": "geothermal_gradient",
+     "range": [
+      25,
+      30
+     ],
+     "unit": "°C/km",
+     "src": "wiki_geothermal_power"
+    },
+    {
+     "key": "first_plant",
+     "value": 1904,
+     "unit": "năm",
+     "src": "eia_geothermal_power_plants",
+     "note": "Ý (Larderello theo Wikipedia)"
+    },
+    {
+     "key": "world_capacity_2019",
+     "value": 15.4,
+     "unit": "GW",
+     "src": "wiki_geothermal_power"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt địa chất: lớp đá chắn phía trên, vỉa đá nứt nẻ chứa nước nóng, nguồn magma/đá nóng bên dưới (gradient 25–30 °C/km); giếng khai thác và giếng bơm trả là hai ống thẳng đứng xuống vỉa.",
+    "parts_order": [
+     "giếng khai thác",
+     "bình tách (flash) hoặc bộ trao đổi nhiệt (binary)",
+     "tuabin",
+     "máy phát",
+     "bình ngưng",
+     "tháp giải nhiệt",
+     "giếng bơm trả"
+    ],
+    "lod": {
+     "<80px": "nhà xưởng + tháp giải nhiệt + cột hơi trắng trên đồi",
+     "80-400px": "ống hơi bọc bạc chạy trên giá, đầu giếng có van",
+     ">400px": "bình tách hơi, tuabin, vòng môi chất binary riêng màu khác"
+    },
+    "motion": "Hơi/nước nóng (cam) đi lên giếng; hơi chạy tuabin; ngưng thành nước (xanh) bơm xuống giếng trả, ngấm về vỉa — vòng tuần hoàn qua lòng đất.",
+    "colors": "ống bọc cách nhiệt bạc; hơi trắng; nước nóng cam; nước trả xanh; đá nâu xám",
+    "pitfalls": [
+     "Không vẽ giếng chạm tới magma",
+     "Binary: nước địa nhiệt không vào tuabin",
+     "Hơi trắng từ tháp giải nhiệt là hơi nước, không phải khói"
+    ]
+   },
+   "parts": [
+    "hvac_thermal/component/cooling_tower"
+   ],
+   "related": [
+    "electrical_power/machine/synchronous_generator",
+    "chemical_process/component/heat_exchanger",
+    "hvac_thermal/machine/heat_pump"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/erosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "Calpine (vận hành)",
+     "model": "The Geysers, California",
+     "src": "wiki_geothermal_power"
+    }
+   ],
+   "sources": [
+    "eia_geothermal_power_plants",
+    "wiki_geothermal_power"
+   ],
+   "tags": [
+    "địa nhiệt",
+    "geothermal",
+    "nhà máy địa nhiệt",
+    "hơi khô",
+    "flash steam",
+    "binary cycle",
+    "ORC",
+    "The Geysers"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "renewable/machine/hydro_turbine_francis",
+   "type": "machine",
+   "field": "renewable",
+   "name": {
+    "vi": "tuabin Francis",
+    "en": "Francis turbine"
+   },
+   "summary": {
+    "vi": "Tuabin phản lực chủ lực của thuỷ điện cột nước trung bình đến cao (khoảng 40–610 m): nước đi vào vỏ xoắn ốc, qua cánh tĩnh và vòng cánh hướng chỉnh được, chảy hướng kính vào bánh công tác có cánh cố định (thường từ 9 cánh) rồi ra dọc trục xuống ống hút. Hãng nói loại này chiếm khoảng 60 % công suất thuỷ điện lắp đặt toàn cầu; tổ lớn nhất hiện nay là 1000 MW (Baihetan) với hiệu suất thiết kế 96,7 %.",
+    "en": "Mainstream reaction turbine for medium-to-high head: water spirals in through a scroll case and wicket gates, flows radially inward through a fixed-blade runner and exits axially through the draft tube. Largest units 1000 MW (Baihetan)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "head_range",
+     "range": [
+      40,
+      610
+     ],
+     "unit": "m",
+     "src": "doe_types_hydropower_turbines",
+     "note": "DOE: 130–2.000 ft, cũng dùng cho cột nước thấp hơn; quy đổi sang m làm tròn",
+     "derived": true
+    },
+    {
+     "key": "reaction_turbine_head_limit",
+     "value": 450,
+     "unit": "m",
+     "src": "britannica_turbine",
+     "note": "Britannica: tuabin phản lực nói chung dưới khoảng 450 m (lệch với DOE; chọn DOE cho Francis vì nói riêng loại này)"
+    },
+    {
+     "key": "runner_blade_count",
+     "value": "thường từ 9 cánh trở lên, cố định",
+     "src": "doe_types_hydropower_turbines",
+     "note": "Baihetan: runner 15 cánh hoặc 30 cánh (15 dài + 15 ngắn)"
+    },
+    {
+     "key": "flow_path",
+     "value": "vỏ xoắn ốc → cánh hướng → runner (vào hướng kính, ra dọc trục) → ống hút",
+     "src": "doe_types_hydropower_turbines"
+    },
+    {
+     "key": "orientation",
+     "value": "lắp được trục đứng lẫn trục ngang",
+     "src": "doe_types_hydropower_turbines"
+    },
+    {
+     "key": "invented",
+     "value": 1849,
+     "unit": "năm",
+     "src": "doe_types_hydropower_turbines",
+     "note": "James B. Francis"
+    },
+    {
+     "key": "share_of_global_capacity",
+     "value": 60,
+     "unit": "%",
+     "src": "gevernova_conventional_hydro",
+     "note": "theo hãng GE Vernova (tuyên bố của hãng); Voith: hơn một nửa số tuabin của họ là Francis"
+    },
+    {
+     "key": "largest_unit_rating",
+     "value": 1000,
+     "unit": "MW",
+     "src": "hydropower_org_baihetan",
+     "note": "Baihetan: 16 tổ, tổng 16000 MW"
+    },
+    {
+     "key": "baihetan_design_efficiency",
+     "value": 96.7,
+     "unit": "%",
+     "src": "hydropower_org_baihetan",
+     "note": "hiệu suất thiết kế một tổ"
+    },
+    {
+     "key": "baihetan_speed",
+     "value": 111.1,
+     "unit": "vg/ph",
+     "src": "hydropower_org_baihetan",
+     "note": "tổ bờ trái"
+    },
+    {
+     "key": "baihetan_unit_height",
+     "value": 50,
+     "unit": "m",
+     "src": "hydropower_org_baihetan",
+     "note": "cả tổ máy gồm tuabin+máy phát; nặng hơn 7500 t"
+    },
+    {
+     "key": "baihetan_blade_mass",
+     "value": 12,
+     "unit": "t",
+     "src": "hydropower_org_baihetan",
+     "note": "mỗi cánh runner loại 15 cánh"
+    },
+    {
+     "key": "grand_coulee_iii_runner_diameter",
+     "value": 9.7,
+     "unit": "m",
+     "src": "voith_francis_turbine_brochure",
+     "note": "820 MW, cột nước 87 m (1974)"
+    },
+    {
+     "key": "itaipu_unit",
+     "value": 800,
+     "unit": "MW",
+     "src": "voith_francis_turbine_brochure",
+     "note": "cột nước 118.4 m"
+    },
+    {
+     "key": "xiluodu_runner_diameter",
+     "value": 7.7,
+     "unit": "m",
+     "src": "voith_francis_turbine_brochure",
+     "note": "784 MW, cột nước 197 m"
+    },
+    {
+     "key": "revelstoke_runner_diameter",
+     "value": 7.1,
+     "unit": "m",
+     "src": "voith_francis_turbine_brochure",
+     "note": "512 MW, cột nước 127.1 m"
+    },
+    {
+     "key": "rovina_piastra_head",
+     "value": 554,
+     "unit": "m",
+     "src": "voith_francis_turbine_brochure",
+     "note": "Francis 133 MW ở cột nước cao"
+    },
+    {
+     "key": "power_formula",
+     "value": "P = η·ρ·g·Q·H",
+     "src": "engineeringtoolbox_hydropower",
+     "note": "ρ ≈ 1000 kg/m³; ví dụ 1 m³/s rơi 100 m cho 981 kW trước khi nhân hiệu suất"
+    },
+    {
+     "key": "example_power_1m3s_100m",
+     "value": 981,
+     "unit": "kW",
+     "src": "engineeringtoolbox_hydropower",
+     "note": "công suất lý thuyết, chưa nhân hiệu suất"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "top",
+     "side"
+    ],
+    "section": "Cắt dọc trục đứng: vỏ xoắn ốc hai bên (tiết diện tròn nhỏ dần), vòng cánh tĩnh, vòng cánh hướng, bánh công tác hình chén với cánh cong 3D, ống hút loe xuống rồi bẻ ngang; trục lên máy phát phía trên.",
+    "parts_order": [
+     "ống áp lực",
+     "vỏ xoắn ốc",
+     "cánh tĩnh (stay vanes)",
+     "cánh hướng (wicket gates)",
+     "bánh công tác (runner)",
+     "ống hút (draft tube)",
+     "trục",
+     "máy phát"
+    ],
+    "lod": {
+     "<80px": "con ốc sên nằm ngang với trục đứng lên máy phát",
+     "80-400px": "thấy vòng cánh hướng và bánh công tác hình chén",
+     ">400px": "cơ cấu xoay cánh hướng (tay đòn + vòng điều chỉnh), cánh cong 3D, bê tông bao vỏ"
+    },
+    "motion": "Nước xoáy theo vỏ ốc, cánh hướng xoay đồng loạt để mở/đóng; bánh công tác quay đều (tốc độ đồng bộ); nước ra xoáy xuống ống hút.",
+    "colors": "thép không gỉ bánh công tác sáng; vỏ thép sơn; bê tông xám; nước xanh",
+    "pitfalls": [
+     "Không vẽ Francis như bánh xe gáo Pelton",
+     "Cánh bánh công tác cố định (khác Kaplan)",
+     "Ống hút ở dưới bánh công tác, không ở cạnh"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "renewable/machine/pelton_wheel",
+    "renewable/system/pumped_hydro",
+    "electrical_power/machine/synchronous_generator"
+   ],
+   "failures": [
+    "core/failure/cavitation",
+    "core/failure/erosion",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "doe_types_hydropower_turbines",
+    "voith_francis_turbine_brochure",
+    "hydropower_org_baihetan",
+    "engineeringtoolbox_hydropower",
+    "gevernova_conventional_hydro",
+    "britannica_turbine"
+   ],
+   "tags": [
+    "tuabin Francis",
+    "Francis turbine",
+    "thuỷ điện",
+    "bánh công tác",
+    "cánh hướng",
+    "ống hút",
+    "vỏ xoắn ốc"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Voith Hydro",
+     "model": "Grand Coulee III, 820 MW, runner 9,7 m",
+     "src": "voith_francis_turbine_brochure"
+    },
+    {
+     "maker": "Dongfang / Harbin Electric",
+     "model": "Baihetan 1000 MW",
+     "src": "hydropower_org_baihetan"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "baihetan_runner_diameter",
+     "value": 8.62,
+     "unit": "m",
+     "note": "tìm kiếm cho thấy 8,62 m (Water Power Magazine) nhưng trang bị chặn, chưa mở được"
+    }
+   ],
+   "review_by": "2027-11-30"
+  },
+  {
+   "id": "renewable/machine/pelton_wheel",
+   "type": "machine",
+   "field": "renewable",
+   "name": {
+    "vi": "tuabin Pelton (bánh xe gáo)",
+    "en": "Pelton wheel"
+   },
+   "summary": {
+    "vi": "Tuabin xung lực cho cột nước cao: vòi phun biến toàn bộ áp thành tia nước tốc độ cao V = √(2gh) bắn tiếp tuyến vào các gáo đôi có lưỡi chia giữa; tia bị tách làm hai và bật ngược ra, truyền gần hết động lượng. Hiệu suất cực đại khi tốc độ gáo bằng nửa tốc độ tia.",
+    "en": "Impulse turbine for high heads: jets at V = √(2gh) strike split double buckets; peak efficiency when bucket speed is half the jet speed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "typical_head",
+     "value": 450,
+     "unit": "m (trở lên)",
+     "src": "britannica_turbine",
+     "note": "Wikipedia Pelton: 15–1.800 m; Water turbine: 80–1.600 m — dải ứng dụng rộng, vùng ưu thế > ~300–450 m"
+    },
+    {
+     "key": "head_range_wide",
+     "range": [
+      15,
+      1800
+     ],
+     "unit": "m",
+     "src": "wiki_pelton_wheel"
+    },
+    {
+     "key": "efficiency",
+     "value": 91,
+     "unit": "% (trên)",
+     "src": "britannica_turbine",
+     "note": "ở 60–80 % tải; Wikipedia Water turbine: tới 92 %"
+    },
+    {
+     "key": "jet_velocity",
+     "value": "V = √(2gh)",
+     "src": "wiki_pelton_wheel"
+    },
+    {
+     "key": "ideal_efficiency_formula",
+     "value": "η = 4u(V − u)/V²",
+     "src": "wiki_pelton_wheel"
+    },
+    {
+     "key": "jets",
+     "value": "trục ngang thường 2 vòi; trục đứng 4 vòi trở lên",
+     "src": "britannica_turbine"
+    },
+    {
+     "key": "bieudron_power",
+     "value": 400,
+     "unit": "MW (trên)",
+     "src": "wiki_pelton_wheel"
+    },
+    {
+     "key": "example_jet_speed_1000m",
+     "value": 140,
+     "unit": "m/s",
+     "derived": true,
+     "src": "wiki_pelton_wheel",
+     "note": "√(2·9,81·1.000) ≈ 140 m/s; gáo ≈ 70 m/s"
+    },
+    {
+     "key": "patent",
+     "value": "Mỹ 233692 (1880)",
+     "src": "wiki_pelton_wheel",
+     "note": "Britannica ghi 1889 — hai nguồn lệch; có thể là hai bằng khác nhau"
+    },
+    {
+     "key": "bucket_to_jet_speed",
+     "value": 0.5,
+     "unit": "",
+     "src": "nptel_fluid_machinery_pelton_speed_ratio",
+     "note": "tốc độ gàu/vận tốc tia lý thuyết 0,5; thực tế hiệu suất đỉnh ở khoảng 0,46"
+    },
+    {
+     "key": "bucket_to_jet_speed_practical",
+     "value": 0.46,
+     "unit": "",
+     "src": "nptel_fluid_machinery_pelton_speed_ratio",
+     "note": "giá trị thực tế do ma sát ổ trục và cản gió"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section"
+    ],
+    "section": "Cắt qua một gáo theo mặt phẳng trục: hai hốc thìa đối xứng, lưỡi chia nhọn giữa; tia vào lưỡi chia, quay ~180° trong hốc rồi bật ra hai bên.",
+    "parts_order": [
+     "ống áp lực",
+     "vòi phun + kim điều chỉnh (spear)",
+     "tấm lệch dòng",
+     "bánh xe với các gáo đôi",
+     "vỏ chắn nước",
+     "trục",
+     "máy phát",
+     "kênh xả"
+    ],
+    "lod": {
+     "<80px": "bánh xe có răng dạng chén, một tia nước thẳng tiếp tuyến",
+     "80-400px": "gáo đôi có khía ở mép, vòi phun hình nón",
+     ">400px": "kim phun trong vòi, tấm lệch dòng, vết lõm lưỡi chia"
+    },
+    "motion": "Tia bắn tiếp tuyến ở vành; bánh quay với tốc độ vành ≈ ½ tốc độ tia; nước sau khi đập rơi xuống kênh xả gần như hết vận tốc (tia văng ngược nhẹ hai bên).",
+    "colors": "gáo thép không gỉ sáng; vỏ sơn; tia nước trắng xanh",
+    "pitfalls": [
+     "Bánh Pelton không ngập nước — quay trong không khí",
+     "Gáo đôi có lưỡi chia, không phải chén đơn",
+     "Tia tiếp tuyến với vành, không hướng vào tâm"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "renewable/machine/hydro_turbine_francis",
+    "core/law/bernoulli",
+    "electrical_power/machine/synchronous_generator"
+   ],
+   "failures": [
+    "core/failure/erosion",
+    "core/failure/fatigue",
+    "core/failure/cavitation"
+   ],
+   "sources": [
+    "britannica_turbine",
+    "wiki_pelton_wheel",
+    "wiki_water_turbine",
+    "nptel_fluid_machinery_pelton_speed_ratio"
+   ],
+   "tags": [
+    "tuabin Pelton",
+    "Pelton wheel",
+    "bánh xe gáo",
+    "tuabin xung lực",
+    "impulse turbine",
+    "cột nước cao"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "renewable/machine/wind_turbine",
+   "type": "machine",
+   "field": "renewable",
+   "name": {
+    "vi": "tuabin gió trục ngang",
+    "en": "horizontal-axis wind turbine"
+   },
+   "summary": {
+    "vi": "Rôto ba cánh đón gió phía trước tháp thép hoặc bê tông; lực nâng trên cánh làm rôto quay chậm (cỡ 5–15 vòng/phút ở máy lớn), truyền tới máy phát trong vỏ máy (nacelle) qua hộp số hoặc dẫn động trực tiếp. Hệ yaw xoay nacelle theo hướng gió, hệ pitch xoay cánh để điều chỉnh công suất và dừng máy; lý thuyết chỉ lấy được tối đa 16/27 ≈ 59,3 % công suất gió (giới hạn Betz), máy thật thấp hơn.",
+    "en": "Three-blade upwind rotor on a tower driving a generator via gearbox or direct drive; yaw and pitch control; Betz limit 16/27 = 59.3%."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "betz_limit",
+     "value": 59.3,
+     "unit": "%",
+     "src": "illinois_ece333_betz_limit",
+     "note": "16/27, tự rút từ công thức Betz trong bài giảng; máy thật thấp hơn",
+     "derived": true
+    },
+    {
+     "key": "typical_real_cp_upper",
+     "value": 50,
+     "unit": "%",
+     "src": "illinois_ece333_betz_limit",
+     "note": "bài giảng: máy thực thường dưới mức này; mẫu NREL 15 MW thiết kế Cp = 0.489"
+    },
+    {
+     "key": "design_cp_ref_15mw",
+     "value": 0.489,
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "Cp thiết kế của mẫu tham chiếu"
+    },
+    {
+     "key": "dominant_type",
+     "value": "trục ngang, thường 3 cánh",
+     "src": "eia_wind_turbine_types"
+    },
+    {
+     "key": "land_based_avg_hub_height_us_2023",
+     "value": 103.4,
+     "unit": "m",
+     "src": "doe_wind_turbines_bigger_better",
+     "note": "trung bình tuabin lắp mới trên bờ ở Mỹ năm 2023"
+    },
+    {
+     "key": "land_based_avg_rotor_diameter_us_2023",
+     "value": 133.8,
+     "unit": "m",
+     "src": "doe_wind_turbines_bigger_better"
+    },
+    {
+     "key": "land_based_avg_rating_us_2023",
+     "value": 3.4,
+     "unit": "MW",
+     "src": "doe_wind_turbines_bigger_better"
+    },
+    {
+     "key": "offshore_ref_rotor_diameter",
+     "value": 240,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "IEA 15 MW"
+    },
+    {
+     "key": "offshore_ref_hub_height",
+     "value": 150,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "offshore_ref_rating",
+     "value": 15,
+     "unit": "MW",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "offshore_ref_rotor_rpm",
+     "range": [
+      5.0,
+      7.56
+     ],
+     "unit": "vg/ph",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "tốc độ biến thiên"
+    },
+    {
+     "key": "max_tip_speed",
+     "value": 95,
+     "unit": "m/s",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "giới hạn tốc độ đỉnh cánh (ồn, mòn)"
+    },
+    {
+     "key": "design_tip_speed_ratio",
+     "value": 9,
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "mẫu 15 MW; bài giảng ECE 333 nêu 4–6 cho máy hiện đại nói chung"
+    },
+    {
+     "key": "onshore_rotor_rpm_max_estimate",
+     "value": 13.6,
+     "unit": "vg/ph",
+     "note": "ước: n = 60·v_đỉnh/(π·D) với D = 133,8 m (DOE) và v_đỉnh 95 m/s (trần mẫu NREL) → 13,6; thực tế thấp hơn vì tuabin trên bờ chạy dưới trần đó",
+     "derived": true
+    },
+    {
+     "key": "cut_in",
+     "value": 3,
+     "unit": "m/s",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "Vestas V236 cũng 3 m/s"
+    },
+    {
+     "key": "rated_wind_speed",
+     "value": 10.59,
+     "unit": "m/s",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "cut_out",
+     "value": 25,
+     "unit": "m/s",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "NREL 15 MW 25 m/s; Vestas V236 31 m/s (theo sản phẩm)"
+    },
+    {
+     "key": "drivetrain_ref",
+     "value": "trực tiếp, máy phát nam châm vĩnh cửu rôto ngoài, không hộp số",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "mẫu 15 MW; mẫu DTU 10 MW dùng hộp số tỉ số 50"
+    },
+    {
+     "key": "gearbox_ratio_dtu_10mw",
+     "value": 50,
+     "unit": ":1",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "mẫu tham chiếu DTU 10 MW (hộp số nhiều cấp); không phải dải chung"
+    },
+    {
+     "key": "shaft_tilt",
+     "value": 6,
+     "unit": "°",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "hub_overhang",
+     "value": 11.35,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "rna_mass_15mw",
+     "value": 1017,
+     "unit": "t",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "cụm rôto + nacelle"
+    },
+    {
+     "key": "tower_mass_15mw",
+     "value": 860,
+     "unit": "t",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "tower_base_diameter_15mw",
+     "value": 10,
+     "unit": "m",
+     "src": "nrel_iea_15mw_reference_turbine"
+    },
+    {
+     "key": "fleet_capacity_factor_us_2023",
+     "value": 33.5,
+     "unit": "%",
+     "src": "eia_wind_capacity_factor_2023",
+     "note": "2022: 35.9 %"
+    },
+    {
+     "key": "largest_operating_rating",
+     "value": 15,
+     "unit": "MW",
+     "src": "eia_wind_turbine_types",
+     "note": "EIA; số mới hơn có thể lớn hơn, xem review_by"
+    },
+    {
+     "key": "design_life_v236",
+     "value": 30,
+     "unit": "năm",
+     "src": "vestas_v236_15mw",
+     "note": "theo hãng Vestas V236"
+    },
+    {
+     "key": "power_formula",
+     "value": "P = ½·ρ·A·v³·Cp",
+     "src": "illinois_ece333_betz_limit",
+     "note": "P_gió = ½·ρ·A·v³; Cp ≤ 16/27"
+    }
+   ],
+   "proportions": {
+    "hub_height_to_rotor_diameter": {
+     "range": [
+      0.62,
+      0.78
+     ],
+     "default": 0.7,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "derived: mẫu NREL 15 MW ngoài khơi 150/240 = 0.625; trên bờ Mỹ 103.4/133.8 = 0.773 (DOE). Mặc định 0.7 là trung điểm để vẽ chung, không phải số ngành.",
+     "derived": true
+    },
+    "hub_height_to_blade_length": {
+     "range": [
+      1.28,
+      1.55
+     ],
+     "default": 1.4,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nrel_iea_15mw_reference_turbine",
+     "note": "derived: 150/117 = 1.28 (NREL 15 MW); 103.4/(133.8/2) = 1.55 (trung bình trên bờ Mỹ). Số cũ '2–3 lần' trong bản draft không có nguồn và sai với cả hai mẫu.",
+     "derived": true
+    },
+    "blade_length_to_rotor_diameter": {
+     "range": [
+      0.46,
+      0.49
+     ],
+     "default": 0.49,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "vestas_v236_15mw",
+     "note": "derived: 115.5/236 = 0.49 (Vestas V236); 117/240 = 0.49 (NREL); phần còn lại là bán kính moay-ơ",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "side",
+     "section"
+    ],
+    "section": "Cắt dọc nacelle: hub + ổ trục chính → trục chậm → hộp số → trục nhanh + phanh → máy phát → bộ biến đổi; dưới đáy nacelle là ổ yaw và động cơ yaw; trên nóc có cảm biến gió.",
+    "parts_order": [
+     "cánh",
+     "hub + ổ pitch",
+     "nacelle",
+     "trục chính",
+     "hộp số",
+     "phanh",
+     "máy phát",
+     "hệ yaw",
+     "tháp",
+     "móng"
+    ],
+    "lod": {
+     "<80px": "cột mảnh trắng + ba cánh cách 120°",
+     "80-400px": "nacelle hộp, hub mũi nón, tháp thon dần lên trên",
+     ">400px": "đèn báo hàng không, cửa tháp, các đoạn tháp, chi tiết nacelle khi cắt"
+    },
+    "motion": "Rôto quay chậm đều theo chiều kim đồng hồ khi nhìn từ phía gió tới (cỡ 5–14 vg/ph ở máy lớn; đỉnh cánh không quá ~95 m/s); khi gió đổi hướng nacelle xoay chậm (yaw); gió vượt tốc độ ngắt (25–31 m/s tuỳ máy) cánh xoay pitch về 'cờ' và rôto dừng.",
+    "colors": "trắng/xám nhạt; móng bê tông; trong nacelle thép, đồng (cuộn máy phát)",
+    "pitfalls": [
+     "Đừng vẽ rôto quay nhanh như quạt điện: máy lớn chỉ khoảng 5–14 vòng/phút",
+     "Rôto máy hiện đại thường lớn hơn chiều cao tháp tới trục (đường kính 240 m so với hub 150 m ở mẫu NREL)",
+     "Cánh ở phía đón gió (upwind) của tháp; trục nghiêng lên khoảng 6° và cánh cong nhẹ ra xa tháp",
+     "Tháp tới trục chỉ cao khoảng 1,3–1,6 lần chiều dài một cánh, không phải 2–3 lần"
+    ]
+   },
+   "parts": [
+    "renewable/component/wind_blade"
+   ],
+   "related": [
+    "electrical_power/machine/synchronous_generator",
+    "electrical_power/system/power_grid",
+    "core/law/lift_equation"
+   ],
+   "failures": [
+    "renewable/incident/blade_failure",
+    "core/failure/fatigue",
+    "core/failure/wear"
+   ],
+   "reference_products": [
+    {
+     "maker": "Vestas",
+     "model": "V236-15.0 MW (rôto 236 m, cánh 115,5 m)",
+     "src": "vestas_v236_15mw"
+    },
+    {
+     "maker": "NREL/DTU (tham chiếu nghiên cứu)",
+     "model": "IEA Wind 15-MW (rôto 240 m, hub 150 m)",
+     "src": "nrel_iea_15mw_reference_turbine"
+    }
+   ],
+   "sources": [
+    "nrel_iea_15mw_reference_turbine",
+    "doe_wind_turbines_bigger_better",
+    "vestas_v236_15mw",
+    "illinois_ece333_betz_limit",
+    "eia_wind_capacity_factor_2023",
+    "eia_wind_turbine_types",
+    "eia_wind_heights_2017"
+   ],
+   "tags": [
+    "tuabin gió",
+    "wind turbine",
+    "HAWT",
+    "nacelle",
+    "điện gió",
+    "Betz",
+    "yaw",
+    "pitch"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-06-30",
+   "to_verify": [
+    {
+     "key": "spacing_in_rotor_diameters",
+     "range": [
+      6,
+      10
+     ],
+     "note": "bản cũ ghi 6–10 D từ wiki_wind_turbine; chưa mở nguồn tier 1–3"
+    },
+    {
+     "key": "largest_known_turbine",
+     "note": "bản cũ nêu 26 MW ngoài khơi (Wikipedia); chưa kiểm"
+    }
+   ]
+  },
+  {
+   "id": "renewable/system/pumped_hydro",
+   "type": "system",
+   "field": "renewable",
+   "name": {
+    "vi": "thuỷ điện tích năng",
+    "en": "pumped-storage hydropower"
+   },
+   "summary": {
+    "vi": "Hai hồ chênh cao nối bằng đường hầm áp lực: giờ thấp điểm dùng điện rẻ bơm nước lên hồ trên, giờ cao điểm xả nước qua cùng tổ máy bơm–tuabin thuận nghịch để phát điện. Tốn thêm 15–30 % điện khi bơm so với khi phát; là dạng lưu trữ năng lượng lưới lớn nhất thế giới (~85 %).",
+    "en": "Two reservoirs at different heights; water is pumped up with cheap power and released through reversible pump-turbines at peak; the largest form of grid storage."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pumping_energy_penalty",
+     "range": [
+      15,
+      30
+     ],
+     "unit": "%",
+     "src": "eia_pumped_storage_2019",
+     "note": "điện bơm nhiều hơn điện phát lại"
+    },
+    {
+     "key": "round_trip_efficiency",
+     "range": [
+      77,
+      87
+     ],
+     "unit": "%",
+     "derived": true,
+     "src": "eia_pumped_storage_2019",
+     "note": "1/1,30 – 1/1,15"
+    },
+    {
+     "key": "us_capacity_2018",
+     "value": 22.9,
+     "unit": "GW",
+     "src": "eia_pumped_storage_2019",
+     "note": "thuỷ điện thường 79,9 GW"
+    },
+    {
+     "key": "world_storage_share_2021",
+     "value": 85,
+     "unit": "%",
+     "src": "wiki_hydroelectricity",
+     "note": "gần 85 % trong 190 GW lưu trữ lưới"
+    },
+    {
+     "key": "monthly_utilization",
+     "range": [
+      8,
+      17
+     ],
+     "unit": "% công suất",
+     "src": "eia_pumped_storage_2019"
+    },
+    {
+     "key": "configs",
+     "value": "vòng hở (nối sông) / vòng kín (hồ dưới không nối sông)",
+     "src": "eia_pumped_storage_2019"
+    },
+    {
+     "key": "energy_formula",
+     "value": "E = ρ·g·H·V·η",
+     "src": "wiki_hydroelectricity"
+    },
+    {
+     "key": "example_energy_per_m3_300m",
+     "value": 0.82,
+     "unit": "kWh",
+     "derived": true,
+     "src": "wiki_hydroelectricity",
+     "note": "1.000 × 9,8 × 300 J = 2,94 MJ ≈ 0,82 kWh trước tổn thất"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "top"
+    ],
+    "section": "Mặt cắt dọc sườn núi: hồ trên (đập nhỏ hoặc hồ đào) → cửa nhận nước → giếng/ống áp lực dốc → nhà máy ngầm trong hang (tổ máy trục đứng) → hầm xả → hồ dưới.",
+    "parts_order": [
+     "hồ trên",
+     "cửa nhận nước",
+     "đường hầm/ống áp lực",
+     "tháp điều áp",
+     "nhà máy ngầm",
+     "tổ máy bơm–tuabin + động cơ–máy phát",
+     "hầm xả",
+     "hồ dưới",
+     "trạm biến áp"
+    ],
+    "lod": {
+     "<80px": "hai hồ chênh cao nối một đường chéo, mũi tên hai chiều",
+     "80-400px": "đường ống, nhà máy, mực nước hồ dao động",
+     ">400px": "tổ máy Francis thuận nghịch, tháp điều áp, đường dây"
+    },
+    "motion": "Đêm: mũi tên nước đi lên (bánh công tác quay ngược, điện vào); ngày: nước chảy xuống (quay thuận, điện ra). Mực hồ trên lên xuống theo ngày.",
+    "colors": "nước xanh; đá/bê tông xám; mũi tên điện vàng",
+    "pitfalls": [
+     "Một tổ máy vừa bơm vừa phát (thuận nghịch) — không cần hai bộ riêng",
+     "Tích năng tiêu thụ ròng điện (hiệu suất < 100 %)",
+     "Hồ trên thường nhỏ hơn và dao động mực nước mạnh"
+    ]
+   },
+   "parts": [
+    "renewable/machine/hydro_turbine_francis"
+   ],
+   "related": [
+    "electrical_power/system/battery_storage",
+    "electrical_power/system/power_grid"
+   ],
+   "failures": [
+    "fluid_power/incident/water_hammer",
+    "core/failure/cavitation"
+   ],
+   "sources": [
+    "eia_pumped_storage_2019",
+    "wiki_hydroelectricity"
+   ],
+   "tags": [
+    "thuỷ điện tích năng",
+    "pumped storage",
+    "pumped hydro",
+    "lưu trữ năng lượng",
+    "bơm–tuabin thuận nghịch"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "renewable/system/solar_farm",
+   "type": "system",
+   "field": "renewable",
+   "name": {
+    "vi": "trang trại điện mặt trời (nhà máy điện mặt trời)",
+    "en": "solar farm (utility-scale PV plant)"
+   },
+   "summary": {
+    "vi": "Nhà máy quang điện quy mô lưới (trên 5 MWac theo thống kê của Berkeley Lab; EIA tính từ 1 MW): hàng nghìn module trên giá đỡ cố định hoặc giàn bám mặt trời một trục (92 % dự án mới ở Mỹ năm 2025), nối thành chuỗi; điện một chiều qua biến tần thành xoay chiều rồi qua máy biến áp lên lưới. Công suất DC thường lắp dư khoảng 1,3 lần công suất biến tần (AC).",
+    "en": "Grid-scale PV plant: strings of modules on fixed or single-axis tracking racks (92% of new US projects in 2025), inverters (DC to AC), step-up transformers; DC capacity typically ~1.3x inverter AC capacity."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "utility_scale_threshold_eia",
+     "value": 1,
+     "unit": "MW",
+     "src": "eia_pv_electricity",
+     "note": "EIA: quy mô lưới từ 1 MW"
+    },
+    {
+     "key": "utility_scale_threshold_lbl",
+     "value": 5,
+     "unit": "MWac",
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "Berkeley Lab thống kê dự án mặt đất trên 5 MWac"
+    },
+    {
+     "key": "single_axis_tracking_share_2025",
+     "value": 92,
+     "unit": "% dự án mới",
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "năm 2025, dự án mặt đất trên 5 MWac ở Mỹ"
+    },
+    {
+     "key": "inverter_loading_ratio",
+     "value": 1.3,
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "MWdc/MWac, giữ ổn định từ 2017"
+    },
+    {
+     "key": "avg_project_size_2025",
+     "value": 127,
+     "unit": "MWac",
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "dự án mới Mỹ năm 2025"
+    },
+    {
+     "key": "installed_cost_2025",
+     "value": 1.69,
+     "unit": "USD/Wac",
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "≈ 1,31 USD/Wdc"
+    },
+    {
+     "key": "capacity_factor_range",
+     "range": [
+      16,
+      33
+     ],
+     "unit": "%",
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "theo vùng; giàn bám trục đơn thêm hơn 5 điểm % ở vùng nắng mạnh"
+    },
+    {
+     "key": "first_year_capacity_factor_2025",
+     "value": 25,
+     "unit": "%",
+     "src": "lbl_utility_scale_solar_2026",
+     "note": "dự án chạy năm 2024, năm đầu"
+    },
+    {
+     "key": "us_utility_pv_generation_2025",
+     "value": 296,
+     "unit": "tỉ kWh",
+     "src": "eia_wind_solar_17pct_2025",
+     "note": "296.000 GWh; tăng 34 % so với 2024 (số cũ 292 ghi trong bản draft là số dự báo, không khớp)"
+    },
+    {
+     "key": "land_direct_pv_avg",
+     "value": 6.9,
+     "unit": "acres/MWac",
+     "src": "nrel_solar_land_use_2013",
+     "note": "trung bình trọng số, mẫu 2012 (cũ), dải 2.2–12.2; nay thấp hơn nhờ module hiệu suất cao"
+    },
+    {
+     "key": "land_direct_pv_range",
+     "range": [
+      2.2,
+      12.2
+     ],
+     "unit": "acres/MWac",
+     "src": "nrel_solar_land_use_2013"
+    },
+    {
+     "key": "orientation",
+     "value": "cố định hoặc bám trục; cố định quay hướng nam ở bắc bán cầu",
+     "src": "eia_pv_electricity"
+    },
+    {
+     "key": "inverter_role",
+     "value": "đổi điện một chiều từ dàn pin sang xoay chiều cho lưới",
+     "src": "eia_pv_electricity"
+    },
+    {
+     "key": "module_ref",
+     "value": "2278×1134×30 mm, 580–605 W (Jinko Tiger Neo)",
+     "src": "jinko_tiger_neo_72hl4_datasheet"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "side"
+    ],
+    "section": "Không cần mặt cắt; mặt bên một hàng: cọc thép đóng xuống đất, dầm ngang, tấm nghiêng (hoặc trục quay với tấm xoay đông–tây).",
+    "parts_order": [
+     "tấm pin",
+     "giá đỡ / trục bám",
+     "cọc móng",
+     "cáp DC + hộp gom",
+     "biến tần",
+     "máy biến áp",
+     "trạm biến áp",
+     "hàng rào"
+    ],
+    "lod": {
+     "<80px": "thảm sọc xanh đen song song trên nền đất",
+     "80-400px": "hàng tấm có lối đi giữa, nhà biến tần container",
+     ">400px": "từng tấm, cọc, cáp treo dưới tấm"
+    },
+    "motion": "Trục bám xoay chậm từ đông (sáng) sang tây (chiều); bóng hàng trước đổ lên hàng sau khi nắng thấp (lý do giãn hàng).",
+    "colors": "tấm xanh đen; giá thép mạ kẽm xám; đất/cỏ; container biến tần trắng",
+    "pitfalls": [
+     "Không đặt hàng sát nhau (cần khoảng tránh bóng)",
+     "Bắc bán cầu nghiêng về nam",
+     "Biến tần không gắn sau mỗi tấm ở nhà máy lớn (dùng biến tần chuỗi hoặc trung tâm)"
+    ]
+   },
+   "parts": [
+    "renewable/component/solar_pv_cell"
+   ],
+   "related": [
+    "electrical_power/component/transformer",
+    "electrical_power/system/substation",
+    "electrical_power/system/power_grid"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "sources": [
+    "eia_pv_electricity",
+    "lbl_utility_scale_solar_2026",
+    "eia_wind_solar_17pct_2025",
+    "nrel_solar_land_use_2013",
+    "jinko_tiger_neo_72hl4_datasheet"
+   ],
+   "tags": [
+    "trang trại điện mặt trời",
+    "nhà máy điện mặt trời",
+    "solar farm",
+    "PV plant",
+    "biến tần",
+    "inverter",
+    "tracker"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "row_pitch_ground_cover_ratio",
+     "note": "khoảng cách hàng/tỉ lệ phủ đất (GCR) chưa có nguồn tier 1–3"
+    }
+   ],
+   "reference_products": [
+    {
+     "maker": "JinkoSolar",
+     "model": "Tiger Neo JKM580-605N-72HL4-(V)",
+     "src": "jinko_tiger_neo_72hl4_datasheet"
+    }
+   ],
+   "review_by": "2027-06-30"
+  }
+ ]
+}

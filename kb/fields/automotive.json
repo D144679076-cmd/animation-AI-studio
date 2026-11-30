@@ -1,0 +1,3908 @@
+{
+ "group": "fields/automotive",
+ "entries": [
+  {
+   "id": "automotive/field",
+   "type": "field",
+   "field": "automotive",
+   "name": {
+    "vi": "Ô tô và động cơ",
+    "en": "Automotive and engines"
+   },
+   "summary": {
+    "vi": "Gói ngành Ô tô và động cơ."
+   },
+   "status": "draft",
+   "symbols": "theo cơ khí chung",
+   "trusted_sources": [
+    "SAE",
+    "NHTSA",
+    "EPA / fueleconomy.gov",
+    "trang kỹ thuật hãng xe"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "automotive/component/camshaft",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "trục cam",
+    "en": "camshaft"
+   },
+   "summary": {
+    "vi": "Trục có các vấu cam lệch tâm, quay bằng nửa tốc độ trục khuỷu (máy bốn kỳ), đẩy van mở theo biên dạng vấu và để lò xo đóng van. Máy hiện đại DOHC có hai trục cam trên nắp máy, dẫn bằng xích hoặc đai, thường có bộ thay đổi pha (VVT).",
+    "en": "Shaft with eccentric lobes turning at half crank speed in a four-stroke; lobes lift the valves, springs close them."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "speed_ratio_crank_to_cam",
+     "value": "2 : 1",
+     "src": "nasa_wright_engine"
+    },
+    {
+     "key": "crank_degrees_per_cycle",
+     "value": 720,
+     "unit": "°",
+     "src": "deanza_four_stroke_theory"
+    },
+    {
+     "key": "valve_lift_mm",
+     "range": [
+      6,
+      7.5
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "timing_example_gm_lnf",
+     "value": "IVO 1° sau ĐCT, IVC 51° sau ĐCD, EVO 42° trước ĐCD, EVC 0°",
+     "src": "mit_ocw_261_lab2_gm_lnf"
+    },
+    {
+     "key": "timing_typical",
+     "value": "EVO 30–50° trước ĐCD; IVC 30–50° sau ĐCD",
+     "src": "mit_ocw_261_lec8_gas_exchange"
+    },
+    {
+     "key": "m20a_valvetrain",
+     "value": "VVT-iE (cam nạp xoay bằng mô-tơ điện), biên dạng cam lõm nhỏ, con đội thuỷ lực gọn (HLA)",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "wright_1903_note",
+     "value": "van nạp tự mở, không có cam nạp",
+     "src": "nasa_wright_engine"
+    }
+   ],
+   "proportions": {
+    "lift_to_valve_dia": {
+     "range": [
+      0.17,
+      0.21
+     ],
+     "default": 0.19,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo GM Ecotec, Ford Duratec"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "nhìn dọc trục: vấu hình quả trứng trên vòng tròn cơ sở; độ cao vấu = hành trình van (cam đẩy trực tiếp)",
+    "parts_order": [
+     "bánh xích/đai cam (+ bộ VVT)",
+     "cổ trục cam",
+     "vấu cam",
+     "con đội"
+    ],
+    "lod": {
+     "<80px": "thanh ngang",
+     "80-400px": "vấu hình trứng, bánh răng cam to gấp đôi bánh răng trục khuỷu",
+     ">400px": "các vấu lệch pha theo thứ tự nổ, cổ trục, bộ VVT"
+    },
+    "motion": "quay đều, góc cam = góc trục khuỷu / 2; bánh cam có số răng gấp đôi bánh trục khuỷu",
+    "colors": "thép/gang cầu xám; vấu mài bóng sáng",
+    "pitfalls": [
+     "cam quay cùng tốc độ trục khuỷu",
+     "đỉnh vấu nhọn hoắt hoặc quá cao so với lift ~6–8 mm",
+     "bánh răng cam nhỏ hơn bánh răng trục khuỷu"
+    ]
+   },
+   "related": [
+    "automotive/component/poppet_valve",
+    "automotive/component/crankshaft",
+    "automotive/mechanism/valve_timing",
+    "automotive/mechanism/four_stroke_cycle"
+   ],
+   "reference_products": [
+    {
+     "maker": "Toyota",
+     "model": "M20A Dynamic Force",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "maker": "GM",
+     "model": "LNF 2.0 turbo",
+     "src": "mit_ocw_261_lab2_gm_lnf"
+    }
+   ],
+   "sources": [
+    "nasa_wright_engine",
+    "deanza_four_stroke_theory",
+    "mit_ocw_261_lab_engine_measurements",
+    "mit_ocw_261_lab2_gm_lnf",
+    "mit_ocw_261_lec8_gas_exchange",
+    "toyota_dynamic_force"
+   ],
+   "tags": [
+    "trục cam",
+    "truc cam",
+    "camshaft",
+    "vấu cam",
+    "cam lobe",
+    "DOHC",
+    "VVT"
+   ]
+  },
+  {
+   "id": "automotive/component/carburetor",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "bộ chế hoà khí",
+    "en": "carburetor"
+   },
+   "summary": {
+    "vi": "Ống hút có họng thắt (venturi): dòng khí nhanh qua họng làm giảm áp, áp suất khí quyển trong buồng phao đẩy xăng qua gíclơ ra vòi phun đặt ở họng thành sương; van ga (bướm ga) đặt sau họng, giữa venturi và động cơ, điều chỉnh lưu lượng khí. Lưu lượng khí tăng thì sụt áp tăng nên xăng tăng theo, giữ tỉ lệ khí/xăng gần đúng; nhưng tỉ lệ khó kiểm soát (cần hệ không tải, hệ tăng tốc, làm giàu công suất) và dễ đóng băng nên trên ô tô đã bị thay bằng phun xăng điện tử. Số liệu hỗn hợp theo sổ tay FAA (hàng không), tỉ lệ kích thước vẽ chỉ là sơ đồ vì chưa có số đo mẫu có nguồn.",
+    "en": "Venturi tube that draws fuel from a float bowl through a jet by the pressure drop of the airflow; throttle plate downstream. Replaced by fuel injection in cars."
+   },
+   "status": "estimate",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "replacement",
+     "value": "phun đơn điểm, phun cửa nạp 3–7 bar, phun trực tiếp 50–250 bar",
+     "src": "mit_ocw_261_lec7_mixture"
+    },
+    {
+     "key": "liquid_fuel_history",
+     "value": "1884 Otto có đánh lửa manheto cho phép dùng nhiên liệu lỏng",
+     "src": "technikmuseum_four_stroke"
+    },
+    {
+     "key": "limitation",
+     "value": "tỉ lệ A/F khó kiểm soát",
+     "src": "mit_ocw_261_lec7_mixture"
+    },
+    {
+     "key": "stoichiometric_mixture_ratio",
+     "value": 15,
+     "unit": ": 1 (khí : nhiên liệu theo khối lượng)",
+     "src": "faa_amt_powerplant_ch2_fuel_metering",
+     "note": "= 0.067 lb nhiên liệu/lb khí theo sổ tay FAA (làm tròn); xăng ô tô thường ghi 14.7:1"
+    },
+    {
+     "key": "max_power_mixture_ratio",
+     "value": 12,
+     "unit": ": 1",
+     "src": "faa_amt_powerplant_ch2_fuel_metering",
+     "note": "công suất lớn nhất ở khoảng 12 phần khí : 1 phần xăng; best power 0.0725–0.080 lb/lb"
+    },
+    {
+     "key": "flammability_limits_air_fuel",
+     "range": [
+      8,
+      16
+     ],
+     "unit": ": 1",
+     "src": "faa_amt_powerplant_ch2_fuel_metering",
+     "note": "từ giàu 8:1 đến nghèo 16:1; ngoài khoảng này tắt máy"
+    },
+    {
+     "key": "best_economy_fuel_air_ratio",
+     "range": [
+      0.06,
+      0.065
+     ],
+     "unit": "lb nhiên liệu / lb khí",
+     "src": "faa_amt_powerplant_ch2_fuel_metering",
+     "note": "hành trình; dùng cho máy máy bay"
+    },
+    {
+     "key": "carburetor_systems_count",
+     "value": 6,
+     "unit": "hệ",
+     "src": "faa_amt_powerplant_ch2_fuel_metering",
+     "note": "định lượng chính, không tải, tăng tốc, điều chỉnh hỗn hợp, ngắt không tải, làm giàu công suất"
+    },
+    {
+     "key": "icing_mechanism",
+     "value": "vòi phun ở họng và van ga phía động cơ nên hoá hơi xăng làm lạnh ngay trong venturi, băng đóng ở venturi và van ga",
+     "src": "faa_amt_powerplant_ch2_fuel_metering"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "cắt dọc ống theo chiều dòng khí: cổ vào (có bướm gió nếu là ô tô), họng venturi thắt, vòi xăng nhô vào họng ở chỗ hẹp nhất, buồng phao bên cạnh có phao + van kim, gíclơ chính nằm giữa buồng phao và vòi, bướm ga xoay SAU họng (phía động cơ)",
+    "parts_order": [
+     "bướm gió",
+     "họng venturi",
+     "vòi phun chính + gíclơ",
+     "buồng phao (phao, kim van)",
+     "bướm ga"
+    ],
+    "lod": {
+     "<80px": "ống thắt eo",
+     "80-400px": "venturi + buồng phao + bướm ga",
+     ">400px": "gíclơ không tải, bơm tăng tốc"
+    },
+    "motion": "luồng khí nhanh dần tới họng (mũi tên dài dần, áp suất thấp nhất ở họng), sương xăng kéo ra từ vòi; mở ga thì khí nhiều hơn, sụt áp lớn hơn, xăng ra nhiều hơn theo tỉ lệ; bướm ga xoay quanh trục",
+    "colors": "vỏ nhôm/kẽm đúc xám; xăng vàng nhạt; khí lạnh xanh nhạt",
+    "pitfalls": [
+     "vẽ chế hoà khí cho máy Otto 1876 chạy khí thắp sáng (máy khí không dùng chế hoà khí)",
+     "bướm ga đặt trước họng",
+     "quên van kim điều khiển bởi phao: mức xăng phải thấp hơn miệng vòi một chút, không để xăng tràn",
+     "vẽ xăng chảy vào họng do trọng lực: lực kéo xăng là chênh áp (khí quyển ở buồng phao so với áp thấp ở họng)",
+     "không tải: bướm ga gần đóng, họng gần như không sụt áp nên cần mạch không tải riêng ngay sau bướm ga"
+    ]
+   },
+   "related": [
+    "automotive/component/fuel_injector",
+    "core/law/bernoulli"
+   ],
+   "sources": [
+    "faa_amt_powerplant_ch2_fuel_metering",
+    "mit_ocw_261_lec7_mixture",
+    "technikmuseum_four_stroke"
+   ],
+   "tags": [
+    "bộ chế hoà khí",
+    "chế hòa khí",
+    "bình xăng con",
+    "carburetor",
+    "carburettor",
+    "venturi",
+    "bướm ga",
+    "throttle"
+   ]
+  },
+  {
+   "id": "automotive/component/crankshaft",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "trục khuỷu",
+    "en": "crankshaft"
+   },
+   "summary": {
+    "vi": "Trục có các cổ chính nằm trên trục quay và các cổ biên (chốt khuỷu) lệch tâm một khoảng bằng nửa hành trình; tay biên biến lực đẩy của piston thành mô-men quay. Má khuỷu mang đối trọng; trục quay trong ổ trượt có màng dầu.",
+    "en": "Shaft with main journals on the axis and crankpins offset by half the stroke; turns piston force into torque, runs in oil-film journal bearings."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "crank_radius",
+     "value": "r = s/2",
+     "src": "toyota_dynamic_force",
+     "note": "M20A: 97,6/2 = 48,8 mm"
+    },
+    {
+     "key": "m20a_crank_radius_mm",
+     "value": 48.8,
+     "unit": "mm",
+     "derived": true,
+     "note": "97,6/2"
+    },
+    {
+     "key": "firing_interval",
+     "value": "720° / số xi lanh (I4: 180°)",
+     "src": "deanza_four_stroke_theory"
+    },
+    {
+     "key": "bearing_type",
+     "value": "ổ trượt màng dầu (journal bearing)",
+     "src": "mit_ocw_261_lec19_friction"
+    },
+    {
+     "key": "rod_length_examples_mm",
+     "value": "Ecotec 147 (hành trình 96,34), Duratec 147 (93,8), GM LNF 158 (86)",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "max_piston_speed_angle",
+     "value": "≈ 70° sau ĐCT",
+     "src": "mit_ocw_261_lec8_gas_exchange"
+    }
+   ],
+   "proportions": {
+    "crank_radius_to_bore": {
+     "range": [
+      0.5,
+      0.61
+     ],
+     "default": 0.6,
+     "unit": "",
+     "src": "toyota_dynamic_force",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "M20A 48,8/80,5 = 0,61; GM LNF 43/86 = 0,5"
+    },
+    "rod_to_stroke": {
+     "range": [
+      1.5,
+      1.85
+     ],
+     "default": 1.55,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "147/96,34 = 1,53; 147/93,8 = 1,57; 158/86 = 1,84 (LNF, mit_ocw_261_lab2_gm_lnf). Dải chung 1,4–1,8: rod_ratio"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "nhìn ngang: cổ chính thẳng hàng, mỗi cổ biên lệch r; với I4 phẳng, cổ biên 1 & 4 cùng phía, 2 & 3 phía đối diện (khoảng nổ 180°)",
+    "parts_order": [
+     "mặt bích bánh đà",
+     "cổ chính",
+     "má khuỷu + đối trọng",
+     "cổ biên",
+     "puly đầu trục"
+    ],
+    "lod": {
+     "<80px": "tay quay một khuỷu",
+     "80-400px": "cổ chính + má + cổ biên, đối trọng nửa tròn",
+     ">400px": "lỗ dầu xuyên má, góc lượn chân cổ, bạc"
+    },
+    "motion": "quay đều (gần đều nhờ bánh đà); điểm cổ biên vẽ vòng tròn bán kính r = s/2",
+    "colors": "thép rèn xám sẫm, cổ trục mài bóng sáng",
+    "pitfalls": [
+     "bán kính khuỷu không bằng nửa hành trình piston",
+     "cổ biên mảnh hơn thân tay biên (thực tế to hơn)",
+     "I4 vẽ khuỷu lệch 90° như máy V8 kiểu cross-plane"
+    ]
+   },
+   "related": [
+    "mechanical/component/connecting_rod",
+    "automotive/component/flywheel",
+    "automotive/component/piston",
+    "mechanical/mechanism/slider_crank"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "Toyota",
+     "model": "M20A Dynamic Force",
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "sources": [
+    "toyota_dynamic_force",
+    "deanza_four_stroke_theory",
+    "mit_ocw_261_lec19_friction",
+    "mit_ocw_261_lab_engine_measurements",
+    "mit_ocw_261_lab2_gm_lnf",
+    "mit_ocw_261_lec8_gas_exchange",
+    "rod_ratio"
+   ],
+   "tags": [
+    "trục khuỷu",
+    "truc khuyu",
+    "crankshaft",
+    "cổ biên",
+    "crankpin",
+    "đối trọng",
+    "counterweight"
+   ]
+  },
+  {
+   "id": "automotive/component/cylinder",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "xi lanh và ống lót",
+    "en": "cylinder and liner"
+   },
+   "summary": {
+    "vi": "Lỗ trụ trong thân máy (hoặc ống lót gang ép vào thân nhôm) để piston chạy; mặt trong được doa – mài khôn giữ màng dầu, bên ngoài là áo nước. Xi lanh máy xăng hiện đại hành trình dài: cao hơn rộng (Toyota M20A 80,5 × 97,6 mm). Ống lót gang ép vào thân nhôm dày khoảng 3–5 mm (autozine, tier 3). Tỉ lệ chiều dài lỗ/đường kính là ước lượng từ số đo piston của MIT.",
+    "en": "Bore in the block (often a cast-iron liner in an aluminium block) where the piston runs, surrounded by a water jacket."
+   },
+   "status": "estimate",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "m20a_bore_stroke_mm",
+     "value": "80,5 × 97,6",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "stroke_to_bore_m20a",
+     "value": 1.21,
+     "unit": "",
+     "derived": true,
+     "note": "97,6/80,5; Toyota ghi ≈ 1,2"
+    },
+    {
+     "key": "clearance_height_at_tdc_mm",
+     "value": 8.1,
+     "unit": "mm",
+     "derived": true,
+     "note": "h = s/(CR−1) = 97,6/12 với CR 13 (core/law/compression_ratio)"
+    },
+    {
+     "key": "liner_oil_film_limit_C",
+     "value": 200,
+     "unit": "°C",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "material_limits_C",
+     "value": "gang ~400, nhôm ~300",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "wall_thickness_schematic_mm",
+     "value": 7,
+     "unit": "mm",
+     "src": "mit_ocw_261_lec18_heat_transfer",
+     "note": "bề dày thành buồng đốt trong hình minh hoạ, không phải số đo máy cụ thể"
+    },
+    {
+     "key": "conductivity_W_mK",
+     "value": "nhôm ~180, gang ~60",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "bore_distortion",
+     "value": "méo bậc 2, 3, 4",
+     "src": "mit_ocw_261_lec19_friction"
+    },
+    {
+     "key": "m20a_features",
+     "value": "lỗ khoan dẫn nước giữa các xi lanh; tấm đệm áo nước",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "cast_iron_liner_thickness",
+     "range": [
+      3,
+      5
+     ],
+     "unit": "mm",
+     "src": "autozine_engine_construction_liners",
+     "note": "ống lót gang ép vào thân nhôm; nguồn tier 3 (AutoZine), cùng thứ tự độ lớn với 3 mm ở các bài SAE; chưa có số đo của một mẫu cụ thể"
+    },
+    {
+     "key": "nikasil_coating_thickness",
+     "value": 0.1,
+     "unit": "mm",
+     "src": "autozine_engine_construction_liners",
+     "note": "thay ống lót, cho phép hai xi lanh gần nhau hơn"
+    },
+    {
+     "key": "arc_spray_coating_thickness",
+     "range": [
+      0.1,
+      0.15
+     ],
+     "unit": "mm",
+     "src": "autozine_engine_construction_liners",
+     "note": "Mercedes 2006, thân nhôm không ống lót"
+    },
+    {
+     "key": "alusil_composition",
+     "value": "≈ 78% nhôm, 17% silic",
+     "src": "autozine_engine_construction_liners",
+     "note": "hợp kim thân/xi lanh không cần ống lót"
+    }
+   ],
+   "proportions": {
+    "stroke_to_bore": {
+     "range": [
+      1.0,
+      1.21
+     ],
+     "default": 1.2,
+     "unit": "",
+     "src": "toyota_dynamic_force",
+     "basis": "reference_product",
+     "note": "Toyota M20A/A25A ≈ 1,2; GM LNF 86 × 86 = 1,0 (mit_ocw_261_lab2_gm_lnf); 97,6/80,5 = 1,21; 86/86 = 1,0",
+     "derived": true
+    },
+    "bore_length_to_bore": {
+     "range": [
+      1.7,
+      1.75
+     ],
+     "default": 1.72,
+     "unit": "",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "ƯỚC LƯỢNG: chiều dài mặt làm việc ≥ hành trình + chiều cao piston ≈ (97,6 + 0,5×80,5)/80,5; dựa ước lượng chiều cao piston"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "top"
+    ],
+    "section": "cắt dọc: thành xi lanh (gạch gang), khe áo nước (để trống/xanh), thân nhôm ngoài; nắp máy úp trên với gioăng mỏng; thành ống lót gang 3–5 mm (autozine), có thể vẽ lớp phủ 0.1 mm bằng nét mảnh",
+    "parts_order": [
+     "thân máy nhôm",
+     "áo nước",
+     "ống lót gang",
+     "mặt làm việc (màng dầu)",
+     "piston"
+    ],
+    "lod": {
+     "<80px": "hai vạch song song",
+     "80-400px": "thành dày + khe áo nước mỗi bên",
+     ">400px": "ống lót, gioăng nắp, đường doa ở mép trên"
+    },
+    "motion": "đứng yên; nhiệt: vách trên nóng hơn (cam nhạt), nước xanh chảy quanh",
+    "colors": "gang xám sẫm, thân nhôm xám sáng, nước làm mát xanh",
+    "pitfalls": [
+     "vẽ xi lanh vuông hoặc thấp hơn bề ngang khi minh hoạ máy hiện đại",
+     "khoảng hở trên piston ở ĐCT quá lớn (tỉ số nén 13 → chỉ ~1/12 hành trình)",
+     "thành xi lanh mỏng như vỏ lon",
+     "vẽ ống lót gang dày bằng thành nhôm: ống lót chỉ dày khoảng 3–5 mm; lớp phủ Nikasil/hồ quang chỉ ~0.1 mm, vẽ bằng một nét mảnh"
+    ]
+   },
+   "parts": [
+    "automotive/component/piston"
+   ],
+   "related": [
+    "automotive/component/cylinder_head",
+    "automotive/component/radiator",
+    "automotive/machine/toyota_m20a",
+    "core/law/compression_ratio"
+   ],
+   "reference_products": [
+    {
+     "maker": "Toyota",
+     "model": "M20A Dynamic Force 2.0",
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "sources": [
+    "autozine_engine_construction_liners",
+    "mit_ocw_261_lab2_gm_lnf",
+    "mit_ocw_261_lec18_heat_transfer",
+    "mit_ocw_261_lec19_friction",
+    "toyota_dynamic_force"
+   ],
+   "tags": [
+    "xi lanh",
+    "xy lanh",
+    "cylinder",
+    "ống lót",
+    "liner",
+    "áo nước",
+    "water jacket",
+    "bore"
+   ]
+  },
+  {
+   "id": "automotive/component/cylinder_head",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "nắp máy (quy lát)",
+    "en": "cylinder head"
+   },
+   "summary": {
+    "vi": "Khối nhôm đúc úp trên thân máy, tạo trần buồng đốt (máy 4 van hiện đại: dạng mái nhà), chứa cửa nạp – xả, bệ van, ống dẫn hướng, trục cam, lỗ bugi và kim phun, cùng các đường nước làm mát.",
+    "en": "Aluminium casting forming the combustion-chamber roof; holds ports, valves, camshafts, spark plug, injector and coolant passages."
+   },
+   "status": "verified",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "valves_per_cylinder_modern",
+     "value": 4,
+     "unit": "",
+     "src": "uspto_us20110277718_valve_bore",
+     "note": "2 nạp + 2 xả"
+    },
+    {
+     "key": "valve_angles_deg",
+     "value": "nạp 19–21°, xả 17,5–19,5° so với trục xi lanh",
+     "src": "uspto_us20110277718_valve_bore"
+    },
+    {
+     "key": "aluminium_limit_C",
+     "value": 300,
+     "unit": "°C",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "hot_spot_order",
+     "value": "bugi > van xả > đỉnh piston > nắp máy",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "m20a_head_features",
+     "value": "góc van nạp – xả mở rộng, cửa nạp hiệu suất cao, bệ van nạp phủ laser, làm mát EGR tích hợp trong nắp",
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "proportions": {
+    "valve_included_angle_deg": {
+     "range": [
+      36.5,
+      40.5
+     ],
+     "default": 38.5,
+     "unit": "°",
+     "src": "uspto_us20110277718_valve_bore",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo GM US 2011/0277718: 20° + 18,5°"
+    },
+    "intake_valve_to_bore": {
+     "range": [
+      0.35,
+      0.414
+     ],
+     "default": 0.38,
+     "unit": "",
+     "src": "google_patents_us20110277718_valve_bore",
+     "basis": "reference_product",
+     "note": "theo GM US 2011/0277718: van nạp ≥ 0,35 đường kính xi lanh (cụ thể hơn ≥ 0,37), ví dụ ≈ 0,38; đầu trên 0,414 = 35,5/85,7 tính từ số đo MIT 2.61 GM Ecotec (thẻ mit_ocw_261_lab_engine_measurements); không phải dải chung. Số cũ đầu trên 0,415",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "front",
+     "top"
+    ],
+    "section": "cắt ngang qua tâm hai van (nạp trái, xả phải): mái nhà chữ Λ thấp, cửa nạp cong xuống, cửa xả ra bên kia, bugi ở đỉnh giữa, trục cam trên mỗi hàng van",
+    "parts_order": [
+     "nắp đậy cam",
+     "trục cam nạp / xả",
+     "con đội",
+     "lò xo van",
+     "thân nắp nhôm + đường nước",
+     "cửa nạp / xả",
+     "van + bệ van",
+     "buồng đốt mái nhà",
+     "gioăng nắp"
+    ],
+    "lod": {
+     "<80px": "khối chữ nhật trên xi lanh",
+     "80-400px": "mái nhà + 2 van nghiêng + bugi giữa",
+     ">400px": "đủ cửa, áo nước, cam, kim phun bên hông (phun trực tiếp)"
+    },
+    "motion": "đứng yên; van và cam chuyển động bên trong",
+    "colors": "nhôm xám sáng; đường nước xanh; bệ van thép sẫm",
+    "pitfalls": [
+     "buồng đốt phẳng với van đứng song song (đúng cho máy 2 van cũ, sai cho máy 4 van)",
+     "bugi lệch ra mép trong máy 4 van (đặt ở tâm)",
+     "quên áo nước trong nắp"
+    ]
+   },
+   "parts": [
+    "automotive/component/poppet_valve",
+    "automotive/component/camshaft",
+    "automotive/component/spark_plug",
+    "automotive/component/fuel_injector"
+   ],
+   "related": [
+    "automotive/component/cylinder",
+    "automotive/machine/toyota_m20a"
+   ],
+   "reference_products": [
+    {
+     "maker": "GM",
+     "model": "US 2011/0277718 I4 4 van",
+     "src": "uspto_us20110277718_valve_bore"
+    },
+    {
+     "maker": "Toyota",
+     "model": "M20A Dynamic Force",
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "sources": [
+    "uspto_us20110277718_valve_bore",
+    "mit_ocw_261_lec18_heat_transfer",
+    "toyota_dynamic_force",
+    "google_patents_us20110277718_valve_bore"
+   ],
+   "tags": [
+    "nắp máy",
+    "quy lát",
+    "nap may",
+    "cylinder head",
+    "DOHC",
+    "pent-roof",
+    "buồng đốt"
+   ]
+  },
+  {
+   "id": "automotive/component/flywheel",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "bánh đà",
+    "en": "flywheel"
+   },
+   "summary": {
+    "vi": "Đĩa nặng bắt ở đuôi trục khuỷu, tích động năng E = ½·I·ω² trong kỳ nổ và nhả ra ở ba kỳ còn lại để trục quay đều; mặt bánh đà cũng là mặt ma sát của ly hợp, vành răng ăn khớp mô-tơ khởi động. Máy khí thế kỷ 19 có bánh đà rất lớn so với thân máy. Chưa có số đo bánh đà ô tô cụ thể có nguồn (khối lượng, đường kính vành); chỉ có công thức, hệ số hình dạng và số đo máy Otto 2 PS lịch sử.",
+    "en": "Heavy disc on the crankshaft that stores kinetic energy between power strokes; also carries the clutch face and starter ring gear."
+   },
+   "status": "estimate",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "power_strokes_per_cylinder",
+     "value": "1 lần nổ mỗi 720° (bốn kỳ)",
+     "src": "deanza_four_stroke_theory"
+    },
+    {
+     "key": "otto_2ps_height_with_without_flywheel_m",
+     "value": "1,65 / 1,13",
+     "src": "ulb_duesseldorf_der_motor",
+     "note": "máy Otto 2 PS khoảng 1880: bánh đà nhô cao hơn thân máy ~0,5 m"
+    },
+    {
+     "key": "otto_langen_flywheel_clutch",
+     "value": "vành răng trên trục bánh đà, ly hợp một chiều con lăn",
+     "src": "fmd_otto_langen_1867"
+    },
+    {
+     "key": "kinetic_energy_formula",
+     "value": "E = ½·I·ω² (J), I kg·m², ω rad/s",
+     "src": "engineeringtoolbox_flywheel_kinetic_energy",
+     "note": "1 rad/s = 9.55 vòng/phút"
+    },
+    {
+     "key": "moment_of_inertia_solid_disc",
+     "value": "I = ½·m·r² (k = 0.5)",
+     "src": "engineeringtoolbox_flywheel_kinetic_energy",
+     "note": "ETB trang Mass Moment of Inertia; trang Flywheel của ETB ghi k = 0.606 cho đĩa đặc (mâu thuẫn); chọn 0.5 theo vật lý chuẩn"
+    },
+    {
+     "key": "moment_of_inertia_rim_loaded",
+     "value": 1,
+     "unit": "k",
+     "src": "engineeringtoolbox_flywheel_kinetic_energy",
+     "note": "vành mảnh dồn hết khối lượng ra rìa: I = m·r²; vì vậy bánh đà dày ở vành"
+    },
+    {
+     "key": "steel_flywheel_energy_density",
+     "range": [
+      30,
+      120
+     ],
+     "unit": "kJ/kg",
+     "src": "engineeringtoolbox_flywheel_kinetic_energy",
+     "note": "bánh đà thép; composite > 200 kJ/kg"
+    },
+    {
+     "key": "rpm_per_rad_s",
+     "value": 9.55,
+     "unit": "vòng/phút mỗi rad/s",
+     "src": "engineeringtoolbox_flywheel_kinetic_energy"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "đĩa dày ở vành (khối lượng dồn ra ngoài), lỗ bulông ở moay-ơ; xe số sàn có mặt ma sát ly hợp và vành răng khởi động",
+    "parts_order": [
+     "vành răng khởi động",
+     "vành bánh đà",
+     "mặt ma sát ly hợp",
+     "moay-ơ + bulông vào trục khuỷu"
+    ],
+    "lod": {
+     "<80px": "đĩa tròn",
+     "80-400px": "vành dày + moay-ơ",
+     ">400px": "vành răng, lỗ bulông, dấu cân bằng"
+    },
+    "motion": "quay cùng trục khuỷu; dao động tốc độ nhỏ trong chu trình; năng lượng tích E = ½·I·ω² (tỉ lệ với bình phương tốc độ): gấp đôi vòng quay thì gấp 4 động năng",
+    "colors": "gang/thép xám sẫm, mặt ma sát sáng",
+    "pitfalls": [
+     "bánh đà ô tô hiện đại không to hơn thân máy (khác máy khí 1860–1880)",
+     "quên vành răng khởi động",
+     "máy lịch sử: bánh đà nhỏ quá — máy Otto 1880 có bánh đà vượt chiều cao thân máy",
+     "vẽ bánh đà đĩa đặc dày đều: để tăng mô-men quán tính với cùng khối lượng thì dồn khối lượng ra vành (k lớn hơn)"
+    ]
+   },
+   "related": [
+    "automotive/component/crankshaft",
+    "automotive/system/transmission",
+    "automotive/machine/otto_1876",
+    "automotive/machine/otto_langen_1867"
+   ],
+   "sources": [
+    "deanza_four_stroke_theory",
+    "engineeringtoolbox_flywheel_kinetic_energy",
+    "fmd_otto_langen_1867",
+    "ulb_duesseldorf_der_motor"
+   ],
+   "tags": [
+    "bánh đà",
+    "banh da",
+    "flywheel",
+    "ly hợp",
+    "clutch",
+    "vành răng khởi động",
+    "ring gear"
+   ]
+  },
+  {
+   "id": "automotive/component/fuel_injector",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "kim phun nhiên liệu",
+    "en": "fuel injector"
+   },
+   "summary": {
+    "vi": "Van điện từ hoặc áp điện mở trong vài mili giây để phun nhiên liệu áp cao thành tia sương: phun cửa nạp (3–7 bar), phun trực tiếp xăng (50–250 bar) hoặc phun diesel (1000–2200 bar) qua nhiều lỗ cỡ 0,1–0,2 mm.",
+    "en": "Solenoid or piezo valve spraying pressurised fuel: port injection 3–7 bar, gasoline DI 50–250 bar, diesel 1000–2200 bar."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "pfi_pressure_bar",
+     "range": [
+      3,
+      7
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec7_mixture"
+    },
+    {
+     "key": "gdi_pressure_bar",
+     "range": [
+      50,
+      250
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec7_mixture"
+    },
+    {
+     "key": "diesel_pressure_bar",
+     "range": [
+      1000,
+      2200
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "common_rail_bar",
+     "range": [
+      1000,
+      1800
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "diesel_holes",
+     "range": [
+      5,
+      20
+     ],
+     "unit": "lỗ",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "diesel_hole_dia_mm",
+     "range": [
+      0.12,
+      0.2
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "pfi_holes",
+     "range": [
+      1,
+      12
+     ],
+     "unit": "lỗ",
+     "src": "mit_ocw_261_lec7_mixture"
+    },
+    {
+     "key": "droplet_um",
+     "value": "PFI 80–200; GDI 10–50",
+     "unit": "µm",
+     "src": "mit_ocw_261_lec7_mixture"
+    },
+    {
+     "key": "diesel_exit_velocity_m_s",
+     "value": 500,
+     "unit": "m/s",
+     "src": "mit_ocw_261_lec16_diesel_injection",
+     "note": "ở 1000 bar"
+    },
+    {
+     "key": "hino_k13c_example",
+     "value": "1400 bar, 8 lỗ × 0,2 mm, phun 40° trục khuỷu, 210 mm³/lần",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "spray_length_mm",
+     "range": [
+      50,
+      100
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lec16_diesel_injection",
+     "note": "ảnh tia ở 2–3,5 ms"
+    },
+    {
+     "key": "piezo_injections_per_cycle",
+     "value": 5,
+     "unit": "",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "pc_diesel_injection_max_bar",
+     "value": 2200,
+     "unit": "bar",
+     "src": "mahle_pc_piston_systems"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "thân trụ dài, giắc điện ở đuôi, cuộn từ + kim van bên trong, đầu vòi mảnh có các lỗ phun",
+    "parts_order": [
+     "giắc điện",
+     "cổng nhiên liệu",
+     "cuộn từ / chồng áp điện",
+     "kim van",
+     "đế van",
+     "đầu vòi lỗ phun"
+    ],
+    "lod": {
+     "<80px": "que chéo có tia hình nón",
+     "80-400px": "thân + giắc + nón sương",
+     ">400px": "các tia riêng từ từng lỗ, kim nhấc"
+    },
+    "motion": "kim nhấc vài phần mm trong vài ms; tia phun dạng nhiều tia mảnh xoè hình nấm, dài 50–100 mm với diesel",
+    "colors": "thân thép đen/xám, giắc nhựa đen; nhiên liệu vàng nhạt bán trong",
+    "pitfalls": [
+     "vẽ một tia đặc như vòi nước",
+     "kim phun xăng cửa nạp đặt trong buồng đốt (nó ở ống nạp, phun vào lưng van nạp)",
+     "đặt kim phun hiện đại cho máy Diesel 1897 (dùng khí nén thổi)"
+    ]
+   },
+   "related": [
+    "automotive/component/carburetor",
+    "automotive/mechanism/diesel_cycle",
+    "automotive/component/cylinder_head"
+   ],
+   "reference_products": [
+    {
+     "maker": "Hino",
+     "model": "K13C",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    }
+   ],
+   "sources": [
+    "mit_ocw_261_lec7_mixture",
+    "mit_ocw_261_lec16_diesel_injection",
+    "mahle_pc_piston_systems"
+   ],
+   "tags": [
+    "kim phun",
+    "béc phun",
+    "fuel injector",
+    "common rail",
+    "phun trực tiếp",
+    "GDI",
+    "PFI",
+    "injection"
+   ]
+  },
+  {
+   "id": "automotive/component/piston",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "piston",
+    "en": "piston"
+   },
+   "summary": {
+    "vi": "Chi tiết hình cốc chạy tịnh tiến trong xi lanh, nhận áp suất khí cháy rồi truyền lực qua chốt piston sang tay biên. Gồm đỉnh (có thể có hốc tránh van hoặc buồng cháy), vùng xéc-măng với các bậc (land) và rãnh, bệ chốt và váy dẫn hướng. Khoảng 80% khối lượng nằm ở vùng chiều cao nén.",
+    "en": "Cup-shaped reciprocating part that takes combustion pressure and passes it through the piston pin to the connecting rod; crown, ring belt, pin bosses and guiding skirt."
+   },
+   "status": "estimate",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "compression_height_to_bore_one_piece",
+     "range": [
+      0.2,
+      0.35
+     ],
+     "unit": "",
+     "src": "google_patents_us5040454",
+     "note": "piston một khối không khớp, theo US 4,704,950 dẫn trong US 5,040,454"
+    },
+    {
+     "key": "compression_height_to_bore_heavy_diesel_articulated",
+     "range": [
+      0.45,
+      0.6
+     ],
+     "unit": "",
+     "src": "google_patents_us5040454",
+     "note": "piston khớp cho máy áp suất cao; ví dụ D 124 mm, KH 70 mm"
+    },
+    {
+     "key": "ecotec_top_land_mm",
+     "value": 2.97,
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "note": "GM Ecotec, đo trong phòng thí nghiệm MIT"
+    },
+    {
+     "key": "duratec_top_land_mm",
+     "value": 4.5,
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "note": "Ford Duratec"
+    },
+    {
+     "key": "ecotec_land_heights_mm",
+     "value": [
+      2.97,
+      3.83,
+      2.5
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "ecotec_groove_heights_mm",
+     "value": [
+      1.3,
+      1.84,
+      3.0
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "note": "rãnh xéc-măng 1, 2, dầu (bề rộng dọc trục)"
+    },
+    {
+     "key": "ecotec_skirt_height_mm",
+     "value": 27.0,
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "duratec_skirt_height_mm",
+     "value": 30.57,
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "piston_mass_g",
+     "range": [
+      290,
+      410.8
+     ],
+     "unit": "g",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "note": "Duratec 290 g, Ecotec 410,8 g"
+    },
+    {
+     "key": "mass_share_in_compression_height",
+     "value": 0.8,
+     "unit": "",
+     "src": "kfztech_piston_dimensions"
+    },
+    {
+     "key": "cold_clearance_skirt_mm",
+     "range": [
+      0.05,
+      0.2
+     ],
+     "unit": "mm",
+     "src": "kfztech_piston_dimensions",
+     "note": "một ví dụ; bậc đỉnh ~0,21–0,23 mm"
+    },
+    {
+     "key": "diesel_pc_peak_pressure_bar",
+     "value": 210,
+     "unit": "bar",
+     "src": "mahle_pc_piston_systems",
+     "note": "tối đa cho piston diesel xe con"
+    },
+    {
+     "key": "crown_to_bottom_temp_diff_F",
+     "value": 200,
+     "unit": "°F",
+     "src": "enginelabs_mahle_piston_features",
+     "note": "≈ 110 K"
+    },
+    {
+     "key": "aluminium_limit_C",
+     "value": 300,
+     "unit": "°C",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    }
+   ],
+   "proportions": {
+    "compression_height_to_bore": {
+     "range": [
+      0.2,
+      0.35
+     ],
+     "default": 0.3,
+     "unit": "",
+     "src": "google_patents_us5040454",
+     "basis": "industry_range",
+     "note": "dải từ bằng sáng chế (piston một khối); default 0,30 là chọn giữa dải để vẽ, chưa có số đo KH của máy cụ thể"
+    },
+    "top_land_to_bore": {
+     "range": [
+      0.035,
+      0.052
+     ],
+     "default": 0.04,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo GM Ecotec 2,97/85,7 và Ford Duratec 4,50/87,4, không phải dải chung"
+    },
+    "ring_belt_to_bore": {
+     "range": [
+      0.18,
+      0.186
+     ],
+     "default": 0.18,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "tổng 3 bậc + 3 rãnh: Ecotec 15,44/85,7; Duratec 16,27/87,4"
+    },
+    "skirt_to_bore": {
+     "range": [
+      0.315,
+      0.35
+     ],
+     "default": 0.33,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "chiều cao váy đo: 27,0/85,7 và 30,57/87,4"
+    },
+    "total_height_to_bore": {
+     "range": [
+      0.49,
+      0.54
+     ],
+     "default": 0.5,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "ƯỚC LƯỢNG: (vùng xéc-măng + váy)/D, giả định 'skirt height' đo từ đáy rãnh dầu tới mép váy; cần người kiểm"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "cắt dọc qua trục xi lanh, vuông góc chốt piston: thấy đỉnh, 3 rãnh xéc-măng, bệ chốt (lỗ tròn), váy mỏng; gạch 45° vật liệu nhôm, khác chiều với tay biên",
+    "parts_order": [
+     "đỉnh piston (có hốc van/buồng cháy nếu có)",
+     "bậc lửa (top land)",
+     "rãnh và xéc-măng nén 1",
+     "bậc 2",
+     "rãnh và xéc-măng nén 2",
+     "bậc 3",
+     "rãnh xéc-măng dầu",
+     "bệ chốt + chốt piston + phanh hãm",
+     "váy"
+    ],
+    "lod": {
+     "<80px": "hình chữ nhật bo góc, cao ≈ 0,5 D, không rãnh",
+     "80-400px": "thêm 3 vạch rãnh ở 1/3 trên, chốt tròn ở giữa chiều cao",
+     ">400px": "bậc và rãnh đúng tỉ lệ (rãnh dầu cao gấp ~2 rãnh nén), hốc tránh van, lỗ hồi dầu, váy vát"
+    },
+    "motion": "tịnh tiến theo luật tay quay – thanh truyền: x(θ) = r(1 − cos θ) + l(1 − √(1 − (r/l)² sin²θ)); vận tốc lớn nhất khoảng 70° sau ĐCT, không phải 90°",
+    "colors": "nhôm xám bạc sáng; đỉnh có thể sẫm muội; khí nóng trên đỉnh màu cam",
+    "pitfalls": [
+     "vẽ piston cao bằng hoặc hơn đường kính (piston xe con hiện đại chỉ cao ~0,5 D)",
+     "đặt rãnh xéc-măng ở giữa hoặc dưới piston — vùng xéc-măng nằm sát đỉnh, chiếm ~1/5 D",
+     "vẽ khe hở piston – thành thấy được",
+     "quên chốt piston nằm trong vùng chiều cao nén, phía dưới vùng xéc-măng"
+    ]
+   },
+   "parts": [
+    "automotive/component/piston_rings"
+   ],
+   "related": [
+    "mechanical/component/connecting_rod",
+    "automotive/component/cylinder",
+    "core/law/compression_ratio",
+    "automotive/machine/toyota_m20a"
+   ],
+   "failures": [
+    "automotive/incident/knock_detonation",
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "GM",
+     "model": "Ecotec (số đo MIT 2.61)",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "maker": "Ford",
+     "model": "Duratec (số đo MIT 2.61)",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    }
+   ],
+   "sources": [
+    "google_patents_us5040454",
+    "mit_ocw_261_lab_engine_measurements",
+    "kfztech_piston_dimensions",
+    "mahle_pc_piston_systems",
+    "mahle_piston_catalog_key",
+    "enginelabs_mahle_piston_features",
+    "mit_ocw_261_lec18_heat_transfer"
+   ],
+   "tags": [
+    "piston",
+    "pít-tông",
+    "chiều cao nén",
+    "compression height",
+    "đỉnh piston",
+    "váy piston",
+    "piston skirt",
+    "crown"
+   ]
+  },
+  {
+   "id": "automotive/component/piston_rings",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "xéc-măng (vòng găng)",
+    "en": "piston rings"
+   },
+   "summary": {
+    "vi": "Vòng hở miệng lắp trong rãnh piston, tự bung ép vào thành xi lanh. Xe con thường có ba vòng: hai vòng nén (làm kín khí cháy) và một vòng dầu (gạt dầu thừa về các-te). Vòng rất mỏng theo chiều trục, chỉ khoảng 1,2–1,5 mm.",
+    "en": "Split rings in piston grooves that spring against the bore: two compression rings seal gas, one oil-control ring scrapes oil."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "ring_count_car",
+     "value": 3,
+     "unit": "",
+     "src": "enginelabs_mahle_piston_features",
+     "note": "nén trên, nén dưới, dầu; MIT đo cũng có 3 rãnh"
+    },
+    {
+     "key": "ring_axial_height_mm",
+     "range": [
+      1.2,
+      1.5
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lec19_friction"
+    },
+    {
+     "key": "ring_gap_mm",
+     "value": 0.2,
+     "unit": "mm",
+     "src": "mit_ocw_261_lec19_friction",
+     "note": "slide ghi khe hở cỡ 0,2 mm"
+    },
+    {
+     "key": "ring_pack_height_mm",
+     "value": 6,
+     "unit": "mm",
+     "src": "mit_ocw_261_lec19_friction"
+    },
+    {
+     "key": "top_ring_thickness_mm",
+     "value": 1.16,
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "note": "cả Ecotec và Duratec"
+    },
+    {
+     "key": "top_ring_radial_width_mm",
+     "value": 3.23,
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "second_ring_mm",
+     "value": "Ecotec 3,57 × 1,48; Duratec 2,78 × 1,26 (rộng × dày)",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "oil_groove_height_mm",
+     "range": [
+      2.44,
+      3.0
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "ring_types",
+     "value": "chữ nhật, vát côn, Napier, hình thang; xéc-măng dầu có rãnh xẻ / lò xo / nhiều mảnh",
+     "src": "mahle_piston_catalog_key"
+    }
+   ],
+   "proportions": {
+    "top_ring_thickness_to_bore": {
+     "range": [
+      0.0133,
+      0.0135
+     ],
+     "default": 0.0135,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "1,16/85,7 và 1,16/87,4 — theo GM Ecotec, Ford Duratec"
+    },
+    "top_ring_radial_to_bore": {
+     "range": [
+      0.037,
+      0.038
+     ],
+     "default": 0.0375,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "3,23/85,7 và 3,23/87,4"
+    },
+    "oil_groove_to_bore": {
+     "range": [
+      0.028,
+      0.035
+     ],
+     "default": 0.032,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "2,44/87,4 và 3,00/85,7"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "top"
+    ],
+    "section": "tiết diện chữ nhật nhỏ trong rãnh, mặt ngoài chạm thành xi lanh; vòng dầu cao gấp ~2 lần, có rãnh xẻ hoặc hai lá + lò xo",
+    "parts_order": [
+     "xéc-măng nén 1",
+     "xéc-măng nén 2",
+     "xéc-măng dầu"
+    ],
+    "lod": {
+     "<80px": "không vẽ",
+     "80-400px": "3 vạch ngang sát đỉnh piston",
+     ">400px": "tiết diện từng vòng, miệng hở lệch nhau ~120° khi nhìn từ trên"
+    },
+    "motion": "đi cùng piston; khí cháy lọt qua miệng hở (blow-by) chỉ là vệt mảnh",
+    "colors": "thép/gang xám sẫm, mép ngoài sáng (lớp phủ crôm)",
+    "pitfalls": [
+     "vẽ vòng dày như lốp xe — chỉ ~1,4% đường kính",
+     "vẽ nhiều hơn 3 vòng cho xe con hiện đại",
+     "miệng hở các vòng thẳng hàng"
+    ]
+   },
+   "related": [
+    "automotive/component/piston",
+    "automotive/component/cylinder"
+   ],
+   "failures": [
+    "automotive/incident/knock_detonation"
+   ],
+   "reference_products": [
+    {
+     "maker": "GM",
+     "model": "Ecotec (số đo MIT 2.61)",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    }
+   ],
+   "sources": [
+    "mit_ocw_261_lec19_friction",
+    "mit_ocw_261_lab_engine_measurements",
+    "enginelabs_mahle_piston_features",
+    "mahle_piston_catalog_key"
+   ],
+   "tags": [
+    "xéc-măng",
+    "xec mang",
+    "vòng găng",
+    "piston ring",
+    "compression ring",
+    "oil ring",
+    "blow-by"
+   ]
+  },
+  {
+   "id": "automotive/component/poppet_valve",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "van nấm (xu-páp)",
+    "en": "poppet valve"
+   },
+   "summary": {
+    "vi": "Van hình nấm gồm đĩa van và thân dài, đóng kín bằng mặt côn tì lên bệ van trong nắp máy; lò xo kéo đóng, cam đẩy mở. Van nạp to hơn van xả; máy 4 van/xi lanh có hai van mỗi loại, nghiêng khoảng 20° so với trục xi lanh.",
+    "en": "Mushroom-shaped valve (head + stem) seating on a conical seat; spring closes it, cam opens it. Intake heads are larger than exhaust."
+   },
+   "status": "verified",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "intake_dia_to_bore_min_4v",
+     "value": 0.35,
+     "unit": "",
+     "src": "uspto_us20110277718_valve_bore",
+     "note": "≥35%, ví dụ ≈38% (GM, xi lanh <80 mm)"
+    },
+    {
+     "key": "exhaust_dia_to_bore_min_4v",
+     "value": 0.3,
+     "unit": "",
+     "src": "uspto_us20110277718_valve_bore",
+     "note": "≥30%, ví dụ ≈32%"
+    },
+    {
+     "key": "intake_stem_angle_deg",
+     "range": [
+      19,
+      21
+     ],
+     "unit": "°",
+     "src": "uspto_us20110277718_valve_bore",
+     "note": "so với thành xi lanh"
+    },
+    {
+     "key": "exhaust_stem_angle_deg",
+     "range": [
+      17.5,
+      19.5
+     ],
+     "unit": "°",
+     "src": "uspto_us20110277718_valve_bore"
+    },
+    {
+     "key": "ecotec_valve_heads_mm",
+     "value": "nạp 35,5; xả 30,8",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    },
+    {
+     "key": "valve_lift_mm",
+     "range": [
+      6,
+      7.5
+     ],
+     "unit": "mm",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "note": "Ecotec 6, Duratec 7,5"
+    },
+    {
+     "key": "timing_typical",
+     "value": "IVO 15° trước–0° ĐCT; IVC 30–50° sau ĐCD; EVO 30–50° trước ĐCD; EVC 0–15° sau ĐCT",
+     "src": "mit_ocw_261_lec8_gas_exchange"
+    },
+    {
+     "key": "exhaust_valve_hot_rank",
+     "value": "nóng thứ hai sau bugi",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    }
+   ],
+   "proportions": {
+    "valve_lift_to_head_dia": {
+     "range": [
+      0.17,
+      0.21
+     ],
+     "default": 0.19,
+     "unit": "",
+     "src": "mit_ocw_261_lab_engine_measurements",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "6/35,5 (Ecotec) và 7,5/35,4 (Duratec)"
+    },
+    "valve_included_angle_deg": {
+     "range": [
+      36.5,
+      40.5
+     ],
+     "default": 38.5,
+     "unit": "°",
+     "src": "uspto_us20110277718_valve_bore",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "cộng góc nạp và xả so với trục: 20 + 18,5"
+    },
+    "intake_valve_to_bore_4v": {
+     "range": [
+      0.35,
+      0.414
+     ],
+     "default": 0.38,
+     "unit": "",
+     "src": "google_patents_us20110277718_valve_bore",
+     "basis": "reference_product",
+     "note": "theo GM (bằng sáng chế: ≥ 0,35, ví dụ 0,38) và số đo MIT GM Ecotec 35,5/85,7 = 0,414; không phải dải chung. Số cũ đầu trên 0,415",
+     "derived": true
+    },
+    "exhaust_valve_to_bore_4v": {
+     "range": [
+      0.3,
+      0.36
+     ],
+     "default": 0.32,
+     "unit": "",
+     "src": "google_patents_us20110277718_valve_bore",
+     "basis": "reference_product",
+     "note": "GM: van xả ≥ 0,30 (cụ thể hơn ≥ 0,32), ví dụ 0,32; Ecotec 30,8/85,7 = 0,36 (số đo MIT). Bảng MIT ghi Duratec van xả = van nạp 35,4 mm — nghi ghi chép sai, không dùng",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt qua tâm van: đĩa, mặt côn, thân, ống dẫn hướng, lò xo, đĩa chặn + móng hãm; bệ van là vòng chèn trong nắp nhôm",
+    "parts_order": [
+     "con đội/cò mổ",
+     "móng hãm + đĩa chặn lò xo",
+     "lò xo van",
+     "ống dẫn hướng",
+     "thân van",
+     "đĩa van",
+     "bệ van"
+    ],
+    "lod": {
+     "<80px": "chữ T ngược",
+     "80-400px": "đĩa có mặt côn, thân mảnh (~1/6 đường kính đĩa), lò xo xoắn",
+     ">400px": "phớt thân van, móng hãm, bệ van chèn"
+    },
+    "motion": "tịnh tiến theo biên dạng cam; nhấc tối đa chỉ ~0,19 đường kính đĩa; mở – đóng theo lịch IVO/IVC/EVO/EVC",
+    "colors": "thép chịu nhiệt xám; van xả có thể ửng nâu/cam khi nóng",
+    "pitfalls": [
+     "vẽ van nhấc quá cao (gấp nửa đường kính đĩa)",
+     "van nạp và xả cùng cỡ",
+     "van thẳng đứng song song trục xi lanh trong máy 4 van mái nhà (thực tế nghiêng ~20°)",
+     "dùng van nấm cho máy Lenoir hay van trượt Otto đời đầu"
+    ]
+   },
+   "related": [
+    "automotive/component/camshaft",
+    "automotive/component/cylinder_head",
+    "automotive/mechanism/valve_timing"
+   ],
+   "reference_products": [
+    {
+     "maker": "GM",
+     "model": "US 2011/0277718 (I4 xi lanh ~74 mm, 4 van)",
+     "src": "uspto_us20110277718_valve_bore"
+    },
+    {
+     "maker": "GM",
+     "model": "Ecotec (số đo MIT 2.61)",
+     "src": "mit_ocw_261_lab_engine_measurements"
+    }
+   ],
+   "sources": [
+    "uspto_us20110277718_valve_bore",
+    "mit_ocw_261_lab_engine_measurements",
+    "mit_ocw_261_lec8_gas_exchange",
+    "mit_ocw_261_lec18_heat_transfer",
+    "google_patents_us20110277718_valve_bore"
+   ],
+   "tags": [
+    "van nấm",
+    "xu-páp",
+    "xupap",
+    "valve",
+    "van nạp",
+    "van xả",
+    "intake valve",
+    "exhaust valve",
+    "valve lift"
+   ]
+  },
+  {
+   "id": "automotive/component/radiator",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "két nước làm mát",
+    "en": "radiator"
+   },
+   "summary": {
+    "vi": "Bộ trao đổi nhiệt gồm hai bình góp nối bằng nhiều ống dẹt có lá tản nhiệt; nước làm mát nóng từ áo nước chảy qua, gió (quạt và gió đón) thổi qua lá tản nhiệt mang nhiệt đi. Hệ có áp suất nhờ nắp két (thiết kế 4–17 psi tuỳ hãng, mỗi psi nâng điểm sôi khoảng 3 °F) để nước 50/50 (sôi 107 °C ở khí quyển) không sôi ở nhiệt độ vận hành khoảng 95 °C trở lên. Chưa có số đo kích thước lõi két của một mẫu cụ thể.",
+    "en": "Tube-and-fin heat exchanger between header tanks; pressurised coolant from the engine jacket rejects heat to air drawn by fan and ram air."
+   },
+   "status": "estimate",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "coolant_test_condition",
+     "value": "95 °C, 2 atm",
+     "src": "mit_ocw_261_lec18_heat_transfer",
+     "note": "điều kiện thử trong bài giảng, không phải giá trị chuẩn"
+    },
+    {
+     "key": "cooling_loop",
+     "value": "nắp máy – thân máy – két nước",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "m20a_cooling",
+     "value": "bơm nước điện, van hằng nhiệt có sưởi, hệ làm mát biến thiên",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "otto_1880_jacket",
+     "value": "nước áo xi lanh < 70 °C, khoảng 50 lít, không có két",
+     "src": "ulb_duesseldorf_der_motor"
+    },
+    {
+     "key": "cap_pressure_range",
+     "range": [
+      4,
+      17
+     ],
+     "unit": "psi",
+     "src": "tpub_navy_eo_basic_cooling_pressure_cap",
+     "note": "áp suất thiết kế hệ làm mát tuỳ hãng; ≈ 28–117 kPa (derived: ×6.895)"
+    },
+    {
+     "key": "boiling_rise_per_psi",
+     "value": 3,
+     "unit": "°F/psi",
+     "src": "tpub_navy_eo_basic_cooling_pressure_cap",
+     "note": "≈ 1.67 °C/psi (derived: 3/1.8)"
+    },
+    {
+     "key": "boiling_point_50pct_glycol_atm",
+     "value": 107.2,
+     "unit": "°C",
+     "src": "engineeringtoolbox_ethylene_glycol_boiling",
+     "note": "50% ethylene glycol theo thể tích, áp suất khí quyển; nước nguyên chất 100 °C"
+    },
+    {
+     "key": "boiling_point_50pct_glycol_15psi",
+     "value": 132,
+     "unit": "°C",
+     "derived": true,
+     "note": "107.2 + 15 psi × 1.67 °C/psi ≈ 132 °C; số của hãng phụ tùng khác nhau 129–133 °C (không phải nguồn tier 1–2); nắp thường ghi 15 psi nhưng khoảng thiết kế rộng 4–17 psi"
+    },
+    {
+     "key": "glycol_cp_reduction",
+     "value": 20,
+     "unit": "%",
+     "src": "engineeringtoolbox_ethylene_glycol_boiling",
+     "note": "nhiệt dung riêng dung dịch 50% thấp hơn nước khoảng 20%, nên cần lưu lượng lớn hơn"
+    },
+    {
+     "key": "max_freeze_protection_mix",
+     "value": "60% ethylene glycol + 40% nước, tới −62 °F (≈ −52 °C)",
+     "src": "tpub_navy_eo_basic_cooling_pressure_cap"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "mặt trước: lưới ống đứng hoặc ngang với lá gợn sóng; cắt ngang: ống dẹt + lá tản nhiệt",
+    "parts_order": [
+     "bình góp trên/vào",
+     "nắp két",
+     "lõi ống + lá tản nhiệt",
+     "bình góp dưới/ra",
+     "quạt"
+    ],
+    "lod": {
+     "<80px": "tấm lưới chữ nhật",
+     "80-400px": "hai bình góp + lưới",
+     ">400px": "lá gợn sóng, ống dẫn, quạt sau két"
+    },
+    "motion": "nước chảy từ đường vào (cam) tới đường ra (xanh) qua lõi; gió xuyên qua lõi",
+    "colors": "lõi nhôm xám, bình góp nhựa đen; nước nóng cam → nguội xanh",
+    "pitfalls": [
+     "vẽ két cho máy Otto 1876 hay Diesel 1897 (dùng nước áo xi lanh, không có két kiểu ô tô)",
+     "nước nóng và nguội cùng màu",
+     "vẽ nắp két như nút bịt đơn giản: nắp có hai van lò xo (áp suất và chân không)",
+     "vẽ nước làm mát sôi ở 100 °C trong hệ kín có áp: hệ có nắp áp giữ nước 50/50 lỏng đến ≈ 130 °C"
+    ]
+   },
+   "related": [
+    "automotive/component/cylinder",
+    "automotive/component/cylinder_head"
+   ],
+   "sources": [
+    "engineeringtoolbox_ethylene_glycol_boiling",
+    "mit_ocw_261_lec18_heat_transfer",
+    "toyota_dynamic_force",
+    "tpub_navy_eo_basic_cooling_pressure_cap",
+    "ulb_duesseldorf_der_motor"
+   ],
+   "tags": [
+    "két nước",
+    "ket nuoc",
+    "radiator",
+    "làm mát",
+    "cooling",
+    "nước làm mát",
+    "coolant"
+   ]
+  },
+  {
+   "id": "automotive/component/spark_plug",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "bugi",
+    "en": "spark plug"
+   },
+   "summary": {
+    "vi": "Chi tiết vặn vào nắp máy, đưa điện áp cao từ bô-bin tới khe giữa điện cực giữa và điện cực mát để phóng tia lửa đốt hỗn hợp vào cuối kỳ nén. Đầu sứ cách điện trắng, thân thép có ren và lục giác; là chi tiết nóng nhất buồng đốt. Điện áp đánh lửa tăng theo mật độ khí, nên cần cao nhất ở cuối kỳ nén (số đo năm 1920: 2800 V ở khe 0.5 mm, mật độ khí quyển). Chưa có nguồn cho khe bugi xe hiện đại.",
+    "en": "Screws into the head and jumps a high-voltage spark across its electrode gap near the end of compression; hottest part in the chamber. Breakdown voltage rises with gas density (1920 NACA data: 2800 V at a 0.5 mm gap, atmospheric density)."
+   },
+   "status": "verified",
+   "checked": "2026-11-30",
+   "facts": [
+    {
+     "key": "hottest_component",
+     "value": "bugi nóng nhất, sau đó van xả, đỉnh piston, nắp máy",
+     "src": "mit_ocw_261_lec18_heat_transfer"
+    },
+    {
+     "key": "mbt_spark_example_deg_btdc",
+     "value": 30,
+     "unit": "° trước ĐCT",
+     "src": "mit_ocw_261_lec9_si_combustion",
+     "note": "ví dụ trong slide; thay đổi theo tốc độ và tải"
+    },
+    {
+     "key": "flame_kernel",
+     "value": "≈ 1 mm trong ~100 µs",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "gap_typical_1920_mm",
+     "value": 0.5,
+     "unit": "mm",
+     "src": "naca_report_54_sparking_voltage",
+     "note": "khe bugi điển hình trong báo cáo NACA năm 1920 (0.020 inch); không dùng làm số bugi hiện đại"
+    },
+    {
+     "key": "breakdown_voltage_atmospheric_V",
+     "value": 2800,
+     "unit": "V",
+     "src": "naca_report_54_sparking_voltage",
+     "note": "không khí, mật độ khí quyển, khe 0.5 mm"
+    },
+    {
+     "key": "breakdown_voltage_5x_density_V",
+     "value": 9400,
+     "unit": "V",
+     "src": "naca_report_54_sparking_voltage",
+     "note": "mật độ gấp năm lần khí quyển, cùng khe"
+    },
+    {
+     "key": "breakdown_voltage_law",
+     "value": "tuyến tính theo mật độ khí; nhiệt độ và áp suất chỉ tác động qua mật độ",
+     "src": "naca_report_54_sparking_voltage"
+    },
+    {
+     "key": "center_electrode_standard_mm",
+     "value": 2.6,
+     "unit": "mm",
+     "src": "ngk_deconstructing_spark_plug",
+     "note": "bugi tiêu chuẩn (niken)"
+    },
+    {
+     "key": "center_electrode_iridium_mm",
+     "value": 0.6,
+     "unit": "mm",
+     "src": "ngk_deconstructing_spark_plug",
+     "note": "bugi iridi cao cấp của NGK; điện cực nhỏ hơn cần điện áp thấp hơn"
+    },
+    {
+     "key": "hex_sizes_mm",
+     "range": [
+      13,
+      25
+     ],
+     "unit": "mm",
+     "src": "ngk_deconstructing_spark_plug",
+     "note": "các cỡ 13, 14, 16, 18, 19, 21, 22, 24, 25 mm, thêm Bi-Hex 14.0 mm"
+    },
+    {
+     "key": "insulator_material",
+     "value": "sứ nhôm ôxít một khối",
+     "src": "ngk_deconstructing_spark_plug"
+    },
+    {
+     "key": "resistor",
+     "value": "lõi gốm cacbon-thủy tinh chống nhiễu điện từ nằm trong bugi",
+     "src": "ngk_deconstructing_spark_plug"
+    },
+    {
+     "key": "history",
+     "value": "Wright 1903 không dùng bugi: đánh lửa make-and-break bằng hai tiếp điểm đóng ngắt trong buồng cháy",
+     "src": "wrightbrothers_org_1903_engine"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc: đầu cực, lõi điện trở, điện cực giữa trong sứ, thân thép ren, gioăng, điện cực mát hình chữ L chìa qua khe",
+    "parts_order": [
+     "đầu cực",
+     "sứ cách điện có gân",
+     "lục giác thân",
+     "gioăng",
+     "ren",
+     "điện cực mát",
+     "khe đánh lửa",
+     "điện cực giữa"
+    ],
+    "lod": {
+     "<80px": "chấm sáng ở đỉnh buồng đốt",
+     "80-400px": "thân trắng + lục giác + điện cực",
+     ">400px": "gân sứ, ren, gioăng, khe"
+    },
+    "motion": "tia lửa chớp ngắn ở cuối kỳ nén rồi nhân lửa nở thành mặt lửa cầu lan ra",
+    "colors": "sứ trắng, thân thép mạ sáng, tia lửa trắng-xanh, mặt lửa cam",
+    "pitfalls": [
+     "vẽ bugi cho máy diesel",
+     "đặt bugi lệch mép trong buồng đốt 4 van",
+     "vẽ cho máy Otto 1876, Otto–Langen hay Wright 1903 (không có bugi)",
+     "vẽ bugi tiêu chuẩn với điện cực giữa quá mảnh (2.6 mm thường, 0.6 mm là iridi)"
+    ]
+   },
+   "related": [
+    "automotive/component/cylinder_head",
+    "automotive/incident/knock_detonation",
+    "automotive/mechanism/four_stroke_cycle",
+    "automotive/machine/wright_1903_engine"
+   ],
+   "sources": [
+    "mit_ocw_261_lec18_heat_transfer",
+    "mit_ocw_261_lec9_si_combustion",
+    "mit_ocw_261_lec10_knock",
+    "naca_report_54_sparking_voltage",
+    "ngk_deconstructing_spark_plug",
+    "wrightbrothers_org_1903_engine",
+    "technikmuseum_four_stroke"
+   ],
+   "tags": [
+    "bugi",
+    "spark plug",
+    "đánh lửa",
+    "ignition",
+    "tia lửa",
+    "điện cực"
+   ]
+  },
+  {
+   "id": "automotive/component/turbocharger",
+   "type": "component",
+   "field": "automotive",
+   "name": {
+    "vi": "bộ tăng áp tuabin",
+    "en": "turbocharger"
+   },
+   "summary": {
+    "vi": "Một trục chung nối bánh tuabin (quay bằng khí xả nóng) với bánh máy nén ly tâm (nén khí nạp). Rô-to quay 60.000–120.000 vg/ph, tỉ số nén khí nạp đỉnh khoảng 2,5; van xả tắt (wastegate) hoặc cánh dẫn thay đổi điều chỉnh áp nạp; khí sau nén thường qua két làm mát.",
+    "en": "Exhaust-driven turbine on a common shaft with a centrifugal compressor; 60k–120k rpm, peak pressure ratio ~2.5."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "rotor_speed_rpm",
+     "range": [
+      60000,
+      120000
+     ],
+     "unit": "vg/ph",
+     "src": "mit_ocw_261_lec20_turbo"
+    },
+    {
+     "key": "tip_speed",
+     "value": "xấp xỉ vận tốc âm thanh",
+     "src": "mit_ocw_261_lec20_turbo"
+    },
+    {
+     "key": "peak_pressure_ratio",
+     "value": 2.5,
+     "unit": "",
+     "src": "mit_ocw_261_lec20_turbo"
+    },
+    {
+     "key": "bmep_max_bar",
+     "value": 24,
+     "unit": "bar",
+     "src": "mit_ocw_261_lec20_turbo"
+    },
+    {
+     "key": "turbo_bmep_bar",
+     "range": [
+      15,
+      25
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "components",
+     "value": "vỏ + bánh nén, vỏ tuabin, rô-to, thân ổ, đường dầu vào/ra, wastegate",
+     "src": "mit_ocw_261_lec20_turbo"
+    },
+    {
+     "key": "vgt_types",
+     "value": "cánh dẫn xoay; vòng trượt",
+     "src": "mit_ocw_261_lec20_turbo"
+    },
+    {
+     "key": "intercooler_effects",
+     "value": "tăng mật độ, giảm NOx, giảm kích nổ",
+     "src": "mit_ocw_261_lec20_turbo"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "cắt dọc trục: bên trái vỏ máy nén hình ốc (lạnh, nhôm), giữa thân ổ có đường dầu, bên phải vỏ tuabin hình ốc (gang, nóng); hai bánh cánh quay lưng vào nhau trên một trục",
+    "parts_order": [
+     "vỏ ốc máy nén",
+     "bánh nén",
+     "thân ổ + dầu",
+     "trục",
+     "bánh tuabin",
+     "vỏ ốc tuabin",
+     "wastegate"
+    ],
+    "lod": {
+     "<80px": "hai ốc sên nối nhau",
+     "80-400px": "hai vỏ ốc + thân giữa, mũi tên khí",
+     ">400px": "cánh bánh nén cong, cánh tuabin, cửa wastegate, đường dầu"
+    },
+    "motion": "rô-to quay rất nhanh — vẽ mờ chuyển động, không đếm được cánh; khí xả cam vào tuabin theo chu vi rồi ra dọc trục; khí nạp xanh vào máy nén dọc trục rồi ra theo chu vi",
+    "colors": "vỏ tuabin gang sẫm/đỏ nóng, vỏ máy nén nhôm sáng; khí xả cam, khí nạp xanh",
+    "pitfalls": [
+     "hai bánh nằm hai trục riêng",
+     "dòng khí vào/ra sai hướng (máy nén hút dọc trục, xả theo chu vi; tuabin ngược lại)",
+     "vẽ tăng áp cho máy Diesel 1897"
+    ]
+   },
+   "related": [
+    "automotive/incident/knock_detonation",
+    "automotive/mechanism/diesel_cycle"
+   ],
+   "sources": [
+    "mit_ocw_261_lec20_turbo",
+    "mit_ocw_261_lec15_diesel"
+   ],
+   "tags": [
+    "tăng áp",
+    "turbo",
+    "turbocharger",
+    "wastegate",
+    "intercooler",
+    "VGT",
+    "tuabin"
+   ]
+  },
+  {
+   "id": "automotive/incident/knock_detonation",
+   "type": "incident",
+   "field": "automotive",
+   "name": {
+    "vi": "kích nổ (gõ máy)",
+    "en": "engine knock (detonation)"
+   },
+   "summary": {
+    "vi": "Phần hỗn hợp chưa cháy ở mép buồng đốt (khí cuối) bị nén và nung bởi mặt lửa đang lan tới nên tự bốc cháy gần như tức thời; áp suất cục bộ 100–150 bar tạo sóng áp suất dội qua lại, làm thân máy rung và kêu lách cách. Kéo dài sẽ ăn mòn, nứt đỉnh piston và bậc xéc-măng.",
+    "en": "Autoignition of end-gas ahead of the flame; local 100–150 bar pressure waves ring the chamber and can erode or crack pistons."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "mechanism",
+     "value": "tự cháy một hay vài vùng trong khí cuối",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "local_pressure_bar",
+     "range": [
+      100,
+      150
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "local_temperature_K",
+     "value": 2800,
+     "unit": "K",
+     "src": "mit_ocw_261_lec10_knock",
+     "note": "trên 2800 K"
+    },
+    {
+     "key": "chain",
+     "value": "tự cháy → dao động áp suất → rung thân máy → tiếng gõ",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "worst_condition",
+     "value": "ga hết cỡ, vòng tua thấp",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "cr_limit_pfi",
+     "value": 12.5,
+     "unit": "",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "cr_limit_disi",
+     "value": 13.5,
+     "unit": "",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "octane_ron_test",
+     "value": "600 vg/ph, khí nạp 52 °C",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "octane_mon_test",
+     "value": "900 vg/ph, khí nạp 149 °C",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "super_knock_bmep_bar",
+     "range": [
+      18,
+      25
+     ],
+     "unit": "bar",
+     "src": "mit_ocw_261_lec10_knock"
+    },
+    {
+     "key": "tel_history",
+     "value": "chì tetraetyl thập niên 1920 nâng CR tối đa từ 5 lên 9",
+     "src": "mit_ocw_261_lec1_intro"
+    },
+    {
+     "key": "na_gasoline_practical_cr",
+     "value": 11,
+     "unit": "",
+     "src": "compression_ratio"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "cắt buồng đốt: bugi giữa, mặt lửa cam lan ra; ở góc đối diện một đốm tự cháy trắng-vàng bùng lên trước khi mặt lửa tới",
+    "parts_order": [
+     "nắp máy",
+     "buồng đốt",
+     "mặt lửa bình thường",
+     "khí cuối",
+     "đốm tự cháy",
+     "đỉnh piston"
+    ],
+    "lod": {
+     "<80px": "chớp sáng ở mép xi lanh + biểu tượng tiếng gõ",
+     "80-400px": "hai mặt lửa va nhau + vòng sóng áp suất",
+     ">400px": "đồ thị áp suất – góc quay có răng cưa dao động sau đỉnh"
+    },
+    "motion": "giai đoạn: (1) cháy bình thường, mặt lửa cầu lan đều; (2) khí cuối bị nén nóng lên (đổi màu dần); (3) tự cháy tức thời ở mép; (4) sóng áp suất dội qua lại, đường áp suất rung; (5) lâu dài: đỉnh piston rỗ/ăn mòn ở mép, bậc xéc-măng nứt",
+    "colors": "khí chưa cháy xanh nhạt, mặt lửa cam, đốm tự cháy trắng-vàng; vùng hư hại đen sạm",
+    "pitfalls": [
+     "nhầm với tiền đánh lửa (pre-ignition: cháy trước tia lửa)",
+     "vẽ kích nổ bắt đầu ở bugi (nó ở khí cuối xa bugi)",
+     "vẽ sóng nổ phá vỡ xi lanh ngay một lần"
+    ]
+   },
+   "related": [
+    "automotive/component/piston",
+    "automotive/component/spark_plug",
+    "core/law/compression_ratio",
+    "automotive/component/turbocharger"
+   ],
+   "sources": [
+    "mit_ocw_261_lec10_knock",
+    "mit_ocw_261_lec1_intro",
+    "compression_ratio"
+   ],
+   "tags": [
+    "kích nổ",
+    "gõ máy",
+    "knock",
+    "detonation",
+    "pinging",
+    "octane",
+    "RON",
+    "tự cháy",
+    "autoignition"
+   ]
+  },
+  {
+   "id": "automotive/machine/diesel_1897",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "máy Diesel 1897 (Augsburg)",
+    "en": "Diesel engine (1897, Augsburg)"
+   },
+   "summary": {
+    "vi": "Máy diesel chạy được đầu tiên, làm tại Maschinenfabrik Augsburg (sau là MAN); thử nghiệm nghiệm thu 17/2/1897 đạt 26,2% hiệu suất — gấp khoảng 2,5 lần máy hơi nước thời đó. Một xi lanh đứng, bốn kỳ, 250 × 400 mm, 20 PS ở 172 vg/ph; nhiên liệu được thổi vào bằng khí nén, tự cháy nhờ không khí nén nóng, không có tia lửa. Hiện vật cao 4,3 m, nặng gần 6 tấn ở Deutsches Museum.",
+    "en": "First working diesel engine (MAN Augsburg); Feb 1897 acceptance test 26.2% efficiency; single vertical cylinder 250 × 400 mm, 20 PS at 172 rpm, air-blast injection."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "acceptance_test_date",
+     "value": "1897-02-17",
+     "src": "dieselnet_diesel_history"
+    },
+    {
+     "key": "efficiency",
+     "value": 0.262,
+     "unit": "",
+     "src": "deutsches_museum_diesel_1897",
+     "note": "ít lâu sau đạt 0,27"
+    },
+    {
+     "key": "power_kW",
+     "value": 14.7,
+     "unit": "kW",
+     "src": "deutsches_museum_diesel_1897",
+     "note": "20 PS. EBSCO ghi 25 hp — chọn số của bảo tàng"
+    },
+    {
+     "key": "speed_rpm",
+     "value": 172,
+     "unit": "vg/ph",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "bore_mm",
+     "value": 250,
+     "unit": "mm",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "stroke_mm",
+     "value": 400,
+     "unit": "mm",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "displacement_L",
+     "value": 19.6,
+     "unit": "L",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "fuel_consumption",
+     "value": "238 g/PS·h (317 g/kWh)",
+     "src": "dieselnet_diesel_history"
+    },
+    {
+     "key": "overall_size_mm",
+     "value": "cao 4300 × rộng 2750 × dài 2050 (kể bệ)",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "mass_kg",
+     "value": 5950,
+     "unit": "kg",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "injection",
+     "value": "thổi nhiên liệu bằng khí nén (air-blast)",
+     "src": "deutsches_museum_diesel_1897"
+    },
+    {
+     "key": "compression_air",
+     "value": "≈ 500 psi (~34 bar), ≈ 1000 °F",
+     "src": "ebsco_diesel_engine",
+     "note": "số mô tả nguyên lý trong bài, không phải số đo máy 1897"
+    },
+    {
+     "key": "first_test_1893",
+     "value": "10/8/1893, 150 × 400 mm, không thành công",
+     "src": "dieselnet_diesel_history"
+    },
+    {
+     "key": "steam_engine_efficiency_then",
+     "value": 0.1,
+     "unit": "",
+     "src": "dieselnet_diesel_history"
+    },
+    {
+     "key": "mean_piston_speed_m_s",
+     "value": 2.29,
+     "unit": "m/s",
+     "derived": true,
+     "note": "2 × 0,4 m × 172/60"
+    }
+   ],
+   "proportions": {
+    "stroke_to_bore": {
+     "range": [
+      1.6,
+      1.6
+     ],
+     "default": 1.6,
+     "unit": "",
+     "src": "deutsches_museum_diesel_1897",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "400/250"
+    },
+    "height_to_bore": {
+     "range": [
+      17.2,
+      17.2
+     ],
+     "default": 17.2,
+     "unit": "",
+     "src": "deutsches_museum_diesel_1897",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "4300/250, chiều cao kể bệ"
+    },
+    "height_to_width": {
+     "range": [
+      1.56,
+      1.56
+     ],
+     "default": 1.56,
+     "unit": "",
+     "src": "deutsches_museum_diesel_1897",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "4300/2750"
+    }
+   },
+   "period_traits": [
+    "một xi lanh đứng, máy rất cao (4,3 m kể bệ) so với bề ngang",
+    "bốn kỳ, chạy chậm 172 vg/ph",
+    "không bugi: nén không khí rồi thổi nhiên liệu vào bằng khí nén cao áp",
+    "làm mát bằng nước",
+    "nhiều chi tiết đồng thau, đồng (ống, van, phụ kiện)",
+    "không tăng áp, không kim phun điện tử, không common rail",
+    "máy tĩnh tại trong xưởng, đặt trên bệ, không phải động cơ xe"
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "cắt dọc xi lanh đứng: piston dài, tay biên dài xuống trục khuỷu ở chân máy; nắp máy trên đỉnh có van nạp, xả và van phun nhiên liệu",
+    "parts_order": [
+     "bệ",
+     "thân/khung",
+     "trục khuỷu + bánh đà",
+     "tay biên",
+     "xi lanh + áo nước",
+     "nắp máy + van",
+     "van phun nhiên liệu + ống khí nén"
+    ],
+    "lod": {
+     "<80px": "khối đứng cao gấp ~1,6 lần bề ngang + bánh đà",
+     "80-400px": "xi lanh trên cao, khung, bánh đà, người đứng cạnh để thấy cỡ",
+     ">400px": "ống đồng thau, cò mổ van trên đỉnh, đồng hồ"
+    },
+    "motion": "chậm (≈ 3 vòng/giây); nén → nhiên liệu thổi vào → cháy kéo dài, áp suất gần như không tăng vọt",
+    "colors": "gang sơn sẫm, đồng thau vàng, thép sáng; khí nén nóng cam",
+    "pitfalls": [
+     "vẽ xi lanh nằm ngang",
+     "thêm bugi hoặc bô-bin",
+     "vẽ nhỏ cỡ máy xe — máy cao hơn 4 m",
+     "khẳng định khung chữ A khi chưa xem ảnh hiện vật (chưa xác minh trong nguồn chữ)"
+    ]
+   },
+   "parts": [
+    "automotive/component/piston",
+    "automotive/component/crankshaft",
+    "automotive/component/flywheel",
+    "automotive/component/poppet_valve"
+   ],
+   "related": [
+    "automotive/mechanism/diesel_cycle",
+    "automotive/machine/otto_1876",
+    "automotive/machine/lenoir_1860"
+   ],
+   "reference_products": [
+    {
+     "maker": "Maschinenfabrik Augsburg (MAN)",
+     "model": "Dieselmotor Prototyp, Deutsches Museum Inv. 3096",
+     "src": "deutsches_museum_diesel_1897"
+    }
+   ],
+   "sources": [
+    "deutsches_museum_diesel_1897",
+    "dieselnet_diesel_history",
+    "ebsco_diesel_engine"
+   ],
+   "tags": [
+    "Diesel 1897",
+    "Rudolf Diesel",
+    "máy diesel đầu tiên",
+    "MAN",
+    "Augsburg",
+    "lịch sử",
+    "1897",
+    "air-blast injection"
+   ]
+  },
+  {
+   "id": "automotive/machine/lenoir_1860",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "máy Lenoir 1860",
+    "en": "Lenoir engine (1860)"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Máy hơi nước tác dụng kép cải biến chạy khí than; xi lanh nằm ngang, van trượt, đánh lửa điện giữa hành trình, không có kỳ nén; khoảng 4% hiệu suất."
+   },
+   "facts": [
+    {
+     "key": "efficiency",
+     "value": 0.04,
+     "src": "britannica_lenoir"
+    },
+    {
+     "key": "compression",
+     "value": false,
+     "src": "britannica_lenoir"
+    },
+    {
+     "key": "valves",
+     "value": "van trượt",
+     "src": "britannica_lenoir"
+    },
+    {
+     "key": "cylinder",
+     "value": "nằm ngang, tác dụng kép",
+     "src": "ebsco_lenoir"
+    },
+    {
+     "key": "ignition",
+     "value": "tia điện, giữa hành trình",
+     "src": "britannica_lenoir"
+    }
+   ],
+   "period_traits": [
+    "nằm ngang",
+    "tác dụng kép",
+    "van trượt",
+    "không nén",
+    "bánh đà lớn",
+    "con trượt như máy hơi nước"
+   ],
+   "sources": [
+    "britannica_lenoir",
+    "ebsco_lenoir",
+    "gutenberg_gas_petroleum_engines"
+   ],
+   "tags": [
+    "1860",
+    "lịch sử"
+   ]
+  },
+  {
+   "id": "automotive/machine/otto_1876",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "máy Otto bốn kỳ 1876 (\"máy êm\")",
+    "en": "Otto four-stroke 'silent' engine (1876)"
+   },
+   "summary": {
+    "vi": "Động cơ bốn kỳ có nén hỗn hợp đầu tiên chạy được, làm ở Deutz năm 1876; máy khí một xi lanh nằm ngang, nén khoảng 2,5 : 1, đánh lửa bằng ngọn lửa qua van trượt, xả qua van nấm. Máy thử gốc 3 PS ở 180 vg/ph; bản thương mại 2 PS cùng tốc độ. Ít tốn khí hơn hẳn Lenoir và êm hơn máy khí quyển.",
+    "en": "First working compressed-charge four-stroke engine (Deutz, 1876): horizontal single-cylinder gas engine, CR about 2.5, flame ignition via slide valve; 3 PS at 180 rpm."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "first_run",
+     "value": "1876 (đầu tháng 3 theo Technik Museum; tháng 5 theo EBSCO)",
+     "src": "technikmuseum_four_stroke"
+    },
+    {
+     "key": "prototype_power",
+     "value": "3 PS ở 180 vg/ph",
+     "src": "fmd_150j_viertakt"
+    },
+    {
+     "key": "compression_ratio",
+     "value": 2.5,
+     "unit": "",
+     "src": "ulb_duesseldorf_der_motor",
+     "note": "văn bản ~1881 ghi nén theo tỉ lệ 5 : 2"
+    },
+    {
+     "key": "model_A_1878",
+     "value": "2 PS ở 180 vg/ph, 140 × 280 mm, 1000 kg",
+     "src": "fmd_otto_neuer_motor_1877"
+    },
+    {
+     "key": "layout",
+     "value": "1 xi lanh nằm ngang, bốn kỳ",
+     "src": "fmd_otto_neuer_motor_1877"
+    },
+    {
+     "key": "valves_ignition",
+     "value": "nạp qua van trượt mang ngọn lửa đánh lửa; xả qua van nấm",
+     "src": "fmd_otto_neuer_motor_1877"
+    },
+    {
+     "key": "governor",
+     "value": "điều tốc ly tâm kiểu bỏ lần nổ",
+     "src": "fmd_otto_neuer_motor_1877"
+    },
+    {
+     "key": "fuel",
+     "value": "khí thắp sáng (khí than)",
+     "src": "fmd_otto_neuer_motor_1877"
+    },
+    {
+     "key": "gas_consumption_m3_per_hp_h",
+     "range": [
+      1.0,
+      1.25
+     ],
+     "unit": "m³/(mã lực·h)",
+     "src": "ulb_duesseldorf_der_motor",
+     "note": "Lenoir 2,7–3,4"
+    },
+    {
+     "key": "size_2ps_m",
+     "value": "dài 2,52; rộng 0,98; cao 1,13 (1,65 kể bánh đà)",
+     "src": "ulb_duesseldorf_der_motor"
+    },
+    {
+     "key": "mass_2ps_with_base_kg",
+     "value": 1200,
+     "unit": "kg",
+     "src": "ulb_duesseldorf_der_motor"
+    },
+    {
+     "key": "jacket_water",
+     "value": "< 70 °C, ~50 lít",
+     "src": "ulb_duesseldorf_der_motor"
+    },
+    {
+     "key": "patent",
+     "value": "DRP 532, cấp 8/1877; bị huỷ 1886 (Beau de Rochas)",
+     "src": "technikmuseum_four_stroke"
+    },
+    {
+     "key": "sold_by_1886",
+     "value": "> 30.000",
+     "src": "ebsco_otto_engine"
+    },
+    {
+     "key": "paris_1878",
+     "value": "thắng trong 75 mẫu dự thi",
+     "src": "technikmuseum_four_stroke"
+    },
+    {
+     "key": "ideal_otto_efficiency_at_cr",
+     "value": 0.31,
+     "unit": "",
+     "derived": true,
+     "note": "1 − 2,5^(1−1,4) ≈ 0,31, chỉ là hiệu suất lý tưởng; không có số đo hiệu suất trong nguồn"
+    }
+   ],
+   "proportions": {
+    "stroke_to_bore": {
+     "range": [
+      2.0,
+      2.0
+     ],
+     "default": 2.0,
+     "unit": "",
+     "src": "fmd_otto_neuer_motor_1877",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "280/140 theo Deutz kiểu A 1878, không phải máy thử 1876"
+    },
+    "length_to_height_no_flywheel": {
+     "range": [
+      2.23,
+      2.23
+     ],
+     "default": 2.23,
+     "unit": "",
+     "src": "ulb_duesseldorf_der_motor",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "2,52/1,13 cho máy 2 PS"
+    },
+    "clearance_to_stroke": {
+     "range": [
+      0.67,
+      0.67
+     ],
+     "default": 0.67,
+     "unit": "",
+     "src": "ulb_duesseldorf_der_motor",
+     "derived": true,
+     "note": "CR 2,5 → khoảng hở = s/(CR−1) = s/1,5: buồng nén dài ~2/3 hành trình"
+    }
+   },
+   "period_traits": [
+    "xi lanh nằm ngang, một xi lanh, đặt trên bệ thấp",
+    "bánh đà lớn nhô cao hơn thân máy (cao 1,65 m so với thân 1,13 m)",
+    "van trượt ngang ở đầu xi lanh mang ngọn lửa đánh lửa — không bugi",
+    "van xả là van nấm riêng",
+    "buồng nén rất dài (nén chỉ ~2,5 : 1)",
+    "điều tốc ly tâm quả văng",
+    "áo nước quanh xi lanh, không két nước",
+    "chạy khí thắp sáng từ ống khí, không bình xăng, không chế hoà khí"
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "cắt dọc trục xi lanh nằm: piston tác dụng đơn, khoảng hở ở cuối xi lanh dài ~2/3 hành trình, van trượt ở mặt đầu",
+    "parts_order": [
+     "bệ",
+     "xi lanh + áo nước",
+     "van trượt + ngọn lửa",
+     "van xả nấm",
+     "piston",
+     "tay biên",
+     "trục khuỷu",
+     "bánh đà",
+     "bộ điều tốc",
+     "trục phụ dẫn van (nửa tốc độ)"
+    ],
+    "lod": {
+     "<80px": "thân nằm dài + bánh đà tròn to ở một đầu",
+     "80-400px": "xi lanh nằm, trục khuỷu hở, bánh đà, quả văng điều tốc",
+     ">400px": "van trượt, ống khí, ngọn lửa nhỏ, van xả"
+    },
+    "motion": "180 vg/ph (3 vòng/giây); một lần nổ mỗi 2 vòng; điều tốc bỏ lần nổ khi quá tốc",
+    "colors": "gang sơn xanh sẫm/đen, đồng thau vàng, thép sáng; ngọn lửa cam",
+    "pitfalls": [
+     "vẽ xi lanh đứng có van nấm cả nạp và xả kiểu máy hiện đại",
+     "thêm bugi, bô-bin hay chế hoà khí",
+     "khoảng hở nhỏ như máy hiện đại (CR 2,5 cần buồng nén dài)",
+     "nhầm với Otto–Langen 1867 (xi lanh đứng cao, thanh răng)"
+    ]
+   },
+   "parts": [
+    "automotive/component/flywheel",
+    "automotive/component/crankshaft",
+    "automotive/component/piston"
+   ],
+   "related": [
+    "automotive/machine/otto_langen_1867",
+    "automotive/machine/lenoir_1860",
+    "automotive/mechanism/four_stroke_cycle",
+    "core/law/otto_cycle"
+   ],
+   "reference_products": [
+    {
+     "maker": "Gasmotoren-Fabrik Deutz",
+     "model": "Otto's neuer Motor kiểu A (1878)",
+     "src": "fmd_otto_neuer_motor_1877"
+    }
+   ],
+   "sources": [
+    "fmd_150j_viertakt",
+    "fmd_otto_neuer_motor_1877",
+    "ulb_duesseldorf_der_motor",
+    "technikmuseum_four_stroke",
+    "ebsco_otto_engine"
+   ],
+   "tags": [
+    "Otto 1876",
+    "máy Otto",
+    "Nikolaus Otto",
+    "bốn kỳ",
+    "Deutz",
+    "silent engine",
+    "lịch sử",
+    "1876"
+   ]
+  },
+  {
+   "id": "automotive/machine/otto_langen_1867",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "máy khí quyển Otto–Langen 1867",
+    "en": "Otto–Langen atmospheric engine (1867)"
+   },
+   "summary": {
+    "vi": "Máy khí piston tự do: nổ hỗn hợp khí – không khí dưới piston hất piston bay lên trong xi lanh đứng cao; khí nguội tạo chân không, áp suất khí quyển đẩy piston xuống và chính kỳ đi xuống này quay trục bánh đà qua thanh răng và ly hợp một chiều. Không có kỳ nén; hiệu suất khoảng 11%, tốn khí chỉ khoảng 1/3 máy Lenoir; huy chương vàng Paris 1867.",
+    "en": "Free-piston atmospheric gas engine: explosion throws the piston up a tall vertical cylinder, atmospheric pressure drives it down, turning the shaft through a rack and one-way clutch; no compression, ~11% efficiency."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "efficiency",
+     "value": 0.11,
+     "unit": "",
+     "src": "mit_ocw_261_lec1_intro"
+    },
+    {
+     "key": "cycles_per_min",
+     "value": 28,
+     "unit": "chu trình/phút",
+     "src": "mit_ocw_261_lec1_intro"
+    },
+    {
+     "key": "shaft_speed_rpm",
+     "value": 80,
+     "unit": "vg/ph",
+     "src": "fmd_otto_langen_1867",
+     "note": "máy 0,5 PS; văn bản ~1881 ghi tối đa 90 vòng/phút (ulb_duesseldorf_der_motor). Số lần nổ ít hơn nhiều so với vòng quay trục"
+    },
+    {
+     "key": "power",
+     "value": "0,5 PS (máy Deutz); sản xuất không quá 3 mã lực",
+     "src": "fmd_otto_langen_1867"
+    },
+    {
+     "key": "bore_mm",
+     "value": 190,
+     "unit": "mm",
+     "src": "fmd_otto_langen_1867"
+    },
+    {
+     "key": "stroke",
+     "value": "không cố định, tuỳ sức nổ",
+     "src": "fmd_otto_langen_1867"
+    },
+    {
+     "key": "mass_kg",
+     "value": 700,
+     "unit": "kg",
+     "src": "fmd_otto_langen_1867",
+     "note": "máy 0,5 PS"
+    },
+    {
+     "key": "crossley_half_hp_overall_mm",
+     "value": "2607 × 1310 × 1080 (kể bệ, piston ở đỉnh)",
+     "src": "sciencemuseum_otto_langen_crossley"
+    },
+    {
+     "key": "two_hp_size",
+     "value": "gần 4000 lb, cao khoảng 10,5 ft (~3,2 m)",
+     "src": "ebsco_otto_engine"
+    },
+    {
+     "key": "mechanism",
+     "value": "cần piston có răng ăn vành răng trên trục bánh đà; ly hợp con lăn: lên trượt tự do, xuống kẹp và quay",
+     "src": "fmd_otto_langen_1867"
+    },
+    {
+     "key": "ignition",
+     "value": "ngọn lửa qua van trượt",
+     "src": "fmd_otto_langen_1867"
+    },
+    {
+     "key": "cooling",
+     "value": "nước chỉ bao khoảng 1/3 dưới xi lanh",
+     "src": "ulb_duesseldorf_der_motor"
+    },
+    {
+     "key": "gas_consumption_m3_per_hp_h",
+     "range": [
+      0.75,
+      1.0
+     ],
+     "unit": "m³/(mã lực·h)",
+     "src": "ulb_duesseldorf_der_motor",
+     "note": "OCR '3M' đọc là 3/4"
+    },
+    {
+     "key": "paris_1867",
+     "value": "huy chương vàng, cạnh tranh 14 máy khí khác",
+     "src": "ebsco_otto_engine"
+    },
+    {
+     "key": "gas_vs_previous",
+     "value": "khoảng 1/3 lượng khí",
+     "src": "technikmuseum_four_stroke"
+    },
+    {
+     "key": "built",
+     "value": "< 5000 chiếc; Crossley khoảng 1300 từ 1869",
+     "src": "ebsco_otto_engine"
+    }
+   ],
+   "proportions": {
+    "height_to_bore": {
+     "range": [
+      13.7,
+      13.7
+     ],
+     "default": 13.7,
+     "unit": "",
+     "src": "sciencemuseum_otto_langen_crossley",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "2607 mm (Crossley nửa mã lực, giả định số lớn nhất là chiều cao) / 190 mm (đường kính máy Deutz 0,5 PS) — ghép hai máy cùng cỡ, cần kiểm ảnh"
+    },
+    "height_to_width": {
+     "range": [
+      1.99,
+      1.99
+     ],
+     "default": 1.99,
+     "unit": "",
+     "src": "sciencemuseum_otto_langen_crossley",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "2607/1310"
+    }
+   },
+   "period_traits": [
+    "xi lanh đứng rất cao, đầu trên hở",
+    "piston tự do không nối tay biên; cần piston dài có răng (thanh răng) nhô lên trên",
+    "trục bánh đà nằm ngang ở phía trên, có vành răng + ly hợp một chiều con lăn",
+    "đánh lửa bằng ngọn lửa qua van trượt ở chân xi lanh",
+    "áo nước chỉ ở 1/3 dưới xi lanh",
+    "không nén; ồn, giật — piston bắn lên rồi rơi",
+    "máy nhỏ (0,5–3 mã lực) nhưng cao 2,6–3,2 m"
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "cắt dọc xi lanh đứng: buồng nổ ở đáy, piston, chân không phía dưới khi piston ở cao; thanh răng chạy suốt chiều cao lên tới trục bánh đà",
+    "parts_order": [
+     "bệ + đáy xi lanh có van trượt + ngọn lửa",
+     "xi lanh đứng (áo nước phần dưới)",
+     "piston",
+     "thanh răng",
+     "bánh răng + ly hợp một chiều",
+     "trục + bánh đà",
+     "giá đỡ trên"
+    ],
+    "lod": {
+     "<80px": "cột cao mảnh + bánh đà trên đỉnh",
+     "80-400px": "cột xi lanh, thanh răng, bánh đà, ngọn lửa ở đáy",
+     ">400px": "con lăn ly hợp, van trượt, áo nước"
+    },
+    "motion": "(1) hút hỗn hợp, (2) nổ: piston + thanh răng bắn vọt lên, bánh răng quay tự do, (3) khí nguội → chân không, áp suất khí quyển đẩy piston xuống; ly hợp kẹp, kỳ đi xuống quay trục; bánh đà giữ quay liên tục ~80 vg/ph trong khi số lần nổ chỉ ~28/phút",
+    "colors": "gang sơn sẫm, đồng thau, thép; ngọn lửa cam; chân không xanh nhạt",
+    "pitfalls": [
+     "vẽ tay biên + trục khuỷu nối piston",
+     "sinh công ở kỳ đi lên (công có ích ở kỳ đi xuống do áp suất khí quyển)",
+     "xi lanh nằm ngang như Lenoir/Otto 1876",
+     "bánh đà ở dưới chân máy"
+    ]
+   },
+   "related": [
+    "automotive/machine/lenoir_1860",
+    "automotive/machine/otto_1876"
+   ],
+   "reference_products": [
+    {
+     "maker": "Crossley Brothers",
+     "model": "Otto & Langen No. 1 half hp (1869), Science Museum 1897-71",
+     "src": "sciencemuseum_otto_langen_crossley"
+    },
+    {
+     "maker": "N. A. Otto & Cie / Deutz",
+     "model": "Atmosphärische Gaskraftmaschine 0,5 PS",
+     "src": "fmd_otto_langen_1867"
+    }
+   ],
+   "sources": [
+    "fmd_otto_langen_1867",
+    "sciencemuseum_otto_langen_crossley",
+    "mit_ocw_261_lec1_intro",
+    "ebsco_otto_engine",
+    "ulb_duesseldorf_der_motor",
+    "technikmuseum_four_stroke"
+   ],
+   "tags": [
+    "Otto Langen",
+    "máy khí quyển",
+    "atmospheric engine",
+    "free piston",
+    "piston tự do",
+    "1867",
+    "Paris 1867",
+    "lịch sử"
+   ]
+  },
+  {
+   "id": "automotive/machine/toyota_a25a",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "Toyota Dynamic Force 2.5 (A25A)",
+    "en": "Toyota Dynamic Force 2.5 L (A25A)"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "87,5 × 103,4 mm, tỉ số nén 13 / 14 (hybrid); hành trình/đường kính ≈ 1,2."
+   },
+   "facts": [
+    {
+     "key": "bore_mm",
+     "value": 87.5,
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "stroke_mm",
+     "value": 103.4,
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "compression_ratio",
+     "value": 13,
+     "note": "hybrid 14",
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "review_by": "2027-11-28",
+   "sources": [
+    "toyota_dynamic_force"
+   ]
+  },
+  {
+   "id": "automotive/machine/toyota_m20a",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "Toyota Dynamic Force 2.0 (M20A)",
+    "en": "Toyota Dynamic Force 2.0 L (M20A)"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "4 xi lanh thẳng hàng phun trực tiếp, 80,5 × 97,6 mm, tỉ số nén 13 (hybrid 14), hiệu suất nhiệt tối đa 40% (hybrid 41%)."
+   },
+   "facts": [
+    {
+     "key": "bore_mm",
+     "value": 80.5,
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "stroke_mm",
+     "value": 97.6,
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "compression_ratio",
+     "value": 13,
+     "note": "hybrid 14",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "max_thermal_efficiency",
+     "value": 0.4,
+     "note": "hybrid 0,41",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "cylinders",
+     "value": 4,
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "review_by": "2027-11-28",
+   "sources": [
+    "toyota_dynamic_force"
+   ],
+   "tags": [
+    "2018"
+   ]
+  },
+  {
+   "id": "automotive/machine/wright_1903_engine",
+   "type": "machine",
+   "field": "automotive",
+   "name": {
+    "vi": "động cơ Wright 1903",
+    "en": "Wright 1903 engine"
+   },
+   "status": "verified",
+   "checked": "2026-11-30",
+   "summary": {
+    "vi": "Bốn xi lanh thẳng hàng nằm ngang, 4 in × 4 in (201 in³ ≈ 3.3 L), cácte nhôm đúc (92 % nhôm, 8 % đồng), xi lanh và piston gang, trục khuỷu thép; xích cam, đánh lửa make-and-break bằng tiếp điểm trong buồng cháy, van nạp tự mở, không chế hòa khí, không bướm ga, làm mát nước bằng bộ tản nhiệt ống. Nặng 180 lb, 12 hp ở 1025 vòng/phút (lúc nguội gần 16 hp). Máy trưng bày ở Smithsonian là bản dựng lại năm 1916."
+   },
+   "facts": [
+    {
+     "key": "cylinders",
+     "value": 4,
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "layout",
+     "value": "bốn xi lanh nằm ngang",
+     "src": "nasm_1903_wright_flyer_object"
+    },
+    {
+     "key": "bore_in",
+     "value": 4,
+     "unit": "in",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "10.2 cm"
+    },
+    {
+     "key": "stroke_in",
+     "value": 4,
+     "unit": "in",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "10.2 cm"
+    },
+    {
+     "key": "displacement_in3",
+     "value": 201,
+     "unit": "in³",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "3.3 lít"
+    },
+    {
+     "key": "hp_cold_hot",
+     "range": [
+      12,
+      16
+     ],
+     "unit": "hp",
+     "src": "nasa_wright_engine",
+     "note": "khoảng 16 hp khi nguội, tụt còn khoảng 12 hp khi nóng"
+    },
+    {
+     "key": "power_rated_hp",
+     "value": 12,
+     "unit": "hp",
+     "src": "nasm_1903_wright_flyer_object"
+    },
+    {
+     "key": "speed_rpm",
+     "value": 1025,
+     "unit": "vòng/phút",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "lời Taylor ghi lại; nguồn khác nêu quanh 1020–1090"
+    },
+    {
+     "key": "weight_lb",
+     "value": 180,
+     "unit": "lb",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "81.6 kg"
+    },
+    {
+     "key": "design_target",
+     "value": "tối thiểu 8 hp, tối đa 200 lb",
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "crankcase_alloy",
+     "value": "hợp kim 92 % nhôm, 8 % đồng, đúc ở Buckeye Iron and Brass Works",
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "crankcase_material_official",
+     "value": "nhôm",
+     "src": "nasm_1903_wright_flyer_object"
+    },
+    {
+     "key": "iron_parts",
+     "value": "piston gang; các chi tiết ngoài khối máy và gối trục đều gang",
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "ignition",
+     "value": "make-and-break: hai tiếp điểm trong buồng cháy, manheto điện áp thấp 10 V, pin khô lúc khởi động",
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "no_carburetor_no_throttle",
+     "value": "không chế hòa khí, không bướm ga; xăng chảy trọng lực vào buồng nông ở ống nạp",
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "camshaft_drive",
+     "value": "xích xe đạp quay trục cam; trục cam mở van xả và cần ngắt tia lửa; trục khuỷu quay hai vòng mỗi vòng trục cam",
+     "src": "nasa_wright_engine"
+    },
+    {
+     "key": "build_time_weeks",
+     "value": 6,
+     "unit": "tuần",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "Taylor gia công; chỉ có máy tiện và máy khoan chạy bằng dây đai"
+    },
+    {
+     "key": "first_run",
+     "value": "1903-02-12; hôm sau quá nhiệt và kẹt",
+     "src": "wrightbrothers_org_1903_engine"
+    },
+    {
+     "key": "thrust_lb",
+     "value": 90,
+     "unit": "lb",
+     "src": "wrightbrothers_org_1903_engine",
+     "note": "lực đẩy qua hai cánh quạt"
+    },
+    {
+     "key": "mean_piston_speed_m_s",
+     "value": 3.47,
+     "unit": "m/s",
+     "derived": true,
+     "note": "2 × 4 in × 0.0254 m/in × 1025/60 vòng/s = 3.47 m/s"
+    },
+    {
+     "key": "weight_per_hp_lb",
+     "value": 15,
+     "unit": "lb/hp",
+     "derived": true,
+     "note": "180 lb / 12 hp"
+    }
+   ],
+   "proportions": {
+    "stroke_to_bore": {
+     "range": [
+      1.0,
+      1.0
+     ],
+     "default": 1.0,
+     "unit": "",
+     "src": "wrightbrothers_org_1903_engine",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "4 in / 4 in: máy vuông"
+    }
+   },
+   "period_traits": [
+    "bốn xi lanh nằm ngang thẳng hàng, cácte nhôm màu bạc, xi lanh gang",
+    "không bugi: tiếp điểm đóng ngắt trong từng buồng cháy; buồng cháy nằm ngoài xi lanh, van nạp lò xo ở đỉnh buồng, van xả cam ở đáy",
+    "không chế hòa khí, không bướm ga, không bơm xăng; thùng xăng nhỏ chảy trọng lực",
+    "xích xe đạp truyền động trục cam; bôi trơn té dầu trong cácte cộng bơm dầu nhỏ",
+    "làm mát bằng nước, bộ tản nhiệt làm từ ống mảnh",
+    "truyền động xích-đĩa xích tới hai cánh quạt đẩy phía sau",
+    "máy trưng bày ở Smithsonian là bản dựng lại 1916 của Orville"
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "cắt ngang cácte và xi lanh: bốn piston gang nối chung một trục khuỷu thép ở đáy cácte nhôm, buồng cháy tách riêng phía trên với van nạp tự mở và van xả cam, tiếp điểm đánh lửa trong buồng",
+    "parts_order": [
+     "cácte nhôm",
+     "trục khuỷu + bánh đà",
+     "tay biên",
+     "piston gang + xi lanh",
+     "buồng cháy + van nạp tự mở",
+     "van xả + cam",
+     "tiếp điểm đánh lửa",
+     "xích cam",
+     "bộ tản nhiệt ống",
+     "xích-đĩa xích tới cánh quạt"
+    ],
+    "lod": {
+     "<80px": "khối bạc nằm ngang với bốn xi lanh thẳng hàng",
+     "80-400px": "cácte nhôm, xi lanh, ống nạp, xích",
+     ">400px": "tiếp điểm đánh lửa, cần cò xả, ống tản nhiệt"
+    },
+    "motion": "trục khuỷu quay khoảng 1000 vòng/phút (≈ 17 vòng/giây), mỗi xi lanh nổ một lần mỗi hai vòng; tiếp điểm đánh lửa đóng ngắt theo cam",
+    "colors": "cácte nhôm bạc xám, xi lanh gang sẫm, ống tản nhiệt kim loại, ống nối đen",
+    "pitfalls": [
+     "vẽ bugi, bô-bin hoặc chế hòa khí",
+     "vẽ xi lanh đứng hay chữ V",
+     "vẽ máy làm mát bằng không khí",
+     "vẽ bướm ga hay bơm xăng",
+     "dùng ảnh máy trưng bày 1916 như máy 1903 nguyên bản"
+    ]
+   },
+   "parts": [
+    "automotive/component/piston",
+    "automotive/component/crankshaft",
+    "automotive/component/flywheel",
+    "automotive/component/poppet_valve",
+    "automotive/component/radiator"
+   ],
+   "related": [
+    "automotive/mechanism/four_stroke_cycle",
+    "automotive/mechanism/valve_timing",
+    "automotive/component/spark_plug",
+    "automotive/component/carburetor",
+    "automotive/machine/otto_1876"
+   ],
+   "reference_products": [
+    {
+     "maker": "Wilbur và Orville Wright (Charlie Taylor chế tạo)",
+     "model": "1903 Wright Flyer engine, Smithsonian NASM A19610048000",
+     "src": "nasm_1903_wright_flyer_object"
+    }
+   ],
+   "sources": [
+    "nasa_wright_engine",
+    "wrightbrothers_org_1903_engine",
+    "nasm_1903_wright_flyer_object"
+   ],
+   "tags": [
+    "hàng không",
+    "lịch sử",
+    "Wright 1903",
+    "Charlie Taylor",
+    "make-and-break",
+    "máy bay đầu tiên"
+   ]
+  },
+  {
+   "id": "automotive/mechanism/diesel_cycle",
+   "type": "mechanism",
+   "field": "automotive",
+   "name": {
+    "vi": "chu trình Diesel (cháy do nén)",
+    "en": "Diesel cycle (compression ignition)"
+   },
+   "summary": {
+    "vi": "Chỉ nạp không khí, nén mạnh (tỉ số nén thực tế 14–22) tới khi khí nóng hơn nhiệt độ tự cháy, rồi phun nhiên liệu vào cuối kỳ nén; nhiên liệu tự bốc cháy, không cần bugi. Chu trình lý tưởng cấp nhiệt ở áp suất không đổi: η = 1 − r^(1−γ)·(r_c^γ − 1)/[γ(r_c − 1)], với r_c là tỉ số giãn sớm. Công suất điều chỉnh bằng lượng nhiên liệu, không bướm ga, nên luôn chạy nghèo.",
+    "en": "Air-only charge compressed (CR 14–22) above fuel autoignition temperature; fuel injected near TDC self-ignites. Ideal cycle adds heat at constant pressure; load set by fuel quantity, unthrottled."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "practical_cr",
+     "range": [
+      14,
+      22
+     ],
+     "unit": "",
+     "src": "mit_ocw_261_lec3_cycles"
+    },
+    {
+     "key": "ideal_heat_addition",
+     "value": "đẳng áp (Diesel), so với đẳng tích (Otto) và áp suất giới hạn (dual)",
+     "src": "mit_ocw_261_lec3_cycles"
+    },
+    {
+     "key": "compression_air_example",
+     "value": "≈ 500 psi, ≈ 1000 °F",
+     "src": "ebsco_diesel_engine"
+    },
+    {
+     "key": "injection_start",
+     "value": "≈ 20° trước ĐCT",
+     "src": "mit_ocw_261_lec16_diesel_injection"
+    },
+    {
+     "key": "peak_pressure_timing",
+     "value": "7–10° sau ĐCT",
+     "src": "mit_ocw_261_lec1_intro"
+    },
+    {
+     "key": "air_fuel_ratio",
+     "value": "≈ 80 không tải, ≈ 19 đầy tải (cân bằng 14,5)",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "large_diesel_efficiency",
+     "value": 0.55,
+     "unit": "",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "first_engine_efficiency",
+     "value": 0.262,
+     "unit": "",
+     "src": "dieselnet_diesel_history"
+    },
+    {
+     "key": "pc_diesel_peak_pressure_bar",
+     "value": 210,
+     "unit": "bar",
+     "src": "mahle_pc_piston_systems"
+    },
+    {
+     "key": "na_bmep_bar",
+     "value": 10,
+     "unit": "bar",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "fuel_economy_vs_si",
+     "value": "tốt hơn ~30% (5% năng lượng/thể tích, 15% không bướm ga, 10% nhiệt động)",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "clearance_to_stroke_cr18",
+     "value": 0.059,
+     "unit": "",
+     "derived": true,
+     "note": "1/(CR−1) với CR 18 (giữa dải 14–22)"
+    }
+   ],
+   "proportions": {
+    "clearance_height_to_stroke": {
+     "range": [
+      0.048,
+      0.077
+     ],
+     "default": 0.059,
+     "unit": "",
+     "src": "mit_ocw_261_lec3_cycles",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "h_c/s = 1/(CR−1) với CR 22 → 0,048; CR 14 → 0,077; mặt cắt cùng bề ngang (thực tế phần lớn thể tích nằm trong hốc đỉnh piston)"
+    }
+   },
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "cắt xi lanh: không có bugi; kim phun ở giữa nắp; đỉnh piston có hốc buồng cháy (bowl); ở ĐCT khe hở rất mỏng",
+    "parts_order": [
+     "nắp máy + kim phun",
+     "van nạp / xả",
+     "hốc đỉnh piston",
+     "piston"
+    ],
+    "lod": {
+     "<80px": "xi lanh + tia phun",
+     "80-400px": "tia nhiều nhánh vào hốc piston, ngọn lửa bùng ở rìa tia",
+     ">400px": "đồ thị p–V: đoạn cấp nhiệt nằm ngang (đẳng áp) thay vì thẳng đứng"
+    },
+    "motion": "nạp khí (xanh) → nén, khí đổi dần sang cam do nóng → phun cuối nén → trễ cháy ngắn → cháy lan theo tia, áp suất giữ cao khi piston đi xuống → xả",
+    "colors": "khí nạp xanh, khí nén nóng cam, ngọn lửa diesel vàng-cam có muội",
+    "pitfalls": [
+     "vẽ bugi",
+     "nạp hỗn hợp nhiên liệu – không khí như máy xăng",
+     "đồ thị p–V có cấp nhiệt thẳng đứng như Otto",
+     "khoảng hở ở ĐCT lớn như máy xăng"
+    ]
+   },
+   "related": [
+    "core/law/otto_cycle",
+    "automotive/machine/diesel_1897",
+    "automotive/component/fuel_injector",
+    "automotive/mechanism/four_stroke_cycle",
+    "core/law/compression_ratio"
+   ],
+   "sources": [
+    "mit_ocw_261_lec3_cycles",
+    "mit_ocw_261_lec15_diesel",
+    "mit_ocw_261_lec16_diesel_injection",
+    "mit_ocw_261_lec1_intro",
+    "ebsco_diesel_engine",
+    "dieselnet_diesel_history",
+    "mahle_pc_piston_systems"
+   ],
+   "tags": [
+    "chu trình Diesel",
+    "diesel cycle",
+    "cháy do nén",
+    "compression ignition",
+    "động cơ dầu",
+    "máy dầu",
+    "CI"
+   ]
+  },
+  {
+   "id": "automotive/mechanism/four_stroke_cycle",
+   "type": "mechanism",
+   "field": "automotive",
+   "name": {
+    "vi": "chu trình bốn kỳ",
+    "en": "four-stroke cycle"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Nạp – nén – nổ – xả trong 2 vòng trục khuỷu (720°); đánh lửa cuối kỳ nén; cháy gần như đẳng tích."
+   },
+   "facts": [
+    {
+     "key": "crank_degrees_per_cycle",
+     "value": 720,
+     "src": "valve_timing"
+    },
+    {
+     "key": "camshaft_ratio",
+     "value": "trục khuỷu 2 vòng : trục cam 1 vòng",
+     "src": "nasa_wright_engine"
+    }
+   ],
+   "related": [
+    "core/law/otto_cycle",
+    "automotive/mechanism/valve_timing",
+    "mechanical/mechanism/slider_crank"
+   ],
+   "sources": [
+    "nasa_engine_stages",
+    "valve_timing",
+    "nasa_wright_engine"
+   ]
+  },
+  {
+   "id": "automotive/mechanism/two_stroke_cycle",
+   "type": "mechanism",
+   "field": "automotive",
+   "name": {
+    "vi": "chu trình hai kỳ",
+    "en": "two-stroke cycle"
+   },
+   "summary": {
+    "vi": "Mỗi vòng trục khuỷu có một kỳ sinh công: gần cuối kỳ đi xuống, piston mở cửa xả rồi cửa quét trên thành xi lanh, khí mới (được nén sơ bộ trong các-te hoặc bằng quạt/tăng áp) đẩy khí cháy ra; kỳ đi lên đóng cửa và nén. Lý thuyết gấp đôi công suất bốn kỳ cùng cỡ, thực tế chỉ ~1,4 lần do quét khí không sạch và hỗn hợp lọt thẳng ra cửa xả.",
+    "en": "One power stroke per revolution; ports in the cylinder wall uncovered by the piston do exhaust and scavenging. Practical power gain over four-stroke ~1.4×."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "facts": [
+    {
+     "key": "power_strokes_per_rev",
+     "value": 1,
+     "unit": "",
+     "src": "mit_ocw_261_lec2_operating",
+     "note": "R = 1 trong P = BMEP·V_D·N/R"
+    },
+    {
+     "key": "power_density_vs_4stroke",
+     "value": 1.4,
+     "unit": "",
+     "src": "mit_ocw_261_lec1_intro",
+     "note": "lý thuyết 2"
+    },
+    {
+     "key": "scavenging_ratio_good",
+     "range": [
+      1.2,
+      1.4
+     ],
+     "unit": "",
+     "src": "mit_ocw_261_lec8_gas_exchange"
+    },
+    {
+     "key": "short_circuit",
+     "value": "khí mới đi thẳng ra cửa xả — trường hợp xấu nhất",
+     "src": "mit_ocw_261_lec8_gas_exchange"
+    },
+    {
+     "key": "sulzer_rlb90",
+     "value": "hai kỳ tăng áp, 0,9 m × 1,9 m, 102 vg/ph, 4–12 xi lanh, 11,8–35,3 MW",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "lenoir_double_acting",
+     "value": "Lenoir 1860: hai lần sinh công mỗi vòng (tác dụng kép)",
+     "src": "ebsco_lenoir"
+    }
+   ],
+   "proportions": {
+    "marine_stroke_to_bore": {
+     "range": [
+      2.11,
+      2.11
+     ],
+     "default": 2.11,
+     "unit": "",
+     "src": "mit_ocw_261_lec15_diesel",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Sulzer RLB 90: 1,9/0,9; máy hai kỳ xe máy nhỏ khác hẳn, chưa có nguồn"
+    }
+   },
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "cắt dọc xi lanh có cửa xả (cao hơn) và cửa quét (thấp hơn) trên thành; máy nhỏ: các-te kín có van lưỡi gà; máy thuỷ lớn: van xả trên nắp, cửa quét quanh chân xi lanh (quét thẳng dòng)",
+    "parts_order": [
+     "nắp + bugi (xăng) hoặc kim phun (diesel)",
+     "xi lanh có cửa xả và cửa quét",
+     "piston (đóng/mở cửa)",
+     "đường quét",
+     "các-te kín / hộp khí quét"
+    ],
+    "lod": {
+     "<80px": "xi lanh với hai lỗ bên thành",
+     "80-400px": "mũi tên khí mới đi lên, khí cháy ra cửa xả",
+     ">400px": "vòng quay 360° với các mốc mở/đóng cửa đối xứng quanh ĐCD"
+    },
+    "motion": "một vòng trục = một chu trình; mép đỉnh piston là 'van': đi xuống mở cửa xả trước, cửa quét sau; thời điểm mở/đóng đối xứng quanh ĐCD",
+    "colors": "khí mới xanh, khí cháy xám-cam, sương dầu lẫn khí (máy nhỏ) vàng nhạt",
+    "pitfalls": [
+     "vẽ van nấm nạp cho máy hai kỳ nhỏ",
+     "cửa quét cao hơn cửa xả",
+     "cho mỗi chu trình 720° trục khuỷu"
+    ]
+   },
+   "related": [
+    "automotive/mechanism/four_stroke_cycle",
+    "automotive/machine/lenoir_1860",
+    "automotive/mechanism/diesel_cycle"
+   ],
+   "sources": [
+    "mit_ocw_261_lec1_intro",
+    "mit_ocw_261_lec8_gas_exchange",
+    "mit_ocw_261_lec15_diesel",
+    "mit_ocw_261_lec2_operating",
+    "ebsco_lenoir"
+   ],
+   "tags": [
+    "hai kỳ",
+    "2 thì",
+    "two-stroke",
+    "2-stroke",
+    "quét khí",
+    "scavenging",
+    "cửa xả",
+    "port"
+   ]
+  },
+  {
+   "id": "automotive/mechanism/valve_timing",
+   "type": "mechanism",
+   "field": "automotive",
+   "name": {
+    "vi": "phối khí",
+    "en": "valve timing"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "IO trước ĐCT, IC sau ĐCD, EO trước ĐCD, EC sau ĐCT; cuối kỳ xả có đoạn trùng điệp hai van cùng mở. Số cụ thể lấy theo từng động cơ."
+   },
+   "facts": [
+    {
+     "key": "events",
+     "value": [
+      "IO",
+      "IC",
+      "EO",
+      "EC"
+     ],
+     "src": "valve_timing"
+    }
+   ],
+   "draw": {
+    "diagram": "vòng tròn theo độ trục khuỷu, cung nạp và cung xả chồng nhau ở ĐCT"
+   },
+   "sources": [
+    "valve_timing"
+   ]
+  },
+  {
+   "id": "automotive/system/ev_drivetrain",
+   "type": "system",
+   "field": "automotive",
+   "name": {
+    "vi": "hệ truyền động điện",
+    "en": "electric drivetrain"
+   },
+   "summary": {
+    "vi": "Pin kéo (điện một chiều cao áp, 300–400 V trở lên) cấp điện cho bộ điều khiển điện tử công suất (biến tần), điều khiển tốc độ và mô-men của mô-tơ kéo; mô-tơ truyền công suất qua hộp giảm tốc tới bánh. Khi phanh, mô-tơ/máy phát trả năng lượng về pin (phanh tái sinh). Bộ đổi DC/DC cấp điện áp thấp cho phụ tải và pin phụ; xe cắm sạc qua cổng sạc và bộ sạc trên xe (AC sang DC). Xe hybrid thêm động cơ đốt trong và hộp chia công suất (Toyota THS II).",
+    "en": "Traction battery (high-voltage DC) feeds a power electronics controller that drives the traction motor, which drives the wheels through a reduction gear; regenerative braking returns energy to the battery; DC/DC converter feeds the low-voltage accessories."
+   },
+   "status": "verified",
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "facts": [
+    {
+     "key": "components_doe",
+     "value": "pin kéo, bộ điều khiển điện tử công suất, mô-tơ kéo, hộp truyền động điện, bộ đổi DC/DC, pin phụ, bộ sạc trên xe, cổng sạc, hệ làm mát",
+     "src": "doe_afdc_ev_hybrid_components"
+    },
+    {
+     "key": "no_ice_parts",
+     "value": "BEV không có ống xả, bơm xăng, đường dẫn hay thùng nhiên liệu",
+     "src": "doe_afdc_ev_hybrid_components"
+    },
+    {
+     "key": "regen_braking",
+     "value": "máy phát (hoặc mô-tơ-máy phát) lấy điện từ bánh khi phanh và trả về pin kéo",
+     "src": "doe_afdc_ev_hybrid_components"
+    },
+    {
+     "key": "high_voltage_threshold",
+     "range": [
+      300,
+      400
+     ],
+     "unit": "V",
+     "src": "ntsb_sr2001_ev_battery_architecture",
+     "note": "pin xe điện cao áp từ 300 đến 400 V trở lên; xe 800 V đã có"
+    },
+    {
+     "key": "aux_battery_voltage",
+     "value": 12,
+     "unit": "V",
+     "src": "ntsb_sr2001_ev_battery_architecture",
+     "note": "ắc-quy chì-axit cấp phụ tải và khởi động"
+    },
+    {
+     "key": "battery_layout_model_s",
+     "value": "bộ pin phẳng dưới sàn, 16 module cell trụ",
+     "src": "ntsb_sr2001_ev_battery_architecture"
+    },
+    {
+     "key": "battery_layout_volt",
+     "value": "bộ pin hình chữ T, phần đầu chữ T dưới ghế sau, cell dạng túi",
+     "src": "ntsb_sr2001_ev_battery_architecture"
+    },
+    {
+     "key": "hv_cable_color",
+     "value": "cáp cao áp màu cam",
+     "src": "ntsb_sr2001_ev_battery_architecture",
+     "note": "NTSB mô tả cáp cam nối pin với mô-tơ và các điểm cao áp"
+    },
+    {
+     "key": "tesla_model_s_capacity",
+     "range": [
+      60,
+      100
+     ],
+     "unit": "kWh",
+     "src": "ntsb_sr2001_ev_battery_architecture",
+     "note": "Model S 2019, các bản"
+    },
+    {
+     "key": "ths2_motor",
+     "value": "mô-tơ đồng bộ xoay chiều 80 kW, 202 N·m",
+     "src": "toyota_tnga_ths2"
+    },
+    {
+     "key": "ths2_battery",
+     "value": "NiMH 216,0 V, 6,5 Ah, 180 cell",
+     "src": "toyota_tnga_ths2"
+    },
+    {
+     "key": "ths2_pcu",
+     "value": "nhỏ hơn 20%, nhẹ hơn 10%, đặt trên hộp số",
+     "src": "toyota_tnga_ths2"
+    },
+    {
+     "key": "volt_pack",
+     "value": "288 cell Li-ion, 16 kWh, 190 kg, 360 V, 3P × 96S",
+     "src": "mit_ocw_261_lec21_battery",
+     "note": "NTSB ghi 192 cell trong bốn module cho Volt 2011; chọn số MIT vì có cấu hình nối 3P × 96S đi kèm"
+    },
+    {
+     "key": "volt_pack_specific_energy_Wh_kg",
+     "value": 84,
+     "unit": "Wh/kg",
+     "derived": true,
+     "note": "16 kWh / 190 kg, cấp hệ thống"
+    },
+    {
+     "key": "epa_gallon_equiv_kWh",
+     "value": 33.7,
+     "unit": "kWh",
+     "src": "mit_ocw_261_lec21_battery"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "side"
+    ],
+    "section": "nhìn từ trên khung gầm: pin phẳng dưới sàn, cáp cam (cao áp) tới khối điện tử công suất, mô-tơ + hộp giảm tốc ở trục bánh; ắc-quy 12 V và bộ đổi DC/DC riêng",
+    "parts_order": [
+     "pin (module → cell)",
+     "cáp cao áp (cam)",
+     "bộ điều khiển điện tử công suất / biến tần",
+     "mô-tơ",
+     "hộp giảm tốc",
+     "bán trục",
+     "bánh"
+    ],
+    "lod": {
+     "<80px": "khối pin + hình trụ mô-tơ ở trục",
+     "80-400px": "thêm khối điện tử công suất, cáp cam, hộp giảm tốc",
+     ">400px": "stato cuộn dây, rô-to, hệ làm mát pin, BMS"
+    },
+    "motion": "dòng năng lượng: tăng tốc pin tới bánh (mũi tên), phanh tái sinh bánh tới pin (đảo chiều)",
+    "colors": "cáp cao áp cam, vỏ pin xám, mô-tơ nhôm; dòng điện xanh dương sáng",
+    "pitfalls": [
+     "vẽ ống xả, thùng xăng hay bơm xăng cho xe điện thuần",
+     "cáp cao áp màu đen/đỏ thường",
+     "đặt pin cao áp trong khoang máy như ắc-quy 12 V",
+     "vẽ hộp số nhiều cấp có ly hợp cho xe điện thuần (chưa có nguồn số cấp; chỉ nói chung là hộp truyền động)"
+    ]
+   },
+   "related": [
+    "automotive/system/transmission",
+    "automotive/system/vehicle_energy_losses"
+   ],
+   "reference_products": [
+    {
+     "maker": "Toyota",
+     "model": "THS II 2.0 (2018)",
+     "src": "toyota_tnga_ths2"
+    },
+    {
+     "maker": "Chevrolet",
+     "model": "Volt (pin 16 kWh)",
+     "src": "mit_ocw_261_lec21_battery"
+    },
+    {
+     "maker": "Tesla",
+     "model": "Model S (bộ pin phẳng dưới sàn)",
+     "src": "ntsb_sr2001_ev_battery_architecture"
+    }
+   ],
+   "sources": [
+    "doe_afdc_ev_hybrid_components",
+    "ntsb_sr2001_ev_battery_architecture",
+    "toyota_tnga_ths2",
+    "mit_ocw_261_lec21_battery"
+   ],
+   "tags": [
+    "xe điện",
+    "EV",
+    "truyền động điện",
+    "electric drivetrain",
+    "biến tần",
+    "inverter",
+    "mô-tơ điện",
+    "pin",
+    "phanh tái sinh",
+    "regenerative braking",
+    "hybrid"
+   ]
+  },
+  {
+   "id": "automotive/system/transmission",
+   "type": "system",
+   "field": "automotive",
+   "name": {
+    "vi": "hộp số",
+    "en": "transmission"
+   },
+   "summary": {
+    "vi": "Đổi tỉ số truyền giữa trục khuỷu và bánh xe để động cơ chạy ở vùng vòng tua tốt: số sàn (cặp bánh răng ăn khớp thường xuyên + bộ đồng tốc + ly hợp khô), tự động (bộ bánh răng hành tinh + ly hợp ướt + biến mô, 8–10 cấp), vô cấp CVT (đai thép giữa hai puly có đường kính thay đổi).",
+    "en": "Changes the gear ratio between crankshaft and wheels: manual (constant-mesh gears, synchros, dry clutch), automatic (planetary sets, wet clutches, torque converter), CVT (steel belt, variable pulleys)."
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "review_by": "2027-11-28",
+   "facts": [
+    {
+     "key": "toyota_6mt_torque_Nm",
+     "value": 280,
+     "unit": "N·m",
+     "src": "toyota_tnga_6mt"
+    },
+    {
+     "key": "toyota_6mt_mass_kg",
+     "value": 40,
+     "unit": "kg",
+     "src": "toyota_tnga_6mt"
+    },
+    {
+     "key": "toyota_cvt_ratio_range",
+     "value": 7.5,
+     "unit": "",
+     "src": "toyota_newsroom_tnga_2018"
+    },
+    {
+     "key": "toyota_cvt_belt_angle_deg",
+     "value": 9,
+     "unit": "°",
+     "src": "toyota_tnga_cvt",
+     "note": "giảm từ 11°"
+    },
+    {
+     "key": "toyota_cvt_launch_gear",
+     "value": "thêm bánh răng khởi động; dải tỉ số rộng thêm 15%",
+     "src": "toyota_tnga_cvt"
+    },
+    {
+     "key": "toyota_at_speeds",
+     "value": "8 cấp (cầu trước), 10 cấp (cầu sau)",
+     "src": "toyota_direct_shift_at"
+    },
+    {
+     "key": "toyota_at_drag_loss",
+     "value": "giảm ~50% so với hộp 6 cấp cũ",
+     "src": "toyota_direct_shift_at"
+    },
+    {
+     "key": "power_relation",
+     "value": "P = BMEP·V_D·N/R; tốc độ xe ∝ vòng quay × đường kính lốp / tỉ số truyền tổng",
+     "src": "mit_ocw_261_lec2_operating"
+    },
+    {
+     "key": "driveline_loss_share",
+     "range": [
+      0.03,
+      0.05
+     ],
+     "unit": "",
+     "src": "fueleconomy_energy",
+     "note": "phần năng lượng nhiên liệu mất ở truyền động"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "số sàn: hai trục song song (sơ cấp, thứ cấp) mang các cặp bánh răng nghiêng ăn khớp, ống gài đồng tốc giữa các bánh; CVT: hai puly hình nón kẹp đai thép, nhìn ngang thấy bán kính đai thay đổi ngược chiều",
+    "parts_order": [
+     "vỏ hộp (nhôm)",
+     "ly hợp / biến mô",
+     "trục sơ cấp",
+     "cặp bánh răng các cấp",
+     "bộ đồng tốc / ly hợp ướt",
+     "trục thứ cấp",
+     "vi sai"
+    ],
+    "lod": {
+     "<80px": "hộp vỏ nhôm sau động cơ",
+     "80-400px": "hai trục + 2–3 cặp bánh răng to nhỏ",
+     ">400px": "răng nghiêng, ống gài, càng gạt; hoặc bộ hành tinh"
+    },
+    "motion": "tỉ số i = số răng bị dẫn / số răng dẫn; bánh nhỏ quay nhanh, bánh to chậm; khi đổi số chỉ một cặp truyền mô-men; CVT: hai nửa puly trượt dọc trục, đai lên xuống trơn",
+    "colors": "vỏ nhôm xám sáng, bánh răng thép sáng, dầu hộp số đỏ nâu",
+    "pitfalls": [
+     "bánh răng ăn khớp quay cùng chiều (phải ngược chiều)",
+     "răng hai bánh khớp nhau có bước khác nhau",
+     "đai CVT vẽ như dây cao su phẳng"
+    ]
+   },
+   "related": [
+    "automotive/component/flywheel",
+    "automotive/system/ev_drivetrain",
+    "automotive/system/vehicle_energy_losses"
+   ],
+   "reference_products": [
+    {
+     "maker": "Toyota",
+     "model": "6MT (TNGA 2018)",
+     "src": "toyota_tnga_6mt"
+    },
+    {
+     "maker": "Toyota",
+     "model": "Direct Shift-CVT",
+     "src": "toyota_tnga_cvt"
+    },
+    {
+     "maker": "Toyota",
+     "model": "Direct Shift-8AT / 10AT",
+     "src": "toyota_direct_shift_at"
+    }
+   ],
+   "sources": [
+    "toyota_tnga_6mt",
+    "toyota_tnga_cvt",
+    "toyota_newsroom_tnga_2018",
+    "toyota_direct_shift_at",
+    "mit_ocw_261_lec2_operating",
+    "fueleconomy_energy"
+   ],
+   "tags": [
+    "hộp số",
+    "hop so",
+    "transmission",
+    "gearbox",
+    "số sàn",
+    "số tự động",
+    "CVT",
+    "bánh răng",
+    "gear ratio",
+    "tỉ số truyền"
+   ]
+  },
+  {
+   "id": "automotive/system/vehicle_energy_losses",
+   "type": "system",
+   "field": "automotive",
+   "name": {
+    "vi": "tổn thất năng lượng của xe xăng",
+    "en": "gasoline vehicle energy losses"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Chỉ khoảng 12–30% năng lượng nhiên liệu tới bánh xe; phần lớn mất trong động cơ dưới dạng nhiệt."
+   },
+   "facts": [
+    {
+     "key": "to_wheels",
+     "range": [
+      0.12,
+      0.3
+     ],
+     "src": "fueleconomy_energy"
+    },
+    {
+     "key": "engine_losses_combined",
+     "range": [
+      0.68,
+      0.72
+     ],
+     "src": "fueleconomy_energy"
+    }
+   ],
+   "review_by": "2027-11-28",
+   "sources": [
+    "fueleconomy_energy"
+   ]
+  }
+ ]
+}

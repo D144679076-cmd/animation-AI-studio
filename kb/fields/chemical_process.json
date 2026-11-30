@@ -1,0 +1,1866 @@
+{
+ "group": "fields/chemical_process",
+ "entries": [
+  {
+   "id": "chemical_process/field",
+   "type": "field",
+   "field": "chemical_process",
+   "name": {
+    "vi": "Hoá chất – quá trình",
+    "en": "Chemical and process engineering"
+   },
+   "summary": {
+    "vi": "Gói ngành Hoá chất – quá trình."
+   },
+   "status": "draft",
+   "symbols": "P&ID: ISO 10628, ISA-5.1",
+   "trusted_sources": [
+    "CSB (Mỹ)",
+    "HSE (Anh)",
+    "AIChE"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "chemical_process/component/centrifugal_pump",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "bơm ly tâm",
+    "en": "centrifugal pump"
+   },
+   "summary": {
+    "vi": "Bơm động học: chất lỏng vào mắt (tâm) bánh công tác, cánh quay hất chất lỏng ra mép với vận tốc và áp cao, vỏ bơm (buồng xoắn) đổi một phần vận tốc thành áp. Thường quay 1.800 hoặc 3.600 vòng/phút (nối trực tiếp động cơ). Cánh cong ngược cho đặc tính công suất tự giới hạn. Bơm nhiều tầng ghép nhiều bánh nối tiếp, mỗi tầng tăng áp còn lưu lượng giữ nguyên. Luật tỉ lệ: gấp đôi tốc độ thì lưu lượng ×2, cột áp ×4, công suất ×8. Phải giữ NPSHA lớn hơn NPSHR ít nhất 25% để tránh xâm thực.",
+    "en": "Rotodynamic pump: liquid enters the impeller eye, vanes fling it outward, and the casing converts velocity into pressure; multistage pumps put impellers in series."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "impeller_vanes_min",
+     "value": 2,
+     "unit": "cánh",
+     "src": "wermac_centrifugal_pump",
+     "note": "bánh công tác có từ 2 cánh trở lên; kiểu hở, nửa hở (kín không được trang mô tả)"
+    },
+    {
+     "key": "multistage_rule",
+     "value": "mỗi tầng tăng áp, lưu lượng không đổi",
+     "src": "wermac_centrifugal_pump"
+    },
+    {
+     "key": "common_speeds",
+     "range": [
+      1800,
+      3600
+     ],
+     "unit": "vòng/phút",
+     "src": "doe_pumping_system_sourcebook",
+     "note": "bơm thường quay 1.800 hoặc 3.600 vòng/phút; nguồn Mỹ"
+    },
+    {
+     "key": "npsh_margin_rule",
+     "value": 25,
+     "unit": "% (NPSHA hơn NPSHR)",
+     "src": "doe_pumping_system_sourcebook"
+    },
+    {
+     "key": "npsh3_head_drop",
+     "value": 3,
+     "unit": "% giảm cột áp",
+     "src": "doe_pumping_system_sourcebook",
+     "note": "định nghĩa NPSHR theo Hydraulic Institute"
+    },
+    {
+     "key": "specific_speed_range",
+     "range": [
+      500,
+      10000
+     ],
+     "unit": "",
+     "src": "doe_pumping_system_sourcebook",
+     "note": "bánh công tác tiêu chuẩn (đơn vị Mỹ: vòng/phút, gpm, ft)"
+    },
+    {
+     "key": "specific_speed_best_efficiency",
+     "range": [
+      2000,
+      3000
+     ],
+     "unit": "",
+     "src": "doe_pumping_system_sourcebook"
+    },
+    {
+     "key": "example_pump_designation",
+     "value": "4x1.5-6",
+     "src": "doe_pumping_system_sourcebook",
+     "note": "cửa hút 4 in, cửa đẩy 1,5 in, bánh công tác 6 in"
+    },
+    {
+     "key": "example_pump_efficiency",
+     "value": 74,
+     "unit": "%",
+     "src": "doe_pumping_system_sourcebook",
+     "note": "bơm 4x1.5-6, động cơ 5 hp, NPSHR 6 ft"
+    },
+    {
+     "key": "example_pump_motor",
+     "value": 5,
+     "unit": "hp",
+     "src": "doe_pumping_system_sourcebook"
+    },
+    {
+     "key": "example_pump_npshr",
+     "value": 6,
+     "unit": "ft",
+     "src": "doe_pumping_system_sourcebook"
+    },
+    {
+     "key": "affinity_speed_doubling_flow",
+     "value": 2,
+     "unit": "lần",
+     "src": "byu_che374_pump_scaling",
+     "note": "tăng tốc độ gấp 2: lưu lượng ×2"
+    },
+    {
+     "key": "affinity_speed_doubling_head",
+     "value": 4,
+     "unit": "lần",
+     "src": "byu_che374_pump_scaling"
+    },
+    {
+     "key": "affinity_speed_doubling_power",
+     "value": 8,
+     "unit": "lần",
+     "src": "byu_che374_pump_scaling"
+    },
+    {
+     "key": "backward_curved_blade_power",
+     "value": "cánh cong ngược: công suất đạt cực đại rồi giảm khi lưu lượng tăng thêm, động cơ theo điểm thiết kế không bị quá tải",
+     "src": "nptel_fluid_machinery_lecture35"
+    },
+    {
+     "key": "impeller_classes",
+     "value": "dòng hướng kính, dòng hỗn hợp, dòng hướng trục",
+     "src": "doe_pumping_system_sourcebook"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "front",
+     "side"
+    ],
+    "section": "cắt qua mặt phẳng bánh công tác (nhìn dọc trục) để thấy buồng xoắn ốc mở rộng dần tới cửa ra tiếp tuyến; cắt dọc trục để thấy mắt bánh, trục, phớt cơ khí, ổ đỡ",
+    "parts_order": [
+     "vỏ bơm (buồng xoắn) và cửa ra",
+     "bánh công tác với cánh cong ngược chiều quay",
+     "mắt bánh và cửa hút đồng trục",
+     "tấm lưng",
+     "phớt cơ khí",
+     "trục, ổ đỡ, khớp nối",
+     "động cơ điện"
+    ],
+    "lod": {
+     "<80px": "hình ốc sên với ống hút ở tâm và ống đẩy tiếp tuyến, khối động cơ cạnh",
+     "80-400px": "thấy bánh công tác qua cửa sổ cắt, mũi tên dòng vào tâm ra mép",
+     ">400px": "cánh cong, khe hở lưỡi cắt (cutwater), phớt, ổ bi, bệ máy"
+    },
+    "motion": "bánh quay đều; hạt lỏng đi theo đường xoắn ốc từ tâm ra mép rồi chạy quanh buồng xoắn tới cửa ra; xâm thực: bọt hơi nhỏ xuất hiện ở mép vào cánh và vỡ",
+    "colors": "vỏ gang xám hoặc thép; bánh công tác đồng thau/inox; chất lỏng xanh dương",
+    "pitfalls": [
+     "cửa hút phải đồng trục với trục bơm, cửa đẩy tiếp tuyến với buồng xoắn",
+     "cánh cong ngược chiều quay (backward-curved), không cong xuôi",
+     "không vẽ bánh công tác như chân vịt",
+     "Trục quay 1.800 hoặc 3.600 vòng/phút: bánh công tác chuyển động quá nhanh để thấy từng cánh; vẽ mờ chuyển động"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/failure/cavitation",
+    "core/law/bernoulli",
+    "fluid_power/component/hydraulic_pump",
+    "chemical_process/component/piping"
+   ],
+   "failures": [
+    "core/failure/cavitation",
+    "core/failure/seal_failure",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "wermac_centrifugal_pump",
+    "doe_pumping_system_sourcebook",
+    "nptel_fluid_machinery_lecture35",
+    "byu_che374_pump_scaling"
+   ],
+   "tags": [
+    "bơm ly tâm",
+    "bánh công tác",
+    "buồng xoắn",
+    "centrifugal pump",
+    "impeller",
+    "volute",
+    "NPSH",
+    "xâm thực"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "suction_to_discharge_diameter": {
+     "value": 2.67,
+     "default": 2.67,
+     "unit": "",
+     "src": "doe_pumping_system_sourcebook",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "ví dụ bơm 4x1.5-6 trong tài liệu DOE: cửa hút 4 in / cửa đẩy 1,5 in; không phải dải chung"
+    },
+    "impeller_to_suction_diameter": {
+     "value": 1.5,
+     "default": 1.5,
+     "unit": "",
+     "src": "doe_pumping_system_sourcebook",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "bánh công tác 6 in / cửa hút 4 in, theo ví dụ bơm 4x1.5-6; không phải dải chung"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "(ví dụ trong tài liệu DOE/Hydraulic Institute, không nêu hãng)",
+     "model": "bơm ly tâm 4x1.5-6, 5 hp",
+     "src": "doe_pumping_system_sourcebook"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "ansi_pump_flow_head_range",
+     "value": "chưa có số công suất/cột áp cho một mẫu hãng cụ thể",
+     "note": "trang Goulds 3196 chỉ có bản phân phối (Motralec/DirectIndustry) hoặc CV 3196, không phải trang hãng; bỏ qua"
+    }
+   ]
+  },
+  {
+   "id": "chemical_process/component/chemical_reactor",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "thiết bị phản ứng",
+    "en": "chemical reactor"
+   },
+   "summary": {
+    "vi": "Bình hoặc ống nơi phản ứng hoá học được giữ ở nhiệt độ, áp suất, thời gian lưu mong muốn. Ba dạng lý tưởng: mẻ (bình kín có cánh khuấy và áo gia nhiệt/làm mát), khuấy liên tục (CSTR) và ống dòng đẩy (PFR). Cùng một phản ứng bậc 2 thì CSTR cần thể tích lớn hơn PFR rất nhiều vì CSTR luôn chạy ở tốc độ thấp nhất (điều kiện ra). Với phản ứng toả nhiệt, khả năng tải nhiệt của áo/cuộn làm mát quyết định an toàn.",
+    "en": "Vessel or tube that holds a reaction at set temperature, pressure and residence time; batch, CSTR and plug-flow types; cooling capacity governs safety for exothermic reactions."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "t2_reactor_volume",
+     "value": 2450,
+     "unit": "gal",
+     "src": "csb_t2_laboratories",
+     "note": "mẫu: lò phản ứng mẻ T2 Laboratories (CSB 2008-3-I-FL)"
+    },
+    {
+     "key": "t2_reactor_volume_m3",
+     "value": 9.27,
+     "unit": "m3",
+     "derived": true,
+     "src": "csb_t2_laboratories",
+     "note": "2.450 gal × 3,785 L/gal"
+    },
+    {
+     "key": "t2_head_thickness",
+     "value": 3,
+     "unit": "in",
+     "src": "csb_t2_laboratories"
+    },
+    {
+     "key": "t2_mawp",
+     "value": 600,
+     "unit": "psig",
+     "src": "csb_t2_laboratories",
+     "note": "đã hạ từ 1.200 psig xuống 600 psig khi cải tạo 2001"
+    },
+    {
+     "key": "t2_cooling_jacket_coverage",
+     "value": 0.75,
+     "unit": "phần chiều cao thân",
+     "src": "csb_t2_laboratories",
+     "note": "áo nước phủ phần dưới thân bình; nước phun vào và cho sôi"
+    },
+    {
+     "key": "pfr_rate_profile",
+     "value": "tốc độ phản ứng cao nhất ở đầu vào ống, giảm dần dọc chiều dài",
+     "src": "wermac_reactor"
+    },
+    {
+     "key": "example_cstr_volume",
+     "value": 152,
+     "unit": "m3",
+     "src": "wustl_che471_ideal_reactors",
+     "note": "ví dụ bài giảng: phản ứng bậc 2, độ chuyển hoá 0,95, 38 mol/phút"
+    },
+    {
+     "key": "example_pfr_volume",
+     "value": 7.6,
+     "unit": "m3",
+     "src": "wustl_che471_ideal_reactors",
+     "note": "cùng bài toán"
+    },
+    {
+     "key": "example_batch_volume",
+     "value": 10,
+     "unit": "m3",
+     "src": "wustl_che471_ideal_reactors",
+     "note": "cùng bài toán; ngừng giữa mẻ 60 phút"
+    },
+    {
+     "key": "example_batch_downtime",
+     "value": 60,
+     "unit": "phút",
+     "src": "wustl_che471_ideal_reactors"
+    },
+    {
+     "key": "example_cstr_to_pfr_volume_ratio",
+     "value": 20,
+     "unit": "lần",
+     "derived": true,
+     "src": "wustl_che471_ideal_reactors",
+     "note": "152 m3 / 7,6 m3 = 20"
+    },
+    {
+     "key": "example_pfr_inlet_rate",
+     "value": 0.1,
+     "unit": "mol/(L·phút)",
+     "src": "wustl_che471_ideal_reactors",
+     "note": "tốc độ phản ứng ở đầu vào ống"
+    },
+    {
+     "key": "example_pfr_outlet_rate",
+     "value": 0.00025,
+     "unit": "mol/(L·phút)",
+     "src": "wustl_che471_ideal_reactors",
+     "note": "2,5×10⁻⁴ ở đầu ra; tốc độ giảm dần dọc ống"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc tâm bình: thành thép + khe áo làm mát (gạch khác chiều), trục khuấy từ nắp xuống, cánh khuấy gần đáy; lớp chất lỏng màu theo nhiệt độ",
+    "parts_order": [
+     "áo làm mát/gia nhiệt và cửa nước",
+     "thân bình thép (đáy elip, nắp bích bắt bu lông)",
+     "đĩa nổ/van an toàn trên nắp",
+     "động cơ và hộp giảm tốc trên nắp",
+     "trục và cánh khuấy",
+     "cuộn làm mát trong (nếu có)",
+     "khối phản ứng"
+    ],
+    "lod": {
+     "<80px": "trụ đứng đáy cong, động cơ nhỏ trên nắp",
+     "80-400px": "thấy áo làm mát bao 3/4 thân, ống vào/ra, đĩa nổ",
+     ">400px": "bích nắp và bu lông, vách chắn, cánh khuấy, cảm biến nhiệt"
+    },
+    "motion": "cánh khuấy quay; dòng tuần hoàn trong bình; nhiệt truyền từ khối phản ứng qua thành ra nước áo (mũi tên cam → xanh)",
+    "colors": "thép không gỉ sáng hoặc thép cacbon sơn; chất lỏng nóng chuyển cam khi quá nhiệt; nước làm mát xanh",
+    "pitfalls": [
+     "áo làm mát chỉ phủ phần dưới thân, không phủ nắp",
+     "đĩa nổ/van an toàn phải nằm trên nắp, ở pha hơi",
+     "trục khuấy xuyên nắp qua phớt, không xuyên đáy (trừ thiết kế đặc biệt)",
+     "Ba dạng lò khác nhau về hình: mẻ là bình kín, CSTR có cửa vào và ra liên tục, PFR là ống dài; không vẽ cánh khuấy trong PFR"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/incident/runaway_reaction",
+    "chemical_process/component/relief_valve",
+    "chemical_process/component/heat_exchanger"
+   ],
+   "failures": [
+    "chemical_process/incident/runaway_reaction",
+    "core/failure/overheating"
+   ],
+   "reference_products": [
+    {
+     "maker": "T2 Laboratories (tự chế tạo/cải tạo)",
+     "model": "lò phản ứng mẻ MCMT 2.450 gal",
+     "src": "csb_t2_laboratories"
+    }
+   ],
+   "sources": [
+    "wermac_reactor",
+    "csb_t2_laboratories",
+    "wustl_che471_ideal_reactors"
+   ],
+   "tags": [
+    "thiết bị phản ứng",
+    "nồi phản ứng",
+    "lò phản ứng mẻ",
+    "CSTR",
+    "PFR",
+    "chemical reactor",
+    "batch reactor",
+    "áo làm mát"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "chemical_process/component/control_valve",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "van điều khiển",
+    "en": "control valve"
+   },
+   "summary": {
+    "vi": "Phần tử chấp hành cuối của vòng điều khiển: bộ điều khiển so giá trị đo với điểm đặt rồi ra lệnh; bộ định vị đổi tín hiệu 4-20 mA thành áp khí 3-15 psig cấp cho màng bộ chấp hành, lò xo cân lại, ty van dịch và đưa nút van lại gần hoặc xa bệ để tiết lưu dòng. Kiểu phổ biến là van cầu (globe); van bướm, van bi cũng dùng để tiết lưu. Khi mất khí/điện, van tự về vị trí đóng (fail-closed) hoặc mở (fail-open) tuỳ thiết kế.",
+    "en": "Final control element: an actuator moves the stem and plug relative to the seat to throttle flow on a controller's command; globe valves are the common type."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "control_loop",
+     "value": "cảm biến → bộ phát → bộ điều khiển (so điểm đặt) → van",
+     "src": "wermac_control_valve"
+    },
+    {
+     "key": "pressure_class_example",
+     "value": "Class 150 / Class 300",
+     "src": "wermac_control_valve"
+    },
+    {
+     "key": "pneumatic_signal_range",
+     "range": [
+      3,
+      15
+     ],
+     "unit": "psig",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "tương đương 20,7 đến 103 kPa; đưa van từ 0 đến 100% hành trình"
+    },
+    {
+     "key": "pneumatic_signal_range_kpa",
+     "range": [
+      20.7,
+      103
+     ],
+     "unit": "kPa",
+     "src": "emerson_control_valve_handbook_6e"
+    },
+    {
+     "key": "electronic_signal_range",
+     "range": [
+      4,
+      20
+     ],
+     "unit": "mA DC",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "bộ định vị đổi dòng thành áp khí cấp cho bộ chấp hành"
+    },
+    {
+     "key": "inherent_characteristics",
+     "value": "tuyến tính, phần trăm đều, mở nhanh",
+     "src": "emerson_control_valve_handbook_6e"
+    },
+    {
+     "key": "failure_positions",
+     "value": "fail-closed (mất năng lượng thì đóng) hoặc fail-open (mất năng lượng thì mở)",
+     "src": "emerson_control_valve_handbook_6e"
+    },
+    {
+     "key": "example_actuator_diaphragm_area",
+     "value": 100,
+     "unit": "in2",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "ví dụ bộ chấp hành mở bằng khí; không phải kích thước chung"
+    },
+    {
+     "key": "example_actuator_bench_set",
+     "range": [
+      6,
+      15
+     ],
+     "unit": "psig",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "dải làm việc khi lắp 3-15 psig; 3 psig đầu thắng nén trước lò xo"
+    },
+    {
+     "key": "example_actuator_precompression_force",
+     "value": 300,
+     "unit": "lbf",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "3 psig × 100 in²"
+    },
+    {
+     "key": "class150_rating_wcc_ambient",
+     "value": 19.8,
+     "unit": "bar",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "thân đúc ASTM A216 WCC, −29 đến 38 °C (ASME B16.34-2013)"
+    },
+    {
+     "key": "class300_rating_wcc_ambient",
+     "value": 51.7,
+     "unit": "bar",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "cùng điều kiện"
+    },
+    {
+     "key": "class150_rating_wcc_200c",
+     "value": 13.8,
+     "unit": "bar",
+     "src": "emerson_control_valve_handbook_6e",
+     "note": "áp cho phép giảm khi nhiệt độ tăng"
+    },
+    {
+     "key": "texas_city_level_valve_closed",
+     "value": 3,
+     "unit": "giờ (hơn)",
+     "src": "csb_bp_texas_city",
+     "note": "ví dụ hỏng do vận hành: van điều khiển mức đáy tháp để đóng >3 giờ khi khởi động, tháp đầy tràn"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt dọc thân van cầu: đường dòng hình chữ S qua cửa bệ; nút van trên ty; trên cùng là vỏ màng hình nấm với lò xo",
+    "parts_order": [
+     "cơ cấu chấp hành màng (vỏ hình đĩa đôi), lò xo",
+     "khung (yoke) và thước chỉ hành trình",
+     "bộ định vị (positioner) gắn bên hông",
+     "nắp van (bonnet) và hộp tết",
+     "ty van",
+     "nút van và bệ (trim)",
+     "thân van có bích hai đầu"
+    ],
+    "lod": {
+     "<80px": "thân van hình cầu giữa ống + 'mũ nấm' phía trên",
+     "80-400px": "thấy yoke, ty, positioner, bích",
+     ">400px": "mặt cắt nút–bệ, lò xo trong vỏ màng, ống khí cấp"
+    },
+    "motion": "tín hiệu khí 3-15 psig vào màng → ty tịnh tiến lên/xuống một quãng hành trình ngắn → khe giữa nút và bệ đổi → dòng mạnh/yếu",
+    "colors": "thân thép đúc sơn xám/xanh; vỏ màng sơn màu hãng; ty inox sáng",
+    "pitfalls": [
+     "ký hiệu P&ID van điều khiển có cơ cấu chấp hành (vòm) phía trên thân hai tam giác",
+     "không nhầm với van an toàn (lò xo trong nắp, xả ra ống thoát)",
+     "Van fail-closed hay fail-open quyết định vị trí lò xo (đẩy nút xuống hay lên): vẽ lò xo theo đúng kiểu, không tuỳ ý"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/piping",
+    "chemical_process/component/relief_valve",
+    "fluid_power/component/directional_valve"
+   ],
+   "failures": [
+    "core/failure/cavitation",
+    "core/failure/erosion",
+    "core/failure/seal_failure"
+   ],
+   "sources": [
+    "wermac_control_valve",
+    "csb_bp_texas_city",
+    "emerson_control_valve_handbook_6e"
+   ],
+   "tags": [
+    "van điều khiển",
+    "van tự động",
+    "control valve",
+    "globe valve",
+    "positioner",
+    "cơ cấu chấp hành màng"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Emerson (Fisher)",
+     "model": "van điều khiển cầu + bộ chấp hành màng–lò xo (theo Control Valve Handbook, ấn bản 6)",
+     "src": "emerson_control_valve_handbook_6e"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "stroke_length",
+     "value": "hành trình ty van (cm/in) chưa có số chung; phụ thuộc cỡ van",
+     "note": "không ghi 'vài cm' như bản cũ; chỉ dùng chuyển động tương đối"
+    }
+   ]
+  },
+  {
+   "id": "chemical_process/component/distillation_column",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "tháp chưng cất",
+    "en": "distillation column"
+   },
+   "summary": {
+    "vi": "Tháp đứng tách hỗn hợp lỏng theo độ bay hơi: hơi từ nồi đun đáy (reboiler) đi lên qua các đĩa hoặc lớp đệm, gặp lỏng hồi lưu đi xuống; cấu tử nhẹ giàu dần lên đỉnh, nặng xuống đáy. Đĩa cách đều 0,5–0,9 m tuỳ đường kính, lỏng chảy qua gờ tràn và ống chảy chuyền so le.",
+    "en": "Vertical vessel separating liquids by volatility: vapour rises through trays or packing against down-flowing reflux; trays spaced 0.5–0.9 m."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "tray_spacing_d_le_1m",
+     "value": 500,
+     "unit": "mm",
+     "src": "nptel_distillation_design"
+    },
+    {
+     "key": "tray_spacing_d_1_3m",
+     "value": 600,
+     "unit": "mm",
+     "src": "nptel_distillation_design"
+    },
+    {
+     "key": "tray_spacing_d_3_4m",
+     "value": 750,
+     "unit": "mm",
+     "src": "nptel_distillation_design"
+    },
+    {
+     "key": "tray_spacing_d_4_8m",
+     "value": 900,
+     "unit": "mm",
+     "src": "nptel_distillation_design"
+    },
+    {
+     "key": "weir_height",
+     "range": [
+      40,
+      90
+     ],
+     "unit": "mm",
+     "src": "nptel_distillation_design",
+     "note": "áp ≥ khí quyển; chân không 6–12 mm"
+    },
+    {
+     "key": "sieve_hole_diameter",
+     "range": [
+      3,
+      12
+     ],
+     "unit": "mm",
+     "src": "nptel_distillation_design"
+    },
+    {
+     "key": "design_flood_fraction",
+     "range": [
+      0.8,
+      0.85
+     ],
+     "unit": "",
+     "src": "nptel_distillation_design",
+     "note": "≤75% nếu chất lỏng tạo bọt"
+    },
+    {
+     "key": "texas_city_splitter_height",
+     "value": 52,
+     "unit": "m",
+     "src": "csb_bp_texas_city",
+     "note": "tháp tách raffinate BP Texas City"
+    },
+    {
+     "key": "texas_city_splitter_diameter",
+     "value": 3.8,
+     "unit": "m",
+     "src": "csb_bp_texas_city"
+    },
+    {
+     "key": "texas_city_splitter_trays",
+     "value": 70,
+     "unit": "đĩa",
+     "src": "csb_bp_texas_city"
+    }
+   ],
+   "proportions": {
+    "height_to_diameter": {
+     "range": [
+      13.6,
+      13.6
+     ],
+     "default": 13.6,
+     "unit": "",
+     "src": "csb_bp_texas_city",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo tháp raffinate BP Texas City 170 ft / 12,5 ft, không phải dải chung"
+    },
+    "downcomer_area_fraction": {
+     "range": [
+      0.1,
+      0.1
+     ],
+     "default": 0.1,
+     "unit": "",
+     "src": "nptel_distillation_design",
+     "basis": "industry_range",
+     "note": "giá trị giả định trong ví dụ thiết kế NPTEL"
+    },
+    "weir_length_to_diameter": {
+     "range": [
+      0.6,
+      0.8
+     ],
+     "default": 0.73,
+     "unit": "",
+     "src": "nptel_distillation_design",
+     "basis": "industry_range"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc nửa tháp: đĩa ngang cách đều, ống chảy chuyền bên trái–phải xen kẽ; lỏng (xanh) chảy ziczac xuống, hơi (cam nhạt) sủi lên qua lỗ đĩa",
+    "parts_order": [
+     "vỏ trụ thép, váy đỡ (skirt), thang và sàn công tác",
+     "bình ngưng đỉnh + bình hồi lưu",
+     "đường cấp liệu ở giữa thân",
+     "các đĩa (lỗ/van/chóp) hoặc lớp đệm",
+     "ống chảy chuyền và gờ tràn",
+     "nồi đun đáy (reboiler) và đường tháo đáy"
+    ],
+    "lod": {
+     "<80px": "ống đứng mảnh cao (H/D ~10–15) với sàn công tác vòng",
+     "80-400px": "thấy các vòng sàn, ống hơi đỉnh đi xuống bình ngưng, reboiler cạnh chân",
+     ">400px": "cắt thấy đĩa, chụp chóp hoặc van, mực lỏng trên đĩa, ống chảy chuyền"
+    },
+    "motion": "lỏng chảy tràn qua gờ, rơi xuống ống chảy chuyền sang đĩa dưới; hơi sủi bọt lên; gradient màu đỉnh mát – đáy nóng",
+    "colors": "vỏ thép sơn xám hoặc bọc cách nhiệt nhôm bạc; nóng (đáy) = cam, mát (đỉnh) = xanh chỉ cho dòng",
+    "pitfalls": [
+     "ống chảy chuyền phải so le trái–phải giữa các đĩa liên tiếp",
+     "tháp công nghiệp rất mảnh – đừng vẽ mập như bồn chứa",
+     "reboiler và bình ngưng là thiết bị riêng nối ống, không nằm trong tháp"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/heat_exchanger",
+    "chemical_process/incident/vapor_cloud_explosion",
+    "chemical_process/component/relief_valve"
+   ],
+   "failures": [
+    "chemical_process/incident/vapor_cloud_explosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "BP Texas City",
+     "model": "Raffinate splitter tower (70 đĩa)",
+     "src": "csb_bp_texas_city"
+    }
+   ],
+   "sources": [
+    "nptel_distillation_design",
+    "csb_bp_texas_city"
+   ],
+   "tags": [
+    "tháp chưng cất",
+    "tháp tách",
+    "đĩa lỗ",
+    "đĩa chóp",
+    "distillation column",
+    "tray",
+    "reflux",
+    "reboiler"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "chemical_process/component/heat_exchanger",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "bộ trao đổi nhiệt ống chùm",
+    "en": "shell-and-tube heat exchanger"
+   },
+   "summary": {
+    "vi": "Truyền nhiệt giữa hai dòng không trộn lẫn: một dòng chảy trong bó ống, dòng kia chảy trong vỏ quanh ống, bị vách ngăn ép đi ziczac để tăng truyền nhiệt. Kiểu theo TEMA: mặt sàng cố định, đầu nổi, ống chữ U.",
+    "en": "Transfers heat between two streams: one inside a tube bundle, the other in the shell, forced across tubes by segmental baffles; TEMA fixed-tubesheet, floating-head and U-tube types."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "tube_od_common",
+     "range": [
+      19.05,
+      25.4
+     ],
+     "unit": "mm",
+     "src": "nptel_heat_exchanger_design",
+     "note": "3/4 in hoặc 1 in"
+    },
+    {
+     "key": "tube_passes",
+     "range": [
+      1,
+      16
+     ],
+     "unit": "lượt",
+     "src": "nptel_heat_exchanger_design",
+     "note": "hay dùng 1, 2, 4"
+    },
+    {
+     "key": "baffle_cut",
+     "range": [
+      15,
+      45
+     ],
+     "unit": "% đường kính",
+     "src": "nptel_heat_exchanger_design",
+     "note": "hay dùng 25%"
+    },
+    {
+     "key": "tube_side_velocity_min",
+     "value": 1,
+     "unit": "m/s",
+     "src": "nptel_heat_exchanger_design"
+    },
+    {
+     "key": "williams_reboiler_tubes",
+     "value": 3020,
+     "unit": "ống Ø3/4 in",
+     "src": "csb_williams_geismar"
+    },
+    {
+     "key": "williams_reboiler_shell_length",
+     "value": 18.5,
+     "unit": "ft",
+     "src": "csb_williams_geismar"
+    },
+    {
+     "key": "williams_reboiler_mawp",
+     "value": 300,
+     "unit": "psig",
+     "src": "csb_williams_geismar"
+    },
+    {
+     "key": "tube_lengths_standard",
+     "range": [
+      1.83,
+      7.32
+     ],
+     "unit": "m",
+     "src": "nptel_hx_tube_lengths",
+     "note": "6, 8, 12, 16, 20, 24 ft; đổi 6 ft = 1,83 m, 24 ft = 7,32 m",
+     "derived": true
+    },
+    {
+     "key": "williams_reboiler_overall_length",
+     "value": 24.67,
+     "unit": "ft",
+     "src": "csb_williams_geismar_exchanger_length",
+     "note": "CSB: dài 24 ft 8 in đầu-đến-đầu; 24 + 8/12 = 24,67 ft",
+     "derived": true
+    }
+   ],
+   "proportions": {
+    "baffle_spacing_to_shell_id": {
+     "range": [
+      0.2,
+      1.0
+     ],
+     "default": 0.5,
+     "unit": "",
+     "src": "nptel_heat_exchanger_design",
+     "basis": "industry_range"
+    },
+    "tube_pitch_to_od": {
+     "range": [
+      1.25,
+      2.0
+     ],
+     "default": 1.25,
+     "unit": "",
+     "src": "nptel_heat_exchanger_design",
+     "basis": "industry_range",
+     "note": "1,25 trong ví dụ; reboiler 1,5–2"
+    },
+    "shell_length_to_diameter": {
+     "range": [
+      3.7,
+      3.7
+     ],
+     "default": 3.7,
+     "unit": "",
+     "src": "csb_williams_geismar",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo reboiler Williams EA-425B: vỏ 18,5 ft / >5 ft; không phải dải chung"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "cắt dọc: vỏ, hai mặt sàng, bó ống song song, vách ngăn khuyết xen kẽ trên/dưới; đầu kênh (channel) có vách chia lượt",
+    "parts_order": [
+     "vỏ trụ và đế yên ngựa (saddle)",
+     "đầu kênh và nắp bích",
+     "mặt sàng",
+     "bó ống",
+     "vách ngăn và thanh giằng",
+     "vòi phun vỏ/ống"
+    ],
+    "lod": {
+     "<80px": "trụ nằm ngang trên hai yên ngựa, hai vòi trên vỏ",
+     "80-400px": "thấy bích đầu kênh, vòi vào/ra hai phía",
+     ">400px": "cắt thấy bó ống, vách ngăn, mũi tên hai dòng ngược chiều"
+    },
+    "motion": "dòng ống chảy thẳng (có thể quay đầu ở đầu kênh); dòng vỏ ziczac quanh vách ngăn; màu nóng cam nhạt dần sang xanh",
+    "colors": "vỏ thép cacbon sơn xám; ống đồng/thép/inox; dòng nóng cam, lạnh xanh",
+    "pitfalls": [
+     "vách ngăn khuyết xen kẽ, không phải đĩa kín",
+     "bó ống chiếm gần đầy vỏ – không vẽ vài ống lưa thưa",
+     "vỏ phía bị cô lập hai đầu bằng van mà không có van an toàn = nguy cơ vỡ (vụ Williams)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/distillation_column",
+    "chemical_process/incident/bleve",
+    "core/law/fourier_conduction",
+    "core/law/newton_cooling"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "chemical_process/incident/bleve",
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "Williams Olefins Geismar",
+     "model": "Reboiler EA-425B (TEMA ống chùm, propan phía vỏ)",
+     "src": "csb_williams_geismar"
+    }
+   ],
+   "sources": [
+    "nptel_heat_exchanger_design",
+    "csb_williams_geismar",
+    "nptel_hx_tube_lengths",
+    "csb_williams_geismar_exchanger_length"
+   ],
+   "tags": [
+    "bộ trao đổi nhiệt",
+    "ống chùm",
+    "shell and tube",
+    "TEMA",
+    "vách ngăn",
+    "baffle",
+    "reboiler",
+    "bình ngưng"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "chemical_process/component/piping",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "đường ống công nghệ",
+    "en": "process piping"
+   },
+   "summary": {
+    "vi": "Mạng ống, co, tê, bích, van nối các thiết bị trong nhà máy, cỡ khoảng 1/2–80 inch theo ASME B31.3. Cỡ ống gọi theo NPS (đường kính danh định) và schedule (chiều dày thành); thành ống thường rất mỏng so với đường kính.",
+    "en": "In-plant network of pipe, fittings, flanges and valves (about NPS 1/2–80, ASME B31.3); size is NPS plus schedule (wall thickness)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "size_range",
+     "range": [
+      0.5,
+      80
+     ],
+     "unit": "in NPS",
+     "src": "wermac_piping_vs_pipeline"
+    },
+    {
+     "key": "code",
+     "value": "ASME B31.3 (công nghệ), B31.1 (điện lực)",
+     "src": "wermac_piping_vs_pipeline"
+    },
+    {
+     "key": "nps8_od",
+     "value": 219,
+     "unit": "mm",
+     "src": "wermac_pipe_dimensions"
+    },
+    {
+     "key": "nps8_sch40_wall",
+     "value": 8.18,
+     "unit": "mm",
+     "src": "wermac_pipe_dimensions"
+    },
+    {
+     "key": "nps8_sch80_wall",
+     "value": 12.7,
+     "unit": "mm",
+     "src": "wermac_pipe_dimensions"
+    },
+    {
+     "key": "nps12_od",
+     "value": 323.9,
+     "unit": "mm",
+     "src": "wermac_pipe_dimensions"
+    },
+    {
+     "key": "nps6_od",
+     "value": 168.3,
+     "unit": "mm",
+     "src": "wermac_pipe_dimensions"
+    },
+    {
+     "key": "chevron_line_wall_original",
+     "value": 0.322,
+     "unit": "in",
+     "src": "csb_chevron_richmond",
+     "note": "0,322 in = đúng chiều dày NPS 8 Sch 40 (8,18 mm) theo bảng B36.10"
+    },
+    {
+     "key": "chevron_line_conditions",
+     "value": "~640 °F, ~55 psig, ~10.800 thùng/ngày dầu gas nhẹ",
+     "src": "csb_chevron_richmond"
+    },
+    {
+     "key": "sulfidation_rate_factor",
+     "value": 16,
+     "unit": "lần",
+     "src": "csb_chevron_richmond",
+     "note": "thép cacbon silic <0,10% ăn mòn nhanh tới 16 lần trong khoảng 450–1.000 °F"
+    }
+   ],
+   "proportions": {
+    "wall_to_od_nps8_sch40": {
+     "range": [
+      0.037,
+      0.037
+     ],
+     "default": 0.037,
+     "unit": "",
+     "src": "wermac_pipe_dimensions",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "8,18 / 219; ống 8 in Sch 40"
+    },
+    "wall_to_od_nps8_sch80": {
+     "range": [
+      0.058,
+      0.058
+     ],
+     "default": 0.058,
+     "unit": "",
+     "src": "wermac_pipe_dimensions",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "12,70 / 219"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "mặt cắt ngang ống: vành mỏng (≈4% OD với Sch 40); khi vẽ ăn mòn sulfua hoá, thành mỏng đều quanh chu vi",
+    "parts_order": [
+     "lớp cách nhiệt bọc nhôm (nếu ống nóng)",
+     "ống thép",
+     "bích + bu lông + gioăng",
+     "co 90°, tê, giảm",
+     "giá đỡ, giá ống (pipe rack)"
+    ],
+    "lod": {
+     "<80px": "đường kép song song",
+     "80-400px": "thấy bích (vòng bu lông), co, van",
+     ">400px": "đầu bu lông, mối hàn chu vi, nhãn chiều dòng"
+    },
+    "motion": "mũi tên chiều dòng; khi vỡ: vết nứt dọc mở ra, tia hơi trắng",
+    "colors": "thép cacbon xám/gỉ nâu nhạt; cách nhiệt bọc nhôm bạc; mã màu dòng theo chất",
+    "pitfalls": [
+     "OD ống cố định theo NPS, đổi schedule thì đường kính trong đổi",
+     "bích có số lỗ bu lông chẵn (4, 8, 12…)",
+     "giá ống (pipe rack) có nhiều tầng ống song song"
+    ]
+   },
+   "parts": [
+    "chemical_process/component/control_valve",
+    "chemical_process/component/relief_valve"
+   ],
+   "related": [
+    "oil_gas_mining/structure/pipeline",
+    "fluid_power/incident/water_hammer"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "fluid_power/incident/water_hammer",
+    "core/failure/erosion",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "wermac_piping_vs_pipeline",
+    "wermac_pipe_dimensions",
+    "csb_chevron_richmond"
+   ],
+   "tags": [
+    "đường ống",
+    "ống công nghệ",
+    "NPS",
+    "schedule",
+    "piping",
+    "pipe rack",
+    "ăn mòn sulfua hoá",
+    "Chevron Richmond"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "chemical_process/component/relief_valve",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "van an toàn (van xả áp)",
+    "en": "pressure relief valve"
+   },
+   "summary": {
+    "vi": "Van tự động mở khi áp vượt áp đặt: lò xo ép đĩa van lên vòi; khi lực áp dưới đĩa thắng lực lò xo, đĩa nâng và xả lưu chất ra ống thoát (đuốc, bình xả hoặc khí quyển), rồi đóng lại khi áp giảm. Van 'safety' bật mở nhanh cho khí/hơi, van 'relief' mở dần cho chất lỏng.",
+    "en": "Spring-loaded valve that lifts when inlet pressure exceeds set pressure, venting to a flare, blowdown drum or atmosphere, then reseats."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "overpressure_full_lift",
+     "value": 10,
+     "unit": "%",
+     "src": "wermac_pressure_relief",
+     "note": "quá áp trên áp đặt thường cho phép để đạt nâng hết cỡ, hệ không đốt"
+    },
+    {
+     "key": "texas_city_set_pressures",
+     "range": [
+      40,
+      42
+     ],
+     "unit": "psig",
+     "src": "csb_bp_texas_city",
+     "note": "3 van đặt 40, 41, 42 psig; cả 3 mở ~6 phút do cột lỏng tạo áp thuỷ tĩnh"
+    },
+    {
+     "key": "t2_rupture_disk",
+     "value": 400,
+     "unit": "psig",
+     "src": "csb_t2_laboratories",
+     "note": "đĩa nổ 4 in đặt 400 psig không xả nổi phản ứng mất kiểm soát; CSB: đặt 75 psig thì có lẽ xả được giai đoạn đầu"
+    },
+    {
+     "key": "williams_missing_prv",
+     "value": "không có",
+     "src": "csb_williams_geismar",
+     "note": "vỏ reboiler không có van an toàn riêng; van chặn cô lập nó khỏi van an toàn của tháp"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt dọc: vòi vào từ dưới, đĩa van trên vòi, lò xo cuộn trong nắp (bonnet), vít chỉnh trên cùng, cửa xả bên hông vuông góc",
+    "parts_order": [
+     "mũ chụp và tay giật",
+     "vít chỉnh lực lò xo",
+     "nắp (bonnet) và lò xo",
+     "dẫn hướng và đĩa van",
+     "vòi (nozzle)",
+     "thân góc với cửa xả lớn hơn cửa vào"
+    ],
+    "lod": {
+     "<80px": "thân chữ L với 'mũ' cao phía trên",
+     "80-400px": "thấy cửa vào dưới, cửa xả ngang to hơn, nắp chứa lò xo",
+     ">400px": "cắt thấy lò xo, đĩa, vòi, ống xếp (kiểu cân bằng)"
+    },
+    "motion": "áp tăng (thanh đo đỏ dần) → đĩa bật lên, lò xo nén → tia xả ra cửa ngang → áp giảm → đĩa đóng (blowdown)",
+    "colors": "thân thép đúc sơn đỏ/cam hoặc xám theo hãng; lò xo thép đen; khí xả trắng",
+    "pitfalls": [
+     "cửa xả lớn hơn và vuông góc với cửa vào",
+     "không đặt van chặn giữa thiết bị và van an toàn (bài học Williams)",
+     "phân biệt đĩa nổ (màng mỏng giữa hai bích) với van lò xo"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/chemical_reactor",
+    "chemical_process/incident/bleve",
+    "chemical_process/incident/runaway_reaction",
+    "hvac_thermal/incident/boiler_explosion"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "wermac_pressure_relief",
+    "csb_bp_texas_city",
+    "csb_t2_laboratories",
+    "csb_williams_geismar"
+   ],
+   "tags": [
+    "van an toàn",
+    "van xả áp",
+    "PSV",
+    "PRV",
+    "safety valve",
+    "relief valve",
+    "đĩa nổ",
+    "rupture disk",
+    "áp đặt"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "chemical_process/component/storage_tank",
+   "type": "component",
+   "field": "chemical_process",
+   "name": {
+    "vi": "bồn chứa",
+    "en": "storage tank"
+   },
+   "summary": {
+    "vi": "Bồn trụ đứng đáy phẳng chứa chất lỏng ở áp gần khí quyển (phần lớn theo API 650), mái nón/vòm cố định hoặc mái nổi trên mặt chất lỏng để giảm bay hơi; khí hoá lỏng có áp chứa trong bể cầu hoặc bồn nằm. Bồn đặt trong đê bao để giữ chất tràn.",
+    "en": "Flat-bottomed vertical cylinder at near-atmospheric pressure (mostly API 650) with fixed or floating roof, inside a bund; pressurised gases use spheres or bullets."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "diameter_range",
+     "range": [
+      2,
+      60
+     ],
+     "unit": "m",
+     "src": "wermac_storage_tanks"
+    },
+    {
+     "key": "lng_tank_height",
+     "value": 55,
+     "unit": "m",
+     "src": "wermac_storage_tanks"
+    },
+    {
+     "key": "lng_tank_diameter",
+     "value": 75,
+     "unit": "m",
+     "src": "wermac_storage_tanks"
+    },
+    {
+     "key": "horizontal_tank_max_l_d",
+     "value": 6,
+     "unit": "",
+     "src": "wermac_storage_tanks"
+    },
+    {
+     "key": "bund_capacity_rule",
+     "value": "bồn lớn nhất + 10% tổng các bồn còn lại",
+     "src": "wermac_storage_tanks"
+    },
+    {
+     "key": "buncefield_overflow_before_explosion",
+     "value": 24,
+     "unit": "phút",
+     "src": "hse_buncefield_comah"
+    },
+    {
+     "key": "capeco_overfill_volume",
+     "value": 4618,
+     "unit": "thùng",
+     "src": "csb_capeco"
+    },
+    {
+     "key": "capeco_fill_rate",
+     "value": 10500,
+     "unit": "thùng/giờ",
+     "src": "csb_capeco"
+    },
+    {
+     "key": "buncefield_tank912_capacity",
+     "value": 6000000,
+     "unit": "L",
+     "src": "hse_buncefield_tank912_capacity",
+     "note": "báo cáo Ban điều tra Buncefield: bể 912 dung tích 6 triệu lít"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "cắt dọc: thành gồm các vành tôn (shell course) dày dần xuống dưới; mái nổi là đĩa có pontoon nổi trên mặt chất lỏng với gioăng mép; đo mức bằng phao–thước dây",
+    "parts_order": [
+     "đê bao bê tông/đất",
+     "thành bồn (các vành tôn hàn), cầu thang xoắn quanh thành",
+     "mái nón/vòm hoặc mái nổi + gioăng mép",
+     "lỗ thông hơi, cửa đo, cửa người chui",
+     "đồng hồ mức và công tắc mức cao độc lập",
+     "ống nạp/xả ở chân bồn"
+    ],
+    "lod": {
+     "<80px": "trụ thấp bè (thường rộng hơn cao), mái hơi nhô",
+     "80-400px": "cầu thang xoắn, vòng gân gió, đê bao",
+     ">400px": "đường hàn vành, lỗ thông hơi, thiết bị đo mức"
+    },
+    "motion": "mực lỏng dâng; mái nổi lên theo; khi tràn: chất lỏng tràn qua lỗ thông hơi chảy xuống thành, mây hơi lan sát đất",
+    "colors": "thép sơn trắng/bạc (phản xạ nhiệt) hoặc xám; xăng vàng nhạt; mây hơi trắng đục",
+    "pitfalls": [
+     "bồn API 650 thường thấp và rộng, không mảnh như tháp",
+     "mái nổi ngoài: không có mái cố định, thấy thang lăn trên mặt mái",
+     "bể cầu chịu áp có chân cột quanh xích đạo – khác bồn trụ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/incident/vapor_cloud_explosion",
+    "chemical_process/incident/bleve",
+    "chemical_process/component/piping"
+   ],
+   "failures": [
+    "chemical_process/incident/vapor_cloud_explosion",
+    "core/failure/corrosion",
+    "core/failure/brittle_fracture"
+   ],
+   "sources": [
+    "wermac_storage_tanks",
+    "hse_buncefield_comah",
+    "csb_capeco",
+    "hse_buncefield_tank912_capacity"
+   ],
+   "tags": [
+    "bồn chứa",
+    "bể chứa xăng dầu",
+    "mái nổi",
+    "storage tank",
+    "floating roof",
+    "API 650",
+    "tràn bồn",
+    "overfill",
+    "đê bao"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "chemical_process/incident/bleve",
+   "type": "incident",
+   "field": "chemical_process",
+   "name": {
+    "vi": "nổ hơi chất lỏng sôi giãn nở (BLEVE)",
+    "en": "BLEVE (boiling liquid expanding vapour explosion)"
+   },
+   "summary": {
+    "vi": "Bình chứa khí hoá lỏng có áp (propan, LPG…) đang ở trên điểm sôi khí quyển bị vỡ đột ngột: áp tụt về khí quyển, chất lỏng sôi bùng thành hơi gần như tức thì, xé bình, văng mảnh; nếu chất dễ cháy bắt lửa thì thành quả cầu lửa. Nguyên nhân hay gặp: lửa nung thành bình phía pha hơi, hoặc bình bị cô lập rồi bị gia nhiệt mà không có van an toàn.",
+    "en": "Sudden failure of a vessel holding pressurised liquefied gas above its atmospheric boiling point; the liquid flashes, shattering the vessel, and a fireball follows if flammable."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "fireball_diameter_formula",
+     "value": "D = 5.8·M^(1/3)",
+     "src": "icheme_roberts_1982_fireball",
+     "note": "D [m] = 5,8·M^(1/3), M = kg nhiên liệu; dữ liệu tới 5.000 kg"
+    },
+    {
+     "key": "fireball_diameter_10t_example",
+     "value": 125,
+     "unit": "m",
+     "derived": true,
+     "src": "icheme_roberts_1982_fireball",
+     "note": "5,8 × 10000^(1/3) ≈ 5,8 × 21,5"
+    },
+    {
+     "key": "williams_date",
+     "value": "2013-06-13",
+     "src": "csb_williams_geismar"
+    },
+    {
+     "key": "williams_fatalities",
+     "value": 2,
+     "unit": "người",
+     "src": "csb_williams_geismar"
+    },
+    {
+     "key": "williams_injuries",
+     "value": 167,
+     "unit": "người",
+     "src": "csb_williams_geismar"
+    },
+    {
+     "key": "williams_failure_pressure",
+     "range": [
+      674,
+      1212
+     ],
+     "unit": "psig",
+     "src": "csb_williams_geismar",
+     "note": "CSB ước 674–1.212 psig; MAWP 300, thử thuỷ lực 450"
+    },
+    {
+     "key": "williams_heat_source_temp",
+     "value": 185,
+     "unit": "°F",
+     "src": "csb_williams_geismar",
+     "note": "nước quench nóng vào phía ống của reboiler bị cô lập"
+    },
+    {
+     "key": "williams_release",
+     "value": 30000,
+     "unit": "lb hydrocacbon (hơn)",
+     "src": "csb_williams_geismar"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt bình nằm: mực lỏng, pha hơi phía trên; vẽ thành bình phía pha hơi đỏ dần khi bị lửa nung",
+    "parts_order": [
+     "bình/bồn chứa khí hoá lỏng",
+     "pha hơi trên, pha lỏng dưới",
+     "nguồn nhiệt (lửa dưới bình hoặc dòng nóng trong ống)",
+     "van an toàn (thiếu hoặc không đủ)"
+    ],
+    "lod": {
+     "<80px": "bình nằm + quả cầu lửa tròn",
+     "80-400px": "4 khung: nung nóng → áp tăng → nứt → cầu lửa",
+     ">400px": "mảnh bình văng, nấm khói bốc lên trên cầu lửa"
+    },
+    "motion": "giai đoạn 1: áp kế tăng, van xả rít; 2: thành bình phồng/nứt; 3: chất lỏng bùng hơi (mây trắng nở cực nhanh); 4: quả cầu lửa nở tới D rồi bốc lên, nấm khói",
+    "colors": "bình thép sơn trắng; lửa cam–vàng, lõi trắng; khói đen trên đỉnh cầu",
+    "pitfalls": [
+     "BLEVE không cần cháy để xảy ra – nổ vật lý trước, cầu lửa sau (nếu dễ cháy)",
+     "cầu lửa tròn và bốc lên, không phải tia lửa phụt ngang",
+     "mảnh bình có thể văng xa, thường theo trục bình"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/storage_tank",
+    "chemical_process/component/relief_valve",
+    "chemical_process/component/heat_exchanger",
+    "hvac_thermal/incident/boiler_explosion"
+   ],
+   "failures": [],
+   "sources": [
+    "csb_williams_geismar",
+    "icheme_roberts_1982_fireball"
+   ],
+   "tags": [
+    "BLEVE",
+    "nổ bồn gas",
+    "quả cầu lửa",
+    "fireball",
+    "LPG",
+    "propan",
+    "Williams Geismar"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "chemical_process/incident/runaway_reaction",
+   "type": "incident",
+   "field": "chemical_process",
+   "name": {
+    "vi": "phản ứng mất kiểm soát",
+    "en": "runaway reaction"
+   },
+   "summary": {
+    "vi": "Phản ứng toả nhiệt sinh nhiệt nhanh hơn khả năng làm mát; nhiệt độ tăng làm tốc độ phản ứng (và áp, do khí/hơi sinh ra) tăng theo hàm mũ, có thể kích hoạt phản ứng phụ mạnh hơn, đến khi bình vỡ. Thường do mất làm mát, nạp sai, khuấy hỏng; van/đĩa an toàn cỡ nhỏ không xả kịp.",
+    "en": "An exothermic reaction outpaces cooling; temperature and pressure rise exponentially until the vessel fails."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "t2_date",
+     "value": "2007-12-19",
+     "src": "csb_t2_laboratories"
+    },
+    {
+     "key": "t2_fatalities",
+     "value": 4,
+     "unit": "người",
+     "src": "csb_t2_laboratories"
+    },
+    {
+     "key": "t2_injuries",
+     "value": 32,
+     "unit": "người",
+     "src": "csb_t2_laboratories",
+     "note": "báo cáo tự lệch về số người dân bị thương"
+    },
+    {
+     "key": "t2_desired_reaction_temp",
+     "value": 350,
+     "unit": "°F",
+     "src": "csb_t2_laboratories"
+    },
+    {
+     "key": "t2_side_reaction_onset",
+     "value": 390,
+     "unit": "°F",
+     "src": "csb_t2_laboratories",
+     "note": "phản ứng phụ natri–diglyme mạnh hơn"
+    },
+    {
+     "key": "t2_rupture_disk_set",
+     "value": 400,
+     "unit": "psig",
+     "src": "csb_t2_laboratories"
+    },
+    {
+     "key": "t2_tnt_equivalent",
+     "value": 1400,
+     "unit": "lb TNT",
+     "src": "csb_t2_laboratories",
+     "note": "phụ lục B: trung bình 1.420 lb"
+    },
+    {
+     "key": "t2_head_fragment",
+     "value": 400,
+     "unit": "ft",
+     "src": "csb_t2_laboratories",
+     "note": "mảng nắp 2.000 lb rơi cách ~400 ft"
+    },
+    {
+     "key": "t2_debris_max",
+     "value": 1,
+     "unit": "dặm",
+     "src": "csb_t2_laboratories"
+    },
+    {
+     "key": "t2_cooling_start",
+     "value": 360,
+     "unit": "°F",
+     "src": "csb_t2_cooling_start_360f",
+     "note": "CSB: ở khoảng 360 °F (182,2 °C) người vận hành bắt đầu làm mát nhưng nhiệt độ vẫn tăng"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt bình phản ứng có áo làm mát; thanh nhiệt độ và áp kế bên cạnh",
+    "parts_order": [
+     "bình phản ứng + áo làm mát",
+     "van nước làm mát (điểm hỏng đơn)",
+     "đĩa nổ trên nắp",
+     "khối phản ứng"
+    ],
+    "lod": {
+     "<80px": "bình + biểu đồ T tăng vọt",
+     "80-400px": "chuỗi 4 khung: bình thường → mất làm mát → nhiệt/áp leo → bình vỡ",
+     ">400px": "nắp dày văng lên, trục khuấy bay, mảnh thép"
+    },
+    "motion": "đường cong nhiệt độ–thời gian cong lên theo hàm mũ (đường nhiệt sinh vượt đường nhiệt thải); màu khối phản ứng từ vàng sang cam đỏ; áp kế quay nhanh dần",
+    "colors": "bình thép xám; phản ứng nóng cam–đỏ; nước làm mát xanh (biến mất khi hỏng)",
+    "pitfalls": [
+     "nổ là do áp vượt sức chịu bình, không phải ngọn lửa trong bình",
+     "đĩa nổ có mặt nhưng quá nhỏ/đặt quá cao – vẽ rõ nó vỡ nhưng không đủ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/chemical_reactor",
+    "chemical_process/component/relief_valve"
+   ],
+   "failures": [],
+   "sources": [
+    "csb_t2_laboratories",
+    "csb_t2_cooling_start_360f"
+   ],
+   "tags": [
+    "phản ứng mất kiểm soát",
+    "phản ứng tự tăng tốc",
+    "runaway reaction",
+    "thermal runaway",
+    "T2 Laboratories",
+    "nổ lò phản ứng"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "chemical_process/incident/vapor_cloud_explosion",
+   "type": "incident",
+   "field": "chemical_process",
+   "name": {
+    "vi": "nổ đám mây hơi",
+    "en": "vapour cloud explosion (VCE)"
+   },
+   "summary": {
+    "vi": "Chất lỏng/khí dễ cháy rò ra (tràn bồn, xả qua ống thông khí quyển, vỡ ống) bay hơi và trộn với không khí thành đám mây lớn sát đất; khi gặp nguồn lửa, ngọn lửa lan qua mây và tăng tốc khi đi qua vùng chật (thiết bị, ống) tạo sóng áp phá huỷ. Hai vụ điển hình: BP Texas City 2005, Buncefield 2005.",
+    "en": "A released flammable vapour mixes with air into a large ground-hugging cloud; ignition and flame acceleration through congestion create a damaging blast."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "texas_city_date",
+     "value": "2005-03-23",
+     "src": "csb_bp_texas_city"
+    },
+    {
+     "key": "texas_city_fatalities",
+     "value": 15,
+     "unit": "người",
+     "src": "csb_bp_texas_city"
+    },
+    {
+     "key": "texas_city_injuries",
+     "value": 180,
+     "unit": "người",
+     "src": "csb_bp_texas_city"
+    },
+    {
+     "key": "texas_city_ignition_distance",
+     "value": 25,
+     "unit": "ft",
+     "src": "csb_bp_texas_city",
+     "note": "xe bán tải diesel nổ máy cách bình xả"
+    },
+    {
+     "key": "texas_city_trailer_distance",
+     "value": 121,
+     "unit": "ft",
+     "src": "csb_bp_texas_city"
+    },
+    {
+     "key": "texas_city_stack_height",
+     "range": [
+      113,
+      119
+     ],
+     "unit": "ft",
+     "src": "csb_bp_texas_city",
+     "note": "tóm tắt ghi 113 ft, mục 2.2.5 ghi 119 ft"
+    },
+    {
+     "key": "buncefield_date",
+     "value": "2005-12-11",
+     "src": "hse_buncefield_comah"
+    },
+    {
+     "key": "buncefield_cloud_diameter",
+     "value": 360,
+     "unit": "m",
+     "src": "hse_buncefield_comah"
+    },
+    {
+     "key": "buncefield_spilled",
+     "value": 250000,
+     "unit": "L (hơn)",
+     "src": "hse_buncefield_comah"
+    },
+    {
+     "key": "buncefield_injuries",
+     "value": 40,
+     "unit": "người (hơn)",
+     "src": "hse_buncefield_comah"
+    },
+    {
+     "key": "capeco_cloud_area",
+     "value": 107,
+     "unit": "mẫu Anh",
+     "src": "csb_capeco"
+    },
+    {
+     "key": "capeco_seismic",
+     "value": 2.9,
+     "unit": "Richter",
+     "src": "csb_capeco"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "không cắt; nhìn ngang thấy đám mây dày vài mét sát đất; nhìn từ trên thấy đường bao mây lan theo gió/địa hình",
+    "parts_order": [
+     "nguồn rò (ống xả, bồn tràn, ống vỡ)",
+     "đám mây hơi trắng đục sát đất",
+     "vùng thiết bị chật (tăng tốc lửa)",
+     "nguồn lửa (xe, lò, tia điện)",
+     "sóng áp và mảnh vỡ"
+    ],
+    "lod": {
+     "<80px": "mây trắng phẳng + chớp lửa",
+     "80-400px": "chuỗi: rò → mây lan → lửa lan qua mây → sóng áp làm vỡ cửa, lật trailer",
+     ">400px": "vòng sóng áp đồng tâm, mảnh kính, khung nhà biến dạng"
+    },
+    "motion": "mây trôi chậm theo gió, dày lên ở chỗ trũng; khi bắt lửa: mặt lửa chạy qua mây, sáng hơn và nhanh hơn trong vùng chật; vòng sóng áp nở ra",
+    "colors": "mây hơi trắng xám (chứa tinh thể băng ở Buncefield); lửa cam–vàng; khói đen sau đó",
+    "pitfalls": [
+     "mây hơi xăng nặng hơn không khí – lan sát đất, không bốc lên",
+     "nguồn lửa thường ở mép mây, không ở tâm",
+     "khác BLEVE: VCE cần mây trộn sẵn rồi mới bắt lửa"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/storage_tank",
+    "chemical_process/component/distillation_column",
+    "chemical_process/component/relief_valve",
+    "chemical_process/incident/bleve"
+   ],
+   "failures": [],
+   "sources": [
+    "csb_bp_texas_city",
+    "hse_buncefield_comah",
+    "csb_capeco"
+   ],
+   "tags": [
+    "nổ đám mây hơi",
+    "VCE",
+    "vapor cloud explosion",
+    "Texas City",
+    "Buncefield",
+    "CAPECO",
+    "tràn bồn"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "chemical_process/process/steam_cracking",
+   "type": "process",
+   "field": "chemical_process",
+   "name": {
+    "vi": "cracking hơi nước",
+    "en": "steam cracking"
+   },
+   "summary": {
+    "vi": "Quá trình bẻ gãy hydrocacbon no (etan, naphta…) thành olefin (ethylene, propylene) bằng nhiệt: nguyên liệu trộn hơi nước pha loãng, đi qua các ống xoắn dài treo trong buồng bức xạ của lò đốt, ra ống ở khoảng 840 °C, rồi được làm lạnh nhanh (quench) để dừng phản ứng. Cốc bám trong ống phải đốt định kỳ.",
+    "en": "Thermal cracking of ethane or naphtha with dilution steam in fired-furnace radiant coils (~840 °C outlet), followed by rapid quench; coke is burned off periodically."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "coil_outlet_temperature",
+     "value": 840,
+     "unit": "°C",
+     "derived": true,
+     "src": "csb_shell_monaca_furnace",
+     "note": "Shell Monaca, cracking etan: 1.545 °F"
+    },
+    {
+     "key": "hot_standby_coil_outlet",
+     "value": 750,
+     "unit": "°C",
+     "derived": true,
+     "src": "csb_shell_monaca_furnace",
+     "note": "≥1.382 °F, đốt <50% tối đa"
+    },
+    {
+     "key": "furnaces_in_parallel",
+     "value": 7,
+     "unit": "lò",
+     "src": "csb_shell_monaca_furnace",
+     "note": "6 lò đủ công suất"
+    },
+    {
+     "key": "radiant_sections_per_furnace",
+     "value": 2,
+     "unit": "",
+     "src": "csb_shell_monaca_furnace",
+     "note": "hai buồng bức xạ chung một buồng đối lưu"
+    },
+    {
+     "key": "quench_exchangers",
+     "value": 3,
+     "unit": "bộ",
+     "src": "csb_shell_monaca_furnace",
+     "note": "sơ cấp, thứ cấp, tam cấp; bẫy cốc giữa 1 và 2"
+    },
+    {
+     "key": "decoking_interval",
+     "range": [
+      30,
+      60
+     ],
+     "unit": "ngày",
+     "src": "csb_shell_monaca_furnace"
+    },
+    {
+     "key": "decoking_duration",
+     "value": 36,
+     "unit": "giờ",
+     "src": "csb_shell_monaca_furnace"
+    },
+    {
+     "key": "isolation_valve_size",
+     "value": 36,
+     "unit": "in",
+     "src": "csb_shell_monaca_furnace"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc lò hộp: buồng bức xạ (dưới) với ống xoắn đứng treo giữa hai tường đầu đốt; buồng đối lưu (trên) với bó ống nằm ngang; ống khói",
+    "parts_order": [
+     "ống khói",
+     "buồng đối lưu (gia nhiệt nguyên liệu, hơi nước)",
+     "buồng bức xạ, tường gạch chịu lửa, đầu đốt sàn/tường",
+     "ống cracking (coil)",
+     "bộ làm lạnh nhanh (TLE/quench)",
+     "tháp quench, máy nén khí cracking"
+    ],
+    "lod": {
+     "<80px": "hộp cao có ống khói, ánh lửa cam ở dưới",
+     "80-400px": "cắt thấy ống treo trong lửa, dòng vào trên ra dưới",
+     ">400px": "đầu đốt, ống chữ U/serpentine, lớp cốc trong ống, sàn công tác quanh lò"
+    },
+    "motion": "khí nguyên liệu đi xuống qua đối lưu rồi vào ống bức xạ, nóng dần (xanh → cam → đỏ); ra lò làm lạnh tức thì (đỏ → xanh)",
+    "colors": "vỏ lò thép sơn bạc/xám; gạch chịu lửa trắng kem; ống nung đỏ cam; lửa xanh lam ở đầu đốt khí",
+    "pitfalls": [
+     "ống cracking nằm trong lửa nhưng không chạm ngọn lửa trực tiếp",
+     "phân biệt steam cracking (không xúc tác, olefin) với cracking xúc tác FCC trong lọc dầu"
+    ]
+   },
+   "parts": [
+    "chemical_process/component/heat_exchanger"
+   ],
+   "related": [
+    "chemical_process/component/distillation_column",
+    "chemical_process/incident/bleve"
+   ],
+   "failures": [
+    "core/failure/creep",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "csb_shell_monaca_furnace",
+    "csb_williams_geismar"
+   ],
+   "tags": [
+    "cracking hơi nước",
+    "nhiệt phân",
+    "ethylene",
+    "olefin",
+    "steam cracker",
+    "lò cracking",
+    "ethane cracker",
+    "quench"
+   ],
+   "checked": "2026-11-28"
+  }
+ ]
+}

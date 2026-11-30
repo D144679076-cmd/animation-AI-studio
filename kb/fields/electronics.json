@@ -1,0 +1,2490 @@
+{
+ "group": "fields/electronics",
+ "entries": [
+  {
+   "id": "electronics/field",
+   "type": "field",
+   "field": "electronics",
+   "name": {
+    "vi": "Điện tử – máy tính",
+    "en": "Electronics and computing hardware"
+   },
+   "summary": {
+    "vi": "Gói ngành Điện tử – máy tính."
+   },
+   "status": "draft",
+   "symbols": "IEC 60617",
+   "trusted_sources": [
+    "IEEE",
+    "datasheet hãng"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "electronics/component/capacitor",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "tụ điện",
+    "en": "capacitor"
+   },
+   "summary": {
+    "vi": "Linh kiện tích điện tích giữa hai bản cực ngăn bởi lớp điện môi; C = k·ε0·A/d nên điện dung tăng theo diện tích bản và giảm theo bề dày điện môi. Tụ hoá nhôm đạt điện dung lớn bằng lá nhôm ăn mòn (diện tích gấp 60–150 lần) phủ ôxit chỉ dày 1.3–1.5 nm mỗi volt, quấn cùng giấy tẩm điện phân trong lon kín có van xả áp; tụ gốm MLCC xếp nhiều lớp điện cực mỏng thành hạt 1.6 × 0.8 mm. Dùng lọc nguồn, tách tín hiệu, định thời, tích năng lượng ngắn hạn.",
+    "en": "Stores charge on two plates separated by a dielectric, C = k·ε0·A/d. Aluminum electrolytics use etched foil (60–150× area) with a 1.3–1.5 nm/V oxide, wound with electrolyte paper in a vented can; MLCCs stack thin electrodes into chips (0603 = 1.6 × 0.8 mm)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "foil_thickness",
+     "range": [
+      20,
+      120
+     ],
+     "unit": "µm",
+     "src": "rubycon_aluminum_technical_note",
+     "note": "lá nhôm điện cực, tinh khiết ≥99%"
+    },
+    {
+     "key": "separator_paper_thickness",
+     "range": [
+      20,
+      90
+     ],
+     "unit": "µm",
+     "src": "rubycon_aluminum_technical_note"
+    },
+    {
+     "key": "etched_area_gain",
+     "range": [
+      60,
+      150
+     ],
+     "unit": "× diện tích hình chiếu",
+     "src": "rubycon_aluminum_technical_note"
+    },
+    {
+     "key": "oxide_thickness_per_volt",
+     "range": [
+      1.3,
+      1.5
+     ],
+     "unit": "nm/V",
+     "src": "rubycon_aluminum_technical_note"
+    },
+    {
+     "key": "alumina_relative_permittivity",
+     "value": 8.5,
+     "src": "rubycon_aluminum_technical_note"
+    },
+    {
+     "key": "cathode_natural_oxide_withstand",
+     "range": [
+      1,
+      2
+     ],
+     "unit": "V",
+     "src": "rubycon_aluminum_technical_note",
+     "note": "vì thế đặt ngược cực thì hỏng"
+    },
+    {
+     "key": "life_doubling_per_temp_drop",
+     "value": 10,
+     "unit": "°C",
+     "src": "rubycon_aluminum_technical_note",
+     "note": "quy tắc 10 °C gấp đôi tuổi thọ"
+    },
+    {
+     "key": "152rmh_case_diameter_10x16",
+     "value": 10.5,
+     "unit": "mm",
+     "src": "vishay_152rmh_datasheet",
+     "note": "Dmax của vỏ danh định 10 × 16; Vishay 152 RMH (mẫu tham chiếu)"
+    },
+    {
+     "key": "152rmh_case_length_10x16",
+     "value": 17.5,
+     "unit": "mm",
+     "src": "vishay_152rmh_datasheet",
+     "note": "Lmax của vỏ 10 × 16"
+    },
+    {
+     "key": "152rmh_lead_diameter_10x16",
+     "value": 0.6,
+     "unit": "mm",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "key": "152rmh_lead_spacing_10x16",
+     "value": 5.0,
+     "unit": "mm",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "key": "152rmh_mass_10x16",
+     "value": 1.9,
+     "unit": "g",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "key": "152rmh_case_diameter_18x35",
+     "value": 18.5,
+     "unit": "mm",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "key": "152rmh_case_length_18x35",
+     "value": 37.5,
+     "unit": "mm",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "key": "152rmh_max_temperature",
+     "value": 105,
+     "unit": "°C",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "key": "mlcc_0603_length",
+     "value": 1.6,
+     "unit": "mm",
+     "src": "vishay_vj_w1bc_mlcc_datasheet",
+     "note": "Vishay VJ W1BC cỡ 0603 (mẫu tham chiếu)"
+    },
+    {
+     "key": "mlcc_0603_width",
+     "value": 0.8,
+     "unit": "mm",
+     "src": "vishay_vj_w1bc_mlcc_datasheet"
+    },
+    {
+     "key": "mlcc_0603_thickness",
+     "value": 0.8,
+     "unit": "mm",
+     "src": "vishay_vj_w1bc_mlcc_datasheet",
+     "note": "một số biến thể mỏng 0.6 mm"
+    },
+    {
+     "key": "mlcc_0402_length",
+     "value": 1.0,
+     "unit": "mm",
+     "src": "vishay_vj_w1bc_mlcc_datasheet"
+    },
+    {
+     "key": "mlcc_0805_length",
+     "value": 2.0,
+     "unit": "mm",
+     "src": "vishay_vj_w1bc_mlcc_datasheet"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "Tụ hoá nhôm: cắt dọc thấy cuộn lá nhôm anốt + giấy tẩm điện phân + lá catốt quấn tròn trong lon nhôm, nút cao su ở đáy; tụ gốm nhiều lớp (MLCC): cắt dọc thấy các lớp điện cực xen kẽ nối ra hai đầu.",
+    "parts_order": [
+     "vỏ lon nhôm + ống co in vạch cực âm",
+     "rãnh xẻ an toàn trên nắp",
+     "cuộn lá nhôm + giấy điện phân",
+     "nút cao su",
+     "hai chân"
+    ],
+    "lod": {
+     "<80px": "trụ nhỏ đứng hai chân (tụ hoá) hoặc hạt chữ nhật nhỏ (MLCC)",
+     "80-400px": "vạch cực âm trên vỏ, rãnh xẻ trên nắp",
+     ">400px": "cắt bổ thấy lá cuộn; MLCC thấy rất nhiều lớp mỏng"
+    },
+    "motion": "Điện tích + dồn về một bản, − về bản kia khi sạc; xả thì dòng chạy ngược.",
+    "colors": "tụ hoá vỏ màu (xanh, đen) với vạch trắng; nắp nhôm bạc; MLCC nâu nhạt với hai đầu thiếc bạc.",
+    "pitfalls": [
+     "tụ hoá không có vạch đánh dấu cực âm",
+     "vẽ nắp phồng cho tụ còn tốt (nắp phồng hoặc van xả áp mở là dấu hiệu hỏng: do điện áp ngược/quá áp/quá nhiệt sinh khí)",
+     "vẽ lá nhôm phẳng dày: lá chỉ 20–120 µm, giấy 20–90 µm, quấn thành cuộn xoắn",
+     "MLCC vẽ như tụ hoá nhỏ: là hạt chữ nhật 1.6 × 0.8 mm không có chân"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/pcb",
+    "electronics/component/inductor",
+    "core/law/ohms_law"
+   ],
+   "failures": [
+    "core/failure/insulation_breakdown",
+    "core/failure/overheating"
+   ],
+   "reference_products": [
+    {
+     "maker": "Vishay BCcomponents",
+     "model": "152 RMH 10 × 16 (tụ hoá chân cắm)",
+     "src": "vishay_152rmh_datasheet"
+    },
+    {
+     "maker": "Vishay",
+     "model": "VJ0603 (MLCC)",
+     "src": "vishay_vj_w1bc_mlcc_datasheet"
+    }
+   ],
+   "sources": [
+    "rubycon_aluminum_technical_note",
+    "vishay_152rmh_datasheet",
+    "vishay_vj_w1bc_mlcc_datasheet",
+    "hyperphysics_parallel_plate_capacitor"
+   ],
+   "tags": [
+    "tụ",
+    "tụ hoá",
+    "tụ gốm",
+    "tụ điện",
+    "capacitor",
+    "MLCC",
+    "electrolytic capacitor",
+    "tụ phồng"
+   ],
+   "proportions": {
+    "electrolytic_10x16_height_to_diameter": {
+     "range": [
+      1.67,
+      1.67
+     ],
+     "default": 1.67,
+     "unit": "",
+     "src": "vishay_152rmh_datasheet",
+     "basis": "reference_product",
+     "note": "17.5/10.5 (Lmax/Dmax); theo Vishay 152 RMH vỏ 10 × 16, không phải dải chung",
+     "derived": true
+    },
+    "electrolytic_18x35_height_to_diameter": {
+     "range": [
+      2.03,
+      2.03
+     ],
+     "default": 2.03,
+     "unit": "",
+     "src": "vishay_152rmh_datasheet",
+     "basis": "reference_product",
+     "note": "37.5/18.5; theo Vishay 152 RMH",
+     "derived": true
+    },
+    "electrolytic_lead_spacing_to_diameter": {
+     "range": [
+      0.48,
+      0.48
+     ],
+     "default": 0.48,
+     "unit": "",
+     "src": "vishay_152rmh_datasheet",
+     "basis": "reference_product",
+     "note": "5.0/10.5; theo 152 RMH vỏ 10 × 16",
+     "derived": true
+    },
+    "mlcc_0603_length_to_width": {
+     "range": [
+      2.0,
+      2.0
+     ],
+     "default": 2.0,
+     "unit": "",
+     "src": "vishay_vj_w1bc_mlcc_datasheet",
+     "basis": "reference_product",
+     "note": "1.6/0.8; theo Vishay VJ 0603",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/diode",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "đi-ốt",
+    "en": "diode"
+   },
+   "summary": {
+    "vi": "Linh kiện bán dẫn tiếp giáp p–n cho dòng đi một chiều (từ anốt sang catốt) khi phân cực thuận và chặn dòng khi phân cực ngược nhờ vùng nghèo nở rộng. Dùng chỉnh lưu xoay chiều thành một chiều, chống ngược cực, ghim áp (Zener). Đi-ốt chỉnh lưu chân cắm cỡ 1N4007 chỉ có thân ~5 mm, chịu 1 A và 1000 V ngược.",
+    "en": "A p–n junction that conducts in one direction and blocks in the other as the depletion region widens; used for rectification, reverse-polarity protection and clamping. A 1N4007-type rectifier has a ~5 mm body, 1 A, 1000 V reverse."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "1n4007_forward_current_avg",
+     "value": 1.0,
+     "unit": "A",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "note": "Vishay 1N4001–1N4007, DO-41 (mẫu tham chiếu)"
+    },
+    {
+     "key": "1n4007_forward_voltage",
+     "value": 1.1,
+     "unit": "V",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "note": "ở 1.0 A (cực đại theo datasheet)"
+    },
+    {
+     "key": "1n4007_reverse_voltage",
+     "value": 1000,
+     "unit": "V",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "note": "1N4001: 50 V"
+    },
+    {
+     "key": "1n4007_surge_current",
+     "value": 30,
+     "unit": "A",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "note": "8.3 ms nửa sin"
+    },
+    {
+     "key": "1n4007_max_junction_temp",
+     "value": 150,
+     "unit": "°C",
+     "src": "vishay_1n4001_1n4007_datasheet"
+    },
+    {
+     "key": "do41_body_length",
+     "range": [
+      4.1,
+      5.2
+     ],
+     "unit": "mm",
+     "src": "vishay_1n4001_1n4007_datasheet"
+    },
+    {
+     "key": "do41_body_diameter",
+     "range": [
+      2.0,
+      2.7
+     ],
+     "unit": "mm",
+     "src": "vishay_1n4001_1n4007_datasheet"
+    },
+    {
+     "key": "do41_lead_diameter",
+     "range": [
+      0.71,
+      0.86
+     ],
+     "unit": "mm",
+     "src": "vishay_1n4001_1n4007_datasheet"
+    },
+    {
+     "key": "do41_lead_length_min",
+     "value": 25.4,
+     "unit": "mm",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "note": "mỗi chân"
+    },
+    {
+     "key": "1n4007_mass",
+     "value": 0.33,
+     "unit": "g",
+     "src": "vishay_1n4001_1n4007_datasheet"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Cắt dọc đi-ốt chân cắm: thân nhựa/thuỷ tinh, chip silic nhỏ nằm giữa hai đầu dây, vạch đánh dấu catốt.",
+    "parts_order": [
+     "thân nhựa đen hoặc thuỷ tinh",
+     "vạch catốt",
+     "chip silic p–n",
+     "hai dây dẫn trục"
+    ],
+    "lod": {
+     "<80px": "đoạn trụ nhỏ có vạch ở một đầu",
+     "80-400px": "vạch catốt rõ, chân thẳng hai đầu",
+     ">400px": "cắt thấy chip và vùng p, n"
+    },
+    "motion": "Phân cực thuận: lỗ trống và điện tử đi qua tiếp giáp; phân cực ngược: vùng nghèo nở rộng, chặn dòng.",
+    "colors": "thân nhựa đen vạch xám bạc (chỉnh lưu) hoặc thuỷ tinh đỏ cam trong (tín hiệu); chân thiếc bạc.",
+    "pitfalls": [
+     "vạch catốt ở sai đầu so với ký hiệu tam giác–vạch",
+     "đi-ốt công suất vẽ nhỏ như đi-ốt tín hiệu"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/led",
+    "electronics/component/transistor_mosfet",
+    "renewable/component/solar_pv_cell"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "reference_products": [
+    {
+     "maker": "Vishay",
+     "model": "1N4007 (DO-41)",
+     "src": "vishay_1n4001_1n4007_datasheet"
+    }
+   ],
+   "sources": [
+    "vishay_1n4001_1n4007_datasheet",
+    "hyperphysics_pn_junction"
+   ],
+   "tags": [
+    "đi-ốt",
+    "diode",
+    "chỉnh lưu",
+    "rectifier",
+    "1N4007",
+    "Zener",
+    "tiếp giáp p-n"
+   ],
+   "proportions": {
+    "body_length_to_diameter": {
+     "range": [
+      1.5,
+      2.6
+     ],
+     "default": 2.0,
+     "unit": "",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "4.1/2.7 đến 5.2/2.0; theo DO-41 của Vishay, không phải dải chung"
+    },
+    "lead_length_to_body_length": {
+     "range": [
+      4.9,
+      6.2
+     ],
+     "default": 5.5,
+     "unit": "",
+     "src": "vishay_1n4001_1n4007_datasheet",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "25.4/5.2 đến 25.4/4.1; chân dài hơn thân gấp ~5–6 lần (chân chưa cắt)"
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/inductor",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "cuộn cảm",
+    "en": "inductor"
+   },
+   "summary": {
+    "vi": "Cuộn dây (thường quấn trên lõi ferit, bột sắt hoặc vật liệu composite) tích năng lượng ½·L·I² trong từ trường và chống lại sự thay đổi dòng điện (ε = −L·dI/dt). Điện cảm của cuộn dài L = μ0·N²·A/l nên tăng theo bình phương số vòng. Dùng trong bộ nguồn xung, lọc nhiễu, mạch cộng hưởng; loại công suất dán hiện đại là khối ~5 × 5 × 3 mm, bão hòa khi dòng quá lớn.",
+    "en": "A wire coil, often on a ferrite, iron-powder or composite core, storing ½LI² in its magnetic field and opposing current changes (ε = −L dI/dt); L = μ0N²A/l grows with turns squared. Modern power SMD inductors are ~5 × 5 × 3 mm blocks that saturate at high current."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "mu0",
+     "value": 1.2566e-06,
+     "unit": "T·m/A",
+     "src": "openstax_up2_self_inductance",
+     "note": "μ0 = 4π×10⁻⁷ T·m/A; L = μ0·N²·A/l cho cuộn dài",
+     "derived": true
+    },
+    {
+     "key": "unit_henry_definition",
+     "value": 1,
+     "unit": "H",
+     "src": "openstax_up2_self_inductance",
+     "note": "1 H = 1 Ω·s"
+    },
+    {
+     "key": "ihlp2020_length",
+     "value": 5.49,
+     "unit": "mm",
+     "src": "vishay_ihlp2020cz01_datasheet",
+     "note": "Vishay IHLP-2020CZ-01 (mẫu tham chiếu)"
+    },
+    {
+     "key": "ihlp2020_width",
+     "value": 5.18,
+     "unit": "mm",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    },
+    {
+     "key": "ihlp2020_height_max",
+     "value": 3.0,
+     "unit": "mm",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    },
+    {
+     "key": "ihlp2020_inductance_range",
+     "range": [
+      0.1,
+      15.0
+     ],
+     "unit": "µH",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    },
+    {
+     "key": "ihlp2020_saturation_current_range",
+     "range": [
+      2.5,
+      27.0
+     ],
+     "unit": "A",
+     "src": "vishay_ihlp2020cz01_datasheet",
+     "note": "dòng làm L giảm ~20%"
+    },
+    {
+     "key": "ihlp2020_4u7_dcr_typ",
+     "value": 73.8,
+     "unit": "mΩ",
+     "src": "vishay_ihlp2020cz01_datasheet",
+     "note": "4.7 µH"
+    },
+    {
+     "key": "ihlp2020_4u7_saturation_current",
+     "value": 8.2,
+     "unit": "A",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    },
+    {
+     "key": "ihlp2020_max_frequency",
+     "value": 5.0,
+     "unit": "MHz",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    },
+    {
+     "key": "ihlp2020_operating_temp",
+     "range": [
+      -55,
+      125
+     ],
+     "unit": "°C",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "Cắt dọc: lõi ferit, các vòng dây đồng tráng men cắt ngang thành chấm tròn, khe hở không khí nếu có.",
+    "parts_order": [
+     "vỏ chắn từ (nếu có)",
+     "dây đồng tráng men",
+     "lõi ferit/xuyến bột sắt",
+     "chân hoặc đế hàn"
+    ],
+    "lod": {
+     "<80px": "khối vuông đen (SMD) hoặc vòng xuyến quấn dây",
+     "80-400px": "thấy vòng dây đồng quanh xuyến hoặc lõi trụ",
+     ">400px": "đếm được vòng dây, lớp men cách điện"
+    },
+    "motion": "Đường sức từ khép vòng trong lõi; khi dòng tăng, từ trường lớn dần; khi ngắt, cuộn cảm cố duy trì dòng (có thể minh hoạ tia lửa ở công tắc).",
+    "colors": "dây đồng tráng men nâu đỏ/vàng đồng; lõi ferit xám đen mờ; xuyến bột sắt sơn màu.",
+    "pitfalls": [
+     "vẽ dây trần không men chạm nhau",
+     "nhầm cuộn cảm với máy biến áp (một cuộn so với hai cuộn)",
+     "vẽ cuộn cảm công suất dán như cuộn xuyến lộ dây: loại hiện đại là khối đen ~5 × 5 × 3 mm chắn từ",
+     "quên khe hở không khí hoặc vật liệu phân tán: lõi bão hòa khi dòng vượt dòng bão hòa"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/faraday_induction",
+    "electronics/component/capacitor",
+    "electrical_power/component/transformer"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/insulation_breakdown"
+   ],
+   "reference_products": [
+    {
+     "maker": "Vishay Dale",
+     "model": "IHLP-2020CZ-01 (công suất dán)",
+     "src": "vishay_ihlp2020cz01_datasheet"
+    }
+   ],
+   "sources": [
+    "openstax_up2_self_inductance",
+    "vishay_ihlp2020cz01_datasheet"
+   ],
+   "tags": [
+    "cuộn cảm",
+    "cuộn dây",
+    "cuộn lọc",
+    "inductor",
+    "choke",
+    "coil",
+    "ferit"
+   ],
+   "proportions": {
+    "ihlp2020_length_to_height": {
+     "range": [
+      1.83,
+      1.83
+     ],
+     "default": 1.83,
+     "unit": "",
+     "src": "vishay_ihlp2020cz01_datasheet",
+     "basis": "reference_product",
+     "note": "5.49/3.0; theo Vishay IHLP-2020CZ-01, không phải dải chung",
+     "derived": true
+    },
+    "ihlp2020_length_to_width": {
+     "range": [
+      1.06,
+      1.06
+     ],
+     "default": 1.06,
+     "unit": "",
+     "src": "vishay_ihlp2020cz01_datasheet",
+     "basis": "reference_product",
+     "note": "5.49/5.18; gần vuông",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/integrated_circuit",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "vi mạch (IC)",
+    "en": "integrated circuit"
+   },
+   "summary": {
+    "vi": "Một mảnh silic (die) mang rất nhiều tranzito, điện trở, tụ được chế tạo cùng lúc bằng quang khắc và nối với nhau bằng nhiều lớp dây kim loại. Die được dán lên khung chân, nối ra chân bằng dây bond vàng mảnh rồi đúc kín trong hợp chất epoxy; loại nhỏ gọn SOIC-8 có thân khoảng 5 × 4 mm, cao dưới 1.75 mm, bước chân 1.27 mm; loại DIP-8 bước chân 2.54 mm; gói BGA dùng bi hàn bên dưới.",
+    "en": "A silicon die carrying many transistors and interconnects made together by photolithography, attached to a leadframe, wire-bonded (gold wire) and moulded in epoxy. An SOIC-8 body is about 5 x 4 mm and under 1.75 mm tall with 1.27 mm pitch; DIP-8 pitch is 2.54 mm; BGA packages use solder balls."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "soic8_body_length",
+     "range": [
+      4.81,
+      5.0
+     ],
+     "unit": "mm",
+     "src": "ti_ne555_datasheet",
+     "note": "TI NE555 gói D0008A (mẫu tham chiếu)"
+    },
+    {
+     "key": "soic8_body_width",
+     "range": [
+      3.81,
+      3.98
+     ],
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "soic8_overall_width_with_leads",
+     "range": [
+      5.8,
+      6.19
+     ],
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "soic8_height_max",
+     "value": 1.75,
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "soic8_lead_pitch",
+     "value": 1.27,
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "soic8_lead_width",
+     "range": [
+      0.31,
+      0.51
+     ],
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "tssop8_lead_pitch",
+     "value": 0.65,
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "tssop8_height_max",
+     "value": 1.2,
+     "unit": "mm",
+     "src": "ti_ne555_datasheet"
+    },
+    {
+     "key": "dip8_lead_pitch",
+     "value": 2.54,
+     "unit": "mm",
+     "src": "ti_ne555_datasheet",
+     "note": "theo bản vẽ CDIP-8 JG0008A; PDIP cùng bước chuẩn"
+    },
+    {
+     "key": "dip8_row_spacing",
+     "value": 7.62,
+     "unit": "mm",
+     "src": "ti_ne555_datasheet",
+     "note": "CDIP JG0008A; khoảng cách hai hàng chân"
+    },
+    {
+     "key": "molding_compound_tg_min",
+     "value": 150,
+     "unit": "°C",
+     "src": "nasa_pem_guidelines_1997",
+     "note": "yêu cầu hợp chất đúc cấp không gian"
+    },
+    {
+     "key": "molding_compound_cte",
+     "value": 1.6e-05,
+     "unit": "1/°C",
+     "src": "nasa_pem_guidelines_1997",
+     "note": "thường 16 × 10⁻⁶ /°C"
+    },
+    {
+     "key": "bond_pad_aluminum_share",
+     "value": 95,
+     "unit": "%",
+     "src": "nasa_pem_guidelines_1997",
+     "note": "nhôm lộ ở đệm bond chiếm trên 95% nhôm trên chip"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc vỏ: khung chân kim loại, die silic dán trên đế, dây bond mảnh nối die ra chân, nhựa epoxy đen bao kín; vỏ BGA: đế mạch nhiều lớp và bi hàn bên dưới.",
+    "parts_order": [
+     "vỏ epoxy đen + chấm đánh dấu chân 1",
+     "chân/bi hàn",
+     "dây bond",
+     "die silic",
+     "các lớp kim loại nối trên die",
+     "tranzito ở bề mặt silic"
+    ],
+    "lod": {
+     "<80px": "hình chữ nhật đen có hàng chân hai bên",
+     "80-400px": "chấm chân 1, chữ in trên mặt, chân cong (SOIC) hoặc thẳng (DIP)",
+     ">400px": "cắt bổ thấy die và dây bond; phóng to die thấy khối mạch như bản đồ thành phố"
+    },
+    "motion": "Tín hiệu là xung điện đi trong dây nối; minh hoạ bằng chấm sáng chạy theo đường dẫn.",
+    "colors": "vỏ epoxy đen mờ; chân thiếc bạc; die silic xám ánh tím-xanh; dây bond vàng.",
+    "pitfalls": [
+     "thiếu dấu chân 1",
+     "die to bằng cả vỏ (thực tế die nhỏ hơn nhiều; số đo cụ thể chưa có nguồn trong thẻ này)",
+     "số chân hai bên không bằng nhau",
+     "vẽ SOIC-8 dày như DIP: SOIC-8 cao dưới 1.75 mm, bước chân 1.27 mm so với 2.54 mm của DIP"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/transistor_mosfet",
+    "electronics/system/cpu",
+    "electronics/component/pcb"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "reference_products": [
+    {
+     "maker": "Texas Instruments",
+     "model": "NE555DR (SOIC-8, D0008A), NE555P (PDIP-8)",
+     "src": "ti_ne555_datasheet"
+    }
+   ],
+   "sources": [
+    "ti_ne555_datasheet",
+    "nasa_pem_guidelines_1997"
+   ],
+   "tags": [
+    "vi mạch",
+    "IC",
+    "chip",
+    "con chip",
+    "integrated circuit",
+    "microchip",
+    "bán dẫn",
+    "DIP",
+    "BGA"
+   ],
+   "proportions": {
+    "soic8_length_to_width": {
+     "range": [
+      1.26,
+      1.26
+     ],
+     "default": 1.26,
+     "unit": "tỉ lệ",
+     "src": "ti_ne555_datasheet",
+     "basis": "reference_product",
+     "note": "4.9/3.9 mm trung điểm dải; SOIC-8 của TI NE555",
+     "derived": true
+    },
+    "soic8_pitch_to_length": {
+     "range": [
+      0.26,
+      0.26
+     ],
+     "default": 0.26,
+     "unit": "tỉ lệ",
+     "src": "ti_ne555_datasheet",
+     "basis": "reference_product",
+     "note": "1.27/4.9 mm",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/led",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "đi-ốt phát quang (LED)",
+    "en": "light-emitting diode"
+   },
+   "summary": {
+    "vi": "Đi-ốt bán dẫn phát ánh sáng khi điện tử và lỗ trống tái hợp ở tiếp giáp p–n; màu do độ rộng vùng cấm của chất bán dẫn quyết định (AlInGaP cho đỏ/hổ phách, InGaN cho xanh lam). LED trắng thường là chip xanh lam phủ lớp phốt-pho vàng. LED chân cắm 5 mm có vòm epoxy đường kính 5 mm, cao ~8.7 mm, hai chân vuông cách 2.54 mm; áp thuận khoảng 1.9–2.0 V ở 20 mA nên cần hạn dòng bằng điện trở hoặc mạch điều khiển.",
+    "en": "Semiconductor diode emitting light as electrons and holes recombine; colour set by the bandgap (AlInGaP red/amber, InGaN blue); white LEDs are a blue chip with yellow phosphor. A 5 mm lamp is a 5.00 mm dome, ~8.7 mm tall, leads 2.54 mm apart, ~1.9–2.0 V at 20 mA."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "lamp_dome_diameter",
+     "value": 5.0,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet",
+     "note": "Broadcom HLMP-EG55 (mẫu tham chiếu)"
+    },
+    {
+     "key": "lamp_total_body_height",
+     "value": 8.71,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet",
+     "note": "từ đỉnh vòm tới mặt đế vành"
+    },
+    {
+     "key": "lamp_flange_diameter",
+     "value": 5.8,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "lamp_flange_thickness",
+     "value": 1.14,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "lamp_lead_square_side",
+     "value": 0.5,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "lamp_lead_pitch",
+     "value": 2.54,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "lamp_lead_length_min",
+     "value": 31.6,
+     "unit": "mm",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "forward_voltage_red_20ma",
+     "value": 1.9,
+     "unit": "V",
+     "src": "broadcom_hlmp_eg55_datasheet",
+     "note": "điển hình; tối đa 2.4 V"
+    },
+    {
+     "key": "forward_voltage_amber_20ma",
+     "value": 2.02,
+     "unit": "V",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "recommended_current_range",
+     "range": [
+      10,
+      30
+     ],
+     "unit": "mA",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "max_dc_current",
+     "value": 50,
+     "unit": "mA",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "max_reverse_voltage",
+     "value": 5,
+     "unit": "V",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "max_junction_temp",
+     "value": 130,
+     "unit": "°C",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "red_dominant_wavelength",
+     "value": 626,
+     "unit": "nm",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    },
+    {
+     "key": "led_efficacy_nakamura",
+     "value": 300,
+     "unit": "lm/W",
+     "src": "nobel_nakamura_blue_led_lecture",
+     "note": "LED thế kỷ 21; đèn sợi đốt 16, huỳnh quang 70"
+    },
+    {
+     "key": "led_efficacy_doe_typical_max",
+     "value": 150,
+     "unit": "lm/W",
+     "src": "doe_ssl_led_basics",
+     "note": "sản phẩm chiếu sáng, một số trường hợp đặc biệt"
+    },
+    {
+     "key": "first_efficient_blue_led_year",
+     "value": 1993,
+     "unit": "năm",
+     "src": "nobel_nakamura_blue_led_lecture"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "LED 5 mm: cắt dọc vỏ epoxy trong, hai chân, chén phản xạ trên chân catốt chứa chip nhỏ, dây bond nối sang chân anốt; LED dán: khung trắng, chip, lớp phốt-pho vàng.",
+    "parts_order": [
+     "vỏ epoxy (thấu kính vòm)",
+     "chip bán dẫn",
+     "chén phản xạ",
+     "dây bond",
+     "chân anốt (dài)",
+     "chân catốt (ngắn, phía mép vát)"
+    ],
+    "lod": {
+     "<80px": "chấm sáng hoặc viên đạn nhỏ hai chân",
+     "80-400px": "thấy chén phản xạ và dây bond qua vỏ trong",
+     ">400px": "chip vuông nhỏ, lớp phốt-pho, mép vỏ vát phía catốt"
+    },
+    "motion": "Điện tử gặp lỗ trống ở tiếp giáp, phát photon; độ sáng tăng theo dòng.",
+    "colors": "vỏ trong hoặc màu; chip phát màu tương ứng; phốt-pho vàng; chân thiếc bạc.",
+    "pitfalls": [
+     "LED trắng vẽ như chip trắng (thực là chip xanh lam + lớp phốt-pho vàng)",
+     "vòm vẽ cầu tròn đầy đủ: LED 5 mm có thân trụ + vành đế 5.8 mm với mặt phẳng ở phía catốt, tổng cao ~8.7 mm",
+     "hai chân vẽ như nhau: nên đánh dấu catốt bằng mặt phẳng trên vành (quy ước thông thường chân anốt dài hơn; datasheet Broadcom chỉ ghi mặt phẳng catốt)",
+     "vẽ LED không có điện trở hạn dòng: áp thuận chỉ ~2 V"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/diode",
+    "electronics/component/resistor"
+   ],
+   "failures": [
+    "core/failure/overheating"
+   ],
+   "reference_products": [
+    {
+     "maker": "Broadcom",
+     "model": "HLMP-EG55 (5 mm đỏ AlInGaP)",
+     "src": "broadcom_hlmp_eg55_datasheet"
+    }
+   ],
+   "sources": [
+    "broadcom_hlmp_eg55_datasheet",
+    "nobel_nakamura_blue_led_lecture",
+    "doe_ssl_led_basics"
+   ],
+   "tags": [
+    "LED",
+    "đèn LED",
+    "đi-ốt phát quang",
+    "light-emitting diode",
+    "đèn led trắng",
+    "phốt-pho"
+   ],
+   "proportions": {
+    "lamp_height_to_dome_diameter": {
+     "range": [
+      1.74,
+      1.74
+     ],
+     "default": 1.74,
+     "unit": "",
+     "src": "broadcom_hlmp_eg55_datasheet",
+     "basis": "reference_product",
+     "note": "8.71/5.00; theo Broadcom HLMP-EG55 (5 mm), không phải dải chung",
+     "derived": true
+    },
+    "lamp_flange_to_dome_diameter": {
+     "range": [
+      1.16,
+      1.16
+     ],
+     "default": 1.16,
+     "unit": "",
+     "src": "broadcom_hlmp_eg55_datasheet",
+     "basis": "reference_product",
+     "note": "5.80/5.00",
+     "derived": true
+    },
+    "lamp_lead_pitch_to_dome_diameter": {
+     "range": [
+      0.51,
+      0.51
+     ],
+     "default": 0.51,
+     "unit": "",
+     "src": "broadcom_hlmp_eg55_datasheet",
+     "basis": "reference_product",
+     "note": "2.54/5.00",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/lithium_ion_cell",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "pin lithium-ion (cell)",
+    "en": "lithium-ion cell"
+   },
+   "summary": {
+    "vi": "Pin sạc trong đó ion lithium di chuyển qua chất điện phân lỏng giữa anốt (trên lá góp đồng) và catốt oxit kim loại (trên lá góp nhôm), ngăn bởi màng ngăn mỏng. Điện cực quấn thành cuộn (jelly roll) đặt trong vỏ trụ, lăng trụ hoặc túi; có đĩa xả áp. Điện áp danh định khoảng 3,7 V mỗi cell (loại LiCoO2).",
+    "en": "Rechargeable cell shuttling Li ions between an anode on copper foil and a metal-oxide cathode on aluminium foil, separated by a thin membrane and wound into a jelly roll."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "nominal_voltage",
+     "value": 3.7,
+     "unit": "V",
+     "src": "ntsb_air1401_787_battery",
+     "note": "cell GS Yuasa LVP65 (LiCoO2)"
+    },
+    {
+     "key": "operating_voltage",
+     "range": [
+      2.5,
+      4.025
+     ],
+     "unit": "V",
+     "src": "ntsb_air1401_787_battery"
+    },
+    {
+     "key": "capacity_lvp65",
+     "value": 75,
+     "unit": "Ah",
+     "src": "ntsb_air1401_787_battery"
+    },
+    {
+     "key": "energy_lvp65_cell",
+     "value": 277.5,
+     "unit": "Wh",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "3,7 V × 75 Ah"
+    },
+    {
+     "key": "cell_dims_lvp65",
+     "value": "132 × 51 × 196 (rộng × dày × cao)",
+     "unit": "mm",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "5,2 × 2,0 × 7,7 in"
+    },
+    {
+     "key": "cell_mass_lvp65",
+     "value": 2.72,
+     "unit": "kg",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "6 lb"
+    },
+    {
+     "key": "pack_8s_voltage",
+     "value": 29.6,
+     "unit": "V",
+     "src": "ntsb_air1401_787_battery",
+     "note": "8 cell nối tiếp; dải 20–32,2 V"
+    },
+    {
+     "key": "pack_dims",
+     "value": "277 × 361 × 216",
+     "unit": "mm",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "10,9 × 14,2 × 8,5 in; 61,8 lb = 28 kg"
+    },
+    {
+     "key": "max_operating_temp_req",
+     "value": 70,
+     "unit": "°C",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "158 °F (yêu cầu Boeing)"
+    },
+    {
+     "key": "separator_melt_runaway_temp",
+     "value": 130,
+     "unit": "°C",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "~266 °F trong thử ARC"
+    },
+    {
+     "key": "windings_per_cell_lvp65",
+     "value": 3,
+     "unit": "cuộn",
+     "src": "ntsb_air1401_787_battery",
+     "note": "ba cuộn dẹt nối song song"
+    }
+   ],
+   "proportions": {
+    "height_to_width": {
+     "range": [
+      1.48,
+      1.48
+     ],
+     "default": 1.48,
+     "unit": "",
+     "src": "ntsb_air1401_787_battery",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "7,7/5,2; theo GS Yuasa LVP65 (cell lăng trụ cỡ lớn), không phải dải chung"
+    },
+    "thickness_to_width": {
+     "range": [
+      0.385,
+      0.385
+     ],
+     "default": 0.385,
+     "unit": "",
+     "src": "ntsb_air1401_787_battery",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "2,0/5,2; theo GS Yuasa LVP65"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "top"
+    ],
+    "section": "Cắt ngang cell lăng trụ: vỏ thép không gỉ, cuộn điện cực dẹt (lớp xen kẽ: lá đồng phủ anốt đen – màng ngăn trắng – lá nhôm phủ catốt xám đen – màng ngăn), chất điện phân lấp khe; nắp hàn có hai cực (nhôm +, đồng −) và đĩa xả áp.",
+    "parts_order": [
+     "vỏ (thép không gỉ / nhôm / túi nhôm-polymer)",
+     "nắp + cực + đĩa xả áp",
+     "cuộn điện cực (jelly roll)",
+     "anốt trên lá đồng",
+     "màng ngăn",
+     "catốt oxit trên lá nhôm",
+     "chất điện phân lỏng"
+    ],
+    "lod": {
+     "<80px": "hộp chữ nhật có hai cực trên nóc (lăng trụ) hoặc trụ tròn",
+     "80-400px": "thấy đĩa xả áp, nhãn, cực +/−",
+     ">400px": "cắt bổ thấy lớp điện cực cuộn và màng ngăn"
+    },
+    "motion": "Sạc: ion Li+ (chấm nhỏ) đi từ catốt qua màng ngăn sang anốt; điện tử đi vòng ngoài. Xả: ngược lại.",
+    "colors": "vỏ thép bạc xám; lá đồng cam đồng, lớp anốt đen, màng ngăn trắng, lá nhôm bạc với lớp catốt xám đen; chất điện phân trong suốt.",
+    "pitfalls": [
+     "vẽ cell lithium như pin khô có lõi than ở giữa",
+     "đặt anốt trên lá nhôm (anốt nằm trên lá đồng)",
+     "bỏ màng ngăn giữa hai điện cực"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electrical_power/system/battery_storage",
+    "core/material/copper",
+    "core/material/aluminium_alloy"
+   ],
+   "failures": [
+    "electronics/incident/thermal_runaway",
+    "core/failure/electrical_short"
+   ],
+   "reference_products": [
+    {
+     "maker": "GS Yuasa",
+     "model": "LVP65 cell (pin LVP65-8-402, Boeing 787)",
+     "src": "ntsb_air1401_787_battery"
+    }
+   ],
+   "sources": [
+    "ntsb_air1401_787_battery"
+   ],
+   "tags": [
+    "pin",
+    "pin điện thoại",
+    "ắc quy",
+    "battery",
+    "pin lithium",
+    "pin li-ion",
+    "Li-ion",
+    "18650",
+    "cell pin",
+    "jelly roll"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "electronics/component/pcb",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "bảng mạch in (PCB)",
+    "en": "printed circuit board"
+   },
+   "summary": {
+    "vi": "Tấm nền cách điện, thường là FR4 (vải sợi thủy tinh dệt tẩm epoxy chống cháy có brom, Tg tiêu chuẩn khoảng 130–160 °C), phủ lớp đồng 1 oz (35 µm) hoặc dày hơn, ăn mòn thành đường dẫn; lỗ mạ (via, đường kính lỗ nhỏ nhất 0.15 mm, mạ đồng dày trung bình 18 µm) nối các lớp. Bo phổ biến dày 1.6 mm, 1 đến 32 lớp. Linh kiện được hàn lên đệm đồng; lớp phủ chống hàn LPI (thường xanh lá) và lớp in chữ trắng ở ngoài; bề mặt đệm hoàn thiện bằng HASL, ENIG hoặc OSP.",
+    "en": "An insulating board, usually FR4 (woven glass cloth in brominated flame-retardant epoxy, Tg about 130-160 C), with 1 oz (35 um) or thicker etched copper and plated vias (min drill 0.15 mm, ~18 um hole plating) joining 1-32 layers; typical thickness 1.6 mm. Components are soldered to pads under an LPI solder mask and silkscreen, pads finished with HASL, ENIG or OSP."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "fr4_standard_thicknesses",
+     "range": [
+      0.4,
+      2.0
+     ],
+     "unit": "mm",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "các bậc 0.4/0.6/0.8/1.0/1.2/1.6/2.0 mm; bo phổ biến 1.6 mm"
+    },
+    {
+     "key": "board_thickness_common",
+     "value": 1.6,
+     "unit": "mm",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "bậc dày thông dụng; dung sai ±10% với bo ≥ 1.0 mm"
+    },
+    {
+     "key": "layer_count_range",
+     "range": [
+      1,
+      32
+     ],
+     "unit": "lớp",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "PCB cứng của nhà sản xuất này"
+    },
+    {
+     "key": "copper_1oz_thickness",
+     "value": 35,
+     "unit": "µm",
+     "src": "jlcpcb_copper_weight_guide",
+     "note": "1 oz đồng; lớp trong mặc định 0.5 oz"
+    },
+    {
+     "key": "copper_outer_weights_standard",
+     "range": [
+      1,
+      2
+     ],
+     "unit": "oz",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "lớp ngoài FR4 tiêu chuẩn 1 hoặc 2 oz"
+    },
+    {
+     "key": "min_trace_space",
+     "value": 3,
+     "unit": "mil",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "đường/khe nhỏ nhất 3 mil / 3 mil (≈ 0.076 mm)"
+    },
+    {
+     "key": "min_via_hole_diameter",
+     "value": 0.15,
+     "unit": "mm",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "via nhỏ nhất thông thường; via pad 0.25 mm"
+    },
+    {
+     "key": "min_via_pad_diameter",
+     "value": 0.25,
+     "unit": "mm",
+     "src": "jlcpcb_pcb_capabilities"
+    },
+    {
+     "key": "hole_plating_thickness_avg",
+     "value": 18,
+     "unit": "µm",
+     "src": "jlcpcb_pcb_capabilities",
+     "note": "độ dày mạ đồng trung bình trong lỗ"
+    },
+    {
+     "key": "fr4_dielectric_constant_1mhz",
+     "value": 4.5,
+     "src": "jlcpcb_fr4_pcb_page",
+     "note": "khoảng 4.5 ở 1 MHz; loss tangent khoảng 0.02"
+    },
+    {
+     "key": "fr4_tg_standard_range",
+     "range": [
+      150,
+      160
+     ],
+     "unit": "°C",
+     "src": "jlcpcb_fr4_pcb_page",
+     "note": "Tg cấp tiêu chuẩn; cấp thấp 130–140 °C, cấp cao > 170 °C"
+    },
+    {
+     "key": "fr4_tg_low_range",
+     "range": [
+      130,
+      140
+     ],
+     "unit": "°C",
+     "src": "jlcpcb_fr4_pcb_page"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "section",
+     "side"
+    ],
+    "section": "Cắt ngang mép bo: các lớp xen kẽ – phủ chống hàn, đồng ngoài, lõi FR-4 (gạch sợi), đồng trong…; via là ống đồng mạ xuyên lớp.",
+    "parts_order": [
+     "chữ in lụa",
+     "phủ chống hàn",
+     "đường đồng + đệm hàn",
+     "lõi FR-4 / lớp dán",
+     "lớp đồng trong",
+     "via mạ"
+    ],
+    "lod": {
+     "<80px": "tấm xanh lá có vài khối linh kiện",
+     "80-400px": "đường mạch mảnh, chân linh kiện, lỗ bắt vít ở góc",
+     ">400px": "đệm hàn bạc, chữ in trắng, via nhỏ, mối hàn bóng"
+    },
+    "motion": "Thường đứng yên; minh hoạ dòng chạy theo đường đồng bằng chấm sáng.",
+    "colors": "phủ chống hàn xanh lá (phổ biến; cũng có đen, đỏ, xanh dương); đồng lộ vàng đồng; đệm mạ thiếc bạc hoặc vàng; chữ in trắng; mép FR-4 vàng nhạt.",
+    "pitfalls": [
+     "bo dày như tấm gỗ: bo thông dụng chỉ 1.6 mm, lớp đồng chỉ 35 µm (≈ 2% bề dày)",
+     "đường mạch vẽ cong lượn tự do: thường là đoạn thẳng gấp góc 45°",
+     "không có via giữa các lớp",
+     "đánh đồng màu xanh lá với vật liệu: màu xanh là lớp phủ chống hàn, lõi FR4 là vàng nhạt"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/integrated_circuit",
+    "electronics/component/resistor",
+    "electronics/component/capacitor"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "core/failure/electrical_short"
+   ],
+   "reference_products": [
+    {
+     "maker": "JLCPCB",
+     "model": "FR4 2 lớp, 1.6 mm, đồng 1 oz, LPI, HASL (quy cách tiêu chuẩn)",
+     "src": "jlcpcb_pcb_capabilities"
+    }
+   ],
+   "sources": [
+    "jlcpcb_pcb_capabilities",
+    "jlcpcb_fr4_pcb_page",
+    "jlcpcb_copper_weight_guide"
+   ],
+   "tags": [
+    "bo mạch",
+    "bảng mạch",
+    "mạch in",
+    "PCB",
+    "printed circuit board",
+    "FR-4",
+    "bo mạch chủ",
+    "mainboard"
+   ],
+   "proportions": {
+    "copper_to_board_thickness": {
+     "range": [
+      0.022,
+      0.022
+     ],
+     "default": 0.022,
+     "unit": "tỉ lệ",
+     "src": "jlcpcb_copper_weight_guide",
+     "basis": "reference_product",
+     "note": "0.035 mm / 1.6 mm = 2.2%; đồng 1 oz mỏng so với bo 1.6 mm; chưa tính độ dày mạ thêm ở lớp ngoài",
+     "derived": true
+    },
+    "min_via_pad_to_hole": {
+     "range": [
+      1.67,
+      1.67
+     ],
+     "default": 1.67,
+     "unit": "tỉ lệ",
+     "src": "jlcpcb_pcb_capabilities",
+     "basis": "reference_product",
+     "note": "0.25/0.15 mm; theo giới hạn nhà sản xuất này",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/resistor",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "điện trở",
+    "en": "resistor"
+   },
+   "summary": {
+    "vi": "Linh kiện cản dòng theo định luật Ôm (V = I·R), dùng để hạn dòng, chia áp, định thiên. Điện trở chân cắm có thân hình trụ phủ sơn, 4–5 vạch màu ghi giá trị (IEC 60062); điện trở dán là khối gốm alumina nhỏ có lớp màng dày, mặt trên đen. Công suất tiêu tán P = I²R biến thành nhiệt, nên cỡ càng lớn chịu công suất càng cao (0603: 0.125 W; chân cắm MRS25: 0.6 W).",
+    "en": "Component limiting current per Ohm's law; leaded types carry 4–5 colour bands (IEC 60062), SMD chips are alumina substrates with a thick film; dissipated power becomes heat, so rating grows with size."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "mrs25_body_diameter",
+     "value": 2.5,
+     "unit": "mm",
+     "src": "vishay_mrs25_datasheet",
+     "note": "Vishay MRS25, chân cắm (mẫu tham chiếu), tối đa"
+    },
+    {
+     "key": "mrs25_body_length",
+     "value": 6.5,
+     "unit": "mm",
+     "src": "vishay_mrs25_datasheet",
+     "note": "tối đa"
+    },
+    {
+     "key": "mrs25_lead_diameter",
+     "value": 0.6,
+     "unit": "mm",
+     "src": "vishay_mrs25_datasheet"
+    },
+    {
+     "key": "mrs25_power",
+     "value": 0.6,
+     "unit": "W",
+     "src": "vishay_mrs25_datasheet",
+     "note": "ở 70 °C"
+    },
+    {
+     "key": "mrs25_mass",
+     "value": 220,
+     "unit": "mg",
+     "src": "vishay_mrs25_datasheet"
+    },
+    {
+     "key": "mrs16_body_diameter",
+     "value": 1.6,
+     "unit": "mm",
+     "src": "vishay_mrs25_datasheet"
+    },
+    {
+     "key": "mrs16_body_length",
+     "value": 3.6,
+     "unit": "mm",
+     "src": "vishay_mrs25_datasheet"
+    },
+    {
+     "key": "mrs16_power",
+     "value": 0.4,
+     "unit": "W",
+     "src": "vishay_mrs25_datasheet"
+    },
+    {
+     "key": "chip_0603_power",
+     "value": 0.125,
+     "unit": "W",
+     "src": "vishay_dcrcw_e3_datasheet",
+     "note": "Vishay CRCW0603; chế độ chuẩn 0.10 W"
+    },
+    {
+     "key": "chip_0805_power",
+     "value": 0.25,
+     "unit": "W",
+     "src": "vishay_dcrcw_e3_datasheet"
+    },
+    {
+     "key": "chip_2512_power",
+     "value": 1.0,
+     "unit": "W",
+     "src": "vishay_dcrcw_e3_datasheet"
+    },
+    {
+     "key": "chip_max_temp",
+     "value": 155,
+     "unit": "°C",
+     "src": "vishay_dcrcw_e3_datasheet",
+     "note": "nhiệt độ màng/hoạt động tối đa"
+    },
+    {
+     "key": "chip_0603_length_derived",
+     "value": 1.6,
+     "unit": "mm",
+     "src": "vishay_dcrcw_e3_datasheet",
+     "note": "mã mét RR1608M = 16 × 08 (đơn vị 0.1 mm) → 1.6 × 0.8 mm; theo quy ước mã cỡ, datasheet trích không in số đo",
+     "derived": true
+    },
+    {
+     "key": "chip_0603_width_derived",
+     "value": 0.8,
+     "unit": "mm",
+     "src": "vishay_dcrcw_e3_datasheet",
+     "note": "như trên",
+     "derived": true
+    },
+    {
+     "key": "color_code_tolerance_gold",
+     "value": 5,
+     "unit": "%",
+     "src": "vishay_resistor_color_code",
+     "note": "vạch vàng kim = ±5%; bạc = ±10%; nâu = ±1%"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "Cắt dọc điện trở màng than/kim loại: lõi gốm, lớp màng điện trở xẻ rãnh xoắn, nắp kim loại hai đầu nối chân, sơn phủ ngoài.",
+    "parts_order": [
+     "sơn phủ + vạch màu",
+     "màng điện trở xẻ rãnh xoắn",
+     "lõi gốm",
+     "nắp đầu kim loại",
+     "chân dây"
+    ],
+    "lod": {
+     "<80px": "trụ nhỏ hai chân, phình nhẹ hai đầu",
+     "80-400px": "4–5 vạch màu, vạch sai số tách xa hơn",
+     ">400px": "cắt bổ thấy rãnh xoắn trên màng"
+    },
+    "motion": "Đứng yên; minh hoạ dòng chạy và nhiệt toả (sóng nhiệt) khi công suất lớn.",
+    "colors": "thân be (màng than) hoặc xanh nhạt (màng kim loại); vạch màu theo mã; chân thiếc bạc; điện trở dán mặt trên đen, đầu thiếc bạc.",
+    "pitfalls": [
+     "vạch màu cách đều không có khoảng tách vạch sai số (vàng kim/bạc đặt xa hơn nhóm giá trị)",
+     "điện trở công suất lớn vẽ nhỏ như loại tín hiệu (0.6 W: thân 6.5 × 2.5 mm; 0.125 W dán nhỏ hơn nhiều)",
+     "điện trở dán vẽ có chân dây"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/ohms_law",
+    "core/law/joule_heating",
+    "electronics/component/pcb"
+   ],
+   "failures": [
+    "core/failure/overheating"
+   ],
+   "reference_products": [
+    {
+     "maker": "Vishay",
+     "model": "MRS25 (chân cắm 0.6 W)",
+     "src": "vishay_mrs25_datasheet"
+    },
+    {
+     "maker": "Vishay",
+     "model": "CRCW0603 e3 (dán)",
+     "src": "vishay_dcrcw_e3_datasheet"
+    }
+   ],
+   "sources": [
+    "vishay_mrs25_datasheet",
+    "vishay_dcrcw_e3_datasheet",
+    "vishay_resistor_color_code",
+    "hyperphysics_resistance",
+    "britannica_joules_law"
+   ],
+   "tags": [
+    "điện trở",
+    "trở",
+    "resistor",
+    "mã màu điện trở",
+    "color code",
+    "SMD resistor"
+   ],
+   "proportions": {
+    "mrs25_length_to_diameter": {
+     "range": [
+      2.6,
+      2.6
+     ],
+     "default": 2.6,
+     "unit": "",
+     "src": "vishay_mrs25_datasheet",
+     "basis": "reference_product",
+     "note": "6.5/2.5; theo Vishay MRS25",
+     "derived": true
+    },
+    "mrs25_lead_diameter_to_body_diameter": {
+     "range": [
+      0.24,
+      0.24
+     ],
+     "default": 0.24,
+     "unit": "",
+     "src": "vishay_mrs25_datasheet",
+     "basis": "reference_product",
+     "note": "0.6/2.5; theo Vishay MRS25",
+     "derived": true
+    },
+    "chip_0603_length_to_width": {
+     "range": [
+      2.0,
+      2.0
+     ],
+     "default": 2.0,
+     "unit": "",
+     "src": "vishay_dcrcw_e3_datasheet",
+     "basis": "reference_product",
+     "note": "1.6/0.8 từ mã cỡ RR1608M; theo Vishay CRCW0603",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/sensor_mems",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "cảm biến vi cơ điện tử (MEMS)",
+    "en": "MEMS sensor"
+   },
+   "summary": {
+    "vi": "Cấu trúc cơ khí cỡ micromet khắc từ polysilicon trên tấm silic: một khối nặng treo bằng các lò xo mảnh (rộng cỡ 1.7 µm) với các bản tụ vi sai; gia tốc làm khối dịch chuyển hoặc, ở con quay, khối dao động bị lực Coriolis đẩy lệch khung, làm đổi điện dung, mạch điều hòa tín hiệu đi kèm đổi thành điện áp hoặc số. Gia tốc kế ADXL335 là chip 4 × 4 × 1.45 mm, dải ±3 g, dòng 350 µA. Có trong điện thoại, túi khí, máy bay không người lái.",
+    "en": "Micromachined polysilicon structure on a silicon wafer: a proof mass on thin springs with differential capacitor plates. Acceleration displaces the mass; in a gyro, a resonating mass is pushed sideways by Coriolis force. The capacitance change is read by on-chip circuitry. The ADXL335 accelerometer is a 4 x 4 x 1.45 mm package, +/-3 g, 350 uA."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "accel_package_length",
+     "value": 4,
+     "unit": "mm",
+     "src": "adi_adxl335_datasheet",
+     "note": "ADXL335 LFCSP_LQ 16 chân (mẫu tham chiếu), 4 × 4 × 1.45 mm"
+    },
+    {
+     "key": "accel_package_height",
+     "value": 1.45,
+     "unit": "mm",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "accel_pin_count",
+     "value": 16,
+     "unit": "chân",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "accel_range_min",
+     "value": 3,
+     "unit": "g",
+     "src": "adi_adxl335_datasheet",
+     "note": "dải đo tối thiểu ±3 g"
+    },
+    {
+     "key": "accel_supply_voltage",
+     "range": [
+      1.8,
+      3.6
+     ],
+     "unit": "V",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "accel_supply_current_typ",
+     "value": 350,
+     "unit": "µA",
+     "src": "adi_adxl335_datasheet",
+     "note": "điển hình, VS = 3 V"
+    },
+    {
+     "key": "accel_sensitivity_typ_3v",
+     "value": 300,
+     "unit": "mV/g",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "accel_shock_survival",
+     "value": 10000,
+     "unit": "g",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "accel_bandwidth_xy_unfiltered",
+     "value": 1600,
+     "unit": "Hz",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "accel_bandwidth_z_unfiltered",
+     "value": 550,
+     "unit": "Hz",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "key": "gyro_package_size",
+     "value": 7,
+     "unit": "mm",
+     "src": "adi_dialogue_adxrs_gyro_2003",
+     "note": "ADXRS150/300 gốm BGA 32 chân 7 × 7 × 3 mm (2003)"
+    },
+    {
+     "key": "gyro_package_height",
+     "value": 3,
+     "unit": "mm",
+     "src": "adi_dialogue_adxrs_gyro_2003"
+    },
+    {
+     "key": "gyro_flexure_width",
+     "value": 1.7,
+     "unit": "µm",
+     "src": "adi_dialogue_adxrs_gyro_2003",
+     "note": "bề rộng thanh lò xo"
+    },
+    {
+     "key": "gyro_structure_mass",
+     "value": 4,
+     "unit": "µg",
+     "src": "adi_dialogue_adxrs_gyro_2003"
+    },
+    {
+     "key": "gyro_min_capacitance_resolved",
+     "value": 1.2e-20,
+     "unit": "F",
+     "src": "adi_dialogue_adxrs_gyro_2003",
+     "note": "12 zeptofarad"
+    },
+    {
+     "key": "gyro_adxrs300_full_scale",
+     "value": 300,
+     "unit": "°/s",
+     "src": "adi_dialogue_adxrs_gyro_2003"
+    },
+    {
+     "key": "gyro_adxrs150_full_scale",
+     "value": 150,
+     "unit": "°/s",
+     "src": "adi_dialogue_adxrs_gyro_2003"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "section"
+    ],
+    "section": "Cắt vỏ: đế, chip MEMS và chip ASIC cạnh/chồng nhau, nắp đậy; phóng to chip MEMS nhìn từ trên: khối nặng hình chữ nhật, lò xo gấp khúc, răng lược đan xen với răng cố định.",
+    "parts_order": [
+     "vỏ nhựa/kim loại",
+     "chip ASIC",
+     "chip MEMS + nắp silic kín",
+     "khối nặng (proof mass)",
+     "lò xo gấp khúc",
+     "điện cực răng lược",
+     "neo cố định"
+    ],
+    "lod": {
+     "<80px": "ô vuông đen nhỏ trên bo",
+     "80-400px": "vỏ có chấm chân 1, bo điện thoại xung quanh",
+     ">400px": "phóng to cấu trúc răng lược và lò xo uốn khúc"
+    },
+    "motion": "Khối nặng dịch chuyển ngược chiều gia tốc, lò xo kéo về; con quay: khối dao động liên tục và lệch ngang khi quay (Coriolis).",
+    "colors": "silic xám ánh kim; vỏ nhựa đen hoặc nắp kim loại bạc; trong phóng đại dùng sắc xám-xanh lạnh.",
+    "pitfalls": [
+     "vẽ con lắc/bánh đà cơ khí cỡ lớn trong chip: khối nặng chỉ cỡ microgam, lò xo rộng ~1.7 µm",
+     "quên mạch điều hòa tín hiệu (ASIC) đọc tín hiệu",
+     "vẽ khối cảm biến to bằng cả vỏ: gói chỉ 4 × 4 mm cao 1.45 mm"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/integrated_circuit",
+    "electronics/component/capacitor",
+    "robotics_control/machine/quadcopter_drone"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/brittle_fracture"
+   ],
+   "reference_products": [
+    {
+     "maker": "Analog Devices",
+     "model": "ADXL335 (gia tốc kế 3 trục, LFCSP 4 × 4 × 1.45 mm)",
+     "src": "adi_adxl335_datasheet"
+    },
+    {
+     "maker": "Analog Devices",
+     "model": "ADXRS300 (con quay Coriolis, BGA 7 × 7 × 3 mm, 2003)",
+     "src": "adi_dialogue_adxrs_gyro_2003"
+    }
+   ],
+   "sources": [
+    "adi_adxl335_datasheet",
+    "adi_dialogue_adxrs_gyro_2003"
+   ],
+   "tags": [
+    "MEMS",
+    "cảm biến gia tốc",
+    "con quay hồi chuyển",
+    "accelerometer",
+    "gyroscope",
+    "IMU",
+    "cảm biến điện thoại"
+   ],
+   "proportions": {
+    "accel_package_height_to_length": {
+     "range": [
+      0.36,
+      0.36
+     ],
+     "default": 0.36,
+     "unit": "tỉ lệ",
+     "src": "adi_adxl335_datasheet",
+     "basis": "reference_product",
+     "note": "1.45/4 mm; gói ADXL335",
+     "derived": true
+    },
+    "gyro_package_height_to_length": {
+     "range": [
+      0.43,
+      0.43
+     ],
+     "default": 0.43,
+     "unit": "tỉ lệ",
+     "src": "adi_dialogue_adxrs_gyro_2003",
+     "basis": "reference_product",
+     "note": "3/7 mm; gói gốm ADXRS150/300",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/component/transistor_mosfet",
+   "type": "component",
+   "field": "electronics",
+   "name": {
+    "vi": "tranzito MOSFET",
+    "en": "MOSFET transistor"
+   },
+   "summary": {
+    "vi": "Tranzito hiệu ứng trường có cực cổng cách với kênh bán dẫn bởi lớp ôxit (SiO2) mỏng: khi điện áp cổng-nguồn vượt ngưỡng VT, điện trường cảm ứng một lớp đảo điện tử (kênh n) dưới ôxit nối nguồn với máng, dòng chảy; dưới ngưỡng thì tắt, nên dùng làm công tắc điện tử hoặc khuếch đại. Là viên gạch của vi mạch số (CMOS) và bộ nguồn, biến tần. MOSFET công suất IRFZ44N (gói TO-220, thân khoảng 15 × 10 × 4.5 mm) chịu 55 V, 49 A, RDS(on) tối đa 17.5 mΩ, ngưỡng cổng 2.0–4.0 V.",
+    "en": "Field-effect transistor whose gate is insulated from the channel by a thin oxide (SiO2): once VGS exceeds the threshold VT, the field induces an electron inversion layer (n-channel) between source and drain; below it the device is off. Building block of CMOS logic and power converters. The IRFZ44N power MOSFET (TO-220, body about 15 x 10 x 4.5 mm) is rated 55 V, 49 A, RDS(on) max 17.5 mOhm, threshold 2.0-4.0 V."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "irfz44n_breakdown_voltage",
+     "value": 55,
+     "unit": "V",
+     "src": "infineon_irfz44n_datasheet",
+     "note": "IRFZ44N (mẫu tham chiếu)"
+    },
+    {
+     "key": "irfz44n_rds_on_max",
+     "value": 17.5,
+     "unit": "mΩ",
+     "src": "infineon_irfz44n_datasheet",
+     "note": "VGS = 10 V, ID = 25 A"
+    },
+    {
+     "key": "irfz44n_drain_current_25c",
+     "value": 49,
+     "unit": "A",
+     "src": "infineon_irfz44n_datasheet"
+    },
+    {
+     "key": "irfz44n_gate_threshold",
+     "range": [
+      2.0,
+      4.0
+     ],
+     "unit": "V",
+     "src": "infineon_irfz44n_datasheet"
+    },
+    {
+     "key": "irfz44n_gate_source_max",
+     "value": 20,
+     "unit": "V",
+     "src": "infineon_irfz44n_datasheet",
+     "note": "±20 V"
+    },
+    {
+     "key": "irfz44n_junction_temp_range",
+     "range": [
+      -55,
+      175
+     ],
+     "unit": "°C",
+     "src": "infineon_irfz44n_datasheet"
+    },
+    {
+     "key": "irfz44n_power_dissipation",
+     "value": 94,
+     "unit": "W",
+     "src": "infineon_irfz44n_datasheet",
+     "note": "TC = 25 °C"
+    },
+    {
+     "key": "irfz44n_rth_junction_case",
+     "value": 1.5,
+     "unit": "°C/W",
+     "src": "infineon_irfz44n_datasheet",
+     "note": "tối đa"
+    },
+    {
+     "key": "irfz44n_total_gate_charge",
+     "value": 63,
+     "unit": "nC",
+     "src": "infineon_irfz44n_datasheet",
+     "note": "tối đa"
+    },
+    {
+     "key": "to220_body_length",
+     "range": [
+      14.85,
+      15.35
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "D; JEDEC TO-220AB"
+    },
+    {
+     "key": "to220_body_width",
+     "range": [
+      10.11,
+      10.51
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "E"
+    },
+    {
+     "key": "to220_body_thickness",
+     "range": [
+      4.25,
+      4.65
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "A"
+    },
+    {
+     "key": "to220_lead_pitch",
+     "range": [
+      2.41,
+      2.67
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "e; chuẩn danh định 2.54 mm"
+    },
+    {
+     "key": "to220_lead_length",
+     "range": [
+      13.52,
+      14.02
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "L"
+    },
+    {
+     "key": "to220_tab_hole_diameter",
+     "range": [
+      3.54,
+      3.91
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "ØP"
+    },
+    {
+     "key": "to220_lead_width",
+     "range": [
+      0.69,
+      1.01
+     ],
+     "unit": "mm",
+     "src": "vishay_to220ab_3l_outline",
+     "note": "b"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "top",
+     "side"
+    ],
+    "section": "Cắt ngang một MOSFET kênh n: đế silic loại p, hai vùng n+ (nguồn, máng), lớp ôxit cổng rất mỏng, điện cực cổng ở trên; kênh n hình thành ngay dưới ôxit khi có điện áp. Linh kiện công suất: tab tản nhiệt kim loại có lỗ vít, ba chân G-D-S.",
+    "parts_order": [
+     "vỏ + tab tản nhiệt",
+     "chip silic",
+     "điện cực cổng",
+     "ôxit cổng",
+     "kênh",
+     "vùng nguồn/máng",
+     "đế silic"
+    ],
+    "lod": {
+     "<80px": "khối đen ba chân có tab kim loại (công suất)",
+     "80-400px": "lỗ vít trên tab, ba chân thẳng",
+     ">400px": "mặt cắt chip: lớp ôxit mỏng, kênh hiện ra khi bật"
+    },
+    "motion": "Bật: điện áp cổng hút điện tử tạo kênh (vùng sáng lan giữa nguồn và máng), dòng chảy; tắt: kênh biến mất.",
+    "colors": "vỏ epoxy đen; tab kim loại bạc; silic xám; ôxit vẽ lớp trong mờ.",
+    "pitfalls": [
+     "ôxit cổng dày như lớp vỏ (thực tế cực mỏng)",
+     "cổng chạm trực tiếp kênh (phải có lớp cách điện SiO2)",
+     "vẽ kênh n có sẵn khi VGS = 0 (loại tăng cường chỉ có kênh khi VGS vượt ngưỡng)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/integrated_circuit",
+    "electronics/system/cpu",
+    "electronics/component/diode"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/insulation_breakdown",
+    "core/failure/electrical_short"
+   ],
+   "reference_products": [
+    {
+     "maker": "Infineon (International Rectifier)",
+     "model": "IRFZ44NPbF (TO-220)",
+     "src": "infineon_irfz44n_datasheet"
+    },
+    {
+     "maker": "Vishay",
+     "model": "gói TO-220AB 3L (JEDEC)",
+     "src": "vishay_to220ab_3l_outline"
+    }
+   ],
+   "sources": [
+    "infineon_irfz44n_datasheet",
+    "vishay_to220ab_3l_outline",
+    "columbia_ssdt_lect13_mosfet"
+   ],
+   "tags": [
+    "MOSFET",
+    "tranzito",
+    "transistor",
+    "sò công suất",
+    "FET",
+    "bóng bán dẫn",
+    "công tắc điện tử"
+   ],
+   "proportions": {
+    "to220_length_to_width": {
+     "range": [
+      1.45,
+      1.45
+     ],
+     "default": 1.45,
+     "unit": "tỉ lệ",
+     "src": "vishay_to220ab_3l_outline",
+     "basis": "reference_product",
+     "note": "15.1/10.3 mm trung điểm dải D/E (Vishay TO-220AB)",
+     "derived": true
+    },
+    "to220_thickness_to_width": {
+     "range": [
+      0.43,
+      0.43
+     ],
+     "default": 0.43,
+     "unit": "tỉ lệ",
+     "src": "vishay_to220ab_3l_outline",
+     "basis": "reference_product",
+     "note": "4.45/10.3 mm trung điểm dải A/E",
+     "derived": true
+    },
+    "to220_lead_length_to_body_length": {
+     "range": [
+      0.92,
+      0.92
+     ],
+     "default": 0.92,
+     "unit": "tỉ lệ",
+     "src": "vishay_to220ab_3l_outline",
+     "basis": "reference_product",
+     "note": "13.77/15.1 mm trung điểm dải L/D",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/incident/thermal_runaway",
+   "type": "incident",
+   "field": "electronics",
+   "name": {
+    "vi": "thoát nhiệt (pin tự nóng mất kiểm soát)",
+    "en": "thermal runaway"
+   },
+   "summary": {
+    "vi": "Khi cell lithium-ion bị ngắn mạch trong, quá nhiệt, quá sạc hoặc bị đâm/ép, phản ứng sinh nhiệt làm nhiệt độ tăng, nhiệt lại đẩy nhanh phản ứng — vòng lặp không dừng. Màng ngăn chảy, ngắn mạch lan rộng, cell xả khí, phun khói, có thể bốc cháy và truyền nhiệt sang cell kế bên.",
+    "en": "Self-accelerating heating in a Li-ion cell after an internal short, abuse or overheating; the separator melts, the cell vents and may ignite and propagate to neighbours."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "self_heating_onset",
+     "value": 62,
+     "unit": "°C",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "144 °F (thử ARC cell LVP65), thấp hơn nhiệt độ làm việc tối đa 70 °C"
+    },
+    {
+     "key": "accelerating_self_heating_above",
+     "value": 80,
+     "unit": "°C",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "176 °F; tốc độ >0,04 °F/phút ở cell sạc đầy"
+    },
+    {
+     "key": "separator_melt_and_vent",
+     "value": 130,
+     "unit": "°C",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "~266 °F"
+    },
+    {
+     "key": "indentation_test_peak",
+     "value": 321,
+     "unit": "°C",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "~610 °F sau ~90 s; ~260 °C (500 °F) sau 27 s"
+    },
+    {
+     "key": "indentation_test_time_to_peak",
+     "value": 90,
+     "unit": "s",
+     "src": "ntsb_air1401_787_battery"
+    },
+    {
+     "key": "jal787_cells_vented",
+     "value": "cell 5–8 (trên 8 cell)",
+     "src": "ntsb_air1401_787_battery",
+     "note": "đĩa xả bung cánh hoa ra ngoài"
+    },
+    {
+     "key": "jal787_flame_length",
+     "value": 76,
+     "unit": "mm",
+     "src": "ntsb_air1401_787_battery",
+     "derived": true,
+     "note": "hai ngọn lửa ~3 in ở đầu nối"
+    },
+    {
+     "key": "jal787_date",
+     "value": "7/1/2013",
+     "src": "ntsb_air1401_787_battery",
+     "note": "Boston Logan, báo cáo NTSB/AIR-14/01, thông qua 21/11/2014"
+    },
+    {
+     "key": "voltage_drop_on_internal_short",
+     "range": [
+      0.5,
+      1.25
+     ],
+     "unit": "V",
+     "src": "ntsb_air1401_787_voltage_drop",
+     "note": "NTSB: sụt đầu tiên; 1,00–1,25 V ở 77 °F (25 °C), 0,50–0,75 V ở 158 °F (70 °C)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt ngang hàng cell trong hộp pin: cell khởi phát có cuộn điện cực cháy đen, màng ngăn biến mất, lá nhôm chảy; cell bên cạnh phồng ép sang; đĩa xả áp bung.",
+    "parts_order": [
+     "hộp pin + nắp",
+     "hàng cell",
+     "đĩa xả áp",
+     "cuộn điện cực",
+     "màng ngăn",
+     "lá góp dòng nhôm/đồng"
+    ],
+    "lod": {
+     "<80px": "hộp pin bốc khói đen, lửa nhỏ ở đầu nối",
+     "80-400px": "thấy cell phồng, khói phụt từ nắp, chất lỏng chảy dọc hộp",
+     ">400px": "cắt bổ: điểm ngắn mạch trong một cuộn, vùng nóng lan, giọt đồng chảy, nhôm chảy"
+    },
+    "motion": "Giai đoạn: (1) điểm ngắn mạch nhỏ trong cuộn điện cực, nóng cục bộ; (2) tự sinh nhiệt tăng dần (~60–80 °C); (3) ~130 °C màng ngăn chảy → ngắn mạch lan, nhiệt tăng vọt lên hàng trăm độ trong vài chục giây; (4) đĩa xả bung, phụt khí/khói, có thể bắt lửa; (5) nhiệt dẫn sang cell kế bên, lặp lại theo thứ tự.",
+    "colors": "vùng nóng chuyển vàng → cam → đỏ (chỉ cho nhiệt); khói xám đen; lửa cam; lá nhôm chảy bạc lấm tấm; vỏ cháy sém.",
+    "pitfalls": [
+     "cho cả pin nổ tung tức thì: thực tế diễn ra theo giây–phút, lan từng cell",
+     "khói trắng nhẹ: vụ JAL 787 cho khói dày",
+     "bỏ qua đĩa xả áp – điểm khói phụt ra"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/lithium_ion_cell",
+    "electrical_power/system/battery_storage",
+    "core/law/joule_heating"
+   ],
+   "failures": [
+    "core/failure/electrical_short",
+    "core/failure/overheating"
+   ],
+   "reference_products": [
+    {
+     "maker": "GS Yuasa",
+     "model": "LVP65-8-402 (pin APU Boeing 787)",
+     "src": "ntsb_air1401_787_battery"
+    }
+   ],
+   "sources": [
+    "ntsb_air1401_787_battery",
+    "ntsb_air1401_787_voltage_drop"
+   ],
+   "tags": [
+    "cháy pin",
+    "pin cháy",
+    "nổ pin",
+    "battery fire",
+    "thermal runaway",
+    "thoát nhiệt",
+    "pin phồng",
+    "Boeing 787 battery"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "electronics/system/cpu",
+   "type": "system",
+   "field": "electronics",
+   "name": {
+    "vi": "bộ xử lý trung tâm (CPU)",
+    "en": "central processing unit (CPU)"
+   },
+   "summary": {
+    "vi": "Vi mạch thực thi chuỗi lệnh: lấy lệnh từ bộ nhớ, giải mã, thực thi trong khối số học–logic, truy cập bộ nhớ, ghi kết quả, theo nhịp xung đồng hồ; đường ống 5 tầng cho phép 5 lệnh chạy chồng nhau, thông lượng 1 lệnh mỗi chu kỳ. CPU máy bàn hiện đại là nhiều lõi (lõi P và lõi E) cùng bộ nhớ đệm trên một die silic, đặt trên đế mạch dày khoảng 1.1 mm trong gói LGA1700 cỡ 45 × 37.5 mm, dưới nắp tản nhiệt kim loại IHS; mẫu 12th Gen sản xuất bằng công nghệ Intel 7, công suất cơ bản 125 W.",
+    "en": "Chip that fetches, decodes, executes, accesses memory and writes back each instruction on the clock; a 5-stage pipeline overlaps five instructions for 1 instruction per cycle. A modern desktop CPU is multi-core (P and E cores) with caches on one silicon die on a ~1.1 mm substrate in a 45 x 37.5 mm LGA1700 package under a metal heat spreader; the 12th Gen is made on Intel 7 with 125 W base power."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "lga1700_package_length",
+     "value": 45,
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "Intel 12th Gen S-line LGA1700 (mẫu tham chiếu)"
+    },
+    {
+     "key": "lga1700_package_width",
+     "value": 37.5,
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1"
+    },
+    {
+     "key": "lga1700_substrate_thickness",
+     "value": 1.116,
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1"
+    },
+    {
+     "key": "lga1700_substrate_plus_die_height",
+     "value": 1.486,
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "đế cộng die (chưa có nắp IHS)"
+    },
+    {
+     "key": "lga1700_die_height_above_substrate",
+     "value": 0.37,
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "theo công thức trong datasheet: 1.116 + 0.37 = 1.486 mm"
+    },
+    {
+     "key": "bga1964_height_bottom_to_die_top",
+     "value": 2.005,
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "dòng HX"
+    },
+    {
+     "key": "bga1744_package_size",
+     "range": [
+      25,
+      50
+     ],
+     "unit": "mm",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "25 × 50 mm, dòng H/P/U15"
+    },
+    {
+     "key": "s_line_base_power_8p8e",
+     "value": 125,
+     "unit": "W",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "Processor Base Power (TDP), 8 lõi P + 8 lõi E"
+    },
+    {
+     "key": "process_node_name",
+     "value": 7,
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "note": "công nghệ Intel 7 (tên thương mại, không phải kích thước vật lý)"
+    },
+    {
+     "key": "pipeline_stages_classic",
+     "value": 5,
+     "unit": "tầng",
+     "src": "cornell_cs3410_pipeline_2019",
+     "note": "Fetch, Decode, Execute, Memory, WB"
+    },
+    {
+     "key": "pipeline_latency",
+     "value": 5,
+     "unit": "chu kỳ",
+     "src": "cornell_cs3410_pipeline_2019",
+     "note": "độ trễ một lệnh qua đường ống 5 tầng; thông lượng 1 lệnh/chu kỳ"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "section",
+     "side"
+    ],
+    "section": "Cắt ngang gói CPU máy bàn: tản nhiệt/quạt ở trên, keo tản nhiệt, nắp kim loại, lớp dẫn nhiệt, die silic, đế mạch nhiều lớp, chân/đệm tiếp xúc cắm vào socket trên bo mạch chủ.",
+    "parts_order": [
+     "bộ tản nhiệt + quạt",
+     "keo tản nhiệt",
+     "nắp kim loại",
+     "die silic (lõi, cache)",
+     "đế mạch nhiều lớp",
+     "chân/đệm tiếp xúc",
+     "socket trên bo mạch chủ"
+    ],
+    "lod": {
+     "<80px": "ô vuông kim loại bạc trên bo",
+     "80-400px": "nắp bạc có chữ khắc, đế viền, linh kiện nhỏ quanh mép",
+     ">400px": "ảnh die: các khối lõi lặp lại, vùng cache đều như ruộng"
+    },
+    "motion": "Nhịp đồng hồ (xung vuông); minh hoạ đường ống lệnh: lấy → giải mã → thực thi → ghi, các lệnh chồng lên nhau theo bước.",
+    "colors": "nắp kim loại bạc; đế mạch xanh lá hoặc nâu; die xám ánh tím; tản nhiệt nhôm bạc, ống nhiệt đồng.",
+    "pitfalls": [
+     "vẽ CPU như hộp đen không tản nhiệt",
+     "die to bằng cả đế (die nhỏ hơn đế nhiều; diện tích die chưa có trong nguồn đã mở)",
+     "thiếu socket hoặc mối hàn với bo mạch chủ",
+     "vẽ gói dày như viên gạch: đế + die chỉ cao khoảng 1.5 mm so với bề ngang 45 mm (chưa tính nắp IHS, chiều dày IHS chưa có nguồn)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "electronics/component/integrated_circuit",
+    "electronics/component/transistor_mosfet",
+    "electronics/component/pcb"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "reference_products": [
+    {
+     "maker": "Intel",
+     "model": "12th Gen Core, dòng S (LGA1700, 45 × 37.5 mm)",
+     "src": "intel_12th_gen_core_datasheet_vol1"
+    }
+   ],
+   "sources": [
+    "intel_12th_gen_core_datasheet_vol1",
+    "cornell_cs3410_pipeline_2019"
+   ],
+   "tags": [
+    "CPU",
+    "bộ vi xử lý",
+    "chip xử lý",
+    "vi xử lý",
+    "processor",
+    "microprocessor",
+    "con chip máy tính"
+   ],
+   "proportions": {
+    "lga1700_length_to_width": {
+     "range": [
+      1.2,
+      1.2
+     ],
+     "default": 1.2,
+     "unit": "tỉ lệ",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "basis": "reference_product",
+     "note": "45/37.5 mm",
+     "derived": true
+    },
+    "lga1700_substrate_plus_die_to_length": {
+     "range": [
+      0.033,
+      0.033
+     ],
+     "default": 0.033,
+     "unit": "tỉ lệ",
+     "src": "intel_12th_gen_core_datasheet_vol1",
+     "basis": "reference_product",
+     "note": "1.486/45 mm: gói rất mỏng so với bề ngang (chưa tính nắp IHS)",
+     "derived": true
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30"
+  }
+ ]
+}

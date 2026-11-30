@@ -1,0 +1,1131 @@
+{
+ "group": "fields/telecom",
+ "entries": [
+  {
+   "id": "telecom/field",
+   "type": "field",
+   "field": "telecom",
+   "name": {
+    "vi": "Viễn thông",
+    "en": "Telecommunications"
+   },
+   "summary": {
+    "vi": "Gói ngành Viễn thông."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "ITU",
+    "IEEE",
+    "trang kỹ thuật hãng"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "telecom/component/antenna",
+   "type": "component",
+   "field": "telecom",
+   "name": {
+    "vi": "ăng-ten",
+    "en": "antenna"
+   },
+   "summary": {
+    "vi": "Dây dẫn hoặc tấm kim loại có kích thước cỡ bước sóng, biến dòng điện xoay chiều tần số cao thành sóng điện từ lan ra không gian (phát) và ngược lại (thu). Ăng-ten lưỡng cực nửa sóng gồm hai thanh, tổng dài khoảng nửa bước sóng; ăng-ten chảo dùng gương parabol hội tụ sóng thành búp hẹp; ăng-ten mảng (trạm di động, ra-đa) gồm nhiều phần tử ghép pha để lái búp sóng. Lưỡng cực nửa sóng: độ lợi 2.15 dBi (định hướng 1.64), búp nửa công suất 78°, trở kháng vào khoảng 73 + j42.5 Ω; trong thực tế rút ngắn còn khoảng 0.48 bước sóng để cộng hưởng thuần trở.",
+    "en": "A conductor sized relative to wavelength that converts RF current to radiated waves and back; dipoles, dishes and phased arrays shape the beam."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "speed_of_light",
+     "value": 299792458,
+     "unit": "m/s",
+     "src": "nist_codata_2022_constants",
+     "note": "λ = c / f"
+    },
+    {
+     "key": "halfwave_dipole_gain",
+     "value": 2.15,
+     "unit": "dBi",
+     "src": "antenna_theory_halfwave_dipole",
+     "note": "định hướng 1.64 lần (tuyến tính) = 2.15 dBi; ăng-ten không tổn hao thì độ lợi bằng định hướng"
+    },
+    {
+     "key": "halfwave_dipole_directivity_linear",
+     "value": 1.64,
+     "unit": "lần",
+     "src": "antenna_theory_halfwave_dipole"
+    },
+    {
+     "key": "halfwave_dipole_hpbw",
+     "value": 78,
+     "unit": "°",
+     "src": "antenna_theory_halfwave_dipole",
+     "note": "độ rộng búp nửa công suất trong mặt phẳng chứa dây"
+    },
+    {
+     "key": "halfwave_dipole_input_impedance_real",
+     "value": 73,
+     "unit": "Ω",
+     "src": "antenna_theory_halfwave_dipole",
+     "note": "Zin = 73 + j42.5 Ω ở đúng 0.5 λ"
+    },
+    {
+     "key": "halfwave_dipole_practical_length",
+     "value": 0.48,
+     "unit": "λ",
+     "src": "antenna_theory_halfwave_dipole",
+     "note": "dipole mảnh rút ngắn còn 0.48 λ thì Zin ≈ 70 Ω thuần trở; dipole dày còn khoảng 0.45 λ"
+    },
+    {
+     "key": "example_600mhz_wavelength",
+     "value": 0.5,
+     "unit": "m",
+     "src": "antenna_theory_halfwave_dipole",
+     "note": "ví dụ của nguồn: ở 600 MHz bước sóng 0.5 m, dipole dài 0.25 m"
+    },
+    {
+     "key": "example_600mhz_dipole_length",
+     "value": 0.25,
+     "unit": "m",
+     "src": "antenna_theory_halfwave_dipole"
+    },
+    {
+     "key": "example_100mhz_wavelength",
+     "value": 3.0,
+     "unit": "m",
+     "note": "c / 100 MHz = 2.998 m ≈ 3 m",
+     "derived": true
+    },
+    {
+     "key": "example_100mhz_dipole_length",
+     "value": 1.5,
+     "unit": "m",
+     "note": "nửa bước sóng; thực tế còn khoảng 0.48 λ ≈ 1.44 m",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "vẽ giản đồ bức xạ cạnh ăng-ten: lưỡng cực có hình xuyến (số 8 khi nhìn cạnh), chảo có búp hẹp phía trước",
+    "parts_order": [
+     "phần tử bức xạ (thanh, tấm patch, loa)",
+     "đường cấp (cáp đồng trục, ống dẫn sóng)",
+     "bộ phản xạ (gương parabol, tấm phản xạ)",
+     "giá đỡ/cột"
+    ],
+    "lod": {
+     "<80px": "thanh mảnh hoặc chảo nhỏ",
+     "80-400px": "lưỡng cực với cáp cấp ở giữa; chảo với loa cấp ở tiêu điểm",
+     ">400px": "vòng sóng lan ra, giản đồ búp, phân bố dòng trên thanh"
+    },
+    "motion": "sóng phát ra thành các vòng đồng tâm lan ra từ ăng-ten (vẽ đều khoảng cách = bước sóng); ăng-ten không chuyển động",
+    "colors": "kim loại nhôm/đồng; sóng vẽ nét cung xanh nhạt; không dùng tia sáng",
+    "pitfalls": [
+     "vẽ sóng đi theo một tia thẳng từ ăng-ten lưỡng cực — lưỡng cực phát quanh trục, không phát dọc trục",
+     "loa cấp của chảo đặt sai chỗ (phải ở tiêu điểm)",
+     "kích thước không liên quan bước sóng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "telecom/system/cell_tower",
+    "telecom/system/radar",
+    "telecom/machine/communications_satellite",
+    "core/law/wave_speed",
+    "core/law/faraday_induction"
+   ],
+   "failures": [
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "antenna_theory_halfwave_dipole",
+    "nist_codata_2022_constants"
+   ],
+   "tags": [
+    "ăng-ten",
+    "antenna",
+    "anten",
+    "dipole",
+    "lưỡng cực",
+    "ăng-ten chảo",
+    "parabolic dish",
+    "phased array",
+    "búp sóng",
+    "beam",
+    "dBi"
+   ],
+   "reference_products": [
+    {
+     "maker": "tham chiếu lý thuyết",
+     "model": "lưỡng cực nửa sóng",
+     "src": "antenna_theory_halfwave_dipole"
+    }
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    "độ lợi và kích thước ăng-ten chảo / sector / mảng pha: chưa có datasheet cụ thể trong lượt này (datasheet CommScope mở không được, URL 404)"
+   ]
+  },
+  {
+   "id": "telecom/component/optical_fiber",
+   "type": "component",
+   "field": "telecom",
+   "name": {
+    "vi": "sợi quang (cáp quang)",
+    "en": "optical fibre"
+   },
+   "summary": {
+    "vi": "Sợi thuỷ tinh rất mảnh gồm lõi chiết suất cao bọc bởi lớp vỏ (cladding) chiết suất thấp hơn; ánh sáng hồng ngoại đi trong lõi nhờ phản xạ toàn phần ở mặt lõi–vỏ (với sợi đơn mode, chính xác hơn là truyền theo mode dẫn sóng). Ngoài cùng là lớp phủ nhựa bảo vệ; nhiều sợi được bó trong cáp có ống lỏng, sợi gia cường và vỏ. Số liệu sợi đơn mode G.652: vỏ 125.0 µm, trường mode (MFD) 8.6–9.5 µm ở 1310 nm, lớp phủ khoảng 245 µm; suy hao cáp tối đa 0.35 dB/km ở 1550 nm (G.652.B), sợi tốt hơn của nhà sản xuất tối đa 0.22 dB/km.",
+    "en": "A glass fibre with a higher-index core inside lower-index cladding guides infrared light by total internal reflection; coatings and cable layers protect it."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cladding_diameter",
+     "value": 125.0,
+     "unit": "µm",
+     "src": "itu_t_g652_2024",
+     "note": "giá trị danh định, dung sai 1 µm (G.652.B) hoặc 0.7 µm (G.652.D)"
+    },
+    {
+     "key": "mode_field_diameter_1310",
+     "range": [
+      8.6,
+      9.5
+     ],
+     "unit": "µm",
+     "src": "itu_t_g652_2024",
+     "note": "dải giá trị danh định G.652.B; G.652.D: 8.6–9.2 µm"
+    },
+    {
+     "key": "mode_field_diameter_1550_prysmian",
+     "value": 10.4,
+     "unit": "µm",
+     "src": "prysmian_g652d_cable_datasheet",
+     "note": "± 0.5 µm; đo ở 1550 nm"
+    },
+    {
+     "key": "primary_coating_diameter",
+     "value": 245,
+     "unit": "µm",
+     "src": "prysmian_g652d_cable_datasheet",
+     "note": "± 10 µm; sợi phổ thông thường gọi là 250 µm"
+    },
+    {
+     "key": "attenuation_max_1550_g652b",
+     "value": 0.35,
+     "unit": "dB/km",
+     "src": "itu_t_g652_2024",
+     "note": "trần cho cáp, G.652.B; 0.4 dB/km ở 1310 nm"
+    },
+    {
+     "key": "attenuation_max_1550_prysmian",
+     "value": 0.22,
+     "unit": "dB/km",
+     "src": "prysmian_g652d_cable_datasheet",
+     "note": "trần cho cáp sợi tốt (ESMF); 0.36 dB/km ở 1310 nm; hiệu năng điển hình ≈ 0.2 dB/km"
+    },
+    {
+     "key": "cutoff_wavelength_max",
+     "value": 1260,
+     "unit": "nm",
+     "src": "itu_t_g652_2024",
+     "note": "bước sóng cắt cáp tối đa"
+    },
+    {
+     "key": "zero_dispersion_wavelength",
+     "range": [
+      1300,
+      1324
+     ],
+     "unit": "nm",
+     "src": "itu_t_g652_2024"
+    },
+    {
+     "key": "group_index_1550",
+     "value": 1.468,
+     "src": "prysmian_g652d_cable_datasheet",
+     "note": "chiết suất nhóm; 1.467 ở 1310 nm"
+    },
+    {
+     "key": "core_to_cladding_diameter_ratio",
+     "value": 13.8,
+     "unit": "× (vỏ/lõi)",
+     "note": "125 / 9.05 với 9.05 là trung điểm dải MFD 8.6–9.5 µm (xấp xỉ, MFD lớn hơn lõi thật); chỉ để vẽ tỉ lệ",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "mặt cắt ngang đồng tâm: lõi (rất nhỏ) – vỏ thuỷ tinh – lớp phủ nhựa hai lớp – ống đệm – sợi aramid – vỏ cáp",
+    "parts_order": [
+     "vỏ cáp ngoài",
+     "sợi gia cường aramid / thanh FRP",
+     "ống lỏng chứa gel",
+     "lớp phủ acrylate màu",
+     "vỏ thuỷ tinh (cladding)",
+     "lõi"
+    ],
+    "lod": {
+     "<80px": "dây mảnh có đầu phát sáng",
+     "80-400px": "mặt cắt đồng tâm, tia sáng zigzag trong lõi (sợi đa mode)",
+     ">400px": "so sánh đơn mode (lõi rất nhỏ, tia gần thẳng) với đa mode (lõi lớn, nhiều đường zigzag)"
+    },
+    "motion": "xung sáng đi dọc lõi, nảy ở mặt lõi–vỏ; ở đầu ra xung hơi giãn (tán sắc)",
+    "colors": "thuỷ tinh trong suốt ánh xanh nhạt; ánh sáng truyền thông là hồng ngoại không nhìn thấy — vẽ đỏ ước lệ và chú thích; lớp phủ mã màu (xanh dương, cam, xanh lá, nâu…)",
+    "pitfalls": [
+     "tia sáng đi ra ngoài vỏ",
+     "tỉ lệ lõi quá to so với vỏ ở sợi đơn mode — lõi ~9 µm so với vỏ 125 µm (≈ 1:14), lớp phủ ~245 µm",
+     "ghi 'ánh sáng nhìn thấy' — truyền thông dùng hồng ngoại"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "telecom/structure/submarine_cable",
+    "telecom/system/cell_tower",
+    "core/material/glass",
+    "electronics/component/led"
+   ],
+   "failures": [
+    "core/failure/stress_corrosion_cracking"
+   ],
+   "sources": [
+    "itu_t_g652_2024",
+    "prysmian_g652d_cable_datasheet"
+   ],
+   "tags": [
+    "cáp quang",
+    "sợi quang",
+    "optical fiber",
+    "optical fibre",
+    "fiber optic",
+    "single-mode",
+    "multimode",
+    "đơn mode",
+    "đa mode",
+    "phản xạ toàn phần",
+    "total internal reflection",
+    "cladding"
+   ],
+   "reference_products": [
+    {
+     "maker": "Prysmian",
+     "model": "G652D ESMF (OS2)",
+     "src": "prysmian_g652d_cable_datasheet"
+    }
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    "lõi 8–10 µm là đường kính lõi, trong khi G.652 chỉ nêu MFD (trường mode ≈ lõi nhưng không bằng): chưa mở datasheet Corning (bị chặn 403) để lấy đường kính lõi thật"
+   ]
+  },
+  {
+   "id": "telecom/machine/communications_satellite",
+   "type": "machine",
+   "field": "telecom",
+   "name": {
+    "vi": "vệ tinh viễn thông",
+    "en": "communications satellite"
+   },
+   "summary": {
+    "vi": "Trạm chuyển tiếp vô tuyến trên quỹ đạo: ăng-ten thu tín hiệu đường lên từ mặt đất, bộ phát đáp (transponder) đổi tần số và khuếch đại, rồi phát đường xuống phủ một vùng. Vệ tinh địa tĩnh đứng yên tương đối so với mặt đất ở độ cao xác định trên xích đạo; chòm vệ tinh quỹ đạo thấp cần nhiều vệ tinh nối tiếp. Thân hộp chứa thiết bị, hai cánh pin mặt trời, ăng-ten chảo/mảng, động cơ giữ vị trí. Mẫu tham chiếu hình dạng: TDRS-C của NASA (vệ tinh chuyển tiếp địa đồng bộ, 1988): thân lục giác đường kính khoảng 3 m, hai cánh pin 4.0 × 3.8 m trên cần 3.25 m, hai chảo 4.9 m; bung hết dài 17.3 × 14.2 m, nặng 2224.9 kg.",
+    "en": "An orbiting radio relay: receive uplink, translate and amplify in transponders, transmit downlink; geostationary satellites hover over a fixed point on the equator."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "geo_altitude",
+     "value": 35786,
+     "unit": "km",
+     "src": "esa_types_of_orbits",
+     "note": "trên mặt đất, phía trên xích đạo; NOAA: 22,236 miles (35,786 km)"
+    },
+    {
+     "key": "geo_orbital_period_hours",
+     "value": 23.934,
+     "unit": "giờ",
+     "note": "23 giờ 56 phút 4 giây = 86164 s (một ngày sao, nguồn ESA)",
+     "derived": true
+    },
+    {
+     "key": "geo_orbital_speed",
+     "value": 3,
+     "unit": "km/s",
+     "src": "esa_types_of_orbits",
+     "note": "khoảng 3 km mỗi giây"
+    },
+    {
+     "key": "geo_altitude_noaa_miles",
+     "value": 22236,
+     "unit": "miles",
+     "src": "noaa_jetstream_weather_satellites",
+     "note": "cùng độ cao, đơn vị dặm"
+    },
+    {
+     "key": "geo_one_leg_delay",
+     "value": 0.119,
+     "unit": "s",
+     "note": "35786 km / 299792.458 km/s = 0.1194 s (chiều đi hoặc về một đoạn, dưới điểm sao); c theo NIST",
+     "derived": true
+    },
+    {
+     "key": "geo_ground_to_ground_delay",
+     "value": 0.239,
+     "unit": "s",
+     "note": "2 × 0.1194 s = 0.239 s mặt đất–vệ tinh–mặt đất; thực tế dài hơn vì xiên (cạnh vùng phủ) và xử lý",
+     "derived": true
+    },
+    {
+     "key": "tdrsc_bus_diameter",
+     "value": 3,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c",
+     "note": "thân lục giác, xấp xỉ"
+    },
+    {
+     "key": "tdrsc_solar_panel_length",
+     "value": 4.0,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c",
+     "note": "mỗi cánh 3 tấm, kích thước 4.0 × 3.8 m"
+    },
+    {
+     "key": "tdrsc_solar_panel_width",
+     "value": 3.8,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c"
+    },
+    {
+     "key": "tdrsc_solar_boom_length",
+     "value": 3.25,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c"
+    },
+    {
+     "key": "tdrsc_single_access_dish_diameter",
+     "value": 4.9,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c",
+     "note": "hai chảo K/S-band"
+    },
+    {
+     "key": "tdrsc_kband_sgl_dish_diameter",
+     "value": 2.0,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c"
+    },
+    {
+     "key": "tdrsc_deployed_span_long",
+     "value": 17.3,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c",
+     "note": "bung hết pin và chảo: 17.3 × 14.2 m"
+    },
+    {
+     "key": "tdrsc_deployed_span_short",
+     "value": 14.2,
+     "unit": "m",
+     "src": "nasa_nssdca_tdrs_c"
+    },
+    {
+     "key": "tdrsc_mass",
+     "value": 2224.9,
+     "unit": "kg",
+     "src": "nasa_nssdca_tdrs_c"
+    },
+    {
+     "key": "tdrsc_nominal_power",
+     "value": 1700,
+     "unit": "W",
+     "src": "nasa_nssdca_tdrs_c"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "không cần mặt cắt; sơ đồ quỹ đạo kèm theo",
+    "parts_order": [
+     "thân hộp (bus) bọc chăn cách nhiệt MLI vàng/bạc",
+     "hai cánh pin mặt trời dài",
+     "ăng-ten chảo phản xạ ở cạnh thân + loa cấp",
+     "bộ phát đáp, pin, máy tính bên trong",
+     "động cơ đẩy giữ quỹ đạo + bình nhiên liệu",
+     "tấm tản nhiệt (radiator) ở mặt bắc/nam"
+    ],
+    "lod": {
+     "<80px": "hộp nhỏ có hai thanh cánh dài",
+     "80-400px": "thân, cánh pin, chảo ăng-ten hướng về Trái Đất",
+     ">400px": "búp phủ sóng xuống mặt đất, chăn MLI nhăn"
+    },
+    "motion": "vệ tinh địa tĩnh quay cùng Trái Đất (đứng yên so với điểm dưới); cánh pin xoay theo Mặt Trời; chảo luôn hướng về Trái Đất",
+    "colors": "chăn MLI vàng kim hoặc bạc nhăn; cánh pin xanh đen có lưới ô; chảo trắng/xám",
+    "pitfalls": [
+     "vẽ vệ tinh địa tĩnh rất gần Trái Đất — độ cao gần 6 lần bán kính Trái Đất",
+     "chảo ăng-ten quay ra không gian",
+     "cánh pin quá ngắn so với thân — TDRS-C: thân khoảng 3 m nhưng khi bung hết cả vệ tinh dài 17.3 m"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "telecom/component/antenna",
+    "aerospace/machine/liquid_rocket_engine",
+    "renewable/component/solar_pv_cell"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "sources": [
+    "esa_types_of_orbits",
+    "nasa_nssdca_tdrs_c",
+    "nist_codata_2022_constants",
+    "noaa_jetstream_weather_satellites"
+   ],
+   "tags": [
+    "vệ tinh",
+    "vệ tinh viễn thông",
+    "vệ tinh địa tĩnh",
+    "communications satellite",
+    "GEO",
+    "geostationary",
+    "LEO",
+    "Starlink",
+    "transponder",
+    "bộ phát đáp",
+    "Vinasat"
+   ],
+   "proportions": {
+    "tdrsc_deployed_over_bus": {
+     "range": [
+      5.77,
+      5.77
+     ],
+     "default": 5.77,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "TDRS-C: 17.3 m / 3 m ≈ 5.8 (chiều dài bung hết chia đường kính thân)",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "NASA / Hughes (TDRS)",
+     "model": "TDRS-C (Tracking and Data Relay Satellite 3), 1988",
+     "src": "nasa_nssdca_tdrs_c"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "vệ tinh thương mại hiện đại (Boeing 702, Airbus Eurostar): trang hãng Boeing trả 404, trang Airbus không tìm được — chỉ có TDRS-C (relay, đời 1988) làm mẫu kích thước"
+   ]
+  },
+  {
+   "id": "telecom/structure/submarine_cable",
+   "type": "structure",
+   "field": "telecom",
+   "name": {
+    "vi": "cáp quang biển",
+    "en": "submarine communications cable"
+   },
+   "summary": {
+    "vi": "Cáp chứa vài đến vài chục cặp sợi quang trong ống thép bảo vệ, bọc dây thép chịu kéo, ống đồng dẫn điện cấp nguồn cho các trạm lặp (khuếch đại quang) đặt cách quãng dọc tuyến, và vỏ polyetylen cách điện. Ở biển sâu cáp mảnh, nằm trên đáy; gần bờ có thêm lớp giáp thép và được chôn vào đáy để tránh neo tàu và lưới cá kéo — nguyên nhân hỏng phổ biến nhất. Cỡ số: cáp quang biển có đường kính ngoài 12–50 mm tuỳ độ giáp; cáp biển sâu điển hình 17 mm (có loại 20 mm); trạm lặp cách nhau khoảng 30–80 km (cáp không khuếch đại cách khoảng 56 km); hơn hai phần ba sự cố do đánh cá và neo tàu.",
+    "en": "Fibre pairs in a steel tube, wrapped in strength wires, a copper power conductor and polyethylene; armoured and buried near shore; repeaters amplify the light periodically."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "fibre_cable_outer_diameter",
+     "range": [
+      12,
+      50
+     ],
+     "unit": "mm",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "cáp quang biển; giáp càng dày càng to, ở nông"
+    },
+    {
+     "key": "typical_deep_sea_diameter",
+     "value": 17,
+     "unit": "mm",
+     "src": "apnic_sdm_subsea_cable",
+     "note": "đường kính điển hình; có loại 20 mm"
+    },
+    {
+     "key": "larger_deep_sea_diameter",
+     "value": 20,
+     "unit": "mm",
+     "src": "apnic_sdm_subsea_cable"
+    },
+    {
+     "key": "fibre_count_per_cable",
+     "range": [
+      6,
+      24
+     ],
+     "unit": "sợi",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "số sợi trong cáp quang thế hệ lúc đó (2009)"
+    },
+    {
+     "key": "fibre_pairs_17mm_cable",
+     "value": 16,
+     "unit": "cặp",
+     "src": "apnic_sdm_subsea_cable",
+     "note": "sợi 250 µm trong cáp 17 mm; cáp 20 mm chứa 20 cặp"
+    },
+    {
+     "key": "fibre_pairs_20mm_cable",
+     "value": 20,
+     "unit": "cặp",
+     "src": "apnic_sdm_subsea_cable"
+    },
+    {
+     "key": "repeater_spacing_range",
+     "range": [
+      30,
+      80
+     ],
+     "unit": "km",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "khoảng cách giữa các trạm lặp"
+    },
+    {
+     "key": "uncompensated_span_typical",
+     "value": 56,
+     "unit": "km",
+     "src": "apnic_sdm_subsea_cable",
+     "note": "cáp có suy hao thấp dưới 0.15 dB/km, khoảng cách khuếch đại khoảng 56 km"
+    },
+    {
+     "key": "repeater_cost",
+     "value": 1,
+     "unit": "triệu USD",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "mỗi trạm lặp khoảng 1 triệu USD (2009)"
+    },
+    {
+     "key": "min_bend_radius",
+     "range": [
+      1,
+      1.5
+     ],
+     "unit": "m",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "bán kính uốn tối thiểu"
+    },
+    {
+     "key": "coaxial_cable_diameter",
+     "range": [
+      40,
+      100
+     ],
+     "unit": "mm",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "cáp đồng trục đời cũ"
+    },
+    {
+     "key": "power_cable_diameter",
+     "range": [
+      160,
+      300
+     ],
+     "unit": "mm",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "cáp điện, nặng khoảng 50 kg/m"
+    },
+    {
+     "key": "share_faults_fishing_anchors_icpc",
+     "value": "hơn 2/3",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "hơn hai phần ba sự cố do đánh cá và neo tàu; TeleGeography cũng ghi hai phần ba"
+    },
+    {
+     "key": "share_faults_anchors",
+     "value": 30,
+     "unit": "%",
+     "src": "icpc_viewpoint_dragged_anchors",
+     "note": "neo kéo lê chiếm khoảng 30% sự cố"
+    },
+    {
+     "key": "faults_per_year_icpc",
+     "value": 60,
+     "unit": "vụ/năm",
+     "src": "icpc_viewpoint_dragged_anchors",
+     "note": "khoảng 60 vụ mỗi năm theo ICPC"
+    },
+    {
+     "key": "faults_per_year_telegeography",
+     "value": 100,
+     "unit": "vụ/năm",
+     "src": "telegeography_when_cables_break",
+     "note": "TeleGeography ghi hơn 100 vụ mỗi năm; hai nguồn lệch nhau về cách đếm"
+    },
+    {
+     "key": "repair_cost_min",
+     "value": 1,
+     "unit": "triệu USD",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "sửa một sự cố hơn 1 triệu USD (2009)"
+    },
+    {
+     "key": "armour_depth_limit",
+     "value": 2000,
+     "unit": "m",
+     "src": "icpc_fishing_and_submarine_cables_2009",
+     "note": "giáp chủ yếu dùng ở nước nông đến độ sâu 2000 m"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "mặt cắt ngang đồng tâm từ trong ra: sợi quang trong gel → ống thép → lớp dây thép bện → ống đồng → vỏ PE dày → (gần bờ) 1–2 lớp giáp thép + sợi tẩm nhựa đường",
+    "parts_order": [
+     "vỏ ngoài (PE hoặc sợi tẩm nhựa đường ở cáp giáp)",
+     "lớp giáp thép (vùng nông)",
+     "vỏ cách điện polyetylen",
+     "ống đồng dẫn điện",
+     "dây thép bện chịu kéo",
+     "ống thép chứa sợi",
+     "sợi quang + gel"
+    ],
+    "lod": {
+     "<80px": "dây đen trên đáy biển",
+     "80-400px": "mặt cắt nhiều vòng đồng tâm; trạm lặp hình thoi phình trên cáp",
+     ">400px": "tàu rải cáp với lưỡi cày chôn cáp gần bờ, cáp sâu nằm trên trầm tích"
+    },
+    "motion": "tàu rải cáp chạy chậm, cáp tuột qua đuôi tàu xuống đáy; xung sáng chạy trong sợi, trạm lặp làm sáng lại xung",
+    "colors": "vỏ PE đen hoặc trắng; giáp thép xám; lõi đồng cam; sợi trong suốt",
+    "pitfalls": [
+     "vẽ cáp to như ống dẫn dầu — cáp quang biển cỡ 12–50 mm, biển sâu điển hình 17 mm",
+     "quên trạm lặp",
+     "vẽ cáp treo lơ lửng giữa nước — cáp nằm/chôn ở đáy"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "telecom/component/optical_fiber",
+    "marine/structure/container_ship",
+    "oil_gas_mining/structure/pipeline"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/ductile_overload",
+    "core/failure/insulation_breakdown"
+   ],
+   "sources": [
+    "apnic_sdm_subsea_cable",
+    "icpc_fishing_and_submarine_cables_2009",
+    "icpc_viewpoint_dragged_anchors",
+    "telegeography_when_cables_break"
+   ],
+   "tags": [
+    "cáp quang biển",
+    "cáp biển",
+    "đứt cáp quang",
+    "submarine cable",
+    "undersea cable",
+    "AAG",
+    "APG",
+    "trạm lặp",
+    "repeater",
+    "tàu rải cáp",
+    "cable ship"
+   ],
+   "reference_products": [
+    {
+     "maker": "ICPC (hiệp hội cáp biển quốc tế)",
+     "model": "mô tả chung cáp quang biển (không phải sản phẩm cụ thể)",
+     "src": "icpc_fishing_and_submarine_cables_2009"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "độ dày từng lớp (ống đồng, dây thép) trong mặt cắt: nguồn chỉ có đường kính tổng, chưa có bản vẽ mặt cắt có kích thước",
+    "lớp 'ống thép chứa sợi' và 'sợi tẩm nhựa đường' trong draw: kiến thức chung từ mô tả cấu tạo, chưa trích số"
+   ]
+  },
+  {
+   "id": "telecom/system/cell_tower",
+   "type": "system",
+   "field": "telecom",
+   "name": {
+    "vi": "trạm phát sóng di động (BTS)",
+    "en": "cell site (base station tower)"
+   },
+   "summary": {
+    "vi": "Cột hoặc giá trên nóc nhà mang các tấm ăng-ten chia theo hướng (thường ba hướng, mỗi hướng phủ một hình quạt), bộ thu phát vô tuyến đặt gần ăng-ten (RRU) hoặc ở tủ dưới chân, nối cáp quang về mạng lõi (hoặc viba chảo). Mỗi trạm phủ một 'ô' (cell); các ô kề nhau dùng lại tần số và chuyển giao cuộc gọi khi máy di chuyển. Cỡ số (Mỹ, FCC): trạm 'small cell' cao tối đa 50 ft (khoảng 15 m); cột trên 200 ft (khoảng 61 m) phải đăng ký ASR; giới hạn phơi nhiễm RF cho dân thường ở 1500–100,000 MHz là 1.0 mW/cm² trung bình 30 phút.",
+    "en": "A mast or rooftop frame carrying sector panel antennas (often three sectors), radio units and backhaul links; each site serves a cell and hands users off to neighbours."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "small_cell_max_height",
+     "value": 50,
+     "unit": "ft",
+     "src": "fcc_18_133_small_cell_order",
+     "note": "FCC định nghĩa small cell: cột/kết cấu không quá 50 ft"
+    },
+    {
+     "key": "small_cell_max_height_m",
+     "value": 15.2,
+     "unit": "m",
+     "note": "50 ft × 0.3048 = 15.24 m",
+     "derived": true
+    },
+    {
+     "key": "asr_registration_height",
+     "value": 200,
+     "unit": "ft",
+     "src": "fcc_18_133_small_cell_order",
+     "note": "cột cao hơn 200 ft phải đăng ký ASR (Antenna Structure Registration)"
+    },
+    {
+     "key": "asr_registration_height_m",
+     "value": 61,
+     "unit": "m",
+     "note": "200 ft × 0.3048 = 60.96 m",
+     "derived": true
+    },
+    {
+     "key": "rf_exposure_general_public_high_band",
+     "value": 1.0,
+     "unit": "mW/cm²",
+     "src": "ecfr_47cfr_1_1310_rf_limits",
+     "note": "dân thường, 1,500–100,000 MHz; trung bình 30 phút"
+    },
+    {
+     "key": "rf_exposure_occupational_high_band",
+     "value": 5,
+     "unit": "mW/cm²",
+     "src": "ecfr_47cfr_1_1310_rf_limits",
+     "note": "nghề nghiệp, 1,500–100,000 MHz; trung bình dưới 6 phút"
+    },
+    {
+     "key": "rf_exposure_general_public_low_band",
+     "value": "f/1500",
+     "src": "ecfr_47cfr_1_1310_rf_limits",
+     "note": "mW/cm² với f là tần số MHz, dải 300–1,500 MHz"
+    },
+    {
+     "key": "rf_exposure_occupational_low_band",
+     "value": "f/300",
+     "src": "ecfr_47cfr_1_1310_rf_limits",
+     "note": "mW/cm² với f là tần số MHz, dải 300–1,500 MHz"
+    },
+    {
+     "key": "sar_whole_body_limit",
+     "value": 0.08,
+     "unit": "W/kg",
+     "src": "ecfr_47cfr_1_1310_rf_limits",
+     "note": "trung bình toàn thân"
+    },
+    {
+     "key": "sar_local_limit",
+     "value": 1.6,
+     "unit": "W/kg",
+     "src": "ecfr_47cfr_1_1310_rf_limits",
+     "note": "trung bình trên 1 g mô; dùng cho máy cầm tay"
+    },
+    {
+     "key": "macro_tower_height_estimate_m",
+     "range": [
+      15,
+      61
+     ],
+     "unit": "m",
+     "note": "ƯỚC LƯỢNG: lấy hai mốc FCC (50 ft = 15.24 m, 200 ft = 60.96 m) làm cận dưới và cận trên; không phải số điển hình có nguồn",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "nhìn trên: ba nhóm tấm ăng-ten lệch nhau quanh cột, mỗi nhóm phủ một hình quạt; sơ đồ ô lục giác ước lệ",
+    "parts_order": [
+     "móng + cột thép (tự đứng dạng giàn, ống đơn, hoặc cột dây néo)",
+     "thang + máng cáp",
+     "sàn/giá lắp ăng-ten",
+     "tấm ăng-ten sector (hình hộp chữ nhật đứng, hơi chúc xuống)",
+     "khối vô tuyến RRU sau ăng-ten",
+     "chảo viba (tuỳ)",
+     "cáp quang + cáp nguồn chạy dọc cột",
+     "tủ thiết bị + ắc quy + máy phát dự phòng ở chân",
+     "đèn báo không lưu đỏ trên đỉnh"
+    ],
+    "lod": {
+     "<80px": "cột mảnh có cụm hộp trắng ở đỉnh",
+     "80-400px": "3 nhóm tấm ăng-ten, chảo tròn, tủ ở chân có hàng rào",
+     ">400px": "tấm ăng-ten hơi nghiêng xuống (downtilt), búp sóng hình quạt, tia cáp quang"
+    },
+    "motion": "sóng phát thành các búp quạt hướng ra ba phía, hơi chúc xuống mặt đất; điện thoại di chuyển giữa các ô thì 'nối' sang trạm khác",
+    "colors": "cột thép mạ kẽm xám hoặc sơn đỏ-trắng (nếu luật hàng không yêu cầu); tấm ăng-ten vỏ nhựa trắng/xám nhạt",
+    "pitfalls": [
+     "vẽ ăng-ten lưỡng cực tròn như TV — ăng-ten trạm là tấm phẳng chữ nhật",
+     "tất cả ăng-ten cùng hướng",
+     "quên tủ thiết bị và nguồn ở chân cột"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "telecom/component/antenna",
+    "telecom/component/optical_fiber",
+    "electrical_power/system/battery_storage"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/buckling",
+    "core/failure/resonance_failure"
+   ],
+   "sources": [
+    "ecfr_47cfr_1_1310_rf_limits",
+    "fcc_18_133_small_cell_order"
+   ],
+   "tags": [
+    "trạm BTS",
+    "trạm phát sóng",
+    "cột sóng",
+    "cột phát sóng điện thoại",
+    "cell tower",
+    "cell site",
+    "base station",
+    "eNodeB",
+    "gNodeB",
+    "5G",
+    "4G",
+    "sector antenna",
+    "RRU"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    "chiều cao cột macro 'điển hình' (khoảng 30–60 m): không tìm được nguồn tier 1–3 nêu dải này; chỉ có mốc 50 ft (small cell) và 200 ft (ASR). Vì vậy mục ở mức estimate: dùng 15–61 m chỉ như khoảng ước lượng giữa hai mốc FCC",
+    "số tấm ăng-ten mỗi hướng, góc downtilt, độ rộng sector 120°: chưa có nguồn, chỉ là mô tả khái niệm"
+   ]
+  },
+  {
+   "id": "telecom/system/radar",
+   "type": "system",
+   "field": "telecom",
+   "name": {
+    "vi": "ra-đa",
+    "en": "radar"
+   },
+   "summary": {
+    "vi": "Phát xung sóng vô tuyến ngắn từ ăng-ten định hướng rồi im lặng nghe tiếng vọng: khoảng cách tới mục tiêu = tốc độ ánh sáng × thời gian khứ hồi / 2; hướng = hướng ăng-ten lúc nhận vọng; độ lệch tần Doppler cho tốc độ hướng tâm. Ăng-ten quay quét (chảo, thanh khe) hoặc mảng pha lái búp bằng điện tử. Ra-đa thời tiết đo cường độ phản xạ của hạt mưa. Ví dụ ra-đa thời tiết NEXRAD WSR-88D của Mỹ: chảo 28 ft (khoảng 8.5 m) trong vòm cầu 39 ft, tần số khoảng 2880 MHz (băng S, bước sóng khoảng 10 cm), búp sóng 1°, công suất đỉnh khoảng 750 kW, quét trọn thể tích (VCP 12, 15 góc ngẩng) trong 4.75 phút.",
+    "en": "Transmits short RF pulses and times the echoes: range = c·t/2, bearing from antenna direction, radial velocity from Doppler shift; dishes rotate or phased arrays steer electronically."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "speed_of_light",
+     "value": 299792458,
+     "unit": "m/s",
+     "src": "nist_codata_2022_constants",
+     "note": "khoảng cách = c × t / 2"
+    },
+    {
+     "key": "wsr88d_dish_diameter_ft",
+     "value": 28,
+     "unit": "ft",
+     "src": "nws_weather_radar_lsx_presentation",
+     "note": "ăng-ten chảo trong radome; trang NWS IWX cũng ghi 28 foot"
+    },
+    {
+     "key": "wsr88d_dish_diameter_m",
+     "value": 8.53,
+     "unit": "m",
+     "note": "28 ft × 0.3048 = 8.53 m",
+     "derived": true
+    },
+    {
+     "key": "wsr88d_radome_diameter_ft",
+     "value": 39,
+     "unit": "ft",
+     "src": "nws_weather_radar_lsx_presentation",
+     "note": "vòm cầu bảo vệ chảo"
+    },
+    {
+     "key": "wsr88d_frequency",
+     "value": 2880,
+     "unit": "MHz",
+     "src": "nws_weather_radar_lsx_presentation",
+     "note": "băng S"
+    },
+    {
+     "key": "wsr88d_wavelength",
+     "value": 10,
+     "unit": "cm",
+     "src": "nws_rac_wsr88d_introduction",
+     "note": "khoảng 10 cm"
+    },
+    {
+     "key": "wsr88d_peak_power",
+     "value": 750,
+     "unit": "kW",
+     "src": "nws_weather_radar_lsx_presentation",
+     "note": "công suất đỉnh danh định; số đo thực tế tại các điểm khác nhau của chuỗi phát lệch nhau (650–750 kW tại đầu ra bộ phát theo tài liệu ROC; 500 kW vào ăng-ten theo phụ lục NAS)"
+    },
+    {
+     "key": "wsr88d_beamwidth",
+     "value": 1,
+     "unit": "°",
+     "src": "nws_weather_radar_lsx_presentation",
+     "note": "độ rộng búp nửa công suất khoảng 1° (0.88–0.96° theo đo thực tế)"
+    },
+    {
+     "key": "wsr88d_elevation_range",
+     "range": [
+      -1.0,
+      60.0
+     ],
+     "unit": "°",
+     "src": "nws_rac_wsr88d_introduction",
+     "note": "góc ngẩng ăng-ten có thể chọn"
+    },
+    {
+     "key": "wsr88d_vcp12_scan_time",
+     "value": 4.75,
+     "unit": "phút",
+     "src": "nws_rac_wsr88d_introduction",
+     "note": "VCP 12: 15 góc ngẩng quét trong 4.75 phút"
+    },
+    {
+     "key": "wsr88d_vcp12_elevations",
+     "value": 15,
+     "unit": "góc ngẩng",
+     "src": "nws_rac_wsr88d_introduction"
+    },
+    {
+     "key": "wsr88d_long_pulse_width",
+     "value": 4.7,
+     "unit": "µs",
+     "src": "nws_rac_wsr88d_introduction",
+     "note": "xung dài; xung ngắn 1.57 µs"
+    },
+    {
+     "key": "wsr88d_short_pulse_width",
+     "value": 1.57,
+     "unit": "µs",
+     "src": "nws_rac_wsr88d_introduction"
+    },
+    {
+     "key": "wsr88d_max_prf",
+     "value": 1300,
+     "unit": "xung/giây",
+     "src": "nws_iwx_about_wsr88d",
+     "note": "tối đa khoảng 1300 xung mỗi giây"
+    },
+    {
+     "key": "chain_home_introduced_year",
+     "value": 1938,
+     "unit": "năm",
+     "src": "wikipedia_chain_home",
+     "note": "tier 4 (Wikipedia); chỉ để xác nhận mốc lịch sử, không dùng làm số vẽ"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "không cần mặt cắt; vẽ màn hình PPI (vòng tròn, tia quét quay) bên cạnh",
+    "parts_order": [
+     "bộ phát (magnetron/klystron/bán dẫn)",
+     "chuyển mạch thu-phát (duplexer)",
+     "ống dẫn sóng",
+     "ăng-ten (chảo parabol / thanh khe / mảng pha)",
+     "bệ quay",
+     "vòm che (radome) hình cầu (ra-đa thời tiết, sân bay)",
+     "bộ thu + xử lý tín hiệu",
+     "màn hình"
+    ],
+    "lod": {
+     "<80px": "quả cầu trắng trên tháp, hoặc thanh ngang quay trên cột tàu",
+     "80-400px": "chảo quay, xung đi ra và vọng về",
+     ">400px": "màn hình PPI với tia quét và đốm mục tiêu, đồ thị xung phát/vọng theo thời gian"
+    },
+    "motion": "ăng-ten quay đều; xung phát là cụm sóng ngắn đi ra, vọng nhỏ hơn quay về; tia quét trên màn hình quay đồng bộ với ăng-ten, đốm sáng mờ dần sau khi tia đi qua",
+    "colors": "radome trắng; màn hình cổ điển nền tối, tia quét xanh lá; ra-đa thời tiết dùng thang màu xanh–vàng–đỏ cho cường độ mưa",
+    "pitfalls": [
+     "vọng về mạnh bằng xung phát — vọng yếu hơn rất nhiều",
+     "khoảng cách = c·t (quên chia 2)",
+     "vẽ sóng ra-đa thời tiết như tia nhìn thấy",
+     "ra-đa thời tiết NEXRAD: búp sóng hẹp khoảng 1°, ăng-ten chỉ quay từ -1.0° đến 60.0° góc ngẩng, không quét ngang như đèn pha"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "telecom/component/antenna",
+    "core/law/wave_speed",
+    "aerospace/system/flight_controls"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "nist_codata_2022_constants",
+    "nws_iwx_about_wsr88d",
+    "nws_rac_wsr88d_introduction",
+    "nws_weather_radar_lsx_presentation",
+    "wikipedia_chain_home"
+   ],
+   "tags": [
+    "ra-đa",
+    "radar",
+    "ra đa thời tiết",
+    "weather radar",
+    "NEXRAD",
+    "Doppler radar",
+    "PPI",
+    "mảng pha",
+    "phased array",
+    "magnetron",
+    "radome"
+   ],
+   "proportions": {
+    "wsr88d_radome_over_dish": {
+     "range": [
+      1.39,
+      1.39
+     ],
+     "default": 1.39,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "39 ft / 28 ft = 1.39 (đường kính radome / chảo)",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "NOAA / NWS",
+     "model": "WSR-88D (NEXRAD), ăng-ten 28 ft trong radome 39 ft",
+     "src": "nws_weather_radar_lsx_presentation"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "từ nguyên 'RAdio Detection And Ranging' và việc Hải quân Mỹ đặt tên 'radar' năm 1940: nguồn gốc NRL/DTIC không mở được (403/bảo trì), chỉ có tóm tắt tìm kiếm — giữ như kiến thức chung, KHÔNG dùng làm số liệu",
+    "Chain Home 1938 chỉ có thẻ Wikipedia (tier 4)"
+   ]
+  }
+ ]
+}

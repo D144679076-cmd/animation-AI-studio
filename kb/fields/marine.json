@@ -1,0 +1,2103 @@
+{
+ "group": "fields/marine",
+ "entries": [
+  {
+   "id": "marine/field",
+   "type": "field",
+   "field": "marine",
+   "name": {
+    "vi": "Hàng hải – tàu thuỷ",
+    "en": "Marine engineering"
+   },
+   "summary": {
+    "vi": "Gói ngành Hàng hải – tàu thuỷ."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "MAIB",
+    "NTSB (hàng hải)",
+    "IMO",
+    "DNV / Lloyd's Register"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "marine/component/ballast_tank",
+   "type": "component",
+   "field": "marine",
+   "name": {
+    "vi": "két dằn",
+    "en": "ballast tank"
+   },
+   "summary": {
+    "vi": "Két trong đáy đôi, mạn, mũi và lái tàu, bơm nước biển vào/ra để chỉnh mớn, độ chúi và độ ổn định khi tàu chạy rỗng hoặc chở hàng nhẹ. Ví dụ có số đo: tàu chở xe Golden Ray (200 m) có 22 két dằn tổng 9.842 m3, đầy nước biển chứa 10.088 tấn. Két lửng (không đầy) tạo mặt thoáng làm giảm GM hiệu dụng; nhập sai lượng dằn (thiếu 1.492 tấn) đã dẫn tới vụ lật Golden Ray 2019.",
+    "en": "Tanks (double bottom, wings, peaks) filled with seawater to adjust draft, trim and stability; slack tanks create free-surface effect."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "golden_ray_ballast_tank_count",
+     "value": 22,
+     "unit": "két",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "18 két nước dằn + 1 két mũi + 3 két đuôi"
+    },
+    {
+     "key": "golden_ray_ballast_water_tanks",
+     "value": 18,
+     "unit": "két",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "golden_ray_ballast_volume",
+     "value": 9842,
+     "unit": "m3",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "tổng thể tích 22 két"
+    },
+    {
+     "key": "golden_ray_ballast_capacity",
+     "value": 10088,
+     "unit": "tấn",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "đầy nước biển"
+    },
+    {
+     "key": "golden_ray_double_bottom_tanks_nos5",
+     "value": 3,
+     "unit": "két",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "két số 5 (mạn phải, giữa, mạn trái) là đáy đôi, không lên khỏi boong hàng thấp nhất"
+    },
+    {
+     "key": "golden_ray_length",
+     "value": 200,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "so sánh quy mô: dằn ~10.088 tấn trên tàu dài 200 m, rộng 35,4 m"
+    },
+    {
+     "key": "golden_ray_ballast_shortfall",
+     "value": 1492,
+     "unit": "tấn",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "thiếu khi rời cảng: đủ dằn này thì tàu đạt IS Code 2008"
+    },
+    {
+     "key": "golden_ray_draft_midship",
+     "value": 9.4,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "mớn giữa tàu ~30,8 ft khi rời cảng Brunswick"
+    },
+    {
+     "key": "free_surface_effect",
+     "value": "nước tự do trong két/boong lửng dồn về mạn thấp khi nghiêng, làm giảm ổn định",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "note": "Herald: nước vào boong xe gây mặt thoáng, giật nghiêng ~30°"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "mặt cắt ngang giữa tàu: đáy đôi và két mạn tô xanh nước, hầm hàng ở giữa",
+    "parts_order": [
+     "vỏ ngoài",
+     "két đáy đôi/két mạn",
+     "vỏ trong",
+     "hầm hàng"
+    ],
+    "lod": {
+     "<80px": "dải xanh dưới đáy tàu",
+     "80-400px": "các két đáy đôi và mạn, mức nước",
+     ">400px": "ống hút, bơm dằn, lỗ thông hơi, sườn đáy"
+    },
+    "motion": "bơm vào: mức nước dâng, tàu chìm sâu hơn; két lửng: nước dồn về mạn thấp khi tàu nghiêng",
+    "colors": "nước biển xanh; thép vỏ xám",
+    "pitfalls": [
+     "Két dằn nằm giữa hai lớp vỏ, không phải trong hầm hàng",
+     "Mặt nước trong két lửng luôn nằm ngang theo trọng lực, không nghiêng theo tàu",
+     "Golden Ray: két đáy đôi số 5 là ba két ngang (mạn trái, giữa, mạn phải) dưới boong hàng thấp nhất; két mạn và két mũi/lái nằm ngoài vùng đáy đôi"
+    ]
+   },
+   "related": [
+    "marine/system/ship_stability",
+    "marine/component/ship_hull",
+    "core/law/archimedes"
+   ],
+   "failures": [
+    "marine/incident/capsizing",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "ntsb_mar2103_golden_ray",
+    "dft_herald_of_free_enterprise_formal_investigation"
+   ],
+   "tags": [
+    "két dằn",
+    "nước dằn",
+    "ballast tank",
+    "ballast water",
+    "mặt thoáng",
+    "free surface"
+   ],
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Hyundai MIPO Dockyard (chế tạo)",
+     "model": "Golden Ray (tàu chở xe Ro-Ro, 71.178 GT)",
+     "src": "ntsb_mar2103_golden_ray"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "free_surface_mitigation",
+     "value": "chia ngăn, vách chắn sóng, giữ két gần rỗng hoặc đầy",
+     "note": "từ Wikipedia; chưa có nguồn tier 1–3 mở được"
+    },
+    {
+     "key": "free_surface_scaling",
+     "value": "tỉ lệ lập phương bề rộng két; hai vách chia ba giảm 9 lần",
+     "note": "từ Wikipedia; công thức i = l·b³/12 cần giáo trình kiến trúc tàu (USNA EN400 chương 4 chặn tải tự động)"
+    }
+   ]
+  },
+  {
+   "id": "marine/component/propeller",
+   "type": "component",
+   "field": "marine",
+   "name": {
+    "vi": "chân vịt tàu",
+    "en": "marine propeller"
+   },
+   "summary": {
+    "vi": "Cánh quay dạng xoắn đẩy nước ra sau tạo lực đẩy. Chân vịt tàu lớn thường bước cố định, đúc liền hợp kim đồng, 4–6 cánh (4 cánh phổ biến nhất), đường kính càng lớn càng hiệu quả nên quay chậm, nối thẳng máy hai kỳ (ví dụ 70–80 vòng/phút với MAN G95). Ví dụ tàu 19.000 TEU dài 400 m: chân vịt 10,7 m, 5 cánh, đường kính = 0,74 mớn. Áp suất thấp trên cánh gây xâm thực, bọt vỡ làm rỗ cánh và gây rung, ồn.",
+    "en": "Screw propeller; large ships use a fixed-pitch, 4–6 bladed copper-alloy propeller about 0.75 of the draught in diameter, directly driven by a 70–80 rpm two-stroke diesel; cavitation erodes blades."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "blade_count_merchant",
+     "range": [
+      4,
+      6
+     ],
+     "unit": "cánh",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "thường dùng trên tàu thương mại; 4 cánh phổ biến nhất; chế tạo được 2–7 cánh"
+    },
+    {
+     "key": "blade_count_manufacturable",
+     "range": [
+      2,
+      7
+     ],
+     "unit": "cánh",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "disk_area_ratio_normal_4blade",
+     "range": [
+      0.4,
+      0.6
+     ],
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tỉ số diện tích khai triển cánh/diện tích đĩa (AE/A0)"
+    },
+    {
+     "key": "disk_area_ratio_max_container",
+     "value": 1.0,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tàu công-te-nơ một chân vịt tải nặng; khi đó phải tăng số cánh"
+    },
+    {
+     "key": "diameter_to_draught_container_max",
+     "value": 0.75,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "giới hạn trên điển hình d/T cho tàu công-te-nơ"
+    },
+    {
+     "key": "diameter_to_draught_bulker_tanker_max",
+     "value": 0.65,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "diameter_to_draught_ropax_max",
+     "value": 0.85,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "hub_to_diameter_fp",
+     "range": [
+      0.15,
+      0.2
+     ],
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "hub_to_diameter_cp",
+     "range": [
+      0.22,
+      0.3
+     ],
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "pitch_ratio",
+     "value": "p/d, đo tại bán kính 0,7 r (r = d/2)",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "pitch_ratio_example_tanker",
+     "value": 0.7,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tàu dầu thô 80.000 dwt, d = 7,2 m, 100 vòng/phút, 14,5 hải lý/giờ"
+    },
+    {
+     "key": "diameter_tanker_80k_dwt",
+     "value": 7.2,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "diameter_container_19000teu",
+     "value": 10.7,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "5 cánh; 'mép trên của các thiết kế hiện nay'"
+    },
+    {
+     "key": "blades_container_19000teu",
+     "value": 5,
+     "unit": "cánh",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "rpm_container_19000teu",
+     "value": 76.7,
+     "unit": "vòng/phút",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tại SMCR 50.350 kW"
+    },
+    {
+     "key": "rpm_g95_range",
+     "range": [
+      70,
+      80
+     ],
+     "unit": "vòng/phút",
+     "src": "man_es_marine_engine_programme_2021_g95",
+     "note": "máy MAN G95ME-C10.5 nối thẳng chân vịt"
+    },
+    {
+     "key": "six_vs_five_blade_optimum_rpm",
+     "value": 10,
+     "unit": "% thấp hơn",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "cùng đường kính, 6 cánh có tốc độ tối ưu thấp hơn 5 cánh khoảng 10%"
+    },
+    {
+     "key": "cavitation_types",
+     "value": "xâm thực tấm gần mép dẫn tiết diện cánh; xâm thực bọt ở mặt lưng cánh",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "cavitation_erosion",
+     "value": "bọt hơi vỡ trên cánh chân vịt hoặc bánh lái có thể gây ăn mòn",
+     "src": "man_es_basic_principles_ship_propulsion"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "cắt tiết diện cánh tại một bán kính: dạng cánh máy bay mỏng",
+    "parts_order": [
+     "moay-ơ (hub)",
+     "cánh",
+     "chóp (cap)",
+     "trục chân vịt",
+     "ống bao trục"
+    ],
+    "lod": {
+     "<80px": "hình hoa 4–5 cánh sau đuôi tàu",
+     "80-400px": "cánh xiên (skew) cong về sau, moay-ơ",
+     ">400px": "vùng rỗ xâm thực gần đầu cánh, đường bước xoắn"
+    },
+    "motion": "quay chậm; bọt xâm thực xoắn ra từ đầu cánh; nước bị đẩy về sau",
+    "colors": "đồng thau/đồng nhôm vàng đồng; bọt trắng",
+    "pitfalls": [
+     "Tàu lớn dùng 4–6 cánh rộng (AE/A0 0,4–0,6), không mảnh như cánh quạt máy bay",
+     "Chân vịt FP đúc liền, moay-ơ nhỏ (đường kính moay-ơ chỉ 0,15–0,20 đường kính chân vịt)",
+     "Chân vịt nằm trọn dưới nước và không thò xuống dưới đường đáy thân tàu: d/T ≤ ~0,75 với tàu công-te-nơ",
+     "Đặt sau ống bao trục, trước bánh lái (bánh lái ở phía sau chân vịt)",
+     "Tàu 400 m chỉ có chân vịt 10,7 m (≈ 2,7% chiều dài tàu)"
+    ]
+   },
+   "related": [
+    "marine/component/rudder",
+    "marine/machine/marine_two_stroke_diesel",
+    "core/law/bernoulli"
+   ],
+   "failures": [
+    "core/failure/cavitation",
+    "core/failure/erosion",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "man_es_basic_principles_ship_propulsion",
+    "man_es_marine_engine_programme_2021_g95"
+   ],
+   "tags": [
+    "chân vịt",
+    "propeller",
+    "chân vịt tàu",
+    "xâm thực",
+    "cavitation",
+    "bước chân vịt",
+    "CPP"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "diameter_to_draught": {
+     "range": [
+      0.65,
+      0.85
+     ],
+     "default": 0.75,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "industry_range",
+     "note": "giới hạn trên điển hình theo loại tàu: tàu hàng rời/dầu 0,65; công-te-nơ 0,75; ro-pax 0,85"
+    },
+    "hub_to_diameter": {
+     "range": [
+      0.15,
+      0.3
+     ],
+     "default": 0.18,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "industry_range",
+     "note": "FP 0,15–0,20; CP 0,22–0,30"
+    },
+    "disk_area_ratio": {
+     "range": [
+      0.4,
+      0.6
+     ],
+     "default": 0.5,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "industry_range",
+     "note": "4 cánh tải thường"
+    },
+    "diameter_to_ship_length_container": {
+     "value": 0.0268,
+     "default": 0.0268,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "10,7 m / 400 m theo tàu 19.000 TEU ví dụ 2 của MAN"
+    },
+    "diameter_to_beam_container": {
+     "value": 0.183,
+     "default": 0.183,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "10,7 m / 58,5 m theo tàu 19.000 TEU ví dụ 2 của MAN"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "MAN Energy Solutions (ví dụ thiết kế)",
+     "model": "chân vịt 10,7 m, 5 cánh cho tàu công-te-nơ 19.000 TEU",
+     "src": "man_es_basic_principles_ship_propulsion"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "large_two_stroke_rpm_max",
+     "value": 120,
+     "unit": "vòng/phút",
+     "note": "câu cũ từ Wikipedia; máy mới của MAN chỉ 70–80 vòng/phút (G95) và ví dụ 76,7"
+    },
+    {
+     "key": "cavitation_onset_tip_vortex_first",
+     "value": "xâm thực xoáy đầu cánh xuất hiện trước",
+     "note": "từ Wikipedia; MAN mô tả xâm thực tấm gần mép dẫn và bọt ở lưng cánh, không nói thứ tự"
+    }
+   ]
+  },
+  {
+   "id": "marine/component/rudder",
+   "type": "component",
+   "field": "marine",
+   "name": {
+    "vi": "bánh lái",
+    "en": "rudder"
+   },
+   "summary": {
+    "vi": "Cánh thuỷ động đặt sau chân vịt ở đuôi, xoay quanh trục lái (đứng) để làm lệch dòng nước, tạo lực ngang và mô-men quay mũi tàu. Góc lái thường tối đa 35° mỗi bên; máy lái chính phải bẻ từ 35° sang 30° bên kia trong không quá 28 giây. Tàu lớn dùng máy lái thuỷ lực kiểu ram (hai hoặc bốn xi lanh đẩy tay đòn trên đầu trục lái). Diện tích cánh khoảng 1,5% diện tích L×T dưới nước.",
+    "en": "Foil behind the propeller turned on a rudder stock by hydraulic steering gear to yaw the ship."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "max_rudder_angle",
+     "value": 35,
+     "unit": "°",
+     "src": "wartsila_encyclopedia_rudder_steering_gear",
+     "note": "góc lái thường dùng mỗi bên; kiểu đặc biệt tới 45°, 65° (Becker), 70° (Schilling)"
+    },
+    {
+     "key": "rudder_area_fraction_LT",
+     "value": 1.5,
+     "unit": "% của L×T",
+     "src": "wartsila_encyclopedia_rudder_steering_gear",
+     "note": "tàu rộng bình thường; tàu rất rộng lấy lớn hơn một chút; không có quy định bắt buộc"
+    },
+    {
+     "key": "steering_time_main",
+     "value": 28,
+     "unit": "giây",
+     "src": "cfr46_58_25_10_steering_gear",
+     "note": "35° một bên → 30° bên kia, tốc độ phục vụ tối đa, mớn đầy tải"
+    },
+    {
+     "key": "steering_main_swing",
+     "value": 35,
+     "unit": "° mỗi bên",
+     "src": "cfr46_58_25_10_steering_gear",
+     "note": "bẻ từ 35° bên này sang 35° bên kia"
+    },
+    {
+     "key": "steering_aux_swing",
+     "value": 15,
+     "unit": "° mỗi bên",
+     "src": "cfr46_58_25_10_steering_gear",
+     "note": "máy lái phụ: 15° → 15° trong ≤ 60 giây, nửa tốc độ hoặc 7 hải lý/giờ"
+    },
+    {
+     "key": "steering_aux_time",
+     "value": 60,
+     "unit": "giây",
+     "src": "cfr46_58_25_10_steering_gear"
+    },
+    {
+     "key": "power_operated_stock_diameter_main",
+     "value": 12,
+     "unit": "cm",
+     "src": "cfr46_58_25_10_steering_gear",
+     "note": "trục lái lớn hơn 12 cm thì máy lái chính phải chạy bằng động lực"
+    },
+    {
+     "key": "ram_steering_gear_rams",
+     "range": [
+      2,
+      4
+     ],
+     "unit": "xi lanh",
+     "src": "wartsila_encyclopedia_rudder_steering_gear",
+     "note": "kiểu ram: 2 hoặc 4 xi lanh thuỷ lực; tàu lớn dùng 4 xi lanh tác dụng đơn"
+    },
+    {
+     "key": "ram_max_torque_angle",
+     "value": 35,
+     "unit": "°",
+     "src": "wartsila_encyclopedia_rudder_steering_gear",
+     "note": "cơ cấu liên kết cho mô-men lớn nhất ở góc lái 35°"
+    },
+    {
+     "key": "rotary_vane_vanes",
+     "range": [
+      2,
+      3
+     ],
+     "unit": "cánh",
+     "src": "wartsila_encyclopedia_rudder_steering_gear"
+    },
+    {
+     "key": "flap_rudder_lift_gain",
+     "range": [
+      60,
+      70
+     ],
+     "unit": "%",
+     "src": "wartsila_encyclopedia_rudder_steering_gear",
+     "note": "lực nâng tối đa lớn hơn bánh lái thường cùng hình dạng và diện tích"
+    },
+    {
+     "key": "balanced_rudder",
+     "value": "một phần diện tích nằm trước trục quay để cân bằng áp lực nước",
+     "src": "wartsila_encyclopedia_rudder_steering_gear"
+    },
+    {
+     "key": "rudder_location",
+     "value": "ở đuôi, sau chân vịt, trong dòng chân vịt",
+     "src": "wartsila_encyclopedia_rudder_steering_gear"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "cắt ngang: tiết diện cánh đối xứng, gân trong",
+    "parts_order": [
+     "máy lái",
+     "trục lái (rudder stock)",
+     "ổ đỡ",
+     "thân bánh lái",
+     "chốt–ổ (pintle–gudgeon) hoặc treo (spade)"
+    ],
+    "lod": {
+     "<80px": "tấm đứng sau chân vịt",
+     "80-400px": "trục lái lên tới máy lái trong đuôi",
+     ">400px": "xi lanh thuỷ lực, tay đòn, gân bánh lái"
+    },
+    "motion": "xoay quanh trục đứng; dòng nước từ chân vịt lệch theo bánh lái, đuôi bị đẩy ngang",
+    "colors": "thép sơn đỏ chống hà dưới nước",
+    "pitfalls": [
+     "Bánh lái cân bằng có một phần diện tích trước trục quay",
+     "Bánh lái nằm SAU chân vịt (trong dòng chân vịt), không trước chân vịt",
+     "Góc lái tối đa ~35° mỗi bên; tàu bẻ lái từ mút này sang mút kia mất tối đa khoảng 28 giây",
+     "Máy lái kiểu ram: hai hoặc bốn xi lanh đẩy tay đòn trên đầu trục lái, không phải một xi lanh duy nhất"
+    ]
+   },
+   "related": [
+    "marine/component/propeller",
+    "marine/component/ship_hull",
+    "fluid_power/component/hydraulic_cylinder"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/cavitation"
+   ],
+   "sources": [
+    "wartsila_encyclopedia_rudder_steering_gear",
+    "cfr46_58_25_10_steering_gear"
+   ],
+   "tags": [
+    "bánh lái",
+    "rudder",
+    "máy lái",
+    "steering gear",
+    "trục lái"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "rudder_area_to_LT": {
+     "value": 0.015,
+     "default": 0.015,
+     "unit": "",
+     "src": "wartsila_encyclopedia_rudder_steering_gear",
+     "basis": "industry_range",
+     "note": "Wärtsilä: khoảng 1,5% L×T cho tàu rộng bình thường (tàu rộng hơn lấy lớn hơn); không có quy định bắt buộc"
+    }
+   },
+   "to_verify": [
+    {
+     "key": "balanced_rudder_first",
+     "value": "SS Great Britain, 1843 (Brunel)",
+     "note": "từ Wikipedia; chưa có nguồn mở"
+    },
+    {
+     "key": "turnover_requirement_gt",
+     "value": "tàu >10.000 GT có yêu cầu thời gian bẻ lái",
+     "note": "từ Wikipedia; nay đã có 28 giây từ 46 CFR 58.25-10 (quy định Mỹ, ấn bản 2012)"
+    },
+    {
+     "key": "rudder_area_upper_2_5pct",
+     "value": 2.5,
+     "unit": "% L×T",
+     "note": "chỉ thấy trong kết quả tìm kiếm (USNA EN400 ch.9: 0,017 tàu hàng tới 0,025 khu trục); chưa mở được trang"
+    }
+   ]
+  },
+  {
+   "id": "marine/component/ship_hull",
+   "type": "component",
+   "field": "marine",
+   "name": {
+    "vi": "thân tàu",
+    "en": "ship hull"
+   },
+   "summary": {
+    "vi": "Vỏ kín nước gồm tôn vỏ, sườn, đáy (thường đáy đôi, có két dằn) và boong, tạo lực nổi theo Archimedes và chịu uốn như một dầm dài. Tỉ lệ dài/rộng/mớn quyết định lực cản, sức chở và ổn định. Tàu công-te-nơ lớn dài/rộng khoảng 6,5–6,8 (MSC Irina 399,99 × 61,3 m; ví dụ MAN 400 × 58,5 m, mớn thiết kế 14,5 m, hệ số béo CB 0,63); tàu qua âu Panamax có thể thon tới ~9,1 vì bị giới hạn bề rộng 32,4 m.",
+    "en": "Watertight shell, frames, double bottom and decks providing buoyancy and acting as a long girder; proportions set resistance, capacity and stability."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "msc_irina_length",
+     "value": 399.99,
+     "unit": "m",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "msc_irina_beam",
+     "value": 61.3,
+     "unit": "m",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "msc_irina_depth",
+     "value": 33.5,
+     "unit": "m",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "man_example_19000teu_loa",
+     "value": 400,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_lpp",
+     "value": 383,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_beam",
+     "value": 58.5,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_depth",
+     "value": 30.5,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_draught_design",
+     "value": 14.5,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_draught_scantling",
+     "value": 16,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_cb_design",
+     "value": 0.63,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_cb_scantling",
+     "value": 0.65,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_displacement_scantling",
+     "value": 240000,
+     "unit": "tấn",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "man_example_19000teu_lightweight",
+     "value": 55000,
+     "unit": "tấn",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "panamax_lock_beam",
+     "value": 32.4,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "panamax_lock_draft_tfw",
+     "value": 12.04,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "neopanamax_lock_beam",
+     "value": 51.25,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "neopanamax_lock_draft_tfw",
+     "value": 15.24,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "golden_ray_length",
+     "value": 200,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "tàu chở xe Ro-Ro: hộp cao 13 boong"
+    },
+    {
+     "key": "golden_ray_beam",
+     "value": 35.4,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "golden_ray_draft",
+     "value": 9.4,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "herald_length_overall",
+     "value": 131.9,
+     "unit": "m",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "note": "phà ro-ro"
+    },
+    {
+     "key": "herald_beam",
+     "value": 22.7,
+     "unit": "m",
+     "src": "dft_herald_of_free_enterprise_formal_investigation"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "mặt cắt ngang giữa tàu: đáy đôi, mạn đôi, boong; gạch thép 45°",
+    "parts_order": [
+     "tôn vỏ",
+     "sườn/xà dọc",
+     "đáy đôi",
+     "vách ngang kín nước",
+     "boong"
+    ],
+    "lod": {
+     "<80px": "thân dài, mũi quả lê",
+     "80-400px": "đường nước, vạch mớn, mũi quả lê",
+     ">400px": "đường hàn tôn, vách ngang, két"
+    },
+    "motion": "võng/vồng khi đỉnh sóng ở giữa/hai đầu",
+    "colors": "mạn sơn màu hãng, dưới nước đỏ chống hà",
+    "pitfalls": [
+     "Tàu hàng lớn mảnh: dài ~6,5–6,8 lần rộng (Irina 6,52; MAN 6,84)",
+     "Phần dưới nước (mớn thiết kế 14,5 m) chỉ ~0,47 chiều sâu và ~1/4 bề rộng 58,5 m (B/T ≈ 4)",
+     "Tàu chở xe Ro-Ro và phà là hộp cao, tỉ lệ dài/rộng chỉ ~5,7–5,8, khác tàu công-te-nơ"
+    ]
+   },
+   "related": [
+    "marine/component/ballast_tank",
+    "marine/system/ship_stability",
+    "marine/structure/container_ship",
+    "core/law/archimedes"
+   ],
+   "failures": [
+    "marine/incident/grounding",
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "core/failure/buckling"
+   ],
+   "sources": [
+    "portnews_msc_irina_tessa",
+    "man_es_basic_principles_ship_propulsion",
+    "acp_vessel_requirements_2025",
+    "ntsb_mar2103_golden_ray",
+    "dft_herald_of_free_enterprise_formal_investigation"
+   ],
+   "tags": [
+    "thân tàu",
+    "vỏ tàu",
+    "hull",
+    "đáy đôi",
+    "mũi quả lê"
+   ],
+   "proportions": {
+    "length_to_beam_container_ship": {
+     "range": [
+      6.52,
+      9.09
+     ],
+     "default": 6.52,
+     "unit": "",
+     "src": "portnews_msc_irina_tessa",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "MSC Irina 399,99/61,3 = 6,52; MAN 400/58,5 = 6,84; tàu Panamax ở giới hạn âu 294,43/32,4 = 9,09 (giới hạn, không phải tàu cụ thể)"
+    },
+    "beam_to_draft_container_ship": {
+     "range": [
+      3.36,
+      4.03
+     ],
+     "default": 4.03,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "MAN 19.000 TEU 58,5/14,5 = 4,03; giới hạn âu Neopanamax 51,25/15,24 = 3,36; (tàu Panamax 32,4/12,04 = 2,69)"
+    },
+    "draft_to_depth_container_ship": {
+     "value": 0.475,
+     "default": 0.475,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "MAN 19.000 TEU 14,5/30,5"
+    },
+    "length_to_beam_ro_ro_car_carrier": {
+     "value": 5.65,
+     "default": 5.65,
+     "unit": "",
+     "src": "ntsb_mar2103_golden_ray",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "Golden Ray 200/35,4"
+    },
+    "beam_to_draft_ro_ro_car_carrier": {
+     "value": 3.77,
+     "default": 3.77,
+     "unit": "",
+     "src": "ntsb_mar2103_golden_ray",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "Golden Ray 35,4/9,4"
+    },
+    "length_to_beam_ro_ro_ferry": {
+     "value": 5.81,
+     "default": 5.81,
+     "unit": "",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "Herald of Free Enterprise 131,9/22,7"
+    }
+   },
+   "checked": "2026-11-30",
+   "reference_products": [
+    {
+     "maker": "Yangzijiang Xinfu / MSC",
+     "model": "MSC Irina (2023)",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "maker": "MAN Energy Solutions (ví dụ thiết kế)",
+     "model": "tàu công-te-nơ 19.000 TEU",
+     "src": "man_es_basic_principles_ship_propulsion"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "maersk_triple_e_dims",
+     "value": "400 × 59 × 14,5 m",
+     "note": "từ Wikipedia; chưa mở nguồn Maersk"
+    },
+    {
+     "key": "hull_girder_bending",
+     "value": "thân tàu chịu uốn như dầm hộp dài",
+     "note": "nguyên lý chung, chưa gắn nguồn mở (cần giáo trình kiến trúc tàu)"
+    }
+   ]
+  },
+  {
+   "id": "marine/incident/capsizing",
+   "type": "incident",
+   "field": "marine",
+   "name": {
+    "vi": "lật tàu",
+    "en": "capsizing"
+   },
+   "summary": {
+    "vi": "Tàu nghiêng quá góc mà tay đòn hồi phục (GZ) còn dương thì không tự đứng lại được và lật. Nguyên nhân hay gặp: trọng tâm quá cao hoặc GM thực thấp hơn tính toán (dằn sai), nước tràn vào boong rộng tạo mặt thoáng, tàu rẽ gấp tạo mô-men nghiêng ly tâm. Hai ca có báo cáo chính thức: Herald of Free Enterprise 1987 (nước vào boong xe, giật nghiêng ~30° trong 6–7 giây) và Golden Ray 2019 (GM thực 1,76 m thấp hơn mức tối thiểu 2,54 m; nghiêng 60° trong chưa đầy một phút).",
+    "en": "Heeling beyond the angle of vanishing stability; typical causes are high centre of gravity, shifting cargo, flooding with free surface, sharp turns and heavy seas."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "herald_deaths",
+     "value": 193,
+     "unit": "người",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "note": "trang MAIB ghi 193; báo cáo toà ghi ít nhất 150 hành khách + 38 thuỷ thủ = 188"
+    },
+    {
+     "key": "herald_passengers_embarked",
+     "value": 459,
+     "unit": "người",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "note": "hành khách xuống tàu, xấp xỉ"
+    },
+    {
+     "key": "herald_initial_lurch",
+     "value": 30,
+     "unit": "°",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "note": "giật nghiêng ban đầu do mặt thoáng, mô phỏng cho thấy trong khoảng 6–7 giây"
+    },
+    {
+     "key": "herald_initial_lurch_time",
+     "range": [
+      6,
+      7
+     ],
+     "unit": "giây",
+     "src": "dft_herald_of_free_enterprise_formal_investigation"
+    },
+    {
+     "key": "herald_length_overall",
+     "value": 131.9,
+     "unit": "m",
+     "src": "dft_herald_of_free_enterprise_formal_investigation"
+    },
+    {
+     "key": "herald_beam",
+     "value": 22.7,
+     "unit": "m",
+     "src": "dft_herald_of_free_enterprise_formal_investigation"
+    },
+    {
+     "key": "golden_ray_length",
+     "value": 200,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "golden_ray_beam",
+     "value": 35.4,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "golden_ray_heel_in_under_1_min",
+     "value": 60,
+     "unit": "°",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "nghiêng mạn trái tới ~60° trong chưa đầy một phút, sau đó nằm 90°"
+    },
+    {
+     "key": "golden_ray_gm_reported",
+     "value": 2.45,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "GM sĩ quan nhất tính (nhập sai dằn)"
+    },
+    {
+     "key": "golden_ray_gm_actual",
+     "value": 1.76,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "phân tích USCG MSC"
+    },
+    {
+     "key": "golden_ray_gm_required_min",
+     "value": 2.54,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "theo sổ tay ổn định của tàu"
+    },
+    {
+     "key": "golden_ray_missing_ballast",
+     "value": 1492,
+     "unit": "tấn",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "golden_ray_deaths",
+     "value": 0,
+     "unit": "người",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "Bảng 1 của báo cáo: Fatal 0"
+    },
+    {
+     "key": "is_code_gz_area_30deg",
+     "value": 0.055,
+     "unit": "m·rad",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "diện tích dưới đường GZ tới 30° tối thiểu (hoặc 0,09 m·rad tới 40°)"
+    },
+    {
+     "key": "is_code_gz_min_at_30deg",
+     "value": 0.2,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "is_code_gz_max_angle_min",
+     "value": 25,
+     "unit": "°",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "is_code_gm_min",
+     "value": 0.15,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "mặt cắt ngang tàu với G, B, M và tay đòn GZ ở từng góc nghiêng",
+    "parts_order": [
+     "mặt nước",
+     "thân tàu",
+     "G",
+     "B dịch theo nghiêng",
+     "nước trên boong"
+    ],
+    "lod": {
+     "<80px": "tàu nghiêng dần rồi úp",
+     "80-400px": "G, B, mũi tên trọng lực và lực nổi",
+     ">400px": "nước tràn boong dồn về mạn thấp"
+    },
+    "motion": "giai đoạn 1: nghiêng, B dịch về mạn thấp tạo mô-men hồi phục; giai đoạn 2: nước/hàng dồn, G dịch theo; giai đoạn 3: GZ âm → lật nhanh",
+    "colors": "nước xanh, mũi tên đỏ (trọng lực) và xanh (lực nổi)",
+    "pitfalls": [
+     "Lực nổi đặt tại B (tâm phần chìm), không tại tâm thân tàu",
+     "Lật xảy ra rất nhanh sau khi qua góc mất ổn định",
+     "Golden Ray nghiêng sang mạn trái khi RẼ PHẢI (lực ly tâm), tàu chở xe cao 13 boong",
+     "Herald: nước dồn một bên boong xe thông suốt, giật ~30° trong vài giây rồi chậm lại"
+    ]
+   },
+   "related": [
+    "marine/system/ship_stability",
+    "marine/component/ballast_tank",
+    "core/law/archimedes"
+   ],
+   "failures": [
+    "core/failure/design_error",
+    "core/failure/maintenance_error"
+   ],
+   "sources": [
+    "dft_herald_of_free_enterprise_formal_investigation",
+    "ntsb_mar2103_golden_ray"
+   ],
+   "tags": [
+    "lật tàu",
+    "capsize",
+    "capsizing",
+    "Herald of Free Enterprise",
+    "Golden Ray",
+    "mặt thoáng"
+   ],
+   "checked": "2026-11-30",
+   "incidents": [
+    {
+     "case": "Herald of Free Enterprise, ngoài khơi Zeebrugge, 6/3/1987",
+     "agency": "UK Department of Transport (Wreck Commissioner Sheen)",
+     "report": "MV Herald of Free Enterprise, Report of Court No. 8074, 1987",
+     "src": "dft_herald_of_free_enterprise_formal_investigation",
+     "cause": "ra khơi khi cửa mũi mở; nước vào boong xe, mặt thoáng giật tàu nghiêng"
+    },
+    {
+     "case": "Golden Ray, St. Simons Sound (Georgia), 8/9/2019",
+     "agency": "NTSB",
+     "report": "NTSB/MAR-21/03 (PB2021-100930), thông qua 26/8/2021",
+     "src": "ntsb_mar2103_golden_ray",
+     "cause": "nhập sai lượng dằn vào chương trình tính ổn định, GM thực thấp, tay đòn hồi phục không đủ khi rẽ"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "estonia_1994_deaths",
+     "value": 852,
+     "unit": "người",
+     "note": "báo cáo JAIC 1997 (PDF trên shk.se không trích được chữ); số 852 chỉ thấy trong kết quả tìm kiếm"
+    },
+    {
+     "key": "free_surface_cases",
+     "value": "Wahine 1968, Estonia 1994, al-Salam Boccaccio 98 2006",
+     "note": "chỉ từ Wikipedia; chưa mở báo cáo chính thức"
+    },
+    {
+     "key": "gm_small_angle_validity",
+     "range": [
+      0,
+      15
+     ],
+     "unit": "°",
+     "note": "chỉ từ Wikipedia"
+    }
+   ]
+  },
+  {
+   "id": "marine/incident/grounding",
+   "type": "incident",
+   "field": "marine",
+   "name": {
+    "vi": "mắc cạn",
+    "en": "grounding (stranding)"
+   },
+   "summary": {
+    "vi": "Tàu va vào đáy biển hoặc bờ luồng do sai hành trình, mất máy/mất lái hay gió đẩy; đáy có thể bị rách, két bị thủng, và khi nước rút thân tàu chịu uốn lớn. Ví dụ có báo cáo chính thức: Exxon Valdez 24/3/1989 (NTSB/MAR-90/04): mắc cạn ở Bligh Reef lúc 00:09 khi sĩ quan ba một mình điều khiển; 8 két hàng thủng, khoảng 258.000 thùng dầu tràn. Theo EMSA 2015–2024, hành động của con người chiếm 57,7% các sự kiện nguyên nhân tai nạn tàu.",
+    "en": "A ship striking the seabed or bank; may tear the bottom and flood; about one third of commercial ship accidents."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "exxon_valdez_time",
+     "value": "00:09, 24/3/1989",
+     "src": "ntsb_m9032_exxon_valdez"
+    },
+    {
+     "key": "exxon_valdez_cargo_on_board",
+     "value": 1263000,
+     "unit": "thùng",
+     "src": "ntsb_m9032_exxon_valdez"
+    },
+    {
+     "key": "exxon_valdez_spilled",
+     "value": 258000,
+     "unit": "thùng",
+     "src": "ntsb_m9032_exxon_valdez",
+     "note": "8 két hàng bị thủng"
+    },
+    {
+     "key": "exxon_valdez_ruptured_tanks",
+     "value": 8,
+     "unit": "két",
+     "src": "ntsb_m9032_exxon_valdez"
+    },
+    {
+     "key": "exxon_valdez_vessel_damage",
+     "value": 25,
+     "unit": "triệu USD",
+     "src": "ntsb_m9032_exxon_valdez"
+    },
+    {
+     "key": "exxon_valdez_cleanup_1989",
+     "value": 1.85,
+     "unit": "tỉ USD",
+     "src": "ntsb_m9032_exxon_valdez"
+    },
+    {
+     "key": "exxon_valdez_injuries",
+     "value": 0,
+     "unit": "người",
+     "src": "ntsb_m9032_exxon_valdez",
+     "note": "NTSB: không ai bị thương",
+     "derived": true
+    },
+    {
+     "key": "emsa_human_action_share",
+     "value": 57.7,
+     "unit": "%",
+     "src": "emsa_annual_overview_2025",
+     "note": "tỉ lệ sự kiện tai nạn do hành động con người, EU 2015–2024"
+    },
+    {
+     "key": "emsa_loss_of_control_share",
+     "value": 22.0,
+     "unit": "%",
+     "src": "emsa_annual_overview_2025"
+    },
+    {
+     "key": "emsa_collision_share",
+     "value": 20.5,
+     "unit": "%",
+     "src": "emsa_annual_overview_2025"
+    },
+    {
+     "key": "emsa_contact_share",
+     "value": 14.6,
+     "unit": "%",
+     "src": "emsa_annual_overview_2025"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "mặt cắt ngang: đáy đôi bị rách, nước vào két đáy nhưng vỏ trong còn kín",
+    "parts_order": [
+     "đáy biển/đá",
+     "vỏ ngoài",
+     "đáy đôi",
+     "vỏ trong"
+    ],
+    "lod": {
+     "<80px": "tàu chúi mũi trên bãi cạn",
+     "80-400px": "vết rách đáy, mớn nước",
+     ">400px": "tôn đáy cong vênh, sườn gãy"
+    },
+    "motion": "tàu trượt lên bãi, dừng đột ngột, chúi; nước rút làm tàu treo trên đá",
+    "colors": "đá nâu xám, vết dầu đen nếu rò",
+    "pitfalls": [
+     "Hỏng nằm ở đáy, không ở mạn trên nước"
+    ]
+   },
+   "related": [
+    "marine/component/ship_hull",
+    "marine/structure/container_ship"
+   ],
+   "failures": [
+    "core/failure/design_error",
+    "core/failure/ductile_overload"
+   ],
+   "sources": [
+    "ntsb_m9032_exxon_valdez",
+    "emsa_annual_overview_2025"
+   ],
+   "tags": [
+    "mắc cạn",
+    "grounding",
+    "stranding",
+    "Ever Given",
+    "Exxon Valdez"
+   ],
+   "checked": "2026-11-30",
+   "incidents": [
+    {
+     "case": "Exxon Valdez, Bligh Reef (Alaska), 24/3/1989",
+     "agency": "NTSB",
+     "report": "NTSB/MAR-90/04 (tóm tắt trong khuyến nghị M-90-32..43, 18/9/1990)",
+     "src": "ntsb_m9032_exxon_valdez",
+     "cause": "sĩ quan ba mệt mỏi một mình trên cầu khi tàu đổi hướng tránh băng; tự lái bật; Cảnh sát biển chưa tính tải công việc ở bến"
+    }
+   ],
+   "to_verify": [
+    {
+     "key": "share_of_accidents",
+     "value": "khoảng 1/3 tai nạn tàu thương mại",
+     "note": "câu cũ từ Wikipedia; số liệu EMSA 2015–2024 KHÔNG xếp mắc cạn trong ba nhóm đầu (mất điều khiển 22,0%, va chạm 20,5%, tiếp xúc 14,6%) nên đã bỏ khỏi summary"
+    },
+    {
+     "key": "ever_given_suez_2021",
+     "value": "Ever Given kẹt kênh Suez 2021",
+     "note": "chỉ từ Wikipedia"
+    }
+   ]
+  },
+  {
+   "id": "marine/machine/marine_two_stroke_diesel",
+   "type": "machine",
+   "field": "marine",
+   "name": {
+    "vi": "máy diesel hai kỳ thấp tốc tàu biển",
+    "en": "low-speed two-stroke marine diesel engine"
+   },
+   "summary": {
+    "vi": "Máy chính tàu hàng lớn: diesel hai kỳ có con trượt (crosshead), quét khí thẳng dòng (uniflow: cửa quét ở đáy xi lanh, xu-páp xả trên nắp), tăng áp tuabin, hành trình cực dài nên chạy chậm (70–80 vòng/phút) và nối thẳng chân vịt, không hộp số. Có hiệu suất cao nhất trong các động cơ nhiệt cơ khí (diesel lớn tới ~55%). Ví dụ MAN B&W 12G95ME-C10.5: xi lanh 95 cm, hành trình 3.460 mm, 82.440 kW, dài ~23 m, cao ~16 m, nặng 2.378 tấn.",
+    "en": "Crosshead uniflow-scavenged turbocharged two-stroke diesel directly driving the propeller below ~120 rpm; efficiency up to ~55%."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "g95_bore",
+     "value": 95,
+     "unit": "cm",
+     "src": "man_es_marine_engine_programme_2021_g95",
+     "note": "suy từ quy ước ký hiệu 'hai chữ số = đường kính xi lanh tính bằng cm'"
+    },
+    {
+     "key": "g95_stroke",
+     "value": 3460,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_stroke_to_bore",
+     "value": 3.64,
+     "derived": true,
+     "src": "man_es_marine_engine_programme_2021_g95",
+     "note": "3.460 mm / 950 mm = 3,64"
+    },
+    {
+     "key": "g95_speed_range",
+     "range": [
+      70,
+      80
+     ],
+     "unit": "vòng/phút",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_mep_L1",
+     "value": 21.0,
+     "unit": "bar",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_power_per_cylinder_L1",
+     "value": 6870,
+     "unit": "kW",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_12cyl_power_L1",
+     "value": 82440,
+     "unit": "kW",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_10cyl_power_L1",
+     "value": 68700,
+     "unit": "kW",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_sfoc_100pct",
+     "value": 162.0,
+     "unit": "g/kWh",
+     "src": "man_es_marine_engine_programme_2021_g95",
+     "note": "tối ưu tải cao, L1"
+    },
+    {
+     "key": "g95_cylinder_distance",
+     "value": 1574,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_bedplate_width",
+     "value": 5380,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_crankshaft_to_foot_flange",
+     "value": 2060,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_lifting_height_H1",
+     "value": 16100,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_12cyl_length_min",
+     "value": 23159,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_12cyl_dry_mass",
+     "value": 2378,
+     "unit": "tấn",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_6cyl_length_min",
+     "value": 13042,
+     "unit": "mm",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "g95_6cyl_dry_mass",
+     "value": 1206,
+     "unit": "tấn",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    },
+    {
+     "key": "efficiency_max",
+     "value": 55,
+     "unit": "%",
+     "src": "mit_ocw_261_lec15_diesel",
+     "note": "diesel lớn"
+    },
+    {
+     "key": "rpm_direct_drive",
+     "value": "hành trình dài → tốc độ thấp → nối thẳng chân vịt, bỏ hộp số",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "uniflow_efficiency",
+     "value": "tỉ số hành trình/đường kính cao cải thiện quét khí của máy hai kỳ thẳng dòng",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "example_container_ship_smcr",
+     "value": 50350,
+     "unit": "kW",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tàu 19.000 TEU: máy 10G95ME-C10-EGRTC chạy 76,7 vòng/phút"
+    },
+    {
+     "key": "example_container_ship_rpm",
+     "value": 76.7,
+     "unit": "vòng/phút",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "sulzer_rlb90_bore",
+     "value": 0.9,
+     "unit": "m",
+     "src": "mit_ocw_261_lec15_diesel",
+     "note": "Sulzer RLB 90 (máy hai kỳ đời cũ): hành trình 1,9 m, 102 vòng/phút"
+    },
+    {
+     "key": "sulzer_rlb90_stroke",
+     "value": 1.9,
+     "unit": "m",
+     "src": "mit_ocw_261_lec15_diesel"
+    },
+    {
+     "key": "sulzer_rlb90_rpm",
+     "value": 102,
+     "unit": "vòng/phút",
+     "src": "mit_ocw_261_lec15_diesel"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt ngang một xi lanh: nắp + xu-páp xả, lót xi lanh có cửa quét ở đáy, piston, cần piston, con trượt, tay biên, trục khuỷu",
+    "parts_order": [
+     "tuabin tăng áp + ống góp xả",
+     "nắp xi lanh, xu-páp xả",
+     "lót xi lanh, cửa quét",
+     "piston",
+     "cần piston + hộp kín",
+     "con trượt (crosshead) và rãnh trượt",
+     "tay biên",
+     "trục khuỷu",
+     "bệ máy"
+    ],
+    "lod": {
+     "<80px": "khối hộp cao nhiều tầng",
+     "80-400px": "dãy xi lanh, tăng áp ở bên, lối đi các tầng",
+     ">400px": "cơ cấu crosshead, cửa quét, xu-páp xả thuỷ lực"
+    },
+    "motion": "piston đi xuống mở cửa quét → khí sạch đi thẳng từ dưới lên, đẩy khí xả qua xu-páp trên; mỗi vòng quay một kỳ nổ; quay chậm (~1–2 vòng/s)",
+    "colors": "gang/thép sơn xám xanh; khí quét xanh, khí xả cam",
+    "pitfalls": [
+     "Có con trượt (crosshead) và thanh truyền piston: cần piston dài nối qua con trượt tới tay biên, tay biên không nối thẳng piston",
+     "Máy rất lớn: 12 xi lanh dài ~23 m, rộng ~5,4 m, cao ~16 m (chiều cao cẩu), khoảng 1.574 mm giữa hai xi lanh; người đứng cạnh nhỏ hơn rất nhiều so với chiều cao 16 m",
+     "Hành trình (3,46 m) gấp ~3,6 lần đường kính (0,95 m): xi lanh rất mảnh và cao",
+     "Không có hộp số giữa máy và chân vịt, trục nối thẳng"
+    ]
+   },
+   "related": [
+    "marine/component/propeller",
+    "mechanical/mechanism/slider_crank",
+    "mechanical/component/connecting_rod"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/fatigue",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "man_es_basic_principles_ship_propulsion",
+    "man_es_marine_engine_programme_2021_g95",
+    "mit_ocw_261_lec15_diesel"
+   ],
+   "tags": [
+    "diesel hai kỳ",
+    "máy chính tàu",
+    "crosshead",
+    "uniflow",
+    "RTA96-C",
+    "MAN B&W",
+    "marine diesel"
+   ],
+   "reference_products": [
+    {
+     "maker": "MAN Energy Solutions (MAN B&W)",
+     "model": "12G95ME-C10.5 (82.440 kW)",
+     "src": "man_es_marine_engine_programme_2021_g95"
+    }
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "slow_speed_class_limit",
+     "value": 300,
+     "unit": "vòng/phút",
+     "note": "ngưỡng phân loại 'thấp tốc' không thấy trong nguồn mở; bỏ khỏi facts"
+    },
+    {
+     "key": "scavenge_pressure",
+     "range": [
+      10,
+      30
+     ],
+     "unit": "kPa",
+     "note": "từ Wikipedia; chưa có nguồn tier 1–3"
+    },
+    {
+     "key": "uniflow_standard_since",
+     "value": "đầu thập niên 1980",
+     "note": "từ Wikipedia"
+    },
+    {
+     "key": "rta96c_power",
+     "value": 80080,
+     "unit": "kW",
+     "note": "Wärtsilä RTA96-C (Wikipedia); thay bằng MAN G95ME-C10.5 có bảng hãng"
+    }
+   ]
+  },
+  {
+   "id": "marine/structure/container_ship",
+   "type": "structure",
+   "field": "marine",
+   "name": {
+    "vi": "tàu công-te-nơ",
+    "en": "container ship"
+   },
+   "summary": {
+    "vi": "Tàu hàng chở công-te-nơ tiêu chuẩn xếp trong hầm theo ray dẫn và chồng trên nắp hầm, chằng buộc bằng khoá xoắn và thanh chằng. Tàu lớn nhất (MSC Irina, 2023) dài 399,99 m, rộng 61,3 m, sâu 33,5 m, chở 24.346 TEU, xếp tối đa 25 tầng. Tàu viễn dương tuyến chính thường chạy 20–23 hải lý/giờ, một chân vịt bước cố định, nối thẳng máy diesel hai kỳ. Tàu qua kênh Panama bị giới hạn: Panamax rộng ≤ 32,4 m, Neopanamax rộng ≤ 51,25 m.",
+    "en": "Ship carrying containers in cell-guided holds and stacked on hatch covers; the largest are ~400 m long, ~60 m wide, ~24,000 TEU."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "msc_irina_length",
+     "value": 399.99,
+     "unit": "m",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "msc_irina_beam",
+     "value": 61.3,
+     "unit": "m",
+     "src": "portnews_msc_irina_tessa",
+     "note": "rộng hình thành"
+    },
+    {
+     "key": "msc_irina_depth",
+     "value": 33.5,
+     "unit": "m",
+     "src": "portnews_msc_irina_tessa",
+     "note": "sâu hình thành"
+    },
+    {
+     "key": "msc_irina_teu",
+     "value": 24346,
+     "unit": "TEU",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "msc_irina_max_tiers",
+     "value": 25,
+     "unit": "tầng",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "msc_irina_deck_area",
+     "value": 24000,
+     "unit": "m2",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "msc_tessa_teu",
+     "value": 24116,
+     "unit": "TEU",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "key": "teu_example_19000_loa",
+     "value": 400,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tàu công-te-nơ 19.000 TEU (ví dụ thiết kế của MAN)"
+    },
+    {
+     "key": "teu_example_19000_lpp",
+     "value": 383,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_beam",
+     "value": 58.5,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_depth",
+     "value": 30.5,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_draught_design",
+     "value": 14.5,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_draught_scantling",
+     "value": 16,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_cb_design",
+     "value": 0.63,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_speed",
+     "value": 21,
+     "unit": "hải lý/giờ",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_displacement_scantling",
+     "value": 240000,
+     "unit": "tấn",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "teu_example_19000_propeller",
+     "value": 10.7,
+     "unit": "m",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "5 cánh; máy 10G95ME-C10, 50.350 kW tại 76,7 vòng/phút"
+    },
+    {
+     "key": "liner_carrier_speed",
+     "range": [
+      20,
+      23
+     ],
+     "unit": "hải lý/giờ",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "note": "tàu tuyến chính 'liner'; thứ tự cột bảng suy ra từ văn bản"
+    },
+    {
+     "key": "liner_carrier_block_coefficient",
+     "range": [
+      0.62,
+      0.72
+     ],
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion"
+    },
+    {
+     "key": "panamax_max_beam",
+     "value": 32.4,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025",
+     "note": "giới hạn âu; ACP ghi 32,36 m ở phần định nghĩa và 32,31 m ở phần bảo vệ hàng"
+    },
+    {
+     "key": "panamax_max_loa_container",
+     "value": 294.43,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025",
+     "note": "tàu công-te-nơ và tàu khách; tàu khác 289,6 m; phần định nghĩa ghi 294,13 m"
+    },
+    {
+     "key": "panamax_max_draft_tfw",
+     "value": 12.04,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "neopanamax_max_loa",
+     "value": 370.33,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "neopanamax_max_beam",
+     "value": 51.25,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "neopanamax_max_draft_tfw",
+     "value": 15.24,
+     "unit": "m",
+     "src": "acp_vessel_requirements_2025"
+    },
+    {
+     "key": "containers_lost_2025",
+     "value": 1478,
+     "unit": "cont",
+     "src": "wsc_containers_lost_at_sea_2026",
+     "note": "WSC; trong khoảng 280 triệu cont vận chuyển (0,0005%)"
+    },
+    {
+     "key": "containers_lost_2024",
+     "value": 576,
+     "unit": "cont",
+     "src": "wsc_containers_lost_at_sea_2026"
+    },
+    {
+     "key": "containers_lost_2025_single_vessel",
+     "value": 640,
+     "unit": "cont",
+     "src": "wsc_containers_lost_at_sea_2026"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "mặt cắt ngang: hầm có ray dẫn, công-te-nơ xếp trong hầm và trên nắp hầm, két dằn mạn đôi",
+    "parts_order": [
+     "buồng lái/thượng tầng",
+     "chồng công-te-nơ trên boong",
+     "cầu chằng buộc",
+     "nắp hầm",
+     "hầm với ray dẫn",
+     "két mạn/đáy đôi",
+     "buồng máy (thường ở đuôi)"
+    ],
+    "lod": {
+     "<80px": "thân dài, khối màu chồng trên boong",
+     "80-400px": "thượng tầng, ống khói, hàng cont nhiều màu",
+     ">400px": "khoá xoắn, thanh chằng, cầu chằng buộc"
+    },
+    "motion": "lắc ngang; lắc tham số có thể tới 30–40°, chồng cont đổ",
+    "colors": "cont nhiều màu theo hãng; vỏ tàu sơn màu hãng, dưới nước đỏ",
+    "pitfalls": [
+     "Tàu rất mảnh: dài ~6,5 lần rộng (MSC Irina 399,99 m / 61,3 m)",
+     "Công-te-nơ xếp tới 25 tầng; tàu Irina có nhà ở kiểu hai khối tách rời (split double deckhouse), không phải một nhà ở duy nhất",
+     "Kích thước cont tham chiếu core/scale/shipping_container",
+     "Chân vịt tàu 400 m chỉ ~10,7 m (≈ 0,74 mớn), nằm dưới đường đáy",
+     "Tàu Panamax chỉ rộng ≤ 32,4 m (~1/2 tàu Irina), Neopanamax ≤ 51,25 m"
+    ]
+   },
+   "related": [
+    "core/scale/shipping_container",
+    "marine/component/ship_hull",
+    "marine/machine/marine_two_stroke_diesel",
+    "marine/system/ship_stability"
+   ],
+   "failures": [
+    "marine/incident/grounding",
+    "marine/incident/capsizing",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "portnews_msc_irina_tessa",
+    "man_es_basic_principles_ship_propulsion",
+    "acp_vessel_requirements_2025",
+    "wsc_containers_lost_at_sea_2026"
+   ],
+   "tags": [
+    "tàu công-te-nơ",
+    "tàu container",
+    "container ship",
+    "TEU",
+    "Panamax",
+    "ULCV",
+    "MSC Irina"
+   ],
+   "reference_products": [
+    {
+     "maker": "Yangzijiang Xinfu / MSC",
+     "model": "MSC Irina (2023, 24.346 TEU)",
+     "src": "portnews_msc_irina_tessa"
+    },
+    {
+     "maker": "MAN Energy Solutions (ví dụ thiết kế)",
+     "model": "tàu 19.000 TEU, 400 × 58,5 m, 10G95ME-C10",
+     "src": "man_es_basic_principles_ship_propulsion"
+    }
+   ],
+   "proportions": {
+    "length_to_beam": {
+     "range": [
+      6.52,
+      9.09
+     ],
+     "default": 6.52,
+     "unit": "",
+     "src": "portnews_msc_irina_tessa",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "MSC Irina 399,99/61,3 = 6,52; ví dụ MAN 19.000 TEU 400/58,5 = 6,84; tàu Panamax chạm giới hạn 294,43/32,4 = 9,09"
+    },
+    "beam_to_draft_design": {
+     "range": [
+      3.36,
+      4.03
+     ],
+     "default": 4.03,
+     "unit": "",
+     "src": "man_es_basic_principles_ship_propulsion",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "ví dụ MAN 19.000 TEU 58,5/14,5 = 4,03; giới hạn âu Neopanamax 51,25/15,24 = 3,36; Panamax 32,4/12,04 = 2,69 (tàu Panamax thấp hơn dải này)"
+    },
+    "depth_to_beam": {
+     "value": 0.547,
+     "default": 0.547,
+     "unit": "",
+     "src": "portnews_msc_irina_tessa",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "MSC Irina 33,5/61,3"
+    },
+    "length_to_depth": {
+     "value": 11.94,
+     "default": 11.94,
+     "unit": "",
+     "src": "portnews_msc_irina_tessa",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "MSC Irina 399,99/33,5"
+    }
+   },
+   "review_by": "2027-11-30",
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "panamax_teu",
+     "value": "3001–5100 TEU",
+     "note": "từ Wikipedia; ACP chỉ nêu kích thước"
+    },
+    {
+     "key": "neopanamax_teu",
+     "value": "10.000–14.500 TEU",
+     "note": "từ Wikipedia"
+    },
+    {
+     "key": "maersk_triple_e",
+     "value": "400 × 59 × 14,5 m; 18.270 TEU",
+     "note": "từ Wikipedia; chưa mở trang Maersk/đóng tàu"
+    },
+    {
+     "key": "twist_lock_shear",
+     "value": 48,
+     "unit": "t",
+     "note": "từ Wikipedia"
+    },
+    {
+     "key": "parametric_roll",
+     "range": [
+      30,
+      40
+     ],
+     "unit": "°",
+     "note": "từ Wikipedia; chưa có nguồn tier 1–3"
+    },
+    {
+     "key": "containers_lost_per_year_2008_2019",
+     "value": 1382,
+     "unit": "cont/năm",
+     "note": "số cũ từ Wikipedia (WSC 2008–2019); đã thay bằng thông cáo WSC 2026 (2025: 1.478; 2024: 576)"
+    },
+    {
+     "key": "service_speed_16_25",
+     "range": [
+      16,
+      25
+     ],
+     "unit": "hải lý/giờ",
+     "note": "dải rộng từ Wikipedia; MAN nêu tuyến chính 20–23 hải lý/giờ"
+    }
+   ]
+  },
+  {
+   "id": "marine/system/ship_stability",
+   "type": "system",
+   "field": "marine",
+   "name": {
+    "vi": "ổn định tàu",
+    "en": "ship stability"
+   },
+   "summary": {
+    "vi": "Trọng lực đặt tại trọng tâm G, lực nổi tại tâm nổi B; khi tàu nghiêng, thể tích chìm dịch nên B dịch về mạn thấp, G không đổi (trừ khi hàng/nước tự do dịch), hai lực lệch nhau tạo mô-men hồi phục = lực nổi × tay đòn GZ. GM (khoảng cách G tới tâm nghiêng M) là độ dốc ban đầu của đường GZ; GZ tăng tới cực đại rồi giảm về 0, diện tích dưới đường GZ là năng lượng để tự đứng lại. IS Code 2008 đòi GM ban đầu ≥ 0,15 m, GZ ≥ 0,2 m ở 30° trở lên, GZ cực đại không dưới 25°, diện tích ≥ 0,055 m·rad tới 30°.",
+    "en": "Weight at G, buoyancy at B; when heeled, B shifts and creates a righting moment proportional to GM·sinφ at small angles."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "is_code_gm_min",
+     "value": 0.15,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "GM ban đầu tối thiểu (tàu hàng, khách dài từ 24 m)"
+    },
+    {
+     "key": "is_code_gz_area_30deg",
+     "value": 0.055,
+     "unit": "m·rad",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "diện tích dưới đường GZ tới 30°"
+    },
+    {
+     "key": "is_code_gz_area_40deg",
+     "value": 0.09,
+     "unit": "m·rad",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "hoặc tới 40°"
+    },
+    {
+     "key": "is_code_gz_min_at_30deg",
+     "value": 0.2,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "GZ tối thiểu tại góc nghiêng ≥ 30°"
+    },
+    {
+     "key": "is_code_gz_max_angle_min",
+     "value": 25,
+     "unit": "°",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "GZ lớn nhất không xuất hiện ở góc nhỏ hơn"
+    },
+    {
+     "key": "is_code_wind_heel_limit",
+     "value": 16,
+     "unit": "°",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "góc nghiêng do gió đều không quá 16° hoặc 80% góc ngập mép boong"
+    },
+    {
+     "key": "is_code_wind_heel_fraction",
+     "value": 80,
+     "unit": "%",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "của góc ngập mép boong"
+    },
+    {
+     "key": "gm_is_initial_slope_of_gz",
+     "value": "GM là độ dốc ban đầu của đường tay đòn hồi phục GZ",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "righting_moment",
+     "value": "mô-men hồi phục = lực nổi × GZ (khoảng cách B–G theo phương ngang)",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "case_gm_required_vs_actual",
+     "value": "Golden Ray: GM cần ≥ 2,54 m, thực 1,76 m",
+     "src": "ntsb_mar2103_golden_ray",
+     "note": "tàu chở xe 200 m, rộng 35,4 m; KG thực 18,2 m so với KG tối đa 17,5 m"
+    },
+    {
+     "key": "case_kg_actual",
+     "value": 18.2,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    },
+    {
+     "key": "case_kg_max",
+     "value": 17.5,
+     "unit": "m",
+     "src": "ntsb_mar2103_golden_ray"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "mặt cắt ngang tàu nghiêng: K (ky), B, G, M, tay đòn GZ",
+    "parts_order": [
+     "đường nước",
+     "thân",
+     "K",
+     "B",
+     "G",
+     "M"
+    ],
+    "lod": {
+     "<80px": "tàu nghiêng với hai mũi tên",
+     "80-400px": "G, B, M và GZ ghi nhãn",
+     ">400px": "đường cong GZ theo góc bên cạnh"
+    },
+    "motion": "nghiêng → B trượt về mạn thấp → tàu lắc về; GM nhỏ lắc chậm, GM lớn lắc giật",
+    "colors": "trọng lực đỏ, lực nổi xanh dương",
+    "pitfalls": [
+     "B dịch khi nghiêng, G cố định (trừ hàng/nước dịch)",
+     "M chỉ có nghĩa ở góc nhỏ"
+    ]
+   },
+   "related": [
+    "marine/component/ballast_tank",
+    "marine/incident/capsizing",
+    "core/law/archimedes"
+   ],
+   "failures": [
+    "marine/incident/capsizing"
+   ],
+   "sources": [
+    "ntsb_mar2103_golden_ray",
+    "dft_herald_of_free_enterprise_formal_investigation"
+   ],
+   "tags": [
+    "ổn định tàu",
+    "tâm nghiêng",
+    "GM",
+    "metacentric height",
+    "GZ",
+    "ship stability",
+    "tâm nổi"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "gm_validity",
+     "range": [
+      0,
+      15
+     ],
+     "unit": "°",
+     "note": "GM chỉ đúng ở góc nhỏ; dải 0–15° từ Wikipedia, chưa có nguồn mở"
+    },
+    {
+     "key": "kg_from_inclining",
+     "value": "KG = KM − GM",
+     "note": "quan hệ hình học; nguồn Wikipedia"
+    },
+    {
+     "key": "roll_period_passenger",
+     "value": 12,
+     "unit": "s",
+     "note": "từ Wikipedia"
+    },
+    {
+     "key": "roll_period_cargo_tanker",
+     "range": [
+      6,
+      8
+     ],
+     "unit": "s",
+     "note": "từ Wikipedia"
+    },
+    {
+     "key": "sailing_monohull_positive_gz",
+     "value": 120,
+     "unit": "°",
+     "note": "từ Wikipedia (ISO 12217, thuyền buồm), không áp dụng cho tàu hàng"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1935 @@
+{
+ "group": "fields/oil_gas_mining",
+ "entries": [
+  {
+   "id": "oil_gas_mining/field",
+   "type": "field",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "Dầu khí – mỏ",
+    "en": "Oil, gas and mining"
+   },
+   "summary": {
+    "vi": "Gói ngành Dầu khí – mỏ."
+   },
+   "status": "draft",
+   "symbols": "P&ID: ISO 10628, ISA-5.1",
+   "trusted_sources": [
+    "CSB",
+    "BSEE",
+    "MSHA",
+    "HSE"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "oil_gas_mining/component/blowout_preventer",
+   "type": "component",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "thiết bị chống phun (BOP)",
+    "en": "blowout preventer (BOP)"
+   },
+   "summary": {
+    "vi": "Cụm van lớn chồng lên đầu giếng để bịt giếng khi có kick: van vành khuyên (annular) có khối cao su co lại ôm quanh ống, các ram đóng ngang từ hai bên (ram ống ôm ống, ram cắt kín cắt đứt ống và bịt lỗ). Vận hành bằng dầu thuỷ lực từ bình tích áp nạp nitơ; BOP biển sâu có hộp điều khiển và hệ deadman tự đóng.",
+    "en": "Stack of annular and ram preventers on the wellhead, hydraulically closed from nitrogen-charged accumulators, that seals the well around pipe or shears it."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "dwh_stack_height",
+     "value": 57,
+     "unit": "ft",
+     "src": "bsee_dnv_dwh_bop",
+     "note": "BOP Deepwater Horizon (Cameron), khi lắp chồng"
+    },
+    {
+     "key": "dwh_stack_weight",
+     "value": 400,
+     "unit": "short ton",
+     "src": "bsee_dnv_dwh_bop"
+    },
+    {
+     "key": "dwh_ram_sets",
+     "value": 5,
+     "unit": "bộ",
+     "src": "bsee_dnv_dwh_bop",
+     "note": "BSR, CSR, 3 VBR"
+    },
+    {
+     "key": "dwh_annulars",
+     "value": 2,
+     "unit": "",
+     "src": "csb_macondo_vol2",
+     "note": "trên và dưới, trong LMRP"
+    },
+    {
+     "key": "dwh_water_depth",
+     "value": 5000,
+     "unit": "ft",
+     "src": "bsee_dnv_dwh_bop"
+    },
+    {
+     "key": "nov_lxt_5k_single_height",
+     "value": 34.6,
+     "unit": "in",
+     "src": "nov_onshore_product_guide",
+     "note": "ram 13-5/8\" 5K, đơn, bích hai đầu"
+    },
+    {
+     "key": "nov_lxt_5k_single_weight",
+     "value": 5300,
+     "unit": "lb",
+     "src": "nov_onshore_product_guide"
+    },
+    {
+     "key": "nov_lxt_10k_double_height",
+     "value": 68.25,
+     "unit": "in",
+     "src": "nov_onshore_product_guide"
+    },
+    {
+     "key": "nov_annular_pressure_range",
+     "range": [
+      1000,
+      10000
+     ],
+     "unit": "psi",
+     "src": "nov_onshore_product_guide"
+    },
+    {
+     "key": "nov_annular_hydraulic_operating",
+     "value": 1500,
+     "unit": "psi",
+     "src": "nov_onshore_product_guide"
+    },
+    {
+     "key": "nov_annular_close_volume",
+     "value": 25.56,
+     "unit": "gal",
+     "src": "nov_onshore_product_guide",
+     "note": "Spherical 13-5/8\" 5M"
+    },
+    {
+     "key": "dwh_vbr_pipe_range",
+     "range": [
+      3.5,
+      6.625
+     ],
+     "unit": "in OD",
+     "src": "csb_macondo_vol2_vbr_range",
+     "note": "ram ống biến cỡ (VBR) của BOP dưới Deepwater Horizon làm kín quanh ống OD 3,5 đến 6,625 in"
+    }
+   ],
+   "proportions": {
+    "stack_height_m": {
+     "range": [
+      17.4,
+      17.4
+     ],
+     "default": 17.4,
+     "unit": "m",
+     "src": "bsee_dnv_dwh_bop",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "57 ft × 0,3048; BOP biển sâu Cameron của Deepwater Horizon, BOP đất liền nhỏ hơn nhiều"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "cắt dọc qua lỗ khoan: annular (khối cao su hình xuyến trong vỏ tròn), dưới là các thân ram nằm ngang với xi lanh hai bên; lưỡi cắt BSR chéo nhau",
+    "parts_order": [
+     "(biển) đầu riser và LMRP: 2 annular + 2 hộp điều khiển vàng/xanh",
+     "đầu nối thuỷ lực",
+     "thân ram: BSR, CSR, VBR ×3",
+     "bình tích áp quanh khung",
+     "khung bảo vệ",
+     "đầu giếng (wellhead)"
+    ],
+    "lod": {
+     "<80px": "khối hộp cao trên đáy biển/dưới sàn khoan",
+     "80-400px": "thấy các 'tầng' ram với ống xi lanh nhô hai bên, annular tròn trên cùng",
+     ">400px": "bình tích áp, ống thuỷ lực, ROV panel, hộp điều khiển màu"
+    },
+    "motion": "đóng tuần tự: annular co lại ôm ống; ram ống tiến ngang từ hai phía; BSR cắt ống – nếu ống lệch tâm (bị uốn) thì lưỡi kẹt, không kín",
+    "colors": "thân thép sơn vàng/đỏ/xanh theo hãng; hộp điều khiển vàng và xanh dương (DWH); dầu thuỷ lực không cần màu",
+    "pitfalls": [
+     "annular ở trên, ram ở dưới",
+     "BOP đất liền nằm dưới sàn khoan trong substructure, BOP biển ngồi ở đáy biển",
+     "ống khoan trong BOP phải nhỏ hơn lỗ thông rất nhiều"
+    ]
+   },
+   "parts": [
+    "fluid_power/component/accumulator"
+   ],
+   "related": [
+    "oil_gas_mining/incident/well_blowout",
+    "oil_gas_mining/machine/drilling_rig",
+    "oil_gas_mining/structure/offshore_platform"
+   ],
+   "failures": [
+    "oil_gas_mining/incident/well_blowout",
+    "core/failure/buckling",
+    "core/failure/seal_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "Cameron",
+     "model": "BOP Deepwater Horizon (18-3/4\" biển sâu)",
+     "src": "bsee_dnv_dwh_bop"
+    },
+    {
+     "maker": "NOV",
+     "model": "LXT 13-5/8\" ram BOP; Spherical annular",
+     "src": "nov_onshore_product_guide"
+    }
+   ],
+   "sources": [
+    "bsee_dnv_dwh_bop",
+    "csb_macondo_vol2",
+    "nov_onshore_product_guide",
+    "osha_etool_well_control",
+    "csb_macondo_vol2_vbr_range"
+   ],
+   "tags": [
+    "BOP",
+    "thiết bị chống phun",
+    "blowout preventer",
+    "ram cắt",
+    "blind shear ram",
+    "annular",
+    "Deepwater Horizon"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "oil_gas_mining/incident/mine_collapse",
+   "type": "incident",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "sập mỏ (sập nóc, bục trụ)",
+    "en": "mine collapse (roof fall / pillar burst)"
+   },
+   "summary": {
+    "vi": "Đất đá phía trên đường lò hoặc buồng khai thác rơi xuống (sập nóc) hoặc trụ than/đá để lại đỡ nóc bị ép vỡ đột ngột (bục trụ) do ứng suất vượt sức chịu. Dạng nặng nhất là bục trụ lan rộng trong khai thác buồng–trụ sâu, hất than đá vào đường lò.",
+    "en": "Rock above an entry falls (roof fall) or support pillars fail suddenly under stress (pillar burst/bump), sometimes cascading across a panel."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "report",
+     "value": "MSHA Report of Investigation CAI-2007-15-17, 19-24",
+     "src": "msha_crandall_canyon_roi",
+     "note": "mỏ than ngầm Crandall Canyon, Genwal Resources, Huntington, Emery County, Utah, 2007"
+    },
+    {
+     "key": "accident_1_date",
+     "value": "2007-08-06",
+     "src": "msha_crandall_canyon_roi",
+     "note": "2:48 sáng; bục than trong lúc thu hồi trụ, khu South Barrier"
+    },
+    {
+     "key": "accident_1_propagation",
+     "value": 0.5,
+     "unit": "dặm",
+     "src": "msha_crandall_canyon_roi",
+     "note": "các trụ quá tải vỡ lan trong vài giây"
+    },
+    {
+     "key": "accident_1_deaths",
+     "value": 6,
+     "unit": "người",
+     "src": "msha_crandall_canyon_roi",
+     "note": "không được cứu ra"
+    },
+    {
+     "key": "seismic_magnitude",
+     "value": 3.9,
+     "src": "msha_crandall_canyon_roi",
+     "note": "sự kiện địa chấn do khai thác gây ra, rung văn phòng mỏ cách 3 dặm"
+    },
+    {
+     "key": "accident_2_date",
+     "value": "2007-08-16",
+     "src": "msha_crandall_canyon_roi",
+     "note": "6:38 chiều; bục trụ khi cứu hộ"
+    },
+    {
+     "key": "accident_2_deaths",
+     "value": 3,
+     "unit": "người",
+     "src": "msha_crandall_canyon_roi",
+     "note": "2 nhân viên mỏ và 1 thanh tra MSHA"
+    },
+    {
+     "key": "accident_2_injured",
+     "value": 6,
+     "unit": "người",
+     "src": "msha_crandall_canyon_roi",
+     "note": "cứu hộ khác bị thương"
+    },
+    {
+     "key": "accident_2_debris_depth",
+     "value": 4,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "mảnh vỡ lấp lò, khoảng"
+    },
+    {
+     "key": "boreholes_drilled",
+     "value": 7,
+     "unit": "lỗ",
+     "src": "msha_crandall_canyon_roi",
+     "note": "khoan từ mặt đất, không lỗ nào thấy thợ"
+    },
+    {
+     "key": "overburden_max",
+     "value": 2240,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "toàn mỏ; khu South Barrier 1300 đến 2160 ft"
+    },
+    {
+     "key": "overburden_south_barrier",
+     "range": [
+      1300,
+      2160
+     ],
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi"
+    },
+    {
+     "key": "seam_thickness",
+     "range": [
+      5,
+      13
+     ],
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "vỉa Hiawatha"
+    },
+    {
+     "key": "mining_height_min_seam",
+     "value": 7.5,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "khai thác chủ yếu nơi vỉa cao hơn mức này"
+    },
+    {
+     "key": "mining_height_average",
+     "value": 8,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "khoảng; khu South Barrier"
+    },
+    {
+     "key": "entry_width",
+     "value": 18,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "lò và lối cắt khai thác mới"
+    },
+    {
+     "key": "entry_centerline_spacing",
+     "value": 80,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "tâm lò (tâm 80 x 130 ft)"
+    },
+    {
+     "key": "crosscut_centerline_spacing",
+     "value": 130,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi"
+    },
+    {
+     "key": "hourglass_onset_overburden",
+     "value": 1100,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "vách trụ dạng đồng hồ cát khi độ phủ vượt khoảng mức này"
+    },
+    {
+     "key": "hourglass_example_opening_width",
+     "value": 22.4,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "lò 18,5 ft phình thành 22,4 ft (trung bình) ở độ phủ 1500 ft"
+    },
+    {
+     "key": "castlegate_sandstone_thickness",
+     "value": 250,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "khoảng; đá cát cứng ở phía trên vỉa"
+    },
+    {
+     "key": "barrier_west_side",
+     "value": 55,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "rào chắn tới Main West"
+    },
+    {
+     "key": "barrier_south_side",
+     "value": 121,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "note": "rào chắn tới Panel 13 đã hàn kín"
+    },
+    {
+     "key": "prior_outbursts",
+     "value": "7/3, 10/3 và 3/8/2007",
+     "src": "msha_crandall_canyon_roi",
+     "note": "ba vụ bục không thương tích, chủ mỏ không báo MSHA trong 15 phút (30 CFR 50.10)"
+    },
+    {
+     "key": "cause_summary",
+     "value": "thiết kế mỏ của nhà thầu AAI dùng mô hình ARMPS/LaModel sai (đánh giá quá cao sức chịu trụ, quá thấp tải); không điều chỉnh sau các vụ bục trước",
+     "src": "msha_crandall_canyon_roi"
+    },
+    {
+     "key": "pillar_width_rib_to_rib",
+     "value": 62,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "derived": true,
+     "note": "tự tính: 80 − 18; chiều rộng trụ giữa hai vách lò"
+    },
+    {
+     "key": "pillar_length_rib_to_rib",
+     "value": 112,
+     "unit": "ft",
+     "src": "msha_crandall_canyon_roi",
+     "derived": true,
+     "note": "tự tính: 130 − 18"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt ngang đường lò: nóc, hai sườn, nền; neo nóc (roof bolt) cắm lên lớp đá; trụ than hai bên",
+    "parts_order": [
+     "lớp đá phủ",
+     "nóc lò và neo nóc",
+     "trụ than/đá",
+     "đường lò, thiết bị, thợ mỏ",
+     "nền lò"
+    ],
+    "lod": {
+     "<80px": "hầm chữ nhật, khối đá rơi",
+     "80-400px": "chuỗi: nứt nóc → võng → rơi khối; hoặc trụ phồng sườn → vỡ bung",
+     ">400px": "vết nứt, neo nóc bị kéo tuột, bụi mù"
+    },
+    "motion": "nóc võng chậm, vết nứt lan, rồi khối rơi theo trọng lực; bục trụ: sườn trụ phụt than ngang vào lò kèm bụi",
+    "colors": "than đen bóng, đá xám/nâu; bụi xám; đèn mũ vàng",
+    "pitfalls": [
+     "đường lò than thường thấp và rộng (chữ nhật), không phải vòm tròn như hầm giao thông",
+     "vụ Crandall Canyon là bục trụ (than văng ngang vào lò), không phải rơi nóc",
+     "trụ than dạng chữ nhật dài (khoảng 62 x 112 ft giữa hai vách), cao khoảng 8 ft; cảnh nhìn từ trên là lưới trụ",
+     "số liệu lấy từ báo cáo MSHA chính thức; 'khu South Barrier' chỉ là một khu của mỏ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/structure/tunnel",
+    "oil_gas_mining/machine/tunnel_boring_machine"
+   ],
+   "failures": [],
+   "sources": [
+    "msha_crandall_canyon_roi"
+   ],
+   "tags": [
+    "sập mỏ",
+    "sập hầm lò",
+    "sập nóc",
+    "bục trụ",
+    "mine collapse",
+    "roof fall",
+    "coal bump",
+    "Crandall Canyon"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "pillar_width_to_height": {
+     "range": [
+      7.7,
+      7.8
+     ],
+     "default": 7.75,
+     "unit": "",
+     "src": "msha_crandall_canyon_roi",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo mỏ Crandall Canyon: (80−18)/8 ≈ 7,75; chiều cao 8 ft là cao khai thác trung bình, có thể chưa tính hết than đáy để lại; không phải dải chung"
+    },
+    "pillar_length_to_width": {
+     "range": [
+      1.8,
+      1.82
+     ],
+     "default": 1.81,
+     "unit": "",
+     "src": "msha_crandall_canyon_roi",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "112/62 ≈ 1,81 (Crandall Canyon)"
+    },
+    "pillar_width_to_entry_width": {
+     "range": [
+      3.4,
+      3.5
+     ],
+     "default": 3.44,
+     "unit": "",
+     "src": "msha_crandall_canyon_roi",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "62/18 ≈ 3,44 (Crandall Canyon)"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Genwal Resources (mỏ Crandall Canyon)",
+     "model": "khu South Barrier, bục than 6 và 16/8/2007 (MSHA CAI-2007-15-17, 19-24)",
+     "src": "msha_crandall_canyon_roi"
+    }
+   ]
+  },
+  {
+   "id": "oil_gas_mining/incident/well_blowout",
+   "type": "incident",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "phun trào giếng",
+    "en": "well blowout"
+   },
+   "summary": {
+    "vi": "Chất lưu vỉa (khí, dầu, nước) tràn vào giếng khi áp cột bùn thấp hơn áp vỉa (kick); nếu không đóng giếng kịp, dòng phun lên sàn khoan mất kiểm soát, khí dễ cháy có thể bắt lửa. Hàng rào chính là cột bùn và xi măng; BOP là hàng rào thứ hai.",
+    "en": "Formation fluids enter the well when mud pressure falls below pore pressure (a kick); if not shut in, they flow uncontrollably to surface and may ignite."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "kick_definition",
+     "value": "áp vỉa > áp cột bùn → chất lưu vỉa vào giếng",
+     "src": "osha_etool_well_control"
+    },
+    {
+     "key": "macondo_date",
+     "value": "2010-04-20",
+     "src": "csb_macondo_vol2"
+    },
+    {
+     "key": "macondo_fatalities",
+     "value": 11,
+     "unit": "người",
+     "src": "csb_macondo_vol2"
+    },
+    {
+     "key": "macondo_injuries",
+     "value": 17,
+     "unit": "người",
+     "src": "csb_macondo_vol2"
+    },
+    {
+     "key": "macondo_detection_delay",
+     "value": 50,
+     "unit": "phút (hơn)",
+     "src": "nap_macondo_2012",
+     "note": "mất kiểm soát chỉ được nhận ra sau khi dòng bắt đầu"
+    },
+    {
+     "key": "macondo_pressure_below_vbr",
+     "range": [
+      8000,
+      8500
+     ],
+     "unit": "psi",
+     "src": "nap_macondo_2012"
+    },
+    {
+     "key": "macondo_hook_load",
+     "value": 360000,
+     "unit": "lb",
+     "src": "nap_macondo_2012"
+    },
+    {
+     "key": "macondo_water_depth",
+     "value": 5000,
+     "unit": "ft",
+     "src": "bsee_dnv_dwh_bop"
+    },
+    {
+     "key": "macondo_sinking",
+     "value": "2010-04-22 10:22",
+     "src": "nap_macondo_2012"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc giếng: các lớp ống chống lồng nhau, xi măng đáy, ống khoan giữa; mũi tên dầu khí đi lên khoảng vành",
+    "parts_order": [
+     "giàn và sàn khoan",
+     "riser",
+     "BOP",
+     "ống chống và xi măng",
+     "ống khoan",
+     "vỉa chứa"
+    ],
+    "lod": {
+     "<80px": "tháp khoan + cột phun đen/xám + lửa",
+     "80-400px": "chuỗi: kick (bùn dâng) → bùn phun lên sàn → khí bắt lửa",
+     ">400px": "mặt cắt giếng thấy bong bóng khí nở to dần khi lên cao"
+    },
+    "motion": "bóng khí nhỏ ở đáy nở to khi lên (áp giảm), đẩy bùn ra khỏi giếng nhanh dần; mực bể bùn dâng; cuối cùng cột hỗn hợp phun qua đỉnh tháp",
+    "colors": "bùn khoan nâu xám; dầu đen; khí không màu (vẽ bằng gợn); lửa cam",
+    "pitfalls": [
+     "khí nở ra mạnh gần mặt đất – phun bùng ở cuối, không đều từ đầu",
+     "phun trào biển sâu: dòng thoát cả ở đáy biển và trên giàn"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "oil_gas_mining/component/blowout_preventer",
+    "oil_gas_mining/machine/drilling_rig",
+    "oil_gas_mining/structure/offshore_platform"
+   ],
+   "failures": [],
+   "sources": [
+    "csb_macondo_vol2",
+    "nap_macondo_2012",
+    "bsee_dnv_dwh_bop",
+    "osha_etool_well_control"
+   ],
+   "tags": [
+    "phun trào giếng",
+    "blowout",
+    "kick",
+    "Deepwater Horizon",
+    "Macondo",
+    "mất kiểm soát giếng"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "oil_gas_mining/machine/drilling_rig",
+   "type": "machine",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "giàn khoan (dầu khí)",
+    "en": "drilling rig"
+   },
+   "summary": {
+    "vi": "Tổ hợp khoan giếng: tháp/cột (mast) với ròng rọc đỉnh và ròng rọc động treo top drive (hoặc kelly + bàn quay) để quay cần khoan; tời (drawworks) nâng hạ; bơm bùn đẩy bùn xuống trong cần, qua mũi khoan, lên khoảng vành mang mùn khoan về sàng rung. Ống khoan nối từng đoạn 30 ft.",
+    "en": "Mast with crown and travelling blocks, top drive or kelly/rotary table to turn the drill string, drawworks for hoisting and mud pumps circulating drilling fluid; drill pipe joints are 30 ft."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "drill_pipe_joint_length",
+     "value": 30,
+     "unit": "ft",
+     "src": "osha_etool_drilling_ahead"
+    },
+    {
+     "key": "monkeyboard_height",
+     "value": "bằng 2, 3 hoặc 4 chiều dài ống",
+     "src": "osha_etool_illustrated_glossary"
+    },
+    {
+     "key": "nov_ideal_rig_mast_height",
+     "value": 142,
+     "unit": "ft",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "key": "nov_ideal_rig_base_width",
+     "value": 12,
+     "unit": "ft",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "key": "nov_ideal_rig_floor_height",
+     "value": 25,
+     "unit": "ft",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "key": "nov_ideal_rig_hook_load",
+     "value": 750000,
+     "unit": "lb",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "key": "nov_me2000_mast_height",
+     "value": 157,
+     "unit": "ft",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "key": "nov_me2000_floor_height",
+     "value": 35,
+     "unit": "ft",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "key": "flexrig_drawworks",
+     "value": 1500,
+     "unit": "hp",
+     "src": "hpinc_flexrig_fleet"
+    },
+    {
+     "key": "flexrig_top_drive",
+     "value": 500,
+     "unit": "tấn",
+     "src": "hpinc_flexrig_fleet"
+    },
+    {
+     "key": "flexrig_mud_pumps",
+     "value": 7500,
+     "unit": "psi",
+     "src": "hpinc_flexrig_fleet",
+     "note": "tối đa 3 bơm PZ-11"
+    },
+    {
+     "key": "mud_pump_12p160_stroke",
+     "value": 12,
+     "unit": "in",
+     "src": "nov_onshore_product_guide"
+    },
+    {
+     "key": "mud_pump_12p160_power",
+     "value": 1600,
+     "unit": "hp",
+     "src": "nov_onshore_product_guide",
+     "note": "ở 120 nhịp/phút"
+    }
+   ],
+   "proportions": {
+    "mast_height_to_floor_height": {
+     "range": [
+      4.5,
+      5.7
+     ],
+     "default": 5.7,
+     "unit": "",
+     "src": "nov_masts_substructures",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "NOV: Ideal Rig 142/25 = 5,7; ME 2000 157/35 = 4,5; không phải dải ngành"
+    },
+    "mast_height_to_base_width": {
+     "range": [
+      5.2,
+      11.8
+     ],
+     "default": 11.8,
+     "unit": "",
+     "src": "nov_masts_substructures",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "NOV: Ideal Rig 142/12 = 11,8; ME 2000 157/30 = 5,2"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "cắt riêng giếng: cần khoan trong lỗ, bùn xuống trong cần, lên khoảng vành; trên mặt: sàn khoan trên substructure, BOP bên dưới sàn",
+    "parts_order": [
+     "crown block đỉnh cột",
+     "cột (mast) dàn thép, monkeyboard",
+     "traveling block + top drive chạy dọc ray",
+     "sàn khoan, cabin thợ khoan, tời",
+     "substructure, BOP, đầu giếng",
+     "standpipe, ống mềm",
+     "bơm bùn, bể bùn, sàng rung",
+     "máy phát điện, giá ống"
+    ],
+    "lod": {
+     "<80px": "tháp dàn tam giác thon trên khối bệ",
+     "80-400px": "thấy dàn chéo, sàn, giá ống, bơm bùn ở bên",
+     ">400px": "cáp khoan qua ròng rọc, top drive, chêm, kìm, thợ khoan"
+    },
+    "motion": "top drive quay cần và đi xuống theo tốc độ khoan; khi nối cần: dừng, kéo lên, chêm giữ, vặn đoạn mới; bùn tuần hoàn liên tục (mũi tên vòng)",
+    "colors": "cột thép sơn đỏ/trắng hoặc màu hãng (H&P đỏ); bùn nâu xám; ống thép xám",
+    "pitfalls": [
+     "cột rất cao so với đáy (H/W 5–12); sàn khoan cao 7–10 m trên mặt đất để chứa BOP",
+     "giàn hiện đại dùng top drive; kelly vuông/lục giác là kiểu cũ",
+     "một stand = 3 đoạn 30 ft (~90 ft) dựng trong cột"
+    ]
+   },
+   "parts": [
+    "oil_gas_mining/component/blowout_preventer"
+   ],
+   "related": [
+    "oil_gas_mining/incident/well_blowout",
+    "oil_gas_mining/structure/offshore_platform",
+    "oil_gas_mining/machine/pumpjack"
+   ],
+   "failures": [
+    "oil_gas_mining/incident/well_blowout",
+    "core/failure/fatigue",
+    "core/failure/wear"
+   ],
+   "reference_products": [
+    {
+     "maker": "NOV",
+     "model": "Ideal Rig (cột 142 ft, 750.000 lb)",
+     "src": "nov_masts_substructures"
+    },
+    {
+     "maker": "Helmerich & Payne",
+     "model": "FlexRig3/FlexRig5",
+     "src": "hpinc_flexrig_fleet"
+    }
+   ],
+   "sources": [
+    "osha_etool_drilling_ahead",
+    "osha_etool_illustrated_glossary",
+    "nov_masts_substructures",
+    "hpinc_flexrig_fleet",
+    "nov_onshore_product_guide"
+   ],
+   "tags": [
+    "giàn khoan",
+    "tháp khoan",
+    "drilling rig",
+    "top drive",
+    "kelly",
+    "drawworks",
+    "bơm bùn",
+    "mud pump"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "oil_gas_mining/machine/excavator_mining",
+   "type": "machine",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "máy xúc thuỷ lực mỏ",
+    "en": "hydraulic mining excavator (shovel)"
+   },
+   "summary": {
+    "vi": "Máy xúc thuỷ lực cỡ siêu lớn dùng ở mỏ lộ thiên để xúc đất đá, than, quặng lên xe tải mỏ; có hai kiểu gầu: gầu ngửa (front shovel, xúc đẩy lên) và gầu ngược (backhoe, kéo về). Cần, tay gầu và gầu đều do xi lanh thuỷ lực dẫn động; thân trên quay trên mâm quay, di chuyển bằng xích.",
+    "en": "Ultra-class hydraulic excavator in front-shovel or backhoe form loading haul trucks; boom, stick and bucket driven by hydraulic cylinders on a crawler undercarriage."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "operating_weight_front_shovel",
+     "value": 768,
+     "unit": "t",
+     "src": "komatsu_pc8000_11_brochure",
+     "note": "Komatsu PC8000-11; 769 t với giày 1500 mm, 782 t với giày 1900 mm"
+    },
+    {
+     "key": "operating_weight_backhoe",
+     "value": 777,
+     "unit": "t",
+     "src": "komatsu_pc8000_11_brochure",
+     "note": "790 t với giày 1900 mm"
+    },
+    {
+     "key": "bucket_capacity",
+     "value": 42,
+     "unit": "m3",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "engine_power_total",
+     "value": 3000,
+     "unit": "kW",
+     "src": "komatsu_pc8000_11_brochure",
+     "note": "2 động cơ, mỗi động cơ 1500 kW"
+    },
+    {
+     "key": "main_pump_count",
+     "value": 8,
+     "src": "komatsu_pc8000_11_brochure",
+     "unit": "bơm",
+     "note": "đĩa nghiêng, mạch hở"
+    },
+    {
+     "key": "hydraulic_pressure",
+     "value": 310,
+     "unit": "bar",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "flow_per_pump",
+     "value": 1035,
+     "unit": "L/min",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "front_shovel_boom_length",
+     "value": 8150,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "front_shovel_stick_length",
+     "value": 5750,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "backhoe_boom_length",
+     "value": 11500,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "backhoe_stick_length",
+     "value": 5500,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "front_shovel_max_cutting_height",
+     "value": 21090,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "front_shovel_max_dumping_height",
+     "value": 13690,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "front_shovel_bucket_width",
+     "value": 5375,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "backhoe_bucket_width",
+     "value": 4575,
+     "unit": "mm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "breakout_force_front_shovel",
+     "value": 2331,
+     "unit": "kN",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "track_shoes_per_side",
+     "value": 49,
+     "unit": "miếng",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "swing_speed",
+     "value": 2.7,
+     "unit": "rpm",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "travel_speed_max",
+     "value": 2.4,
+     "unit": "km/h",
+     "src": "komatsu_pc8000_11_brochure"
+    },
+    {
+     "key": "truck_match",
+     "range": [
+      240,
+      400
+     ],
+     "unit": "short ton",
+     "src": "komatsu_pc8000_11_brochure"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "không cần cắt; vẽ sơ đồ thuỷ lực (bơm → van → xi lanh) như lớp phủ nếu giải thích",
+    "parts_order": [
+     "xích và khung gầm",
+     "mâm quay",
+     "thân trên: buồng máy, đối trọng, cabin cao có thang",
+     "cần (boom) và xi lanh cần",
+     "tay gầu (stick) và xi lanh",
+     "gầu và răng gầu"
+    ],
+    "lod": {
+     "<80px": "khối thân + cần gập + gầu, đặt cạnh xe tải mỏ để thấy cỡ",
+     "80-400px": "thấy các xi lanh, thang lên cabin, xích",
+     ">400px": "răng gầu, ống thuỷ lực, lan can, người đứng để so tỉ lệ"
+    },
+    "motion": "chu kỳ: hạ gầu → đẩy vào đống → nâng → quay thân → mở đáy gầu đổ vào xe → quay về; các xi lanh duỗi/co tương ứng",
+    "colors": "vàng (Caterpillar), cam/vàng (Hitachi/Komatsu tuỳ mẫu) – chọn một mẫu và giữ; răng thép xám",
+    "pitfalls": [
+     "dùng một mẫu cụ thể là Komatsu PC8000-11: chiều cao đào tối đa 21,09 m, người đứng cạnh chỉ bằng khoảng 1/12 – đừng vẽ nhỏ máy",
+     "front shovel: gầu ngửa ra trước, xi lanh cần bên dưới cần; backhoe: gầu quặp về, cần dài hơn (11,5 m so với 8,15 m)",
+     "bề rộng gầu ngửa 5,4 m và gầu ngược 4,6 m, mỗi gầu 6 răng",
+     "gầm xích 49 miếng giày mỗi bên, rất rộng (giày 1500 hoặc 1900 mm)"
+    ]
+   },
+   "parts": [
+    "fluid_power/component/hydraulic_cylinder",
+    "fluid_power/component/hydraulic_pump"
+   ],
+   "related": [
+    "fluid_power/component/directional_valve"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "komatsu_pc8000_11_brochure"
+   ],
+   "tags": [
+    "máy xúc mỏ",
+    "máy xúc thuỷ lực",
+    "mining shovel",
+    "excavator",
+    "mỏ lộ thiên",
+    "gầu ngửa"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "stick_to_boom_front_shovel": {
+     "range": [
+      0.7,
+      0.71
+     ],
+     "default": 0.705,
+     "unit": "",
+     "src": "komatsu_pc8000_11_brochure",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Komatsu PC8000-11 gầu ngửa: 5750/8150 ≈ 0,705; không phải dải chung"
+    },
+    "bucket_width_to_cutting_height": {
+     "range": [
+      0.25,
+      0.26
+     ],
+     "default": 0.255,
+     "unit": "",
+     "src": "komatsu_pc8000_11_brochure",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "5375/21090 ≈ 0,255 (gầu ngửa PC8000-11)"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Komatsu",
+     "model": "PC8000-11 (front shovel / backhoe)",
+     "src": "komatsu_pc8000_11_brochure"
+    }
+   ]
+  },
+  {
+   "id": "oil_gas_mining/machine/pumpjack",
+   "type": "machine",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "máy bơm gật gù (bộ bơm cần)",
+    "en": "pumpjack (beam pumping unit)"
+   },
+   "summary": {
+    "vi": "Thiết bị khai thác nhân tạo trên giếng dầu không tự phun: động cơ quay hộp giảm tốc và tay quay có đối trọng, qua thanh truyền (pitman) làm dầm gật gù lên xuống quanh trụ đỡ; đầu ngựa ở mút dầm treo dây cáp kéo cần đánh bóng và chuỗi cần hút, chạy bơm piston dưới đáy giếng.",
+    "en": "Artificial-lift unit: a motor drives a gear reducer and counterweighted crank; pitman arms rock the walking beam so the horsehead strokes the rod string and downhole pump."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "function",
+     "value": "đổi chuyển động quay của động cơ thành tịnh tiến lên–xuống để chạy bơm",
+     "src": "osha_etool_well_completion"
+    },
+    {
+     "key": "basic_types",
+     "value": 4,
+     "unit": "kiểu",
+     "src": "osha_etool_well_completion",
+     "note": "3 kiểu dùng dầm gật gù, 1 kiểu dùng cáp cuộn trên tang"
+    },
+    {
+     "key": "model_code_example",
+     "value": "C-228D-246-86: C = Conventional; 228 = mô-men đỉnh hộp số (nghìn in-lb); D = giảm tốc kép; 246 = tải cần đánh bóng (trăm lb); 86 = hành trình tối đa (in)",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "reducer_640D_peak_torque",
+     "value": 640000,
+     "unit": "in-lb",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "hộp số cỡ 640D của Lufkin"
+    },
+    {
+     "key": "reducer_640D_ratio",
+     "value": 28.6,
+     "src": "lufkin_pumping_units_brochure",
+     "note": "tỉ số truyền 28,60:1"
+    },
+    {
+     "key": "reducer_640D_oil_capacity",
+     "value": 70,
+     "unit": "gallon",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "reducer_640D_crankshaft_diameter",
+     "range": [
+      7,
+      9
+     ],
+     "unit": "in",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "7 hoặc 9 in tuỳ cấu hình"
+    },
+    {
+     "key": "c640D_365_144_polished_rod_load",
+     "value": 36500,
+     "unit": "lb",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "mẫu C-640D-365-144 trong danh sách cỡ tiêu chuẩn"
+    },
+    {
+     "key": "c640D_365_144_max_stroke",
+     "value": 144,
+     "unit": "in",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "largest_conventional_stroke",
+     "value": 240,
+     "unit": "in",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "C-1824D-305-240"
+    },
+    {
+     "key": "largest_conventional_load",
+     "value": 30500,
+     "unit": "lb",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "largest_conventional_reducer_torque",
+     "value": 1824000,
+     "unit": "in-lb",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "mark_ii_upstroke_crank_angle",
+     "value": 195,
+     "unit": "độ",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "Mark II: hành trình lên khoảng 195° quay tay quay"
+    },
+    {
+     "key": "mark_ii_downstroke_crank_angle",
+     "value": 165,
+     "unit": "độ",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "mark_ii_crank_offset_angle",
+     "value": 7.5,
+     "unit": "độ",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "mô-men cân bằng lệch pha khoảng 7,5° so với mô-men tải giếng (trễ ở đầu hành trình lên, sớm ở đầu hành trình xuống)"
+    },
+    {
+     "key": "mark_ii_torque_reduction_max",
+     "value": 35,
+     "unit": "%",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "giảm mô-men hộp số so với kiểu thường (tới)"
+    },
+    {
+     "key": "mark_ii_rotation_direction",
+     "value": "phải quay ngược chiều kim đồng hồ",
+     "src": "lufkin_pumping_units_brochure"
+    },
+    {
+     "key": "precast_foundation_concrete_saving",
+     "value": 80,
+     "unit": "%",
+     "src": "lufkin_pumping_units_brochure",
+     "note": "khối bê tông đúc sẵn giảm lượng bê tông"
+    },
+    {
+     "key": "mark_ii_upstroke_fraction",
+     "value": 0.54,
+     "src": "lufkin_pumping_units_brochure",
+     "derived": true,
+     "note": "tự tính: 195/360"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "cắt riêng giếng: ống khai thác, chuỗi cần hút, bơm đáy có van đứng (dưới) và van động (trên piston)",
+    "parts_order": [
+     "bệ bê tông, khung đế",
+     "động cơ, dây đai, hộp giảm tốc",
+     "tay quay + đối trọng",
+     "thanh truyền (pitman)",
+     "trụ đỡ (Samson post) và ổ trục giữa",
+     "dầm gật gù",
+     "đầu ngựa, dây treo (bridle)",
+     "cần đánh bóng, hộp kín, đầu giếng",
+     "cần hút, bơm đáy giếng"
+    ],
+    "lod": {
+     "<80px": "hình 'con chim mổ' – dầm trên chạc chữ A, đầu cong một bên",
+     "80-400px": "thấy đối trọng quay ở đuôi, pitman, đầu ngựa, cáp xuống đầu giếng",
+     ">400px": "dây đai, phanh, lan can, chi tiết đầu giếng"
+    },
+    "motion": "tay quay quay đều; dầm lắc quanh ổ giữa (cơ cấu bốn khâu); đầu ngựa lên xuống, cáp luôn thẳng đứng nhờ cung tròn đầu ngựa; đối trọng xuống khi đầu ngựa lên",
+    "colors": "thép sơn (thường xanh, đỏ, vàng hoặc xám); đầu giếng xám bạc; đất cát",
+    "pitfalls": [
+     "đầu ngựa là cung tròn tâm tại ổ trụ đỡ – để cáp luôn thẳng đứng trên giếng",
+     "đối trọng nằm ở tay quay phía sau, không ở đầu ngựa (kiểu Conventional và Mark II)",
+     "Mark II quay ngược chiều kim đồng hồ, tay quay đặt lệch về phía trước hộp số so với Conventional",
+     "chưa có số đo kích thước – giữ tỉ lệ ước lượng, không ghi số trong ảnh"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/mechanism/four_bar_linkage",
+    "mechanical/mechanism/slider_crank",
+    "oil_gas_mining/machine/drilling_rig"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "osha_etool_well_completion",
+    "osha_etool_servicing_general",
+    "lufkin_pumping_units_brochure"
+   ],
+   "tags": [
+    "máy bơm gật gù",
+    "bơm cần",
+    "pumpjack",
+    "nodding donkey",
+    "beam pump",
+    "đầu ngựa",
+    "horsehead",
+    "sucker rod"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "mark_ii_upstroke_fraction": {
+     "range": [
+      0.54,
+      0.55
+     ],
+     "default": 0.54,
+     "unit": "",
+     "src": "lufkin_pumping_units_brochure",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Lufkin Mark II: 195°/360° ≈ 0,54 thời gian cho hành trình lên; kiểu Conventional gần 0,5"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Lufkin Industries",
+     "model": "Conventional C-640D-365-144 và Mark II (theo brochure 640D)",
+     "src": "lufkin_pumping_units_brochure"
+    }
+   ],
+   "to_verify": [
+    "Kích thước tổng thể (cao đầu ngựa, dài dầm, bán kính tay quay, cao trụ Samson) chưa có nguồn mở: brochure Lufkin chỉ cho mã model và mô-men/tải/hành trình; cần bản vẽ kích thước Lufkin hoặc API 11E để đặt tỉ lệ",
+    "Brochure Lufkin lưu trên kho file bên thứ ba, chưa đối chiếu với trang gốc của hãng"
+   ]
+  },
+  {
+   "id": "oil_gas_mining/machine/tunnel_boring_machine",
+   "type": "machine",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "máy khoan hầm (TBM)",
+    "en": "tunnel boring machine (TBM)"
+   },
+   "summary": {
+    "vi": "Máy đào hầm toàn tiết diện. Ở loại khiên đất cân bằng áp (EPB) cho đất mềm: đầu cắt tròn quay ép vào gương, dao cạo và dao đĩa làm tơi đất; đất đã trộn lấp đầy buồng đào và truyền áp chống gương; vít tải lấy đất ra; xi lanh đẩy thuỷ lực tì vào vòng vỏ ghép vừa lắp để tiến lên; bộ lắp vỏ ghép các tấm bê tông đúc sẵn thành vòng. Loại TBM đá cứng và khiên bùn có cấu tạo khác, mục này lấy số theo EPB.",
+    "en": "Full-face tunnelling machine: a rotating cutterhead excavates while thrust cylinders push off installed segment rings inside a steel shield; muck leaves by conveyor or slurry pipe."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "epb_diameter_range",
+     "range": [
+      1.7,
+      16
+     ],
+     "unit": "m",
+     "src": "herrenknecht_epb_shield",
+     "note": "dải đường kính EPB Shield của Herrenknecht; đất mềm, dính"
+    },
+    {
+     "key": "epb_projects_breakthrough",
+     "value": 500,
+     "unit": "dự án",
+     "src": "herrenknecht_epb_shield",
+     "note": "hãng ghi hơn 500 dự án đào thông (số do hãng nêu)"
+    },
+    {
+     "key": "epb_principle",
+     "value": "đầu cắt làm tơi đất → đất đã trộn lấp đầy buồng đào và truyền áp chống gương (qua vách ngăn) → vít tải lấy đất ra và điều áp bằng tốc độ quay → xi lanh đẩy tì vào vòng vỏ ghép vừa lắp",
+     "src": "herrenknecht_epb_shield"
+    },
+    {
+     "key": "auckland_shield_diameter",
+     "value": 5450,
+     "unit": "mm",
+     "src": "herrenknecht_auckland_ci",
+     "note": "EPB Shield 'Hiwa-i-te-Rangi', dự án Central Interceptor, 2021–2025"
+    },
+    {
+     "key": "auckland_machine_length",
+     "value": 190,
+     "unit": "m",
+     "src": "herrenknecht_auckland_ci",
+     "note": "cả máy theo nguồn, gồm cả đoàn hậu cần (nguồn không tách rõ)"
+    },
+    {
+     "key": "auckland_machine_mass",
+     "value": 740,
+     "unit": "t",
+     "src": "herrenknecht_auckland_ci"
+    },
+    {
+     "key": "auckland_cutterhead_power",
+     "value": 1200,
+     "unit": "kW",
+     "src": "herrenknecht_auckland_ci"
+    },
+    {
+     "key": "auckland_cutterhead_torque",
+     "value": 4202,
+     "unit": "kNm",
+     "src": "herrenknecht_auckland_ci"
+    },
+    {
+     "key": "auckland_tunnel_internal_diameter",
+     "value": 4.5,
+     "unit": "m",
+     "src": "herrenknecht_auckland_ci",
+     "note": "hầm hoàn thiện, vỏ ghép"
+    },
+    {
+     "key": "auckland_average_advance",
+     "value": 22,
+     "unit": "m/ngày",
+     "src": "herrenknecht_auckland_ci",
+     "note": "trung bình; làm 24 giờ/ngày, 6 ngày/tuần"
+    },
+    {
+     "key": "auckland_main_tunnel_length",
+     "value": 16200,
+     "unit": "m",
+     "src": "herrenknecht_auckland_ci"
+    },
+    {
+     "key": "sparvo_shield_diameter",
+     "value": 15550,
+     "unit": "mm",
+     "src": "herrenknecht_sparvo",
+     "note": "EPB Shield 'Martina' S-574, từng là kỷ lục thế giới"
+    },
+    {
+     "key": "sparvo_cutterhead_power",
+     "value": 12000,
+     "unit": "kW",
+     "src": "herrenknecht_sparvo"
+    },
+    {
+     "key": "sparvo_cutterhead_torque",
+     "value": 94793,
+     "unit": "kNm",
+     "src": "herrenknecht_sparvo"
+    },
+    {
+     "key": "sparvo_peak_advance_day",
+     "value": 24,
+     "unit": "m/ngày",
+     "src": "herrenknecht_sparvo"
+    },
+    {
+     "key": "sparvo_peak_advance_month",
+     "value": 126,
+     "unit": "m/tháng",
+     "src": "herrenknecht_sparvo"
+    },
+    {
+     "key": "auckland_excavated_over_internal_diameter",
+     "value": 1.21,
+     "src": "herrenknecht_auckland_ci",
+     "derived": true,
+     "note": "tự tính: 5,45 / 4,5; đường kính đào lớn hơn đường kính trong hầm do vỏ ghép dày và khe vành khăn"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "cắt dọc: đầu cắt – buồng đất – vách áp – khiên – xi lanh đẩy – bộ lắp vỏ – vòng vỏ đã lắp – đoàn xe hậu cần",
+    "parts_order": [
+     "đầu cắt với dao đĩa và cửa lấy đất",
+     "buồng đất/bùn và vách áp",
+     "khiên trước, khiên đuôi",
+     "động cơ quay đầu cắt, ổ trục chính",
+     "xi lanh đẩy vòng tròn",
+     "bộ lắp vỏ (erector)",
+     "vòng vỏ bê tông đúc sẵn",
+     "vít tải/ băng tải, đoàn xe hậu cần dài phía sau"
+    ],
+    "lod": {
+     "<80px": "đĩa tròn phía trước một ống dài",
+     "80-400px": "thấy dao trên mặt đầu cắt, khiên, vòng vỏ",
+     ">400px": "từng xi lanh đẩy, tấm vỏ và bu lông, người trong hầm để so tỉ lệ"
+    },
+    "motion": "đầu cắt quay chậm (vài vòng/phút); xi lanh đẩy duỗi ra một khoảng bằng bề rộng vòng vỏ, sau đó co lại để lắp vòng mới – chu kỳ đào/lắp xen kẽ",
+    "colors": "thép sơn (đầu cắt thường vàng/xanh tuỳ hãng); vỏ bê tông xám; đất nâu",
+    "pitfalls": [
+     "đoàn xe hậu cần dài hơn nhiều lần phần khiên (Auckland: máy 190 m so với đầu cắt 5,45 m)",
+     "đường kính hầm hoàn thiện nhỏ hơn đường kính đào (4,5 m so với 5,45 m)",
+     "số liệu theo EPB Herrenknecht; TBM đá cứng (gripper) vẽ khác: không có buồng đất"
+    ]
+   },
+   "parts": [
+    "fluid_power/component/hydraulic_cylinder"
+   ],
+   "related": [
+    "civil/structure/tunnel",
+    "oil_gas_mining/incident/mine_collapse"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/seal_failure"
+   ],
+   "sources": [
+    "herrenknecht_epb_shield",
+    "herrenknecht_auckland_ci",
+    "herrenknecht_sparvo"
+   ],
+   "tags": [
+    "máy khoan hầm",
+    "máy đào hầm",
+    "TBM",
+    "tunnel boring machine",
+    "đầu cắt",
+    "khiên đào"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "machine_length_to_shield_diameter": {
+     "range": [
+      34.5,
+      35.5
+     ],
+     "default": 34.9,
+     "unit": "",
+     "src": "herrenknecht_auckland_ci",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Herrenknecht EPB Shield 5450 mm (Auckland): 190 m / 5,45 m ≈ 34,9; không phải dải chung"
+    },
+    "internal_to_excavated_diameter": {
+     "range": [
+      0.82,
+      0.83
+     ],
+     "default": 0.826,
+     "unit": "",
+     "src": "herrenknecht_auckland_ci",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "4,5 / 5,45 ≈ 0,826 (Auckland)"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Herrenknecht",
+     "model": "EPB Shield Ø5450 mm 'Hiwa-i-te-Rangi' (Auckland Central Interceptor)",
+     "src": "herrenknecht_auckland_ci"
+    },
+    {
+     "maker": "Herrenknecht",
+     "model": "EPB Shield Ø15550 mm 'Martina' S-574 (Galleria Sparvo)",
+     "src": "herrenknecht_sparvo"
+    }
+   ]
+  },
+  {
+   "id": "oil_gas_mining/structure/offshore_platform",
+   "type": "structure",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "giàn khai thác ngoài khơi",
+    "en": "offshore platform"
+   },
+   "summary": {
+    "vi": "Công trình khoan và khai thác dầu khí trên biển; kiểu chọn theo độ sâu nước (số theo vịnh Mexico): giàn cố định và tháp mềm ở nước dưới khoảng 2000 ft, TLP dưới 5000 ft, bán chìm, spar và FPSO ở nước cực sâu (trên 5000 ft); giàn tự nâng (jack-up) có chân hạ xuống đáy cho khoan thăm dò nước nông, thường tới 400 ft.",
+    "en": "Offshore drilling/production structure chosen by water depth: fixed jacket or gravity base in shallow water, compliant tower, then floating TLP, spar, semi-submersible or FPSO in deep water."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "deep_water_threshold",
+     "value": 1000,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "BOEM: nước sâu từ 1000 ft (305 m); ngưỡng nước nông/sâu tuỳ tiêu chí 656–1500 ft"
+    },
+    {
+     "key": "ultra_deepwater_threshold",
+     "value": 5000,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "BOEM: cực sâu từ 5000 ft (1524 m)"
+    },
+    {
+     "key": "fixed_and_compliant_tower_depth_limit_gom",
+     "value": 2000,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "giàn cố định và tháp mềm đã dùng ở nước sâu dưới mức này vì là phần mở rộng công nghệ nước nông"
+    },
+    {
+     "key": "tlp_depth_historic_limit_gom",
+     "value": 5000,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "TLP trước 2019 dưới mức này"
+    },
+    {
+     "key": "tlp_deepest_big_foot",
+     "value": 5185,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "TLP kiểu kéo dài Big Foot, Walker Ridge 29, 2019 – TLP sâu nhất"
+    },
+    {
+     "key": "first_compliant_tower_depth",
+     "value": 1000,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "mỏ Lena"
+    },
+    {
+     "key": "first_tlp_depth",
+     "value": 1760,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "mỏ Jolliet, 1989"
+    },
+    {
+     "key": "first_spar_depth",
+     "value": 1930,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "mỏ Neptune, 2002"
+    },
+    {
+     "key": "first_semisubmersible_depth",
+     "value": 6340,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "Na Kika Hub, 2003"
+    },
+    {
+     "key": "semisubmersible_deepest_current_depth",
+     "value": 7400,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "Mississippi Canyon 437, lắp 2018; Independence Hub từng giữ kỷ lục 7920 ft (2007), ngừng khai thác 2015"
+    },
+    {
+     "key": "spar_deepest_perdido_depth",
+     "value": 7817,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "Perdido Hub, 2009; cùng báo cáo cũng ghi 7835 ft ở một chỗ khác"
+    },
+    {
+     "key": "fpso_deepest_turritella_depth",
+     "value": 9560,
+     "unit": "ft",
+     "src": "boem_deepwater_gom_2019",
+     "note": "Turritella, Walker Ridge 551, 2016 – cơ sở khai thác sâu nhất vịnh Mexico"
+    },
+    {
+     "key": "jackup_usual_max_depth",
+     "value": 400,
+     "unit": "ft",
+     "src": "boem_onshore_infra_2014_657",
+     "note": "122 m; giàn tự nâng khoan thăm dò"
+    },
+    {
+     "key": "jackup_specialized_depth",
+     "range": [
+      550,
+      600
+     ],
+     "unit": "ft",
+     "src": "boem_onshore_infra_2014_657",
+     "note": "168–183 m; giàn đặc biệt"
+    },
+    {
+     "key": "drilling_barge_example_depth",
+     "value": 120,
+     "unit": "ft",
+     "src": "boem_onshore_infra_2014_657",
+     "note": "sà lan khoan ở hồ Maracaibo, nước nông lặng"
+    },
+    {
+     "key": "submersible_rig_example_depth",
+     "value": 70,
+     "unit": "ft",
+     "src": "boem_onshore_infra_2014_657",
+     "note": "Noble Joe Alford; giàn chìm đặt trên đáy"
+    },
+    {
+     "key": "deepwater_horizon_water_depth",
+     "value": 5000,
+     "unit": "ft",
+     "src": "bsee_dnv_dwh_bop",
+     "note": "giàn bán chìm DWH khoan Macondo"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "cắt đứng xuyên mặt nước: phần dưới nước (chân đế dàn ống, cọc đáy, hoặc phao + neo căng) và phần trên (khối thượng tầng)",
+    "parts_order": [
+     "khối thượng tầng (topsides): tháp khoan, cụm xử lý, khu ở, sân trực thăng, đuốc đốt",
+     "sàn chính",
+     "chân đế (jacket) dàn ống / phao / cột bê tông",
+     "neo, gân căng hoặc cọc",
+     "riser và đường ống đáy biển"
+    ],
+    "lod": {
+     "<80px": "khối hộp trên chân, vạch mặt nước",
+     "80-400px": "thấy tháp khoan, cần đuốc chĩa ngang, sân trực thăng",
+     ">400px": "dàn ống chéo chữ X dưới nước, riser, xuồng cứu sinh"
+    },
+    "motion": "giàn cố định đứng yên; tháp mềm và giàn nổi lắc chậm theo sóng; lửa đuốc phập phồng theo gió",
+    "colors": "thép sơn vàng/cam/trắng phần thượng tầng; chân đế xám có hà bám dưới nước; nước xanh đậm",
+    "pitfalls": [
+     "phần dưới nước của giàn cố định cao hơn nhiều phần trên nước (chưa có số, không ghi tỉ lệ)",
+     "TLP và spar nổi – không có chân chạm đáy, chỉ có gân căng hoặc neo",
+     "tháp mềm vẫn là cấu trúc cố định nhưng có dây néo dẫn hướng; bán chìm có 4 cột; TLP 4 cột, mini-TLP 3 cột",
+     "số độ sâu theo BOEM vịnh Mexico: ft, đổi sang m (×0,3048) khi vẽ nhãn"
+    ]
+   },
+   "parts": [
+    "oil_gas_mining/machine/drilling_rig",
+    "oil_gas_mining/component/blowout_preventer"
+   ],
+   "related": [
+    "oil_gas_mining/incident/well_blowout",
+    "oil_gas_mining/structure/pipeline",
+    "marine/system/ship_stability"
+   ],
+   "failures": [
+    "oil_gas_mining/incident/well_blowout",
+    "core/failure/fatigue",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "boem_deepwater_gom_2019",
+    "boem_onshore_infra_2014_657",
+    "bsee_dnv_dwh_bop"
+   ],
+   "tags": [
+    "giàn khoan biển",
+    "giàn ngoài khơi",
+    "offshore platform",
+    "jacket",
+    "TLP",
+    "spar",
+    "FPSO",
+    "jack-up"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    "Chiều cao tổng của các giàn cố định/tháp mềm/bê tông trọng lực (Bullwinkle, Petronius, Troll A) – số Wikipedia cũ đã gỡ, chưa có nguồn tier 1–3; cần tài liệu hãng/BSEE trước khi vẽ tỉ lệ chiều cao",
+    "Dải độ sâu ở vịnh Mexico (BOEM); vùng khác (Biển Bắc, Brazil, Tây Phi) có thể khác"
+   ]
+  },
+  {
+   "id": "oil_gas_mining/structure/pipeline",
+   "type": "structure",
+   "field": "oil_gas_mining",
+   "name": {
+    "vi": "đường ống dẫn dầu khí",
+    "en": "oil and gas pipeline"
+   },
+   "summary": {
+    "vi": "Tuyến ống thép hàn dài hàng trăm đến hàng nghìn km, chôn ngầm (tối thiểu 30–36 in), đặt nổi hoặc dưới biển; đoạn ống dài 40–80 ft hàn nối thành tuyến liền. Có trạm bơm (dầu, ASME B31.4) cách nhau 20–100 dặm hoặc trạm nén (khí, B31.8) cách nhau 50–100 dặm, áp khí truyền tải thường 500–1400 psi, cùng van chặn và trạm phóng/nhận thoi (pig). Khác ống công nghệ: ít phụ kiện, chủ yếu co bán kính lớn.",
+    "en": "Welded steel line hundreds to thousands of km long, buried, above ground or subsea, with pump (B31.4) or compressor (B31.8) stations and few fittings."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "codes",
+     "value": "ASME B31.4 (chất lỏng), B31.8 (khí)",
+     "src": "wermac_piping_vs_pipeline"
+    },
+    {
+     "key": "fittings",
+     "value": "chủ yếu co bán kính lớn; ít phụ kiện tại trạm bơm/van",
+     "src": "wermac_piping_vs_pipeline"
+    },
+    {
+     "key": "us_total_pipeline_length",
+     "value": 2.5,
+     "unit": "triệu dặm",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "hơn mức này; Mỹ, 2011"
+    },
+    {
+     "key": "us_hazardous_liquid_length",
+     "value": 175000,
+     "unit": "dặm",
+     "src": "phmsa_pst_landowner_guide"
+    },
+    {
+     "key": "us_gas_transmission_gathering_length",
+     "value": 321000,
+     "unit": "dặm",
+     "src": "phmsa_pst_landowner_guide"
+    },
+    {
+     "key": "us_gas_distribution_length",
+     "value": 2066000,
+     "unit": "dặm",
+     "src": "phmsa_pst_landowner_guide"
+    },
+    {
+     "key": "gas_transmission_pressure",
+     "range": [
+      500,
+      1400
+     ],
+     "unit": "psi",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "khí nén trong ống truyền tải thường"
+    },
+    {
+     "key": "compressor_station_spacing",
+     "range": [
+      50,
+      100
+     ],
+     "unit": "dặm",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "khí; EIA cũng ghi 50–100 dặm"
+    },
+    {
+     "key": "liquid_pump_station_spacing",
+     "range": [
+      20,
+      100
+     ],
+     "unit": "dặm",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "tuỳ sản phẩm, địa hình, áp"
+    },
+    {
+     "key": "liquid_flow_speed",
+     "range": [
+      3,
+      8
+     ],
+     "unit": "dặm/giờ",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "chất lỏng trong ống"
+    },
+    {
+     "key": "pipe_joint_length",
+     "range": [
+      40,
+      80
+     ],
+     "unit": "ft",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "đoạn ống thép trước khi hàn"
+    },
+    {
+     "key": "burial_depth_rural",
+     "value": 30,
+     "unit": "in",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "tối thiểu theo quy định liên bang"
+    },
+    {
+     "key": "burial_depth_populated",
+     "value": 36,
+     "unit": "in",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "tối thiểu"
+    },
+    {
+     "key": "burial_depth_road_rail_crossing",
+     "value": 36,
+     "unit": "in",
+     "src": "phmsa_pst_landowner_guide"
+    },
+    {
+     "key": "burial_depth_navigable_water",
+     "value": 48,
+     "unit": "in",
+     "src": "phmsa_pst_landowner_guide"
+    },
+    {
+     "key": "burial_depth_rock",
+     "range": [
+      18,
+      24
+     ],
+     "unit": "in",
+     "src": "phmsa_pst_landowner_guide",
+     "note": "đá cứng"
+    },
+    {
+     "key": "compressor_stations_interstate_2006",
+     "value": 1201,
+     "unit": "trạm",
+     "src": "eia_compressor_stations_2007",
+     "note": "mạng liên bang Mỹ, 2006"
+    },
+    {
+     "key": "compressor_units_per_station",
+     "value": 4,
+     "unit": "máy",
+     "src": "eia_compressor_stations_2007",
+     "note": "trung bình; tối đa một trạm có 23 máy"
+    },
+    {
+     "key": "compressor_unit_average_power",
+     "value": 3590,
+     "unit": "hp",
+     "src": "eia_compressor_stations_2007",
+     "note": "trung bình mỗi máy"
+    },
+    {
+     "key": "station_pressure_rise_average",
+     "value": 250,
+     "unit": "psig",
+     "src": "eia_compressor_stations_2007",
+     "note": "độ tăng áp trung bình mỗi trạm"
+    },
+    {
+     "key": "highest_discharge_pressure",
+     "range": [
+      1500,
+      1750
+     ],
+     "unit": "psig",
+     "src": "eia_compressor_stations_2007",
+     "note": "chủ yếu vào ống 42 in và 36 in"
+    },
+    {
+     "key": "large_trunk_pipe_diameter",
+     "range": [
+      36,
+      42
+     ],
+     "unit": "in",
+     "src": "eia_compressor_stations_2007",
+     "note": "đường kính ống chạy áp cao nhất"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "top"
+    ],
+    "section": "cắt ngang ống chôn: ống thép, lớp bọc chống ăn mòn, đệm cát, đất lấp, băng cảnh báo",
+    "parts_order": [
+     "ống thép hàn với lớp bọc",
+     "rãnh, đệm cát, đất lấp (hoặc gối đỡ nếu đặt nổi)",
+     "van chặn tuyến",
+     "trạm bơm/nén",
+     "trạm phóng/nhận pig"
+    ],
+    "lod": {
+     "<80px": "đường dài trên bản đồ địa hình",
+     "80-400px": "đoạn ống trên giá đỡ hoặc trong rãnh, trạm bơm",
+     ">400px": "mối hàn chu vi, lớp bọc, cột mốc tuyến"
+    },
+    "motion": "thoi pig chạy trong ống theo dòng; áp suất giảm dần giữa hai trạm bơm (đồ thị răng cưa)",
+    "colors": "ống thép bọc epoxy xanh lá/nâu hoặc sơn xám; đất nâu",
+    "pitfalls": [
+     "ống dẫn đi theo địa hình với co bán kính lớn, không có co 90° gắt như trong nhà máy",
+     "trạm nén/bơm cách nhau hàng chục dặm, nên cảnh phải vẽ theo bản đồ, không trong một khung hình",
+     "số theo Mỹ (Pipeline Safety Trust 2011, EIA 2007): đơn vị dặm/in/psi; đổi sang km/mm/bar khi hiển thị",
+     "chưa có nguồn đường kính phổ biến ngoài 36–42 in"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "chemical_process/component/piping",
+    "fluid_power/incident/water_hammer",
+    "chemical_process/component/centrifugal_pump"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "fluid_power/incident/water_hammer",
+    "core/failure/stress_corrosion_cracking"
+   ],
+   "sources": [
+    "wermac_piping_vs_pipeline",
+    "phmsa_pst_landowner_guide",
+    "eia_compressor_stations_2007"
+   ],
+   "tags": [
+    "đường ống dẫn dầu",
+    "đường ống dẫn khí",
+    "pipeline",
+    "trạm bơm",
+    "trạm nén",
+    "pig",
+    "B31.4",
+    "B31.8"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    "Dải đường kính ống phổ biến (ngoài 36–42 in của EIA), ống dưới biển và chiều dày thành chưa có nguồn mở; trang PHMSA gốc bị chặn nên số trong Landowner's Guide lấy từ bản Pipeline Safety Trust lưu trên PHMSA"
+   ]
+  }
+ ]
+}

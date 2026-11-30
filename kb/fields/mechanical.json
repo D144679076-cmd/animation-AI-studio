@@ -1,0 +1,3140 @@
+{
+ "group": "fields/mechanical",
+ "entries": [
+  {
+   "id": "mechanical/field",
+   "type": "field",
+   "field": "mechanical",
+   "name": {
+    "vi": "Cơ khí chung",
+    "en": "General mechanical engineering"
+   },
+   "summary": {
+    "vi": "Gói ngành Cơ khí chung."
+   },
+   "status": "draft",
+   "symbols": "ISO 128 (nét, hình chiếu, mặt cắt); ISO 3952 (sơ đồ động học)",
+   "trusted_sources": [
+    "ASME",
+    "giáo trình thiết kế máy (vd Shigley)",
+    "MIT OpenCourseWare",
+    "trang kỹ thuật hãng"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "mechanical/component/brake",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "phanh (phanh ma sát)",
+    "en": "brake"
+   },
+   "summary": {
+    "vi": "Phanh ma sát ép má/guốc vào đĩa hoặc tang trống đang quay, biến động năng thành nhiệt; nhiệt đi chủ yếu vào đĩa rồi tản ra không khí. Phanh đĩa gồm đĩa (gang xám), cùm phanh, má phanh và piston thủy lực; phanh tang trống dùng guốc ép vào mặt trong tang trống. Đĩa thông gió có nhiệt dung thấp hơn đĩa đặc cùng vật liệu nên nóng hơn khi phanh gấp; quá nóng thì mất phanh (fade).",
+    "en": "A friction brake clamps pads or shoes on a rotating disc or drum, turning kinetic energy into heat that mostly goes into the disc; ventilated discs have lower heat capacity than solid ones."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "disc_grey_iron_conductivity",
+     "value": 50,
+     "unit": "W/(m·K)",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "gang xám mô phỏng; Inconel 718 chỉ 11, AISI 420 chỉ 16 nên nóng hơn"
+    },
+    {
+     "key": "heat_share_into_disc",
+     "value": 90,
+     "unit": "%",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "khoảng 90% nhiệt ma sát vào đĩa, phần còn lại vào má"
+    },
+    {
+     "key": "friction_coefficient_pad_disc",
+     "value": 0.4,
+     "unit": "",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "giá trị dùng trong mô phỏng, không phải dải chung"
+    },
+    {
+     "key": "sample_disc_inner_radius",
+     "value": 77.75,
+     "unit": "mm",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "đĩa mẫu của mô hình"
+    },
+    {
+     "key": "sample_disc_outer_radius",
+     "value": 127.5,
+     "unit": "mm",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "đĩa mẫu của mô hình"
+    },
+    {
+     "key": "sample_pad_inner_radius",
+     "value": 84.75,
+     "unit": "mm",
+     "src": "iieta_disc_brake_thermal_2024"
+    },
+    {
+     "key": "sample_pad_arc_angle",
+     "value": 65,
+     "unit": "°",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "má phanh là hình cung ~65°"
+    },
+    {
+     "key": "sample_hard_stop_duration",
+     "value": 4,
+     "unit": "s",
+     "src": "iieta_disc_brake_thermal_2024",
+     "note": "phanh gấp trong mô phỏng"
+    },
+    {
+     "key": "bicycle_rotor_thickness",
+     "value": 2,
+     "unit": "mm",
+     "src": "wikipedia_disc_brake",
+     "note": "xấp xỉ; chỉ có Wikipedia (tier 4), chưa kiểm nguồn tier 1–3"
+    },
+    {
+     "key": "car_rotor_material",
+     "value": "gang xám (SAE J431 G3000)",
+     "src": "wikipedia_disc_brake",
+     "note": "chỉ Wikipedia; mô phỏng IIETA cũng dùng gang xám"
+    },
+    {
+     "key": "caliper_pistons",
+     "range": [
+      1,
+      12
+     ],
+     "unit": "",
+     "src": "wikipedia_disc_brake",
+     "note": "phổ biến 1 piston (cùm nổi); xe hiệu năng cao tới 12; chỉ Wikipedia"
+    },
+    {
+     "key": "perceptible_thickness_variation",
+     "value": 0.17,
+     "unit": "mm",
+     "src": "wikipedia_disc_brake",
+     "note": "độ dày không đều từ mức này gây rung bàn đạp; chỉ Wikipedia"
+    },
+    {
+     "key": "cementite_formation_temp",
+     "range": [
+      649,
+      704
+     ],
+     "unit": "°C",
+     "src": "wikipedia_disc_brake",
+     "note": "gang tạo cementit cục bộ khi quá nhiệt; chỉ Wikipedia"
+    }
+   ],
+   "proportions": {
+    "disc_friction_ring_inner_to_outer_radius": {
+     "range": [
+      0.6,
+      0.61
+     ],
+     "default": 0.61,
+     "unit": "",
+     "src": "iieta_disc_brake_thermal_2024",
+     "basis": "reference_product",
+     "note": "theo đĩa mẫu của mô hình mô phỏng IIETA 2024 (77,75/127,5), không phải dải ngành; đĩa xe khác có thể khác",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section"
+    ],
+    "section": "cắt qua đĩa và cùm: đĩa gạch chéo, piston trong xi lanh cùm, hai má kẹp hai mặt đĩa; đĩa thông gió có khe hướng tâm giữa hai mặt",
+    "parts_order": [
+     "mâm bánh",
+     "cùm phanh",
+     "má phanh",
+     "đĩa (rotor)",
+     "moay-ơ"
+    ],
+    "lod": {
+     "<80px": "đĩa tròn + khối cùm trên mép",
+     "80-400px": "đĩa có lỗ bu lông moay-ơ, cùm ôm mép đĩa, ống dầu",
+     ">400px": "piston, má có lớp ma sát + tấm lưng thép, khe thông gió, chốt trượt cùm"
+    },
+    "motion": "đĩa quay cùng bánh; khi đạp phanh piston đẩy má kẹp đĩa (không quay); đĩa nóng dần theo thời gian phanh",
+    "colors": "đĩa gang xám, mặt ma sát sáng; cùm sơn đỏ/đen hoặc nhôm; nhiệt: đĩa chuyển cam/đỏ khi phanh gắt",
+    "pitfalls": [
+     "cùm quay theo đĩa",
+     "má chỉ ở một phía đĩa (xe đường bộ có 2 má mỗi cùm)",
+     "vẽ đĩa xe máy/xe đạp bằng gang dày như ô tô"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/clutch",
+    "core/scale/passenger_car"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "Mô hình mô phỏng đĩa phanh ô tô (IIETA, Đại học Công nghệ Thái Nguyên)",
+     "model": "đĩa Ø255 mm, má cung 65°",
+     "src": "iieta_disc_brake_thermal_2024"
+    }
+   ],
+   "sources": [
+    "iieta_disc_brake_thermal_2024",
+    "wikipedia_brake",
+    "wikipedia_disc_brake"
+   ],
+   "tags": [
+    "phanh",
+    "phanh đĩa",
+    "phanh tang trống",
+    "brake",
+    "disc brake",
+    "drum brake",
+    "má phanh",
+    "brake fade"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "truck_stopping_distance_vs_car",
+     "range": [
+      120,
+      150
+     ],
+     "unit": "%",
+     "note": "xe tải nặng: phanh đĩa ~120%, tang trống ~150% quãng phanh xe con: chỉ có Wikipedia. Đã thử NHTSA/FMVSS 121: nguồn tier 1 chỉ có mục tiêu giảm 30% quãng phanh xe đầu kéo (74 FR 37152) và so sánh đĩa/trống, không có tỉ lệ so với xe con; chưa có nguồn tier 1–3 cho 120%/150%",
+     "src_claimed": "wikipedia_disc_brake"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/component/clutch",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "ly hợp (côn)",
+    "en": "clutch"
+   },
+   "summary": {
+    "vi": "Ly hợp nối hoặc ngắt trục ra khỏi trục vào đang quay: ban đầu bên chủ động quay, bên bị động đứng yên; cuối cùng hai bên quay cùng tốc độ. Ly hợp ma sát ô tô dùng lò xo (màng) ép đĩa ma sát giữa bánh đà và mâm ép; đạp bàn đạp để kéo mâm ép ra (mặc định là đóng). Ma sát khô có hệ số từ 0,3 trở lên, ma sát ướt từ 0,1 trở xuống. Loại ướt nhiều đĩa nhúng dầu dùng ở xe máy; ly hợp ly tâm tự đóng theo tốc độ. Chưa có số liệu kích thước thật của đĩa (đường kính, độ dày) để vẽ đúng tỉ lệ.",
+    "en": "A clutch connects or disconnects a driven shaft from a rotating driving shaft, usually by spring-clamped friction plates; dry friction coefficient is 0.3 or more, wet 0.1 or less."
+   },
+   "status": "draft",
+   "facts": [
+    {
+     "key": "default_state",
+     "value": "đóng (engaged)",
+     "src": "wikipedia_clutch",
+     "note": "ly hợp ô tô số tay; chỉ Wikipedia"
+    },
+    {
+     "key": "facing_material",
+     "value": "nhựa hữu cơ có sợi đồng hoặc gốm",
+     "src": "wikipedia_clutch",
+     "note": "chỉ Wikipedia"
+    },
+    {
+     "key": "friction_coefficient_dry_min",
+     "value": 0.3,
+     "unit": "",
+     "src": "csjmu_friction_clutches",
+     "note": "ma sát khô từ 0,3 trở lên"
+    },
+    {
+     "key": "friction_coefficient_wet_max",
+     "value": 0.1,
+     "unit": "",
+     "src": "csjmu_friction_clutches",
+     "note": "ma sát ướt từ 0,1 trở xuống"
+    },
+    {
+     "key": "wet_wear_rate_vs_dry",
+     "value": 1,
+     "unit": "%",
+     "src": "csjmu_friction_clutches",
+     "note": "tốc độ mòn ly hợp ướt khoảng 1% của ly hợp khô"
+    },
+    {
+     "key": "torque_capacity_formula",
+     "value": "T = số mặt ma sát × (2/3) × μ × (R³ − r³)/(R² − r²) × Fa (mòn đều); đĩa đơn khô có 2 mặt ma sát",
+     "src": "xengineer_clutch_torque",
+     "note": "R, r bán kính ngoài/trong của má; Fa lực ép của lò xo màng"
+    },
+    {
+     "key": "single_plate_friction_faces",
+     "value": 2,
+     "unit": "",
+     "src": "xengineer_clutch_torque",
+     "note": "hai mặt của một đĩa đều ma sát"
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc trục: bánh đà – đĩa ma sát (có then hoa trên trục sơ cấp hộp số) – mâm ép – lò xo đĩa – bi tê; gạch khác chiều cho từng chi tiết",
+    "parts_order": [
+     "vỏ ly hợp",
+     "lò xo đĩa",
+     "mâm ép",
+     "đĩa ma sát",
+     "bánh đà",
+     "trục sơ cấp"
+    ],
+    "lod": {
+     "<80px": "hai đĩa áp vào nhau",
+     "80-400px": "bánh đà, đĩa ma sát, mâm ép, lò xo đĩa",
+     ">400px": "lò xo giảm chấn trên moay-ơ đĩa, then hoa, bi tê, càng cua"
+    },
+    "motion": "đóng: bánh đà, đĩa, mâm ép quay cùng tốc độ; nhả: bi tê đẩy tâm lò xo đĩa, mâm ép lùi, đĩa ma sát chậm dần; trượt khi đang đóng dở",
+    "colors": "bánh đà thép/gang xám; má ma sát nâu xám; lò xo đĩa thép xanh đen",
+    "pitfalls": [
+     "đĩa ma sát gắn cứng vào bánh đà (thực trượt dọc trên then hoa trục hộp số)",
+     "vẽ ly hợp đóng khi bàn đạp đang đạp"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/brake",
+    "mechanical/component/spring",
+    "mechanical/component/shaft_key"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "csjmu_friction_clutches",
+    "xengineer_clutch_torque",
+    "wikipedia_clutch"
+   ],
+   "tags": [
+    "ly hợp",
+    "côn",
+    "bộ côn",
+    "clutch",
+    "đĩa ly hợp",
+    "ly hợp ướt",
+    "ly hợp ly tâm"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "mechanical/component/connecting_rod",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "tay biên (thanh truyền)",
+    "en": "connecting rod"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Nối piston với chốt khuỷu, biến tịnh tiến thành quay; gồm đầu nhỏ, thân, đầu to."
+   },
+   "proportions": {
+    "rod_to_stroke": {
+     "range": [
+      1.4,
+      1.8
+     ],
+     "default": 1.7,
+     "src": "rod_ratio",
+     "note": "xe đua có thể > 2,0"
+    }
+   },
+   "facts": [
+    {
+     "key": "assembly_height",
+     "value": "nửa hành trình + dài tay biên + chiều cao nén piston",
+     "src": "rod_ratio"
+    }
+   ],
+   "draw": {
+    "lod": {
+     "<80px": "một thanh",
+     "80-400px": "đầu nhỏ, thân chữ I, đầu to",
+     ">400px": "bạc, bu lông nắp đầu to"
+    },
+    "section": "gạch 45°, khác chiều với piston"
+   },
+   "motion": "lắc + tịnh tiến",
+   "parts": [],
+   "related": [
+    "mechanical/mechanism/slider_crank"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "rod_ratio"
+   ]
+  },
+  {
+   "id": "mechanical/component/fastener_bolt",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "mối ghép bu lông",
+    "en": "bolted joint"
+   },
+   "summary": {
+    "vi": "Bu lông và đai ốc kẹp các chi tiết bằng lực siết, tạo mối ghép tháo được. Ren hệ mét ISO 724 có góc 60°, chiều sâu ren khoảng 0,614 bước; mỗi cỡ có bước ren thô và cỡ miệng lục giác chuẩn (M10: bước 1,5 mm, miệng 16 mm theo ISO, 17 mm theo DIN).",
+    "en": "Bolt and nut clamp parts with preload; ISO 724 metric threads are 60° with coarse pitches and standard hex sizes."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "thread_angle",
+     "value": 60,
+     "unit": "°",
+     "src": "et_iso724_metric_threads",
+     "note": "góc ren hệ mét ISO 724"
+    },
+    {
+     "key": "thread_depth_to_pitch",
+     "value": 0.614,
+     "unit": "",
+     "src": "et_iso724_metric_threads",
+     "note": "ISO 724 qua Engineering ToolBox; Wikipedia ghi 0,54125 (chiều sâu ăn khớp của biên dạng cơ bản) — hai đại lượng khác nhau, vẽ ren dùng ~0,6 bước"
+    },
+    {
+     "key": "sharp_v_height_to_pitch",
+     "value": 0.866,
+     "unit": "",
+     "src": "et_iso724_metric_threads",
+     "note": "chiều cao tam giác nhọn lý thuyết của ren 60° = √3/2 ≈ 0,866 bước (suy từ hình học góc 60°)",
+     "derived": true
+    },
+    {
+     "key": "M6_pitch_coarse",
+     "value": 1,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M8_pitch_coarse",
+     "value": 1.25,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M10_pitch_coarse",
+     "value": 1.5,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M12_pitch_coarse",
+     "value": 1.75,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M16_pitch_coarse",
+     "value": 2,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M20_pitch_coarse",
+     "value": 2.5,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M24_pitch_coarse",
+     "value": 3,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "bước ren thô"
+    },
+    {
+     "key": "M6_across_flats_iso",
+     "value": 10,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO"
+    },
+    {
+     "key": "M8_across_flats_iso",
+     "value": 13,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO"
+    },
+    {
+     "key": "M10_across_flats_iso",
+     "value": 16,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO; M10 cột ISO ghi 15 hoặc 16, DIN 17"
+    },
+    {
+     "key": "M12_across_flats_iso",
+     "value": 18,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO; DIN 19"
+    },
+    {
+     "key": "M16_across_flats_iso",
+     "value": 24,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO"
+    },
+    {
+     "key": "M20_across_flats_iso",
+     "value": 30,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO"
+    },
+    {
+     "key": "M24_across_flats_iso",
+     "value": 36,
+     "unit": "mm",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "note": "cỡ miệng lục giác ANSI/ISO"
+    },
+    {
+     "key": "M10_tensile_stress_area",
+     "value": 58.0,
+     "unit": "mm²",
+     "src": "et_iso724_metric_threads"
+    },
+    {
+     "key": "M12_tensile_stress_area",
+     "value": 84.3,
+     "unit": "mm²",
+     "src": "et_iso724_metric_threads"
+    },
+    {
+     "key": "M10_clearance_hole",
+     "value": 12.0,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads",
+     "note": "lỗ thoát cho bu lông M10 (chế độ thường)"
+    },
+    {
+     "key": "M10_tap_drill",
+     "value": 8.5,
+     "unit": "mm",
+     "src": "et_iso724_metric_threads"
+    }
+   ],
+   "proportions": {
+    "hex_across_flats_to_diameter": {
+     "range": [
+      1.5,
+      1.67
+     ],
+     "default": 1.6,
+     "unit": "",
+     "src": "et_metric_bolt_head_wrench_sizes",
+     "basis": "industry_range",
+     "note": "miệng ISO/đường kính: M6 10/6 = 1,67 … M12, M16, M20, M24 = 1,5; M10 16/10 = 1,6 (DIN dùng 17 cho M10 và 19 cho M12 nên lớn hơn ~6%)",
+     "derived": true
+    },
+    "pitch_to_diameter_coarse": {
+     "range": [
+      0.125,
+      0.167
+     ],
+     "default": 0.15,
+     "unit": "",
+     "src": "et_iso724_metric_threads",
+     "basis": "industry_range",
+     "note": "M24 3/24 = 0,125 … M6 1/6 = 0,167, M3 0,5/3 = 0,167; M10 = 0,15",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc qua tâm bu lông: các tấm ghép gạch chéo khác chiều; thân bu lông KHÔNG gạch (chi tiết đặc theo quy ước); ren vẽ bằng hai nét (đỉnh nét đậm, chân nét mảnh)",
+    "parts_order": [
+     "đầu lục giác",
+     "vòng đệm",
+     "tấm ghép 1",
+     "tấm ghép 2",
+     "vòng đệm",
+     "đai ốc"
+    ],
+    "lod": {
+     "<80px": "thanh + hai lục giác",
+     "80-400px": "đầu lục giác, thân, ren lộ 2–3 bước sau đai ốc",
+     ">400px": "đường ren nghiêng đúng bước, vòng đệm, mác cấp bền trên đầu"
+    },
+    "motion": "vặn: đai ốc quay, tiến 1 bước mỗi vòng; khi siết thân bu lông giãn nhẹ và tấm ghép bị ép (vẽ mũi tên lực kẹp)",
+    "colors": "thép mạ kẽm xám bạc hoặc thép đen; inox sáng hơn",
+    "pitfalls": [
+     "ren quá thưa/quá dày so với đường kính (bước thô ~0,15 d)",
+     "đầu lục giác nhỏ hơn hoặc bằng đường kính thân (miệng lục giác ≥ 1,5 d)",
+     "ren trái khi không có lý do",
+     "vẽ chiều sâu ren quá lớn: ~0,6 bước, không phải nửa đường kính"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/mechanism/screw_drive",
+    "mechanical/component/weld_joint"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "et_iso724_metric_threads",
+    "et_metric_bolt_head_wrench_sizes",
+    "wikipedia_fastener",
+    "wikipedia_screw_thread",
+    "wikipedia_iso_metric_screw_thread"
+   ],
+   "tags": [
+    "bu lông",
+    "đai ốc",
+    "ren",
+    "bolt",
+    "nut",
+    "bolted joint",
+    "M10",
+    "ren hệ mét"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "mechanical/component/plain_bearing",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "ổ trượt (bạc)",
+    "en": "plain bearing"
+   },
+   "summary": {
+    "vi": "Ổ trượt đỡ trục quay trực tiếp trên bề mặt bạc, không có con lăn. Khi chạy đủ nhanh, trục kéo dầu vào khe hình nêm và nâng mình lên trên màng dầu (bôi trơn thủy động); lúc khởi động/dừng là ma sát biên nên mòn. Vật liệu: babbitt trên lưng thép, đồng, đồng thiêu kết ngậm dầu, nhựa PTFE. Mất ổn định điển hình là xoáy dầu (oil whirl) ở khoảng 40–48% tốc độ trục.",
+    "en": "Shaft runs on a sleeve; at speed a hydrodynamic oil film lifts the journal off the bearing surface; oil whirl appears at about 40-48% of shaft speed."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "oil_whirl_frequency_ratio",
+     "range": [
+      0.4,
+      0.48
+     ],
+     "unit": "",
+     "src": "machinerylubrication_oil_whirl",
+     "note": "tần số rung xoáy dầu / tốc độ trục: 40–48%; Wikipedia ghi 0,42; xoáy dầu thuần ~43%"
+    },
+    {
+     "key": "oil_whirl_pure",
+     "value": 0.43,
+     "unit": "",
+     "src": "machinerylubrication_oil_whirl",
+     "note": "trích một tài liệu dẫn trong bài"
+    },
+    {
+     "key": "oil_film_mean_speed_fraction",
+     "value": 50,
+     "unit": "%",
+     "src": "machinerylubrication_oil_whirl",
+     "note": "màng dầu chảy quanh trục với tốc độ hơi dưới 50% tốc độ bề mặt trục"
+    },
+    {
+     "key": "whirl_severe_amplitude",
+     "range": [
+      40,
+      50
+     ],
+     "unit": "%",
+     "src": "machinerylubrication_oil_whirl",
+     "note": "biên độ rung đạt 40–50% khe hở ổ thì nghiêm trọng"
+    },
+    {
+     "key": "babbitt_layer_thickness",
+     "range": [
+      0.25,
+      2.5
+     ],
+     "unit": "mm",
+     "src": "wikipedia_plain_bearing",
+     "note": "tùy đường kính; chỉ Wikipedia (tier 4)"
+    },
+    {
+     "key": "pv_bronze_sae660",
+     "value": 2.6,
+     "unit": "MPa·m/s",
+     "src": "wikipedia_plain_bearing",
+     "note": "P max 28 MPa, V max 3,8 m/s; chỉ Wikipedia"
+    },
+    {
+     "key": "pv_sintered_bronze_sae841",
+     "value": 1.75,
+     "unit": "MPa·m/s",
+     "src": "wikipedia_plain_bearing",
+     "note": "chỉ Wikipedia"
+    },
+    {
+     "key": "pv_steel_backed_ptfe_bronze",
+     "value": 1.8,
+     "unit": "MPa·m/s",
+     "src": "wikipedia_plain_bearing",
+     "note": "chỉ Wikipedia"
+    },
+    {
+     "key": "pv_ptfe_unfilled",
+     "value": 0.04,
+     "unit": "MPa·m/s",
+     "src": "wikipedia_plain_bearing",
+     "note": "chỉ Wikipedia"
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt ngang vuông góc trục: trục lệch tâm về phía chịu tải, khe dầu hình lưỡi liềm (phóng đại rất nhiều), bạc hai nửa có lớp lót mỏng trên lưng thép",
+    "parts_order": [
+     "gối/nắp gối",
+     "lưng thép bạc",
+     "lớp lót (babbitt)",
+     "màng dầu",
+     "trục"
+    ],
+    "lod": {
+     "<80px": "vòng tròn trong vòng tròn",
+     "80-400px": "bạc hai nửa, lỗ dầu, trục",
+     ">400px": "màng dầu tô gradient áp suất, lớp lót, rãnh dầu"
+    },
+    "motion": "trục quay; khi tăng tốc tâm trục dịch lệch và nổi lên màng dầu; xoáy dầu = tâm trục lượn vòng ~0,40–0,48 lần tốc độ quay (≈ nửa tốc độ vì màng dầu chảy dưới 50% tốc độ bề mặt)",
+    "colors": "lưng thép xám; babbitt bạc trắng; đồng vàng đồng; dầu hổ phách",
+    "pitfalls": [
+     "vẽ trục đồng tâm với bạc khi đang chịu tải",
+     "khe dầu đúng tỉ lệ thì không thấy được → phải phóng đại và ghi chú",
+     "nhầm với ổ lăn (không có bi)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/rolling_bearing",
+    "mechanical/component/shaft_key"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "machinerylubrication_oil_whirl",
+    "wikipedia_plain_bearing"
+   ],
+   "tags": [
+    "ổ trượt",
+    "bạc",
+    "bạc lót",
+    "plain bearing",
+    "journal bearing",
+    "bushing",
+    "babbitt",
+    "màng dầu"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "mechanical/component/rolling_bearing",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "ổ lăn (ổ bi, ổ đũa)",
+    "en": "rolling-element bearing"
+   },
+   "summary": {
+    "vi": "Ổ lăn đỡ trục bằng các con lăn (bi, đũa trụ, đũa côn, đũa tang trống, kim) chạy giữa vòng trong và vòng ngoài, vòng cách giữ chúng cách đều. Tuổi thọ tính theo L10 (90% số ổ đạt) = (C/P)^p, p = 3 với ổ bi và 10/3 với ổ đũa. Hỏng thường do tróc rỗ mỏi bề mặt (flaking). Vòng cách quay chậm hơn trục, khoảng 0,4–0,45 tốc độ trục.",
+    "en": "Rolling elements between inner and outer rings carry the load; L10 = (C/P)^p with p = 3 (ball) or 10/3 (roller); the cage turns at about 0.4-0.45 of shaft speed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "life_exponent_ball",
+     "value": 3,
+     "unit": "",
+     "src": "nsk_dynamic_load_ratings_fatigue_life",
+     "note": "L10 = (C/P)^3"
+    },
+    {
+     "key": "life_exponent_roller",
+     "value": 3.33,
+     "unit": "",
+     "src": "skf_evolution_life_formula",
+     "note": "= 10/3 (ghi trong nguồn dạng phân số)",
+     "derived": true
+    },
+    {
+     "key": "l10_reliability",
+     "value": 90,
+     "unit": "%",
+     "src": "nsk_dynamic_load_ratings_fatigue_life",
+     "note": "L10: 10% số ổ hỏng, tin cậy 90%"
+    },
+    {
+     "key": "life_gain_half_load_ball",
+     "value": 8,
+     "unit": "×",
+     "src": "nsk_dynamic_load_ratings_fatigue_life",
+     "note": "giảm tải một nửa → tuổi thọ ổ bi gấp 8"
+    },
+    {
+     "key": "life_gain_half_load_roller",
+     "value": 10,
+     "unit": "×",
+     "src": "nsk_dynamic_load_ratings_fatigue_life",
+     "note": "giảm tải một nửa → tuổi thọ ổ đũa gấp ~10"
+    },
+    {
+     "key": "cage_speed_ratio",
+     "range": [
+      0.4,
+      0.45
+     ],
+     "unit": "",
+     "src": "tractian_bearing_fault_frequencies",
+     "note": "FTF = (S/2)(1 − (Bd/Pd)cosα); luôn nhỏ hơn tốc độ trục"
+    },
+    {
+     "key": "lundberg_palmgren_year",
+     "value": 1947,
+     "unit": "year",
+     "src": "skf_evolution_life_formula",
+     "note": "nền tảng của công thức tuổi thọ hiện nay"
+    },
+    {
+     "key": "sample_6205_bore",
+     "value": 25,
+     "unit": "mm",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "note": "NSK 6205"
+    },
+    {
+     "key": "sample_6205_outer_diameter",
+     "value": 52,
+     "unit": "mm",
+     "src": "nsk_6205_deep_groove_ball_bearing"
+    },
+    {
+     "key": "sample_6205_width",
+     "value": 15,
+     "unit": "mm",
+     "src": "nsk_6205_deep_groove_ball_bearing"
+    },
+    {
+     "key": "sample_6205_ball_diameter",
+     "value": 7.938,
+     "unit": "mm",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "note": "5/16 inch"
+    },
+    {
+     "key": "sample_6205_ball_count",
+     "value": 9,
+     "unit": "",
+     "src": "nsk_6205_deep_groove_ball_bearing"
+    },
+    {
+     "key": "sample_6205_dynamic_load_rating",
+     "value": 15400,
+     "unit": "N",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "note": "Cr"
+    },
+    {
+     "key": "sample_6205_static_load_rating",
+     "value": 7850,
+     "unit": "N",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "note": "C0r"
+    },
+    {
+     "key": "sample_6205_limiting_speed_grease",
+     "value": 15000,
+     "unit": "rpm",
+     "src": "nsk_6205_deep_groove_ball_bearing"
+    },
+    {
+     "key": "sample_6205_mass",
+     "value": 0.129,
+     "unit": "kg",
+     "src": "nsk_6205_deep_groove_ball_bearing"
+    },
+    {
+     "key": "sample_6205_pitch_diameter",
+     "value": 38.5,
+     "unit": "mm",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "note": "(25 + 52)/2 — xấp xỉ chuẩn của đường kính vòng lăn, tự tính",
+     "derived": true
+    }
+   ],
+   "proportions": {
+    "ball_dia_to_radial_section": {
+     "range": [
+      0.59,
+      0.59
+     ],
+     "default": 0.59,
+     "unit": "",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "basis": "reference_product",
+     "note": "theo NSK 6205, không phải dải chung: 7,938/((52−25)/2 = 13,5)",
+     "derived": true
+    },
+    "ball_dia_to_width": {
+     "range": [
+      0.53,
+      0.53
+     ],
+     "default": 0.53,
+     "unit": "",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "basis": "reference_product",
+     "note": "theo NSK 6205: 7,938/15",
+     "derived": true
+    },
+    "bore_to_outer_diameter": {
+     "range": [
+      0.48,
+      0.48
+     ],
+     "default": 0.48,
+     "unit": "",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "basis": "reference_product",
+     "note": "theo NSK 6205: 25/52 (loạt 62)",
+     "derived": true
+    },
+    "width_to_outer_diameter": {
+     "range": [
+      0.29,
+      0.29
+     ],
+     "default": 0.29,
+     "unit": "",
+     "src": "nsk_6205_deep_groove_ball_bearing",
+     "basis": "reference_product",
+     "note": "theo NSK 6205: 15/52",
+     "derived": true
+    },
+    "cage_to_shaft_speed": {
+     "range": [
+      0.4,
+      0.45
+     ],
+     "default": 0.42,
+     "unit": "",
+     "src": "tractian_bearing_fault_frequencies",
+     "basis": "industry_range",
+     "note": "tỉ số tốc độ vòng cách / trục"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt dọc qua trục: hai vòng gạch chéo khác chiều, bi cắt qua tâm vẽ tròn KHÔNG gạch (quy ước chi tiết lăn), vòng cách mảnh",
+    "parts_order": [
+     "vòng ngoài",
+     "con lăn",
+     "vòng cách",
+     "vòng trong",
+     "trục"
+    ],
+    "lod": {
+     "<80px": "vòng tròn kép",
+     "80-400px": "hai vòng + vành bi",
+     ">400px": "vòng cách, phớt chắn, rãnh lăn cong theo bi; ổ côn có con lăn nghiêng"
+    },
+    "motion": "vòng trong quay cùng trục; bi vừa tự quay vừa đi quanh (vòng cách quay ~0,4–0,45 tốc độ trục); vòng ngoài đứng yên trong gối",
+    "colors": "thép ổ lăn bóng sáng bạc; vòng cách đồng thau hoặc thép dập/nhựa; phớt cao su đỏ/đen",
+    "pitfalls": [
+     "bi chạm nhau không có vòng cách",
+     "bi quá nhỏ so với bề dày vòng (6205: bi ≈ 0,59 bề dày hướng kính)",
+     "vòng cách quay cùng tốc độ trục",
+     "vẽ tróc rỗ ở rãnh lăn vòng trong (nơi hay hỏng nhất)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/plain_bearing",
+    "mechanical/component/shaft_key"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "NSK",
+     "model": "6205 (ổ bi một dãy rãnh sâu)",
+     "src": "nsk_6205_deep_groove_ball_bearing"
+    }
+   ],
+   "sources": [
+    "nsk_dynamic_load_ratings_fatigue_life",
+    "skf_evolution_life_formula",
+    "nsk_6205_deep_groove_ball_bearing",
+    "tractian_bearing_fault_frequencies",
+    "wikipedia_rolling_element_bearing"
+   ],
+   "tags": [
+    "ổ lăn",
+    "ổ bi",
+    "bạc đạn",
+    "vòng bi",
+    "rolling bearing",
+    "ball bearing",
+    "roller bearing",
+    "L10"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "mechanical/component/shaft_key",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "trục và then",
+    "en": "shaft and key"
+   },
+   "summary": {
+    "vi": "Then là chi tiết thép nằm một nửa trong rãnh then trên trục, một nửa trong rãnh trên may-ơ bánh răng/puly, truyền mô-men xoắn từ trục sang bánh. Then bằng DIN 6885 chọn theo đường kính trục: bề rộng ≈ 1/4 đường kính trục (vd trục Ø22–30 dùng then 8×7, trục Ø30–38 dùng 10×8). Trục chịu xoắn và cắt. Khi cần trượt dọc trục thì dùng then hoa (spline).",
+    "en": "A key seated half in a shaft keyseat and half in a hub keyway transmits torque; DIN 6885 key width is about a quarter of the shaft diameter (8x7 key for 22-30 mm shaft)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "key_6x6",
+     "range": [
+      17,
+      22
+     ],
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "then 6×6 cho trục Ø17–22; sâu rãnh trục t1 = 3.5, sâu rãnh may-ơ t2 = 2.8"
+    },
+    {
+     "key": "key_8x7",
+     "range": [
+      22,
+      30
+     ],
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "then 8×7 cho trục Ø22–30; sâu rãnh trục t1 = 4, sâu rãnh may-ơ t2 = 3.3"
+    },
+    {
+     "key": "key_10x8",
+     "range": [
+      30,
+      38
+     ],
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "then 10×8 cho trục Ø30–38; sâu rãnh trục t1 = 5, sâu rãnh may-ơ t2 = 3.3"
+    },
+    {
+     "key": "key_12x8",
+     "range": [
+      38,
+      44
+     ],
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "then 12×8 cho trục Ø38–44; sâu rãnh trục t1 = 5, sâu rãnh may-ơ t2 = 3.3"
+    },
+    {
+     "key": "key_14x9",
+     "range": [
+      44,
+      50
+     ],
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "then 14×9 cho trục Ø44–50; sâu rãnh trục t1 = 5.5, sâu rãnh may-ơ t2 = 3.8"
+    },
+    {
+     "key": "key_16x10",
+     "range": [
+      50,
+      58
+     ],
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "then 16×10 cho trục Ø50–58; sâu rãnh trục t1 = 6, sâu rãnh may-ơ t2 = 4.3"
+    },
+    {
+     "key": "keyseat_depth_shaft_t1_8x7",
+     "value": 4,
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "rãnh trên trục, then 8×7"
+    },
+    {
+     "key": "hub_keyway_depth_t2_8x7",
+     "value": 3.3,
+     "unit": "mm",
+     "src": "fasten_din6885_1",
+     "note": "rãnh trên may-ơ, then 8×7"
+    },
+    {
+     "key": "edition_note",
+     "value": "bảng DIN 6885-1 ấn bản 08/1968 (đã rút, thay bằng bản mới)",
+     "src": "fasten_din6885_1",
+     "note": "tra tiêu chuẩn hiện hành khi cần số chính xác"
+    }
+   ],
+   "proportions": {
+    "key_width_to_shaft_diameter": {
+     "range": [
+      0.26,
+      0.28
+     ],
+     "default": 0.27,
+     "unit": "",
+     "src": "fasten_din6885_1",
+     "basis": "industry_range",
+     "note": "b/d_lớn của khoảng trục: 6/22 = 0,27; 8/30 = 0,27; 10/38 = 0,26; 12/44 = 0,27; 14/50 = 0,28; 16/58 = 0,28",
+     "derived": true
+    },
+    "key_height_to_width": {
+     "range": [
+      0.62,
+      1.0
+     ],
+     "default": 0.75,
+     "unit": "",
+     "src": "fasten_din6885_1",
+     "basis": "industry_range",
+     "note": "h/b: 6×6 = 1,0; 8×7 = 0,875; 10×8 = 0,8; 12×8 = 0,67; 14×9 = 0,64; 16×10 = 0,63 (giảm dần theo cỡ)",
+     "derived": true
+    },
+    "keyseat_depth_to_key_height": {
+     "range": [
+      0.57,
+      0.63
+     ],
+     "default": 0.6,
+     "unit": "",
+     "src": "fasten_din6885_1",
+     "basis": "industry_range",
+     "note": "t1/h: 6×6 → 3,5/6 = 0,58; 8×7 → 4/7 = 0,57; 10×8 → 5/8 = 0,63; 12×8 = 0,63; 14×9 = 0,61: rãnh trục ăn quá nửa chiều cao then, phần then lộ ra trên trục chừng 0,4",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt ngang trục qua may-ơ: trục tròn đặc, may-ơ vòng, then chữ nhật nằm vắt qua mặt phân cách; trục và then đặc theo quy ước không gạch khi cắt dọc",
+    "parts_order": [
+     "may-ơ (bánh/puly)",
+     "then",
+     "trục"
+    ],
+    "lod": {
+     "<80px": "vòng tròn có ô vuông nhỏ ở mép",
+     "80-400px": "trục, may-ơ, then",
+     ">400px": "rãnh then đầu tròn (phay ngón), then có vát, then hoa nhiều răng; rãnh trục sâu ~0,6 chiều cao then, rãnh may-ơ phần còn lại"
+    },
+    "motion": "trục, then, may-ơ quay như một khối; khi quá tải then bị cắt ngang mặt phân cách",
+    "colors": "trục thép xám sáng; then thép; may-ơ gang/thép",
+    "pitfalls": [
+     "then nằm hoàn toàn trong trục (phải nhô ~40% chiều cao ra khỏi mặt trục)",
+     "then hoa vẽ như bánh răng thân khai",
+     "trục quay nhưng bánh đứng yên mà không có then/then hoa",
+     "then quá nhỏ hoặc quá lớn so với trục (bề rộng ≈ 1/4 đường kính trục)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/rolling_bearing",
+    "mechanical/mechanism/gear_train",
+    "mechanical/mechanism/belt_chain_drive"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "fasten_din6885_1",
+    "wikipedia_drive_shaft"
+   ],
+   "tags": [
+    "then",
+    "rãnh then",
+    "trục",
+    "then hoa",
+    "key",
+    "keyway",
+    "shaft",
+    "spline"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "mechanical/component/spring",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "lò xo",
+    "en": "spring"
+   },
+   "summary": {
+    "vi": "Lò xo tích năng lượng khi biến dạng đàn hồi và trả lại khi thả; trong miền đàn hồi lực tỉ lệ độ biến dạng (định luật Hooke, F = k·x). Độ cứng lò xo xoắn ốc nén: k = G·d⁴/(8·D³·na) (G mô-đun cắt, d đường kính dây, D đường kính trung bình vòng, na số vòng làm việc; công thức sách giáo khoa, nguồn eFunda hiển thị bằng ảnh). Chỉ số lò xo C = D/d nên nằm trong khoảng 4–12, tối ưu ~9. Loại chính: xoắn ốc nén/kéo, xoắn, lá (nhíp), đĩa.",
+    "en": "A spring stores elastic energy; F = kx within the elastic range; coil spring k = G d^4 / (8 D^3 na); spring index C = D/d should be 4 to 12, about 9 optimum."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "hooke_law",
+     "value": "F = k·x",
+     "src": "efunda_spring_design",
+     "note": "trong miền đàn hồi"
+    },
+    {
+     "key": "compression_spring_rate_formula",
+     "value": "k = G·d⁴ / (8·D³·na)",
+     "src": "efunda_spring_design",
+     "note": "công thức chuẩn của lò xo xoắn ốc; eFunda nêu k phụ thuộc G, d, D, na nhưng công thức ở dạng ảnh nên dạng chữ chưa kiểm trực tiếp"
+    },
+    {
+     "key": "spring_index_range",
+     "range": [
+      4,
+      12
+     ],
+     "unit": "",
+     "src": "efunda_spring_design",
+     "note": "C = D/d; khoảng hữu ích"
+    },
+    {
+     "key": "spring_index_optimum",
+     "value": 9,
+     "unit": "",
+     "src": "efunda_spring_design"
+    },
+    {
+     "key": "shear_modulus_carbon_steel_wire",
+     "value": 80500,
+     "unit": "MPa",
+     "src": "autodesk_spring_materials",
+     "note": "thép các-bon kéo nguội; thép tôi 78500"
+    },
+    {
+     "key": "shear_modulus_alloy_steel_wire",
+     "value": 78500,
+     "unit": "MPa",
+     "src": "autodesk_spring_materials",
+     "note": "thép hợp kim tôi/ủ"
+    },
+    {
+     "key": "shear_modulus_stainless_wire",
+     "value": 68500,
+     "unit": "MPa",
+     "src": "autodesk_spring_materials",
+     "note": "inox austenit kéo nguội"
+    },
+    {
+     "key": "shear_modulus_tin_bronze_wire",
+     "value": 41500,
+     "unit": "MPa",
+     "src": "autodesk_spring_materials"
+    },
+    {
+     "key": "shear_modulus_brass_wire",
+     "value": 34500,
+     "unit": "MPa",
+     "src": "autodesk_spring_materials"
+    },
+    {
+     "key": "spring_steel_density",
+     "value": 7850,
+     "unit": "kg/m³",
+     "src": "autodesk_spring_materials"
+    },
+    {
+     "key": "allowable_torsion_stress_fraction",
+     "range": [
+      0.5,
+      0.6
+     ],
+     "unit": "σ_bền",
+     "src": "autodesk_spring_materials",
+     "note": "0,5 σ_bền kéo (kéo nguội) đến 0,6 (tôi); đồng/đồng thau 0,45"
+    }
+   ],
+   "proportions": {
+    "spring_index_D_over_d": {
+     "range": [
+      4,
+      12
+     ],
+     "default": 9,
+     "unit": "",
+     "src": "efunda_spring_design",
+     "basis": "industry_range",
+     "note": "D = đường kính trung bình vòng, d = đường kính dây; C<4 khó cuốn, C>12 dễ cong vênh/vướng (ghi chú tổng hợp, chưa mở nguồn riêng)"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc trục: các vòng dây cắt hiện thành hai dãy tròn (mặt cắt dây) so le hai bên; gạch chéo nếu cần",
+    "parts_order": [
+     "vòng đầu (đóng/mài)",
+     "vòng làm việc",
+     "vòng đầu còn lại"
+    ],
+    "lod": {
+     "<80px": "đường zigzag",
+     "80-400px": "6–10 vòng xoắn đều, đầu mài phẳng",
+     ">400px": "mặt cắt dây tròn, vòng đầu đóng, bước vòng đúng"
+    },
+    "motion": "nén: các vòng gần nhau đều (bước giảm đều), chiều dài giảm theo F/k; thả: trở về chiều dài tự do; không vẽ vòng nén dồn một chỗ trừ khi cạn hành trình",
+    "colors": "thép lò xo xám xanh đen; inox sáng; đồng thau vàng",
+    "pitfalls": [
+     "vòng quá thưa hoặc quá dày so với đường kính dây (D/d vẽ trong khoảng 4–12, ~9)",
+     "lò xo vẽ có vòng nghiêng không đều",
+     "lò xo nén không có đầu phẳng ngồi được lên đế",
+     "vẽ nén quá solid height"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/clutch",
+    "mechanical/mechanism/cam_follower",
+    "mechanical/mechanism/ratchet_pawl"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "efunda_spring_design",
+    "autodesk_spring_materials"
+   ],
+   "tags": [
+    "lò xo",
+    "nhíp",
+    "spring",
+    "coil spring",
+    "leaf spring",
+    "Hooke",
+    "lò xo xoắn",
+    "spring index",
+    "chỉ số lò xo",
+    "mô-đun cắt"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "mechanical/component/weld_joint",
+   "type": "component",
+   "field": "mechanical",
+   "name": {
+    "vi": "mối hàn",
+    "en": "welded joint"
+   },
+   "summary": {
+    "vi": "Mối hàn nối cố định các chi tiết kim loại bằng cách nung chảy cục bộ (thường thêm kim loại que/dây). Quanh mối hàn có vùng ảnh hưởng nhiệt (HAZ) thường yếu nhất và chứa ứng suất dư. Năm kiểu liên kết cơ bản: giáp mối, góc, mép, chồng, chữ T; tấm dày phải vát mép: giáp mối vuông tới khoảng 3/16 in (4,8 mm), V đơn 1/4–3/4 in (6,4–19 mm) với góc kẹp 60° (ống 75°), V đôi trên 3/4 in.",
+    "en": "Welding fuses metal locally to make a permanent joint; the heat-affected zone is often the weakest region. Square butt joints suit up to about 3/16 in, single-V grooves 1/4-3/4 in (60 deg included angle, 75 deg for pipe), double-V above 3/4 in."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "square_butt_max_thickness",
+     "value": 0.1875,
+     "unit": "in",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "giáp mối vuông dùng cho kim loại dày tới 3/16 in; không khuyến nghị khi chịu mỏi hoặc va đập. Wikipedia nêu 1/4 in (6,35 mm): hai nguồn lệch, lấy sổ tay Hải quân Mỹ vì thận trọng hơn"
+    },
+    {
+     "key": "square_butt_max_thickness_mm",
+     "value": 4.76,
+     "unit": "mm",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "quy đổi 3/16 in × 25,4",
+     "derived": true
+    },
+    {
+     "key": "single_v_thickness",
+     "range": [
+      0.25,
+      0.75
+     ],
+     "unit": "in",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "V đơn cho tấm dày 1/4–3/4 in"
+    },
+    {
+     "key": "single_v_thickness_mm",
+     "range": [
+      6.35,
+      19.05
+     ],
+     "unit": "mm",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "quy đổi 1/4–3/4 in × 25,4",
+     "derived": true
+    },
+    {
+     "key": "double_v_min_thickness",
+     "value": 0.75,
+     "unit": "in",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "V đôi cho kim loại dày trên 3/4 in, hàn xen kẽ hai mặt để giảm cong vênh"
+    },
+    {
+     "key": "v_groove_included_angle_plate",
+     "value": 60,
+     "unit": "°",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "góc kẹp V đơn cho tấm"
+    },
+    {
+     "key": "v_groove_included_angle_pipe",
+     "value": 75,
+     "unit": "°",
+     "src": "tpub_steelworker_butt_joints",
+     "note": "góc kẹp V đơn cho ống"
+    },
+    {
+     "key": "bevel_each_side_example",
+     "value": 30,
+     "unit": "°",
+     "src": "openwa_groove_welds",
+     "note": "V vát cả hai chi tiết, mỗi bên 30° thì góc kẹp là 60°"
+    },
+    {
+     "key": "joint_types_basic",
+     "value": "giáp mối, góc, mép, chồng, chữ T",
+     "src": "openwa_groove_welds",
+     "note": "mô tả năm kiểu liên kết cơ bản; kiểu rãnh: vuông, V, vát một bên, J, U"
+    },
+    {
+     "key": "process_efficiency_relative_saw",
+     "value": 1.0,
+     "unit": "",
+     "src": "twi_heat_input_efficiency",
+     "note": "hệ số tương đối so với hàn hồ quang chìm"
+    },
+    {
+     "key": "process_efficiency_relative_smaw_fcaw_gmaw",
+     "value": 0.8,
+     "unit": "",
+     "src": "twi_heat_input_efficiency",
+     "note": "hàn que, dây lõi thuốc, MIG/MAG cùng 0,8"
+    },
+    {
+     "key": "process_efficiency_relative_gtaw_plasma",
+     "value": 0.6,
+     "unit": "",
+     "src": "twi_heat_input_efficiency",
+     "note": "hàn TIG và plasma 0,6; không dùng cho laser/chùm electron"
+    },
+    {
+     "key": "oxyfuel_flame_temp",
+     "value": 3200,
+     "unit": "°C",
+     "src": "twi_oxy_fuel_welding_flame",
+     "note": "TWI: ngọn lửa oxy-acetylene ~3200 °C (neutral flame); số cũ 3100 °C (Wikipedia) không có trong nguồn tier 1–3"
+    },
+    {
+     "key": "haz_crack_delay",
+     "range": [
+      16,
+      48
+     ],
+     "unit": "giờ",
+     "src": "twi_faq_delay_before_inspecting_welds",
+     "note": "mốc chờ trước kiểm tra vì nứt trễ hydro: EN 1011-2 ≥ 16 giờ; EEMUA 158 và AWS D1.1 (thép 690 MPa) ≥ 48 giờ; thử thực tế thép 690 MPa: nứt đầu tiên trễ tới 21 giờ, nứt mới tới 64 giờ. Thay cho 'tới ~2 ngày' (Wikipedia)"
+    }
+   ],
+   "proportions": {
+    "v_groove_included_angle": {
+     "range": [
+      60,
+      75
+     ],
+     "default": 60,
+     "unit": "°",
+     "src": "tpub_steelworker_butt_joints",
+     "basis": "industry_range",
+     "note": "60° cho tấm, 75° cho ống; vát mỗi bên 30° là hợp với 60°"
+    },
+    "square_butt_limit_to_single_v_start": {
+     "range": [
+      0.1875,
+      0.25
+     ],
+     "default": 0.1875,
+     "unit": "in",
+     "src": "tpub_steelworker_butt_joints",
+     "basis": "industry_range",
+     "note": "chiều dày tấm: dưới 3/16 hàn vuông; từ 1/4 trở lên cần rãnh V"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt ngang mối hàn: kim loại nền gạch chéo, kim loại mối hàn tô đặc/gạch dày, dải HAZ màu nhạt hai bên; mối hàn góc vẽ tam giác lồi nhẹ",
+    "parts_order": [
+     "kim loại nền",
+     "HAZ",
+     "kim loại mối hàn",
+     "mặt mối hàn"
+    ],
+    "lod": {
+     "<80px": "đường gợn tại chỗ ghép",
+     "80-400px": "đường hàn gợn vảy cá dọc mép ghép",
+     ">400px": "mặt cắt 3 vùng, chân mối hàn, cháy cạnh, xỉ"
+    },
+    "motion": "mỏ hàn tiến đều dọc mép, vũng chảy sáng di chuyển theo, phía sau nguội dần đổi màu (cam → đỏ sẫm → xám)",
+    "colors": "thép nền xám; mối hàn xám bạc gợn vảy; vùng nhiệt màu ánh rơm–xanh tím; vũng chảy trắng cam",
+    "pitfalls": [
+     "mối hàn trơn như keo",
+     "quên HAZ khi giải thích nứt",
+     "vẽ tia hàn không có bảo vệ mắt cho người",
+     "vẽ giáp mối vuông cho tấm dày hơn khoảng 5 mm mà không vát mép",
+     "V đơn vẽ góc kẹp lệch xa 60° (ống 75°)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/fastener_bolt"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "tpub_steelworker_butt_joints",
+    "openwa_groove_welds",
+    "twi_heat_input_efficiency",
+    "wikipedia_welding",
+    "wikipedia_welding_joint",
+    "twi_oxy_fuel_welding_flame",
+    "twi_faq_delay_before_inspecting_welds"
+   ],
+   "tags": [
+    "mối hàn",
+    "hàn",
+    "weld",
+    "welding",
+    "HAZ",
+    "vùng ảnh hưởng nhiệt",
+    "hàn góc",
+    "fillet weld"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "single_j_thickness",
+     "note": "J một phía 1/2–3/4 in theo Wikipedia; chưa có nguồn tier 1–3 xác nhận; sổ tay Hải quân Mỹ (tpub) chỉ nêu có kiểu J cho T-joint; một đoạn tpub khác nhắc J cho tấm ≥ 1 in. Các nguồn lệch nhau",
+     "range": [
+      12.7,
+      19.05
+     ],
+     "unit": "mm",
+     "src_claimed": "wikipedia_welding_joint"
+    },
+    {
+     "key": "single_v_upper_limit_wiki",
+     "note": "Wikipedia: V một phía chỉ tới 3/8 in (9,53 mm), V hai phía trên đó; sổ tay Hải quân Mỹ: V đơn 1/4–3/4 in (steelworker) hoặc 3/8–1/2 in (tpub air 15-18). Các nguồn tier 3 mâu thuẫn nhau; thực tế tùy tiêu chuẩn (AWS D1.1/ISO 9692) và quy trình; cần tra tiêu chuẩn",
+     "value": 9.53,
+     "unit": "mm",
+     "src_claimed": "wikipedia_welding_joint"
+    },
+    {
+     "key": "arc_efficiency_absolute",
+     "note": "số tuyệt đối 0,75 (hàn que) / 0,9 (GMAW, SAW) / 0,8 (GTAW) chưa có nguồn tier 1–3. Nguồn tier 1–2 tìm được (TWI, SSAB) cho bộ khác: SAW 1,0; MMA 0,8; MAG 0,8; TIG 0,6 (SSAB, theo ISO/TR 17671-1) — đã có trong facts.process_efficiency_relative_*; bộ 0,75/0,9/0,8 mâu thuẫn bộ này nên giữ chờ kiểm",
+     "value": 0.75,
+     "src_claimed": "wikipedia_welding"
+    },
+    {
+     "key": "spot_weld_current",
+     "note": "dòng hàn điểm 1.000–100.000 A (tấm tới 3 mm) chỉ có Wikipedia; đã thử tìm, nguồn tìm được chỉ nêu cỡ vài nghìn tới vài chục nghìn A (vd 8–12 kA cho tấm 1–2 mm) chưa tier 1–3 rõ ràng",
+     "range": [
+      1000,
+      100000
+     ],
+     "unit": "A",
+     "src_claimed": "wikipedia_welding"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/belt_chain_drive",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "truyền đai và xích",
+    "en": "belt and chain drive"
+   },
+   "summary": {
+    "vi": "Truyền chuyển động quay giữa hai trục xa nhau bằng đai (ma sát hoặc đai răng) hoặc xích con lăn ăn khớp đĩa xích. Tỉ số truyền bằng tỉ số đường kính (hay số răng) hai đĩa. Xích bị hiệu ứng dây cung: ôm đĩa thành đa giác nên tốc độ dao động; đai răng chạy ở bán kính không đổi.",
+    "en": "Belts or roller chains transmit rotation between distant shafts; chains suffer chordal (polygon) speed variation."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "ansi40_pitch",
+     "value": 12.7,
+     "unit": "mm",
+     "src": "tsubaki_ansi_g8_rs40",
+     "note": "xích con lăn RS40 (ANSI 40), bước 1/2 in"
+    },
+    {
+     "key": "ansi40_roller_diameter",
+     "value": 7.92,
+     "unit": "mm",
+     "src": "tsubaki_ansi_g8_rs40",
+     "note": "đường kính con lăn"
+    },
+    {
+     "key": "ansi40_inner_width",
+     "value": 7.95,
+     "unit": "mm",
+     "src": "tsubaki_ansi_g8_rs40",
+     "note": "bề rộng trong mắt xích trong"
+    },
+    {
+     "key": "ansi40_roller_diameter_in",
+     "value": 0.312,
+     "unit": "in",
+     "src": "isc_ansi_roller_chain_dimensions",
+     "note": "khớp Tsubaki 7,92 mm (0,312 in)"
+    },
+    {
+     "key": "ansi40_tensile_strength",
+     "value": 3700,
+     "unit": "lbf",
+     "src": "isc_ansi_roller_chain_dimensions",
+     "note": "độ bền kéo trung bình"
+    },
+    {
+     "key": "ansi50_roller_diameter",
+     "value": 0.4,
+     "unit": "in",
+     "src": "isc_ansi_roller_chain_dimensions"
+    },
+    {
+     "key": "ansi60_roller_diameter",
+     "value": 0.469,
+     "unit": "in",
+     "src": "isc_ansi_roller_chain_dimensions"
+    },
+    {
+     "key": "ansi80_roller_diameter",
+     "value": 0.625,
+     "unit": "in",
+     "src": "isc_ansi_roller_chain_dimensions",
+     "note": "bề rộng trong 5/8 in"
+    },
+    {
+     "key": "ansi80_tensile_strength",
+     "value": 14500,
+     "unit": "lbf",
+     "src": "isc_ansi_roller_chain_dimensions"
+    },
+    {
+     "key": "sprocket_teeth_optimal",
+     "range": [
+      12,
+      75
+     ],
+     "unit": "răng",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "tối ưu 12 → 75 răng (tỉ số 6,25:1)"
+    },
+    {
+     "key": "sprocket_min_wrap_angle",
+     "value": 120,
+     "unit": "°",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "góc ôm tối thiểu của xích trên đĩa"
+    },
+    {
+     "key": "flat_belt_loss_min",
+     "value": 5,
+     "unit": "%",
+     "src": "ucsd_gear_ratios",
+     "note": "tổn hao khoảng 5% cho đai phẳng; tới 80% cho hộp số nhiều cấp"
+    },
+    {
+     "key": "ansi_numbering_rule",
+     "value": "chữ số đầu × 1/8 in",
+     "src": "tsubaki_complete_guide_ansi_numbering",
+     "note": "Tsubaki: các chữ số trước chữ số cuối là bước xích tính bằng 1/8 in (nhân 3,175 mm); #40 = 4/8 = 1/2 in, #80 = 1 in, #140 = 14/8 = 1,75 in"
+    },
+    {
+     "key": "chain_replace_elongation",
+     "range": [
+      1.5,
+      3
+     ],
+     "unit": "%",
+     "src": "reliableplant_chain_elongation_limits",
+     "note": "giãn tối đa ~3% cho đa số ứng dụng (đĩa lớn ≤ 67 răng; ≥ 68 răng dùng 200/N); truyền động khoảng cách trục cố định/song song/cần êm: ~1,5%. Tsubaki: 1,5–2% thường là giới hạn thay xích (thẻ tsubaki_chain_wear_limit). Xích xe đạp 0,5–0,7%: chưa có nguồn"
+    }
+   ],
+   "proportions": {
+    "roller_dia_to_pitch": {
+     "range": [
+      0.62,
+      0.64
+     ],
+     "default": 0.625,
+     "unit": "",
+     "src": "tsubaki_ansi_g8_rs40",
+     "basis": "industry_range",
+     "note": "đường kính con lăn / bước: #40 7,92/12,70 = 0,624; #50 0,400/0,625 = 0,64; #60 0,469/0,75 = 0,625; #80 0,625/1,0 = 0,625 (bước theo số ANSI chia 8 in, đối chiếu ISC)",
+     "derived": true
+    },
+    "sprocket_teeth_ratio_max": {
+     "range": [
+      6.25,
+      6.25
+     ],
+     "default": 6.25,
+     "unit": "",
+     "src": "wpi_rbe1001_transmissions",
+     "basis": "industry_range",
+     "note": "75/12 cho một cấp xích; lớn hơn thì dùng nhiều cấp"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "cắt ngang một mắt xích: chốt xuyên ống lót, con lăn ngoài ống lót, má trong và má ngoài",
+    "parts_order": [
+     "má ngoài",
+     "má trong",
+     "con lăn",
+     "ống lót",
+     "chốt"
+    ],
+    "lod": {
+     "<80px": "hai vòng tròn nối bằng hai đường tiếp tuyến",
+     "80-400px": "đĩa xích có răng, xích từng mắt, nhánh căng thẳng – nhánh chùng hơi võng",
+     ">400px": "mắt trong/ngoài xen kẽ, khóa xích, đai răng thấy răng hình thang"
+    },
+    "motion": "nhánh căng kéo thẳng; nhánh chùng võng; đĩa nhỏ quay nhanh hơn theo tỉ số răng; xích nhấp nhô nhẹ theo đa giác ở đĩa ít răng",
+    "colors": "xích thép xám đậm có dầu; đĩa xích thép; đai cao su đen",
+    "pitfalls": [
+     "xích ôm đĩa tròn trơn",
+     "hai nhánh cùng căng",
+     "quay sai chiều so với nhánh căng (nhánh căng là nhánh kéo vào đĩa dẫn)",
+     "con lăn quá nhỏ hoặc quá to so với bước (vẽ khoảng 0,62–0,64 bước)",
+     "góc ôm xích trên đĩa nhỏ dưới 120°"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/bicycle",
+    "core/scale/motorcycle_scooter",
+    "mechanical/mechanism/gear_train"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "tsubaki_ansi_g8_rs40",
+    "isc_ansi_roller_chain_dimensions",
+    "wpi_rbe1001_transmissions",
+    "ucsd_gear_ratios",
+    "wikipedia_chain_drive",
+    "wikipedia_roller_chain",
+    "tsubaki_complete_guide_ansi_numbering",
+    "reliableplant_chain_elongation_limits",
+    "tsubaki_chain_wear_limit"
+   ],
+   "tags": [
+    "truyền xích",
+    "truyền đai",
+    "xích",
+    "đai",
+    "chain drive",
+    "belt drive",
+    "sprocket",
+    "đĩa xích",
+    "roller chain",
+    "ANSI 40",
+    "RS40",
+    "tỉ số xích"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "chain_efficiency_max",
+     "note": "hiệu suất xích tới ~0,98 khi bôi trơn tốt chỉ có Wikipedia (và nghiên cứu xích xe đạp 0,986 được trích); đã thử tìm: báo chí chuyên ngành nêu từ 85–94% (MRO Magazine) đến 97–99% (Machine Design, Cycle World); chưa có nguồn tier 1–3, số lệch nhau",
+     "value": 0.98,
+     "src_claimed": "wikipedia_roller_chain"
+    },
+    {
+     "key": "toothed_belt_chordal_error",
+     "note": "sai số dây cung đai răng thường dưới 0,6%: chỉ Wikipedia",
+     "value": 0.6,
+     "unit": "%",
+     "src_claimed": "wikipedia_chain_drive"
+    },
+    {
+     "key": "bicycle_chain_roller",
+     "note": "xích xe đạp 1/2 in bước và con lăn 5/16 in chưa kiểm nguồn riêng (wiki_bicycle_chain); xích xe đạp thực tế còn có bề rộng trong 1/8 hoặc 3/32 in, nên chỉ nên vẽ chung xích bước 1/2 in"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/cam_follower",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "cơ cấu cam – cần",
+    "en": "cam and follower"
+   },
+   "summary": {
+    "vi": "Cam là đĩa (hoặc trục) có biên dạng đặc biệt; khi quay, biên dạng đẩy cần (con đội) chuyển động lên xuống theo quy luật định trước, vd trục cam mở xu-páp động cơ. Lò xo giữ cần tì vào cam. Kích thước cam phải đủ lớn để góc áp lực không vượt 30° (45° nếu cam quay dưới 30 vòng/phút) và để bán kính cong biên dạng không nhỏ hơn bán kính con lăn.",
+    "en": "A shaped cam drives a follower through a prescribed motion; a spring keeps the follower in contact. Cam size is set so the pressure angle stays within 30 deg (45 deg below 30 rpm) and the curvature radius exceeds the roller radius."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pressure_angle_limit_general",
+     "value": 30,
+     "unit": "°",
+     "src": "iastate_cam_terms",
+     "note": "góc áp lực lớn nhất không nên vượt 30°"
+    },
+    {
+     "key": "pressure_angle_limit_slow_cam",
+     "value": 45,
+     "unit": "°",
+     "src": "metu_cam_size_pressure_angle",
+     "note": "cam quay dưới 30 vòng/phút cho phép tới 45°; từ 30 vòng/phút trở lên ≤ 30°"
+    },
+    {
+     "key": "slow_cam_speed_threshold",
+     "value": 30,
+     "unit": "rpm",
+     "src": "metu_cam_size_pressure_angle"
+    },
+    {
+     "key": "pressure_angle_flat_faced_follower",
+     "value": 0,
+     "unit": "°",
+     "src": "metu_cam_size_pressure_angle",
+     "note": "cần mặt phẳng có góc áp lực bằng 0; chọn cỡ cam theo bán kính cong thay vì góc áp lực"
+    },
+    {
+     "key": "pressure_angle_max_location",
+     "value": "nửa hành trình đi lên (s = H/2) với cần tịnh tiến đồng tâm",
+     "src": "metu_cam_size_pressure_angle",
+     "note": "độ lệch tâm cần giảm góc áp lực khi lên, tăng khi xuống; cam đóng bằng lò xo thì góc áp lực khi về ít quan trọng"
+    },
+    {
+     "key": "curvature_rule_of_thumb",
+     "range": [
+      2,
+      3
+     ],
+     "unit": "lần bán kính con lăn",
+     "src": "iastate_cam_terms",
+     "note": "trị tuyệt đối bán kính cong nhỏ nhất của đường chuẩn (pitch curve) phải lớn hơn bán kính con lăn ít nhất 2–3 lần; cắt lẹm khi bán kính cong biên dạng nhỏ hơn bán kính con lăn"
+    },
+    {
+     "key": "example_cycloid_stroke",
+     "value": 40,
+     "unit": "mm",
+     "src": "metu_cam_size_pressure_angle",
+     "note": "ví dụ giải: cần có con lăn, chuyển động cycloid"
+    },
+    {
+     "key": "example_allowable_pressure_angle",
+     "value": 26,
+     "unit": "°",
+     "src": "metu_cam_size_pressure_angle"
+    },
+    {
+     "key": "example_roller_radius",
+     "value": 10,
+     "unit": "mm",
+     "src": "metu_cam_size_pressure_angle"
+    },
+    {
+     "key": "example_base_circle_radius",
+     "value": 50,
+     "unit": "mm",
+     "src": "metu_cam_size_pressure_angle",
+     "note": "bán kính vòng cơ sở chấp nhận được trong ví dụ trên"
+    },
+    {
+     "key": "base_circle_definition",
+     "value": "vòng nhỏ nhất tâm ở trục cam tiếp xúc bề mặt cam; vòng chuẩn (prime circle) bán kính tới điểm vạch (tâm con lăn)",
+     "src": "iastate_cam_terms"
+    }
+   ],
+   "proportions": {
+    "max_pressure_angle": {
+     "range": [
+      30,
+      45
+     ],
+     "default": 30,
+     "unit": "°",
+     "src": "metu_cam_size_pressure_angle",
+     "basis": "industry_range",
+     "note": "30° là mặc định; 45° chỉ khi cam quay chậm dưới 30 vòng/phút"
+    },
+    "min_curvature_to_roller_radius": {
+     "range": [
+      2,
+      3
+     ],
+     "default": 2.5,
+     "unit": "",
+     "src": "iastate_cam_terms",
+     "basis": "industry_range",
+     "note": "quy tắc ngón tay cho bán kính cong nhỏ nhất của đường chuẩn so với bán kính con lăn"
+    },
+    "example_base_radius_to_stroke": {
+     "range": [
+      1.25,
+      1.25
+     ],
+     "default": 1.25,
+     "unit": "",
+     "src": "metu_cam_size_pressure_angle",
+     "basis": "reference_product",
+     "note": "ví dụ giải: 50/40 (rb/H), góc áp lực cho phép 26°, cần con lăn bán kính 10 mm; chỉ là một ví dụ bài tập, không phải dải ngành",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "nhìn dọc trục cam: biên dạng quả trứng (vòng cơ sở + vấu), cần đầu phẳng/đầu lăn tì trên",
+    "parts_order": [
+     "cần/con đội",
+     "lò xo hồi",
+     "cam",
+     "trục cam"
+    ],
+    "lod": {
+     "<80px": "hình trứng + thanh đứng",
+     "80-400px": "vòng cơ sở, vấu, cần đầu lăn, lò xo",
+     ">400px": "đường cong chuyển vị theo góc quay vẽ cạnh cam"
+    },
+    "motion": "cam quay đều; cần đứng yên khi tì vòng cơ sở (dwell), nâng–giữ–hạ khi đi qua vấu; tăng/giảm tốc êm, không giật",
+    "colors": "cam thép tôi bóng; cần thép; lò xo xanh đen",
+    "pitfalls": [
+     "cần rời cam mà không có lò xo/rãnh dẫn",
+     "biên dạng vấu nhọn góc (gây va đập)",
+     "vấu quay sai pha với chuyển động cần",
+     "vòng cơ sở quá nhỏ so với hành trình khiến vấu quá nhọn (góc áp lực vượt 30°)",
+     "bán kính con lăn lớn hơn bán kính cong của biên dạng (cắt lẹm)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/spring",
+    "mechanical/mechanism/four_bar_linkage"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "iastate_cam_terms",
+    "metu_cam_size_pressure_angle"
+   ],
+   "tags": [
+    "cam",
+    "cơ cấu cam",
+    "con đội",
+    "trục cam",
+    "camshaft",
+    "follower",
+    "xu-páp"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "motion_laws",
+     "note": "quy luật chuyển động cần (cycloid, điều hòa, đa thức) mới được nhắc tên trong ví dụ METU; chưa có số liệu lực nâng/vận tốc để vẽ đường cong chuyển vị chuẩn"
+    },
+    {
+     "key": "engine_cam_dimensions",
+     "note": "kích thước cam xu-páp động cơ (lift, vòng cơ sở) chưa tìm nguồn tier 1–3; vẽ theo tỷ lệ minh họa"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/four_bar_linkage",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "cơ cấu bốn khâu bản lề",
+    "en": "four-bar linkage"
+   },
+   "summary": {
+    "vi": "Bốn khâu nối nhau bằng bốn khớp quay thành vòng kín (một khâu là giá cố định), biến chuyển động quay của tay quay thành lắc hoặc quay khác. Tiêu chuẩn Grashof: tổng khâu ngắn nhất và dài nhất (s + l) nhỏ hơn tổng hai khâu còn lại (p + q) thì có khâu quay trọn vòng; bằng nhau là trường hợp đổi điểm; lớn hơn thì mọi khâu chỉ lắc. Ngắn nhất là giá: hai tay quay; ngắn nhất là khâu vào hoặc ra: tay quay–cần lắc; ngắn nhất là thanh truyền: hai cần lắc.",
+    "en": "Four links joined by four revolute joints in a closed loop. Grashof: if s + l < p + q a link can fully rotate; shortest link as frame gives double-crank, as input/output gives crank-rocker, as coupler gives double-rocker."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "grashof_criterion",
+     "value": "s + l < p + q (s ngắn nhất, l dài nhất, p và q là hai khâu còn lại)",
+     "src": "osu_grashof_visualizer",
+     "note": "s + l > p + q không phải Grashof; s + l = p + q là điểm đổi (change-point). Nguồn PSU dùng dấu ≤ cho cùng tiêu chuẩn"
+    },
+    {
+     "key": "grashof_equality_case",
+     "value": "s + l = p + q: dấu bằng; OSU gọi là điểm đổi, PSU gộp vào ≤",
+     "src": "psu_me481_notes_grashof",
+     "note": "hai nguồn khác nhau ở dấu bằng, không mâu thuẫn về bản chất"
+    },
+    {
+     "key": "inversion_shortest_is_frame",
+     "value": "giá là khâu ngắn nhất: hai tay quay (double crank)",
+     "src": "osu_grashof_visualizer"
+    },
+    {
+     "key": "inversion_shortest_is_input_or_output",
+     "value": "khâu vào hoặc ra là khâu ngắn nhất: tay quay–cần lắc (crank-rocker)",
+     "src": "osu_grashof_visualizer"
+    },
+    {
+     "key": "inversion_shortest_is_coupler",
+     "value": "khâu nối ngắn nhất: hai cần lắc (double-rocker)",
+     "src": "osu_grashof_visualizer"
+    },
+    {
+     "key": "inversion_count",
+     "value": 4,
+     "unit": "",
+     "src": "psu_me481_notes_grashof",
+     "note": "bốn cách đảo khâu (chọn khâu nào làm giá)"
+    },
+    {
+     "key": "crank_rocker_swing_angle_max",
+     "value": 180,
+     "unit": "°",
+     "src": "psu_me481_notes_grashof",
+     "note": "biên độ lắc (θ2 − θ1) phải nhỏ hơn 180° khi thiết kế tay quay–cần lắc"
+    },
+    {
+     "key": "crank_radius_rule",
+     "value": "R bằng một nửa độ dịch chuyển d của điểm trên cần; thanh truyền L tùy ý miễn thỏa Grashof, thường L = CD + R",
+     "src": "psu_me481_notes_grashof"
+    },
+    {
+     "key": "example_link_lengths",
+     "value": [
+      100,
+      40,
+      120,
+      80
+     ],
+     "unit": "đơn vị tùy ý",
+     "src": "osu_grashof_visualizer",
+     "note": "ví dụ công cụ: giá 100, khâu vào 40, thanh truyền 120, khâu ra 80; s + l = 160 < p + q = 180 nên là Grashof, khâu vào ngắn nhất: tay quay–cần lắc"
+    },
+    {
+     "key": "transmission_angle_min_power",
+     "value": 45,
+     "unit": "°",
+     "src": "uark_mechanicaldesign_transmission_angle",
+     "note": "giáo trình ĐH Arkansas: nếu mục tiêu truyền công suất/lực thì góc truyền tối thiểu 45° là tốt nhất; dải '40°–140°' cũ chưa có nguồn tier 1–3 nên không đưa vào"
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "front"
+    ],
+    "section": "không cắt; vẽ sơ đồ động: khâu là thanh, khớp là vòng tròn nhỏ, giá cố định gạch chéo",
+    "parts_order": [
+     "giá (khâu cố định)",
+     "tay quay",
+     "thanh truyền",
+     "cần lắc"
+    ],
+    "lod": {
+     "<80px": "tứ giác 4 điểm khớp",
+     "80-400px": "thanh, chốt, giá có gạch",
+     ">400px": "quỹ đạo điểm thanh truyền (coupler curve) vẽ nét đứt"
+    },
+    "motion": "tay quay quay đều; cần lắc qua lại giữa hai vị trí biên; thanh truyền vừa tịnh tiến vừa xoay",
+    "colors": "thanh thép sơn; chốt đồng thau/bạc",
+    "pitfalls": [
+     "chiều dài khâu thay đổi giữa các khung hình",
+     "khâu xuyên qua nhau",
+     "giá cố định bị chuyển động",
+     "độ dài khâu không thỏa Grashof nhưng vẽ khâu quay trọn vòng",
+     "tay quay–cần lắc vẽ có biên độ lắc ≥ 180°"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/mechanism/cam_follower",
+    "mechanical/mechanism/geneva_drive"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "osu_grashof_visualizer",
+    "psu_me481_notes_grashof",
+    "uark_mechanicaldesign_transmission_angle"
+   ],
+   "tags": [
+    "cơ cấu bốn khâu",
+    "four-bar",
+    "linkage",
+    "tay quay",
+    "cần lắc",
+    "Grashof",
+    "cơ cấu tay quay"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "coupler_curve",
+     "note": "quỹ đạo điểm thanh truyền (coupler curve) chưa có nguồn số liệu; chỉ vẽ minh họa"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/gear_train",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "hệ bánh răng",
+    "en": "gear train"
+   },
+   "summary": {
+    "vi": "Chuỗi bánh răng ăn khớp truyền quay và đổi tốc độ, mô-men; tỉ số truyền mỗi cặp bằng tỉ số số răng (bánh bị dẫn/bánh dẫn). Răng thân khai góc áp lực 20° phổ biến nhất; kích thước răng theo mô-đun m = đường kính vòng chia / số răng. Hai bánh ăn khớp phải cùng mô-đun và góc áp lực.",
+    "en": "Meshing gears change speed and torque by tooth ratio; involute teeth (20° pressure angle) sized by module m = d/z."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pitch_diameter",
+     "value": "d = z·m (mô-đun m, số răng z)",
+     "src": "khk_gear_dimension_calculation",
+     "note": "đường kính vòng chia; khoảng cách tâm hai bánh a = (z1 + z2)·m/2"
+    },
+    {
+     "key": "module_example",
+     "value": 2,
+     "unit": "mm",
+     "src": "uark_gearing_systems",
+     "note": "20 răng Ø40 mm; bánh 600 răng Ø1200 mm; mô-đun 2 mm, góc áp lực 20°"
+    },
+    {
+     "key": "pressure_angle_standard",
+     "value": 20,
+     "unit": "°",
+     "src": "khk_gear_dimension_calculation",
+     "note": "bánh răng thẳng tiêu chuẩn của KHK dùng α = 20°"
+    },
+    {
+     "key": "addendum",
+     "value": 1.0,
+     "unit": "m",
+     "src": "khk_gear_dimension_calculation",
+     "note": "chiều cao đầu răng ha = 1,00 m"
+    },
+    {
+     "key": "tooth_height",
+     "value": 2.25,
+     "unit": "m",
+     "src": "khk_gear_dimension_calculation",
+     "note": "chiều cao răng h = 2,25 m (đầu răng 1,0 m, chân răng 1,25 m)"
+    },
+    {
+     "key": "tip_diameter",
+     "value": "da = d + 2m",
+     "src": "khk_gear_dimension_calculation"
+    },
+    {
+     "key": "root_diameter",
+     "value": "df = d − 2,5m",
+     "src": "khk_gear_dimension_calculation"
+    },
+    {
+     "key": "example_center_distance",
+     "value": 54,
+     "unit": "mm",
+     "src": "khk_gear_dimension_calculation",
+     "note": "m = 3, z1 = 12, z2 = 24"
+    },
+    {
+     "key": "example_base_diameter_ratio",
+     "value": 0.9397,
+     "unit": "",
+     "src": "khk_gear_dimension_calculation",
+     "note": "db = d·cos 20°: 33,829/36",
+     "derived": true
+    },
+    {
+     "key": "spur_efficiency",
+     "range": [
+      0.95,
+      0.98
+     ],
+     "unit": "",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "bánh răng thẳng mỗi cặp; trục vít–bánh vít 0,25–0,75"
+    },
+    {
+     "key": "train_ratio_formula",
+     "value": "tích số răng bánh bị dẫn / tích số răng bánh dẫn",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "ví dụ 16, 38, 92 răng → giảm tốc 5,747:1"
+    },
+    {
+     "key": "idler_direction",
+     "value": "số bánh răng thẳng nối tiếp lẻ: bánh cuối quay cùng chiều bánh đầu; chẵn: ngược chiều",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "bánh trung gian không đổi tỉ số tổng"
+    },
+    {
+     "key": "single_stage_ratio_limit",
+     "value": 10,
+     "unit": "",
+     "src": "uark_gearing_systems",
+     "note": "tỉ số vượt khoảng 1:10 thường cần hệ nhiều cấp; ví dụ hai cấp 1:5 và 1:6 cho 1:30"
+    },
+    {
+     "key": "speed_torque_relation",
+     "value": "ω_ra/ω_vào = r_vào/r_ra = n_vào/n_ra; τ_ra/τ_vào = r_ra/r_vào",
+     "src": "ucsd_gear_ratios",
+     "note": "bánh nhỏ dẫn bánh lớn: tăng mô-men, giảm tốc"
+    },
+    {
+     "key": "module_range",
+     "range": [
+      0.1,
+      50
+     ],
+     "unit": "mm",
+     "src": "khk_gear_guide_module_table",
+     "note": "KHK Bảng 3.2 (trích JIS B 1701-2:1999): mô-đun chuẩn 0,1–50 mm; dãy I ưu tiên"
+    },
+    {
+     "key": "other_pressure_angles",
+     "value": 14.5,
+     "unit": "°",
+     "src": "gleason_gear_encyclopedia_pressure_angle",
+     "note": "Gleason: góc áp lực thông dụng là 14,5°, 20° và 25° (20° dùng nhiều nhất); KHK: 20° là thường, có thể 14,5° hoặc 17,5° cho ứng dụng đặc biệt"
+    },
+    {
+     "key": "other_pressure_angle_25",
+     "value": 25,
+     "unit": "°",
+     "src": "gleason_gear_encyclopedia_pressure_angle",
+     "note": "25°: chịu tải cao hơn 20° nhưng nhạy với sai lệch khoảng cách trục, thường kém êm"
+    }
+   ],
+   "proportions": {
+    "addendum_to_module": {
+     "range": [
+      1.0,
+      1.0
+     ],
+     "default": 1.0,
+     "unit": "",
+     "src": "khk_gear_dimension_calculation",
+     "basis": "industry_range",
+     "note": "ha = 1,00 m cho răng tiêu chuẩn thẳng, α = 20°"
+    },
+    "dedendum_to_module": {
+     "range": [
+      1.25,
+      1.25
+     ],
+     "default": 1.25,
+     "unit": "",
+     "src": "khk_gear_dimension_calculation",
+     "basis": "industry_range",
+     "note": "chân răng 1,25 m dưới vòng chia (h − ha)"
+    },
+    "tooth_height_to_module": {
+     "range": [
+      2.25,
+      2.25
+     ],
+     "default": 2.25,
+     "unit": "",
+     "src": "khk_gear_dimension_calculation",
+     "basis": "industry_range",
+     "note": "h = 2,25 m"
+    },
+    "pressure_angle": {
+     "range": [
+      20,
+      20
+     ],
+     "default": 20,
+     "unit": "°",
+     "src": "khk_gear_dimension_calculation",
+     "basis": "industry_range",
+     "note": "chuẩn KHK; xem to_verify cho 14,5° và 25°"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt dọc qua trục: bánh răng cắt dọc không gạch phần răng (quy ước), vòng chia nét chấm gạch; hai vòng chia tiếp xúc nhau",
+    "parts_order": [
+     "vỏ hộp",
+     "bánh răng",
+     "trục",
+     "ổ lăn"
+    ],
+    "lod": {
+     "<80px": "hai đĩa có răng cưa nhỏ",
+     "80-400px": "răng thân khai đều, số răng đúng tỉ số",
+     ">400px": "vòng chia, vòng đỉnh, vòng chân, may-ơ, then"
+    },
+    "motion": "bánh ăn khớp quay ngược chiều nhau; tốc độ tỉ lệ nghịch số răng; vòng chia lăn không trượt trên nhau; bánh trung gian chỉ đổi chiều",
+    "colors": "thép tôi xám bóng; vỏ hộp gang xám",
+    "pitfalls": [
+     "hai bánh ăn khớp quay cùng chiều",
+     "răng hai bánh khác cỡ (khác mô-đun)",
+     "tốc độ quay không đúng tỉ số số răng",
+     "răng hình tam giác nhọn thay vì thân khai",
+     "chiều cao răng khác 2,25 mô-đun (đầu răng 1,0 m, chân 1,25 m)"
+    ]
+   },
+   "parts": [
+    "mechanical/component/shaft_key",
+    "mechanical/component/rolling_bearing"
+   ],
+   "related": [
+    "mechanical/mechanism/planetary_gear",
+    "mechanical/mechanism/belt_chain_drive"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "khk_gear_dimension_calculation",
+    "uark_gearing_systems",
+    "ucsd_gear_ratios",
+    "wpi_rbe1001_transmissions",
+    "wikipedia_gear",
+    "wikipedia_involute_gear",
+    "khk_gear_guide_module_table",
+    "gleason_gear_encyclopedia_pressure_angle"
+   ],
+   "tags": [
+    "bánh răng",
+    "hệ bánh răng",
+    "hộp số",
+    "gear",
+    "gear train",
+    "gear ratio",
+    "tỉ số truyền",
+    "mô-đun",
+    "module",
+    "thân khai",
+    "involute"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "involute_pointed_tip",
+     "note": "răng thân khai đỉnh hẹp hơn chân; không vẽ răng hình thang: ghi chú vẽ từ Wikipedia, không phải số"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/geneva_drive",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "cơ cấu Man-tít (Geneva)",
+    "en": "Geneva drive"
+   },
+   "summary": {
+    "vi": "Biến quay liên tục thành quay gián đoạn: chốt trên bánh dẫn lọt vào rãnh bánh bị dẫn, quay nó một bước 360°/n rồi rời ra; đĩa khóa giữ bánh rãnh đứng yên giữa hai bước. Loại phổ biến nhất có 4 rãnh (bước 90°). Dùng trong máy chiếu phim, đổi dao CNC, bàn phân độ.",
+    "en": "Converts continuous rotation into intermittent steps of 360°/n; a locking disc holds the slotted wheel between steps."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "common_slots",
+     "value": 4,
+     "unit": "",
+     "src": "nptel_indexing_geneva",
+     "note": "dạng đơn giản nhất: mỗi vòng bánh dẫn quay bánh bị dẫn 90°"
+    },
+    {
+     "key": "index_angle",
+     "value": "360°/n mỗi vòng bánh dẫn (n rãnh)",
+     "src": "nptel_indexing_geneva"
+    },
+    {
+     "key": "index_angle_n4",
+     "value": 90,
+     "unit": "°",
+     "src": "nptel_indexing_geneva"
+    },
+    {
+     "key": "types",
+     "value": "ngoài, trong, cầu (cầu rất ít dùng)",
+     "src": "nptel_indexing_geneva",
+     "note": "kiểu ngoài phổ biến hơn vì nhỏ gọn và chịu ứng suất tốt hơn"
+    },
+    {
+     "key": "drive_angle_external",
+     "value": "< 180° vòng bánh dẫn cho một bước",
+     "src": "nptel_indexing_geneva",
+     "note": "kiểu trong: > 180°"
+    },
+    {
+     "key": "locking_disc",
+     "value": "bánh dẫn có đĩa khóa tròn giữ bánh bị dẫn đứng yên giữa các bước",
+     "src": "nptel_indexing_geneva",
+     "note": "bánh bị dẫn luôn bị bánh dẫn điều khiển; va đập giảm nhờ thiết kế chốt vào rãnh êm"
+    },
+    {
+     "key": "film_projector_decade",
+     "value": "1890s",
+     "src": "purdue_me274_geneva",
+     "note": "dùng Geneva cho máy chiếu phim từ thập niên 1890; máy chiếu hiện đại dùng động cơ bước"
+    },
+    {
+     "key": "crank_to_center_distance",
+     "value": "r/c = sin(π/n)",
+     "src": "nptel_indexing_geneva",
+     "note": "hình học: lúc chốt vào rãnh, rãnh vuông góc tay quay (tam giác vuông tại chốt); suy từ hình học",
+     "derived": true
+    }
+   ],
+   "proportions": {
+    "crank_radius_to_center_distance": {
+     "range": [
+      0.17,
+      0.87
+     ],
+     "default": 0.71,
+     "unit": "",
+     "src": "nptel_indexing_geneva",
+     "basis": "industry_range",
+     "note": "r/c = sin(π/n): n = 4 → 0,707; n = 3 → 0,866; n = 18 → 0,174; suy từ hình học khi chốt vào rãnh theo phương tiếp tuyến",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "front"
+    ],
+    "section": "không cắt; nhìn dọc trục, hai trục song song",
+    "parts_order": [
+     "bánh rãnh (chữ thập Malta)",
+     "bánh dẫn có chốt",
+     "đĩa khóa"
+    ],
+    "lod": {
+     "<80px": "chữ thập + đĩa tròn có chấm",
+     "80-400px": "bánh 4 rãnh, chốt, đĩa khóa có vết khuyết",
+     ">400px": "cung lõm khớp đĩa khóa, chốt có con lăn"
+    },
+    "motion": "bánh dẫn quay đều; bánh rãnh đứng yên phần lớn vòng, rồi quay nhanh 90° khi chốt trong rãnh (chốt vào/ra rãnh theo phương tiếp tuyến), va nhẹ khi vào rãnh",
+    "colors": "thép tôi xám; chốt sáng",
+    "pitfalls": [
+     "bánh rãnh quay liên tục",
+     "đĩa khóa không có vết khuyết cho bánh rãnh quay qua",
+     "chốt vào rãnh lệch tâm rãnh"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/mechanism/ratchet_pawl",
+    "mechanical/mechanism/four_bar_linkage"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "nptel_indexing_geneva",
+    "purdue_me274_geneva",
+    "wikipedia_geneva_drive"
+   ],
+   "tags": [
+    "Man-tít",
+    "Geneva",
+    "Maltese cross",
+    "quay gián đoạn",
+    "intermittent motion",
+    "bàn phân độ",
+    "máy chiếu phim"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "slots_practical",
+     "note": "số rãnh thực tế từ 3 đến 18: chỉ Wikipedia; bài báo kỹ thuật 2016 (qua tóm tắt tìm kiếm) nêu tối thiểu 3 và hầu hết bài toán dùng 4–12 rãnh, nhưng chưa mở được bản gốc (core.ac.uk chặn)",
+     "range": [
+      3,
+      18
+     ],
+     "src_claimed": "wikipedia_geneva_drive"
+    },
+    {
+     "key": "first_film_projector_use",
+     "note": "năm 1896 cho lần dùng đầu trong máy chiếu phim: chỉ Wikipedia; Purdue chỉ nói thập niên 1890; The Henry Ford không nêu năm; chưa có nguồn tier 1–3",
+     "value": 1896,
+     "unit": "year",
+     "src_claimed": "wikipedia_geneva_drive"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/planetary_gear",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "bộ truyền bánh răng hành tinh",
+    "en": "planetary (epicyclic) gear set"
+   },
+   "summary": {
+    "vi": "Bánh mặt trời ở tâm, 2–4 bánh hành tinh ăn khớp giữa mặt trời và vành răng trong, cần (carrier) giữ trục các hành tinh. Giữ cố định một trong ba phần tử (mặt trời, cần, vành) sẽ cho một tỉ số khác — cách hộp số tự động chọn số bằng phanh dải/ly hợp. Các hành tinh chia đều khi (Zs + Zr)/N là số nguyên.",
+    "en": "Sun, planets on a carrier, and an internal ring; holding one member gives different ratios, as in automatic transmissions."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "willis_basic",
+     "value": "n_p·d_p = n_c·(d_p + d_s) − n_s·d_s (hành tinh trên cần, ăn khớp mặt trời)",
+     "src": "tec_science_willis_planetary",
+     "note": "p hành tinh, s mặt trời, c cần; ăn khớp lăn không trượt; vận tốc tại điểm tiếp xúc: hành tinh–vành = v_c + v_p; hành tinh–mặt trời = v_c − v_p"
+    },
+    {
+     "key": "planets_count",
+     "range": [
+      2,
+      4
+     ],
+     "unit": "",
+     "src": "wikipedia_epicyclic_gearing",
+     "note": "thường 2–4; chỉ Wikipedia, chưa có nguồn tier 1–3 mở được"
+    },
+    {
+     "key": "equal_spacing_condition",
+     "value": "(Zs + Zr)/N nguyên",
+     "src": "tusofia_planetary_assembly_condition",
+     "note": "(Zs + Zr)/N nguyên, N số bánh hành tinh; bài báo TU Sofia 2022 viết (Z1 + Z3)/k = số nguyên"
+    },
+    {
+     "key": "tooth_count_geometry",
+     "value": "Zr = Zs + 2Zp",
+     "src": "tec_science_willis_planetary",
+     "note": "suy từ hình học: d = m·z, đường kính vòng chia vành = mặt trời + 2 hành tinh khi cùng mô-đun",
+     "derived": true
+    },
+    {
+     "key": "ratio_ring_fixed",
+     "value": "ωc/ωs = Zs/(Zs + Zr)",
+     "src": "tec_science_willis_planetary",
+     "note": "vành cố định: v_c + v_p = 0 ở điểm tiếp xúc vành, v_s = v_c − v_p ở mặt trời; kết hợp Zr = Zs + 2Zp",
+     "derived": true
+    },
+    {
+     "key": "ratio_carrier_fixed",
+     "value": "ωr/ωs = −Zs/Zr",
+     "src": "tec_science_willis_planetary",
+     "note": "cần cố định: đảo chiều; suy từ ăn khớp lăn không trượt",
+     "derived": true
+    },
+    {
+     "key": "willis_ring_form",
+     "value": "(ωs − ωc)/(ωr − ωc) = −Zr/Zs",
+     "src": "tec_science_willis_planetary",
+     "note": "dạng số răng của phương trình Willis, suy từ dạng đường kính ở trên và Zr = Zs + 2Zp; trùng với dạng Wikipedia",
+     "derived": true
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt dọc: vành răng ngoài cùng, hành tinh trên chốt của cần, mặt trời trên trục giữa; ba trục đồng tâm",
+    "parts_order": [
+     "vành răng trong",
+     "bánh hành tinh",
+     "cần (carrier)",
+     "bánh mặt trời"
+    ],
+    "lod": {
+     "<80px": "vòng ngoài + 3 vòng nhỏ quanh tâm",
+     "80-400px": "răng vành hướng vào trong, 3 hành tinh cách đều, tấm cần",
+     ">400px": "bạc/kim trên chốt hành tinh, phanh dải ôm vành"
+    },
+    "motion": "giữ vành: mặt trời quay, hành tinh tự quay ngược và đi quanh cùng chiều mặt trời, cần quay chậm cùng chiều; giữ cần: vành quay ngược chiều mặt trời",
+    "colors": "thép tôi xám; cần thép/gang; tô từng phần tử một màu nhạt khác nhau khi giải thích",
+    "pitfalls": [
+     "vành răng có răng hướng ra ngoài",
+     "số răng không thỏa Zr = Zs + 2Zp nên hành tinh không vừa",
+     "hành tinh không chia đều",
+     "số răng hành tinh không đúng Zr = Zs + 2Zp"
+    ]
+   },
+   "parts": [
+    "mechanical/component/clutch",
+    "mechanical/component/brake"
+   ],
+   "related": [
+    "mechanical/mechanism/gear_train"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [],
+   "sources": [
+    "tec_science_willis_planetary",
+    "wikipedia_epicyclic_gearing",
+    "wikipedia_gear",
+    "tusofia_planetary_assembly_condition"
+   ],
+   "tags": [
+    "hành tinh",
+    "bánh răng hành tinh",
+    "planetary gear",
+    "epicyclic",
+    "sun gear",
+    "ring gear",
+    "carrier",
+    "hộp số tự động"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "willis_text_form",
+     "note": "phương trình Willis dạng đầy đủ trên trang tec-science thể hiện bằng ảnh công thức; chưa mở được giáo trình .edu có đúng dạng (ωs − ωc)/(ωr − ωc) = −Zr/Zs (UWA danotes trả về rỗng, WVU slide không có công thức)"
+    },
+    {
+     "key": "typical_ratio_ranges",
+     "note": "dải tỉ số truyền một cấp hành tinh (thường 3:1 đến 10:1) chưa tìm nguồn tier 1–3; bài TU Sofia chỉ nêu điều kiện lân cận làm tỉ số khả dĩ nhỏ đi khi tăng số bánh hành tinh"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/ratchet_pawl",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "cơ cấu bánh cóc",
+    "en": "ratchet and pawl"
+   },
+   "summary": {
+    "vi": "Bánh cóc có răng nghiêng một phía; con cóc (pawl) có lò xo ép vào răng, cho bánh quay tự do một chiều (cóc trượt qua lưng răng, kêu lạch cạch) và chặn chiều ngược (cóc mắc vào hõm giữa hai răng). Không có khóa liên động cơ học nên dễ lắp, bảo dưỡng dễ nhưng bàn có thể chạy quá trớn khi nhả nếu nặng. Dùng ở cờ lê cóc, tời, líp xe đạp, và chia độ bàn quay. Chưa có số liệu kích thước từ nguồn tier 1–3; mức estimate vì chỉ có mô tả định tính.",
+    "en": "Asymmetric teeth and a spring-loaded pawl allow rotation one way and lock the other; no mechanical interlock, so overtravel is possible. Only qualitative sources found."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "one_way_motion",
+     "value": "cho chuyển động thẳng hoặc quay chỉ theo một chiều",
+     "src": "nptel_indexing_ratchet"
+    },
+    {
+     "key": "pawl_spring",
+     "value": "con cóc xoay, lò xo ép vào răng; lò xo đẩy cóc về hõm giữa hai răng kế tiếp",
+     "src": "nptel_indexing_ratchet",
+     "note": "răng (hoặc con cóc) vát nghiêng để chiều tự do cóc trượt qua giữa các răng"
+    },
+    {
+     "key": "no_interlock",
+     "value": "không khóa liên động cơ học nên dễ lắp; bàn có thể chạy quá trớn khi nhả nếu nặng; bảo dưỡng dễ",
+     "src": "nptel_indexing_ratchet"
+    },
+    {
+     "key": "applications",
+     "value": "máy quay, chia độ bàn quay dẫn bằng khí nén",
+     "src": "nptel_indexing_ratchet"
+    },
+    {
+     "key": "freewheel_pawl_count",
+     "range": [
+      2,
+      6
+     ],
+     "unit": "cái",
+     "src": "bikeradar_freehubs_explained",
+     "note": "líp (freehub) kiểu cóc dùng 2 đến 6 con cóc; một số hãng đặt các cóc lệch pha để giảm góc ăn khớp; chỉ là nguồn thương mại (BikeRadar), không có tiêu chuẩn"
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "front"
+    ],
+    "section": "không cắt; nhìn dọc trục",
+    "parts_order": [
+     "bánh cóc",
+     "con cóc",
+     "chốt cóc",
+     "lò xo"
+    ],
+    "lod": {
+     "<80px": "bánh răng cưa + móc",
+     "80-400px": "răng nghiêng một phía, cóc có chốt và lò xo",
+     ">400px": "nhiều cóc lệch pha (líp xe đạp), mặt khóa của răng gần hướng tâm"
+    },
+    "motion": "chiều tự do: cóc nhấc lên rồi rơi xuống từng răng; chiều khóa: cóc mắc vào răng, bánh dừng tức thì",
+    "colors": "thép tôi xám; lò xo xanh đen",
+    "pitfalls": [
+     "răng đối xứng (sẽ không khóa)",
+     "cóc nghiêng sai hướng nên khóa nhầm chiều",
+     "thiếu lò xo giữ cóc"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "mechanical/component/spring",
+    "mechanical/mechanism/geneva_drive",
+    "core/scale/bicycle"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "nptel_indexing_ratchet",
+    "bikeradar_freehubs_explained"
+   ],
+   "tags": [
+    "bánh cóc",
+    "cóc",
+    "ratchet",
+    "pawl",
+    "líp",
+    "freewheel",
+    "tời",
+    "cờ lê cóc"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "tooth_proportions",
+     "note": "số răng, góc mặt khóa, vị trí chốt cóc: chưa tìm được nguồn tier 1–3 có số liệu; vẽ theo hình minh họa, mặt khóa gần hướng tâm"
+    }
+   ]
+  },
+  {
+   "id": "mechanical/mechanism/screw_drive",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "vít me – đai ốc",
+    "en": "lead screw (and ball screw)"
+   },
+   "summary": {
+    "vi": "Trục ren quay làm đai ốc tịnh tiến; mỗi vòng đai ốc đi một bước tiến (lead = bước × số đầu mối). Vít me ren thang (Acme 29°) ma sát lớn, hiệu suất thấp nhưng có thể tự hãm; vít me bi lăn bi giữa trục và đai ốc, hiệu suất ~90% nhưng không tự hãm.",
+    "en": "A rotating screw drives a nut linearly by one lead per turn; Acme screws can self-lock, ball screws (~90% efficient) cannot."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "acme_thread_angle",
+     "value": 29,
+     "unit": "°",
+     "src": "machiningdoctor_acme_threads",
+     "note": "góc đỉnh (V) ren Acme, chuẩn ASME B1.5; sườn nghiêng 14,5° mỗi bên; chiều cao ren bằng nửa bước"
+    },
+    {
+     "key": "lead_definition",
+     "value": "lead = bước × số đầu mối (một đầu mối: lead = bước)",
+     "src": "machiningdoctor_acme_threads",
+     "note": "ví dụ 5/16-14 Acme: 14 vòng/inch, bước 0,0714 in"
+    },
+    {
+     "key": "lead_screw_efficiency_lift_angle_8deg",
+     "value": 0.45,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "vít thường + đai ốc đồng (μ = 0,15), góc nâng 8°: hiệu suất chiều dẫn 45%"
+    },
+    {
+     "key": "lead_screw_backdriving_efficiency_8deg",
+     "value": -0.13,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "âm nghĩa là tự hãm: cần mô-men để hạ tải"
+    },
+    {
+     "key": "lead_screw_efficiency_lift_angle_20deg",
+     "value": 0.65,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "góc nâng 20°: chiều dẫn 65%, chiều ngược 52% (không tự hãm, cần phanh giữ tải)"
+    },
+    {
+     "key": "lead_screw_backdriving_efficiency_20deg",
+     "value": 0.52,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency"
+    },
+    {
+     "key": "bronze_nut_friction",
+     "value": 0.15,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "hệ số ma sát dùng trong bảng Roton"
+    },
+    {
+     "key": "ball_screw_efficiency_forward",
+     "value": 0.9,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "vít me bi không đổi theo góc nâng: 90% chiều dẫn, 80% chiều ngược"
+    },
+    {
+     "key": "ball_screw_efficiency_backward",
+     "value": 0.8,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "vít me bi bị đẩy ngược được: không tự hãm"
+    },
+    {
+     "key": "self_locking_condition",
+     "value": "μ > tan(góc nâng)",
+     "src": "roton_screw_backdriving_efficiency",
+     "note": "kiểm chứng với bảng Roton: tan 8° = 0,14 < μ 0,15 tự hãm; tan 20° = 0,36 > 0,15 không tự hãm; suy từ số liệu",
+     "derived": true
+    },
+    {
+     "key": "ball_screw_accuracy_classes_positioning",
+     "value": "C0, C1, C3, C5 (JIS) cho định vị; C7, C10 cho vận chuyển",
+     "src": "kuroda_ball_screw_accuracy_grades",
+     "note": "Kuroda thêm C2 và C4 làm tiêu chuẩn riêng; số C càng nhỏ càng chính xác"
+    },
+    {
+     "key": "friction_steel_on_bronze_dry",
+     "range": [
+      0.15,
+      0.23
+     ],
+     "unit": "",
+     "src": "amesweb_screw_nut_friction_table",
+     "note": "μ vít thép–đai ốc đồng, khô; bảng trích từ Shigley/Rothbart; Roton dùng 0,15 ở trên"
+    },
+    {
+     "key": "friction_steel_on_bronze_oiled",
+     "range": [
+      0.1,
+      0.16
+     ],
+     "unit": "",
+     "src": "amesweb_screw_nut_friction_table",
+     "note": "μ vít thép–đai ốc đồng, bôi dầu máy"
+    },
+    {
+     "key": "max_speed_fraction_of_critical",
+     "value": 0.8,
+     "unit": "",
+     "src": "helix_critical_speed_lead_screws",
+     "note": "tốc độ chạy tối đa không vượt 80% tốc độ tới hạn (khuyến nghị của hãng Helix)"
+    },
+    {
+     "key": "acme_screw_efficiency",
+     "range": [
+      0.2,
+      0.8
+     ],
+     "unit": "",
+     "src": "helix_acme_screw_efficiency",
+     "note": "hiệu suất vít me kể cả Acme 20–80% tuỳ góc nâng ren, vật liệu, bôi trơn; Wikipedia từng nêu 20–25% cho Acme: số này chỉ là cận dưới của dải, dải Roton 45–65% nằm trong dải Helix, hết mâu thuẫn"
+    }
+   ],
+   "proportions": {
+    "lead_screw_efficiency": {
+     "range": [
+      0.45,
+      0.65
+     ],
+     "default": 0.45,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "basis": "industry_range",
+     "note": "vít me ren thang với đai ốc đồng μ = 0,15, góc nâng 8°–20°; hiệu suất tăng theo góc nâng; Wikipedia nêu 20–25% cho vít Acme cùng cỡ: khác vì góc nâng nhỏ hơn, để to_verify"
+    },
+    "ball_screw_efficiency": {
+     "range": [
+      0.8,
+      0.9
+     ],
+     "default": 0.9,
+     "unit": "",
+     "src": "roton_screw_backdriving_efficiency",
+     "basis": "industry_range",
+     "note": "90% chiều dẫn, 80% chiều ngược, không đổi theo bước"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc qua đai ốc: ren thang của trục và đai ốc; vít me bi thấy bi tròn trong rãnh và ống hồi bi",
+    "parts_order": [
+     "bàn trượt",
+     "đai ốc",
+     "trục vít",
+     "ổ đỡ hai đầu",
+     "động cơ/tay quay"
+    ],
+    "lod": {
+     "<80px": "thanh có sọc xiên + khối",
+     "80-400px": "trục ren, đai ốc, bàn trượt trên ray",
+     ">400px": "ren thang hoặc rãnh bi, ống hồi bi ngoài đai ốc, ổ chặn đầu trục"
+    },
+    "motion": "trục quay đều, đai ốc và bàn trượt tịnh tiến đều một bước tiến mỗi vòng; đai ốc không quay",
+    "colors": "trục thép sáng; đai ốc đồng (vít thang) hoặc thép (vít bi); bi thép bóng",
+    "pitfalls": [
+     "đai ốc quay theo trục",
+     "ren xiên sai hướng so với chiều chạy",
+     "vẽ vít me bi tự hãm giữ tải thẳng đứng không phanh",
+     "vít me thang góc nâng lớn (20°) vẽ như tự hãm giữ tải đứng không phanh"
+    ]
+   },
+   "parts": [
+    "mechanical/component/rolling_bearing"
+   ],
+   "related": [
+    "mechanical/component/fastener_bolt"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "machiningdoctor_acme_threads",
+    "roton_screw_backdriving_efficiency",
+    "kuroda_ball_screw_accuracy_grades",
+    "wikipedia_leadscrew",
+    "wikipedia_ball_screw",
+    "amesweb_screw_nut_friction_table",
+    "helix_critical_speed_lead_screws",
+    "helix_acme_screw_efficiency"
+   ],
+   "tags": [
+    "vít me",
+    "vít me bi",
+    "trục vít",
+    "lead screw",
+    "ball screw",
+    "Acme",
+    "ren thang",
+    "tự hãm"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "mechanical/mechanism/slider_crank",
+   "type": "mechanism",
+   "field": "mechanical",
+   "name": {
+    "vi": "cơ cấu tay quay – thanh truyền – con trượt",
+    "en": "slider-crank mechanism"
+   },
+   "status": "verified",
+   "checked": "2026-11-30",
+   "summary": {
+    "vi": "Biến tịnh tiến ↔ quay: x = r·cosθ + √(L² − r²·sin²θ). Dùng ở động cơ piston, máy nén, bơm, máy hơi nước."
+   },
+   "proportions": {
+    "rod_to_stroke": {
+     "range": [
+      1.4,
+      1.8
+     ],
+     "default": 1.75,
+     "unit": "",
+     "src": "rod_ratio",
+     "basis": "industry_range",
+     "note": "động cơ sản xuất khoảng 1,4–1,8 (HP Academy); F1 trên 2,0; điểm 1,75 theo Mazda FE 2.0; giữ nguồn rod_ratio như mục cũ"
+    },
+    "crank_to_rod": {
+     "range": [
+      0.28,
+      0.36
+     ],
+     "default": 0.286,
+     "unit": "",
+     "src": "rod_ratio",
+     "basis": "industry_range",
+     "note": "r/L = 1/(2 × tỉ số tay biên/hành trình): 1/(2×1,8) = 0,278 đến 1/(2×1,4) = 0,357; 1/(2×1,75) = 0,286",
+     "derived": true
+    },
+    "crank_to_rod_pump": {
+     "range": [
+      0.25,
+      0.25
+     ],
+     "default": 0.25,
+     "unit": "",
+     "src": "metu_slider_crank_proportions",
+     "basis": "industry_range",
+     "note": "bơm piston: r/L giữ dưới 1/4 (cận trên có nguồn, không có cận dưới)"
+    }
+   },
+   "facts": [
+    {
+     "key": "piston_position",
+     "value": "x = r cosθ + √(L² − r² sinθ²)",
+     "note": "hình học cơ bản (r tay quay, L thanh truyền); trùng với physics.js",
+     "derived": true
+    },
+    {
+     "key": "stroke_concentric",
+     "value": "s = 2·a2 (hai lần chiều dài tay quay) khi đồng tâm",
+     "src": "metu_slider_crank_proportions",
+     "note": "lệch tâm c ≠ 0: cơ cấu lệch tâm"
+    },
+    {
+     "key": "full_rotation_condition",
+     "value": "tay quay ngắn hơn thanh truyền và độ lệch tâm c < (L − r)",
+     "src": "metu_slider_crank_proportions",
+     "note": "quay trọn vòng được"
+    },
+    {
+     "key": "dead_points",
+     "value": "điểm chết ngoài/trong khi tay quay và thanh truyền thẳng hàng",
+     "src": "metu_slider_crank_proportions"
+    },
+    {
+     "key": "crank_to_rod_pump_limit",
+     "value": 0.25,
+     "unit": "",
+     "src": "metu_slider_crank_proportions",
+     "note": "bơm piston: r/L < 1/4, góc truyền lệch tối đa khoảng 14,48° so với 90°"
+    },
+    {
+     "key": "transmission_deviation_at_limit",
+     "value": 14.48,
+     "unit": "°",
+     "src": "metu_slider_crank_proportions"
+    },
+    {
+     "key": "engine_guideline_r_over_L",
+     "value": "r < L/4",
+     "src": "nptel_slider_crank_engine",
+     "note": "NPTEL nói thực tế động cơ đốt trong r < L/4; r/L = 0,25 thì sai số công thức xấp xỉ khoảng 0,05%; r > L thì không quay trọn vòng"
+    },
+    {
+     "key": "rod_to_stroke_production",
+     "range": [
+      1.4,
+      1.8
+     ],
+     "unit": "",
+     "src": "rod_ratio",
+     "note": "tỉ số tay biên/hành trình ở động cơ sản xuất; F1 vượt 2,0; Mazda FE 2.0 1,75. Tương đương r/L = 1/(2·tỉ số) ≈ 0,28–0,36, tức lớn hơn 1/4: hai nguồn lệch, đã giải quyết: động cơ thật Duratec/Ecotec có r/L = 0,319/0,328 (xem engine_r_over_L_*), nên r < L/4 của NPTEL là hướng dẫn giáo trình"
+    },
+    {
+     "key": "engine_r_over_L_ford_duratec",
+     "value": 0.319,
+     "unit": "",
+     "derived": true,
+     "note": "r = hành trình/2 = 93,8/2 = 46,9 mm; L = 147 mm; r/L = 46,9/147 = 0,319 (đo từ động cơ thật, thẻ MIT)"
+    },
+    {
+     "key": "engine_r_over_L_gm_ecotec",
+     "value": 0.328,
+     "unit": "",
+     "derived": true,
+     "note": "r = 96,34/2 = 48,17 mm; L = 147 mm; r/L = 0,328"
+    }
+   ],
+   "joints": [
+    "khớp quay ở trục khuỷu",
+    "khớp quay ở chốt khuỷu",
+    "khớp quay ở chốt piston",
+    "khớp trượt piston–xi lanh"
+   ],
+   "related": [
+    "mechanical/component/connecting_rod",
+    "automotive/component/piston",
+    "automotive/component/crankshaft"
+   ],
+   "sources": [
+    "metu_slider_crank_proportions",
+    "nptel_slider_crank_engine",
+    "rod_ratio",
+    "mit_ocw_261_lab_engine_measurements"
+   ],
+   "to_verify": [],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt dọc qua xi lanh: piston, chốt piston, thanh truyền, chốt khuỷu, má khuỷu; hành trình bằng hai lần bán kính tay quay",
+    "parts_order": [
+     "xi lanh",
+     "piston",
+     "thanh truyền",
+     "tay quay/trục khuỷu"
+    ],
+    "lod": {
+     "<80px": "hai đoạn thẳng nối ba chấm khớp, con trượt hình chữ nhật",
+     "80-400px": "tay quay tròn, thanh truyền, piston trong xi lanh có nét đứt hai điểm chết",
+     "> 400px": "đường cong chuyển vị x(θ), vòng tròn tay quay, thanh truyền dài đúng tỉ số"
+    },
+    "motion": "tay quay quay đều; piston chuyển động không đối xứng (nhanh hơn ở nửa hành trình lên so với xuống khi thanh truyền ngắn); dừng tức thời ở hai điểm chết; thanh truyền vừa tịnh tiến vừa lắc",
+    "colors": "thép xám; piston nhôm sáng; xi lanh gang xám",
+    "pitfalls": [
+     "thanh truyền đổi chiều dài giữa các khung hình",
+     "hành trình không bằng hai lần bán kính tay quay",
+     "tỉ số thanh truyền/hành trình ngoài khoảng 1,4–1,8 khi vẽ động cơ ô tô",
+     "piston lệch khỏi trục xi lanh khi cơ cấu đồng tâm"
+    ]
+   }
+  }
+ ]
+}

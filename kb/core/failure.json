@@ -1,0 +1,3167 @@
+{
+ "group": "core/failure",
+ "entries": [
+  {
+   "id": "core/failure/brittle_fracture",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "gãy giòn",
+    "en": "brittle fracture"
+   },
+   "summary": {
+    "vi": "Gãy giòn là vết nứt lan cực nhanh qua vật liệu mà hầu như không có biến dạng dẻo báo trước; mặt gãy phẳng, gần vuông góc với ứng suất kéo, có vết chữ V (chevron) chỉ ngược về gốc nứt. Thép cacbon (mạng BCC) trở nên giòn khi nhiệt độ xuống dưới nhiệt độ chuyển tiếp dẻo–giòn (DBTT); một vết khía hay mối hàn lỗi ở chỗ tập trung ứng suất là đủ để nứt chạy qua cả kết cấu dù ứng suất danh nghĩa thấp.",
+    "en": "Fast, low-energy fracture with almost no plastic deformation; BCC steels turn brittle below their ductile-to-brittle transition temperature, so a notch or weld flaw can send a crack through a whole structure at modest nominal stress."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "crystal_structure_dbtt",
+     "value": "BCC (thép mềm) có DBTT; FCC (nhôm, đồng) thường không có trong dải nhiệt độ thường; HCP (kẽm) giòn ngay ở nhiệt độ phòng",
+     "src": "doitpoms_dbtt"
+    },
+    {
+     "key": "charpy_energy",
+     "value": "U = m·g·(h_i − h_f)",
+     "unit": "J",
+     "src": "doitpoms_dbtt",
+     "note": "m khối lượng con lắc, h_i độ cao thả, h_f độ cao nảy; DBTT là chỗ U tăng vọt trên đồ thị U–nhiệt độ"
+    },
+    {
+     "key": "fracture_plane_to_tension",
+     "value": 90,
+     "unit": "°",
+     "src": "tms_fatigue_fracture_mueller",
+     "note": "mặt gãy giòn ≈ vuông góc ứng suất kéo, sần, không biến dạng vĩ mô; vết hướng tâm/chevron chỉ về gốc; có thể có vân sông (cleavage river pattern)"
+    },
+    {
+     "key": "schenectady_air_temperature",
+     "value": -3,
+     "unit": "°C",
+     "src": "twi_schenectady",
+     "note": "nước cảng ~4 °C, lặng gió, 16/1/1943"
+    },
+    {
+     "key": "schenectady_length",
+     "value": 152,
+     "unit": "m",
+     "src": "twi_schenectady",
+     "note": "tàu dầu T2 hàn toàn phần"
+    },
+    {
+     "key": "schenectady_nominal_deck_stress",
+     "value": 68,
+     "unit": "MPa",
+     "src": "twi_schenectady",
+     "note": "ứng suất kéo danh nghĩa tính toán ở boong — thấp; nứt khởi từ mối hàn lỗi ở chỗ tập trung ứng suất"
+    },
+    {
+     "key": "welded_ships_with_fractures",
+     "value": "970 / 4.694 tàu hàn",
+     "src": "twi_schenectady",
+     "note": "theo Board of Investigation (báo cáo cuối 1946)"
+    },
+    {
+     "key": "liberty_fracture_rate",
+     "range": [
+      5,
+      30
+     ],
+     "unit": "%",
+     "src": "cam_maritime_fracture",
+     "note": "~30% gãy nghiêm trọng đầu chương trình, ~5% sau sửa thiết kế; ~2.700 tàu Liberty"
+    },
+    {
+     "key": "charpy_reference_1950s",
+     "value": 20,
+     "unit": "J",
+     "src": "twi_schenectady",
+     "note": "mốc 15 ft·lb (20 J) dùng đầu thập niên 1950 để định nhiệt độ chuyển tiếp; về sau thấy một mức cố định không đủ"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Cận cảnh mặt gãy nhìn thẳng: phẳng, xám sáng lấm tấm hạt; vẽ các vệt chữ V (chevron) xếp lồng nhau, đỉnh V chỉ về gốc nứt. Không gạch mặt cắt lên mặt gãy.",
+    "parts_order": [
+     "vỏ/boong thép",
+     "mối hàn hoặc vết khía (gốc nứt)",
+     "đường nứt",
+     "hai nửa tách rời"
+    ],
+    "stages": [
+     "1. Kết cấu nguyên vẹn, trời lạnh (chỉ dấu nhiệt kế/hơi thở, không tô xanh kim loại); chấm đỏ nhỏ đánh dấu mối hàn lỗi ở chỗ tập trung ứng suất.",
+     "2. Vết nứt khởi tại gốc và chạy gần như tức thời (1–3 frame) qua boong, xuống hai mạn — đường gãy khúc sắc, không có cong vênh hay thắt cổ.",
+     "3. Kết cấu tách: tàu gập chữ V quanh tôn đáy còn nguyên, giữa nhô lên, mũi và đuôi chìm (như Schenectady).",
+     "4. Inset cận cảnh mặt gãy: phẳng, sáng hạt, chevron chỉ về gốc."
+    ],
+    "lod": {
+     "<80px": "đường gãy thẳng đen cắt ngang thân",
+     "80-400px": "đường nứt gãy khúc + thân gập chữ V",
+     ">400px": "mặt gãy có chevron, mép hai nửa khớp nhau như mảnh gốm vỡ"
+    },
+    "motion": "Nứt lan rất nhanh (gần vận tốc âm trong thép — không vẽ chậm như mỏi); sau đó kết cấu gập dưới trọng lượng/tải theo trọng lực.",
+    "colors": "Thép xám-xanh theo art bible; mặt gãy mới xám sáng; đường nứt đen; không dùng màu cam/đỏ nóng (gãy giòn xảy ra khi lạnh).",
+    "pitfalls": [
+     "Không vẽ thắt cổ hay kéo dài — đó là gãy dẻo.",
+     "Không vẽ vân sò (beach marks) — đó là mỏi.",
+     "Không cho nứt bò từ từ qua nhiều giây.",
+     "Hai nửa vẫn khớp nhau gần khít vì hầu như không biến dạng."
+    ]
+   },
+   "cases": [
+    {
+     "name": "SS Schenectady (tàu dầu T2) gãy đôi tại cầu tàu, Portland, Oregon",
+     "date": "1943-01-16",
+     "agency": "US Board of Investigation on welded steel merchant vessels (báo cáo cuối 1946)",
+     "report": "The Design and Methods of Construction of Welded Steel Merchant Vessels (1946/1947)",
+     "src": "twi_schenectady"
+    },
+    {
+     "name": "Gãy giòn tàu Liberty thời Thế chiến II",
+     "date": "1942–1946",
+     "agency": "US Board of Investigation",
+     "src": "cam_maritime_fracture"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/ductile_overload",
+    "core/failure/fatigue",
+    "core/failure/thermal_shock",
+    "core/failure/hydrogen_embrittlement",
+    "core/law/stress_intensity",
+    "core/material/carbon_steel",
+    "mechanical/component/weld_joint",
+    "marine/component/ship_hull"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "doitpoms_dbtt",
+    "tms_fatigue_fracture_mueller",
+    "twi_schenectady",
+    "cam_maritime_fracture"
+   ],
+   "tags": [
+    "gãy giòn",
+    "nứt giòn",
+    "brittle fracture",
+    "DBTT",
+    "nhiệt độ chuyển tiếp dẻo giòn",
+    "ductile-to-brittle transition",
+    "Charpy",
+    "chevron",
+    "tàu Liberty",
+    "Liberty ship",
+    "Schenectady",
+    "tàu gãy đôi",
+    "cleavage"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/buckling",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "oằn",
+    "en": "buckling"
+   },
+   "summary": {
+    "vi": "Oằn là mất ổn định khi chịu nén: thanh mảnh hay tấm mỏng đang thẳng bỗng cong ngang khi tải đạt tải tới hạn, thường thấp hơn nhiều so với tải làm vật liệu chảy. Với cột đàn hồi, tải tới hạn Euler P_cr = π²EI/(KL)² chỉ phụ thuộc độ cứng E·I và chiều dài hiệu dụng KL (do kiểu liên kết hai đầu), không phụ thuộc giới hạn bền.",
+    "en": "Sudden sideways instability of a slender member or thin plate under compression; for an elastic column the Euler load P_cr = π²EI/(KL)² depends on stiffness and effective length, not strength."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "euler_critical_load",
+     "value": "P_cr = π²·E·I / (K·L)²",
+     "unit": "N",
+     "src": "uw_me354_buckling",
+     "note": "E mô-đun đàn hồi (Pa), I mô-men quán tính NHỎ NHẤT của tiết diện (m⁴), L chiều dài (m), K hệ số chiều dài hiệu dụng"
+    },
+    {
+     "key": "k_pinned_pinned",
+     "value": 1.0,
+     "src": "uw_me354_buckling"
+    },
+    {
+     "key": "k_fixed_free",
+     "value": 2.0,
+     "src": "uw_me354_buckling"
+    },
+    {
+     "key": "k_fixed_fixed",
+     "value": 0.5,
+     "src": "uw_me354_buckling"
+    },
+    {
+     "key": "k_pinned_fixed",
+     "value": 0.699,
+     "src": "uw_me354_buckling",
+     "note": "P_cr = 2,046·π²EI/L²"
+    },
+    {
+     "key": "critical_stress",
+     "value": "σ_cr = π²E / (L_e/k)²",
+     "unit": "Pa",
+     "src": "uw_me354_buckling",
+     "note": "k = √(I/A) bán kính quán tính nhỏ nhất; L_e/k = độ mảnh"
+    },
+    {
+     "key": "transition_slenderness",
+     "value": "(L_e/k)_min = π·√(2E/σ_o)",
+     "src": "uw_me354_buckling",
+     "note": "mảnh hơn: Euler; ngắn hơn: vùng trung gian (parabol), cột rất ngắn thì chảy ở σ_o; tại chuyển tiếp σ = σ_o/2"
+    },
+    {
+     "key": "i35w_gusset_thickness",
+     "value": 0.5,
+     "unit": "in",
+     "src": "ntsb_har_08_03_i35w",
+     "note": "tấm nút U4, U10, L11 theo bản vẽ gốc (≈ 12,7 mm); chỉ cho ~½ sức kháng cần"
+    },
+    {
+     "key": "i35w_u10_free_edge",
+     "value": 30,
+     "unit": "in",
+     "src": "ntsb_har_08_03_i35w",
+     "note": "vượt giới hạn 48 × bề dày = 24 in của AASHO"
+    },
+    {
+     "key": "i35w_gusset_bowing",
+     "range": [
+      0.44,
+      0.99
+     ],
+     "unit": "in",
+     "src": "ntsb_har_08_03_i35w",
+     "note": "độ lệch mép tối đa ước từ ảnh 1999/2003 của 4 tấm U10 — oằn mép đã có từ nhiều năm, không được ghi nhận"
+    },
+    {
+     "key": "i35w_casualties",
+     "value": "13 chết, 145 bị thương",
+     "src": "ntsb_har_08_03_i35w",
+     "note": "1/8/2007"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "Tiết diện cột: chỉ ra trục quán tính nhỏ nhất (phía mỏng) — cột luôn cong về phía đó.",
+    "parts_order": [
+     "gối/liên kết hai đầu",
+     "thân cột hoặc tấm",
+     "mũi tên tải nén"
+    ],
+    "stages": [
+     "1. Cột thẳng, mũi tên nén ở hai đầu; ký hiệu liên kết (khớp tròn/ngàm gạch).",
+     "2. Tải tăng: cột vẫn thẳng, gần như không báo trước (có thể rung nhẹ).",
+     "3. Đạt P_cr: cột cong ngang đột ngột theo dạng oằn — khớp–khớp là một nửa sóng sin; ngàm–tự do cong như cần câu (đoạn dài 2L của nửa sóng, derived từ K = 2).",
+     "4. Biên độ tăng nhanh, cột gập/chảy tại chỗ cong nhất; tấm mỏng (tấm nút) thì mép tự do lượn sóng, phồng khỏi mặt phẳng rồi rách."
+    ],
+    "lod": {
+     "<80px": "một đường cong hình cung",
+     "80-400px": "cột cong + ký hiệu liên kết + mũi tên tải",
+     ">400px": "tấm nút có đinh tán, mép lượn sóng; thang đo độ lệch"
+    },
+    "motion": "Không cong dần tuyến tính: thẳng tới tải tới hạn rồi bật cong nhanh (dùng easing nhảy). Biên độ dạng nửa sóng sin, vị trí bụng ở giữa nhịp hiệu dụng.",
+    "colors": "Thép xám; mũi tên tải đỏ; đường dạng oằn lý tưởng nét đứt xanh lam mảnh.",
+    "pitfalls": [
+     "Không vẽ cột ngắn mập bị oằn — cột ngắn bị bẹp/chảy.",
+     "Cột cong về phía trục quán tính nhỏ nhất, không cong ngẫu nhiên.",
+     "Đừng cho cong dần từ lúc tải nhỏ.",
+     "Ngàm–ngàm: hai đầu giữ thẳng góc, chỉ giữa cong (nửa sóng dài 0,5L)."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Sập cầu I-35W, Minneapolis — tấm nút U10 oằn và đứt",
+     "date": "2007-08-01",
+     "agency": "NTSB",
+     "report": "HAR-08/03",
+     "src": "ntsb_har_08_03_i35w"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/law/euler_buckling",
+    "core/law/hookes_law",
+    "core/failure/design_error",
+    "core/failure/ductile_overload",
+    "civil/structure/truss_bridge",
+    "civil/structure/beam_bridge"
+   ],
+   "failures": [],
+   "sources": [
+    "uw_me354_buckling",
+    "ntsb_har_08_03_i35w"
+   ],
+   "tags": [
+    "oằn",
+    "mất ổn định",
+    "buckling",
+    "Euler",
+    "tải tới hạn",
+    "cột",
+    "chiều dài hiệu dụng",
+    "độ mảnh",
+    "slenderness",
+    "tấm nút",
+    "gusset plate",
+    "I-35W",
+    "sập cầu Minneapolis"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/cavitation",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "xâm thực",
+    "en": "cavitation"
+   },
+   "summary": {
+    "vi": "Xâm thực xảy ra khi chất lỏng chảy nhanh qua chỗ áp suất tụt xuống dưới áp suất hơi bão hoà: bọt hơi sinh ra, trôi vào vùng áp cao thì sụp, phát sóng xung kích và vi tia đập vào bề mặt. Lặp lại hàng triệu lần làm bề mặt rỗ, rồi khoét thành lỗ; nguy cơ đo bằng chỉ số xâm thực σ = (P − Pv)/(ρV²/2), σ càng nhỏ càng nguy hiểm.",
+    "en": "Vapour bubbles form where flowing liquid drops below vapour pressure and collapse in higher-pressure zones, sending shocks and micro-jets into the wall; the cavitation index σ = (P − Pv)/(ρV²/2) measures the risk."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cavitation_index",
+     "value": "σ = (P − Pv) / (ρ·V²/2)",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "P áp suất tại mặt dòng (khí quyển + độ sâu), Pv áp suất hơi, ρ khối lượng riêng, V vận tốc trung bình"
+    },
+    {
+     "key": "sigma_no_significant_damage",
+     "value": 0.5,
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "σ > 0,5: không kỳ vọng hỏng đáng kể cho máng tràn thường"
+    },
+    {
+     "key": "sigma_damage_possible",
+     "range": [
+      0.2,
+      0.5
+     ],
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "hỏng nếu có gồ ghề; < 0,2 chỉ sục khí mới ngăn được; vật cản lớn đột ngột có thể hỏng ở σ ≥ 1,0"
+    },
+    {
+     "key": "sigma_offset_inception",
+     "value": 1.8,
+     "src": "usbr_em42_cavitation",
+     "note": "gờ nhô đột ngột: không xâm thực khi σ > ~1,8; phát triển 0,3–1,8; siêu xâm thực < 0,3"
+    },
+    {
+     "key": "collapse_shock_pressure_ratio",
+     "value": 200,
+     "unit": "× áp suất môi trường",
+     "src": "usbr_em42_cavitation",
+     "note": "tại khoảng cách 2 bán kính bọt; bọt 0,1 mm ở độ sâu 2 m ≈ 24.200 kPa"
+    },
+    {
+     "key": "vortex_collapse_pressure",
+     "value": 1500,
+     "unit": "MPa",
+     "src": "usbr_em42_cavitation",
+     "note": "đo được trong lớp cắt sau cửa van; vết lõm tới 16 mm"
+    },
+    {
+     "key": "glen_canyon_tunnel_diameter",
+     "value": 41,
+     "unit": "ft",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "≈ 12,5 m; dốc 55°"
+    },
+    {
+     "key": "glen_canyon_hole",
+     "value": "sâu 35 ft × dài 134 ft × rộng 50 ft",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "≈ 10,7 × 40,8 × 15,2 m (derived đổi đơn vị); EM42 ghi hố sâu 11 m"
+    },
+    {
+     "key": "glen_canyon_sigma_at_damage",
+     "range": [
+      0.13,
+      0.14
+     ],
+     "src": "usbr_f3_spillway_cavitation"
+    },
+    {
+     "key": "glen_canyon_flow_per_spillway",
+     "value": 30000,
+     "unit": "ft³/s",
+     "src": "usbr_f3_spillway_cavitation"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt dọc dòng chảy sát thành: gờ nhỏ → vùng áp thấp ngay sau gờ → đám bọt → vùng sụp hạ lưu. Thành bê tông/kim loại gạch mặt cắt theo vật liệu.",
+    "parts_order": [
+     "dòng chảy (mũi tên)",
+     "gờ/gồ ghề trên thành",
+     "đám bọt hơi",
+     "bề mặt thành bị rỗ",
+     "lỗ khoét"
+    ],
+    "stages": [
+     "1. Dòng nhanh trơn qua thành; một gờ nhỏ (vd cặn canxit) nhô lên.",
+     "2. Sau gờ áp suất tụt: bọt trắng li ti sinh ra, trôi xuôi.",
+     "3. Bọt vào vùng áp cao thì bẹp, sụp; phóng to: bọt bẹp một phía, vi tia đâm vào thành, vòng sóng xung kích lan ra.",
+     "4. Giai đoạn ủ: thành lấm tấm rỗ; giai đoạn tăng tốc: lỗ dài, khoét sâu dần về phía hạ lưu (Glen Canyon: lỗ sâu 35 ft)."
+    ],
+    "lod": {
+     "<80px": "đám chấm trắng sau gờ",
+     "80-400px": "bọt + vùng rỗ sẫm trên thành",
+     ">400px": "inset bọt sụp có vi tia; bề mặt rỗ tổ ong"
+    },
+    "motion": "Bọt sinh ở vùng áp thấp, trôi theo dòng, co lại rất nhanh (1–2 frame) khi vào vùng áp cao; mỗi lần sụp nháy sáng nhỏ.",
+    "colors": "Nước xanh trong; bọt trắng; bê tông xám ấm; thép xám-xanh; vùng áp thấp có thể tô xanh nhạt (chỉ là lớp chú giải).",
+    "pitfalls": [
+     "Bọt xâm thực là hơi nước sinh do áp thấp, không phải bọt khí từ ngoài vào — đừng vẽ như sủi bọt sôi do nóng.",
+     "Hỏng nằm ở chỗ bọt SỤP (hạ lưu), không ở chỗ bọt sinh.",
+     "Không vẽ hố tròn đều — lỗ kéo dài theo hướng dòng."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Tràn đường hầm trái đập Glen Canyon bị xâm thực khoét lỗ",
+     "date": "1983 (tháng 6–9)",
+     "agency": "U.S. Bureau of Reclamation",
+     "report": "Engineering Monograph 42 (1990); Best Practices ch. F-3",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "tài liệu F-3 ghi nhầm 1993 trong thân bài"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/law/bernoulli",
+    "core/failure/erosion",
+    "core/material/concrete",
+    "chemical_process/component/centrifugal_pump",
+    "marine/component/propeller",
+    "renewable/machine/hydro_turbine_francis",
+    "civil/structure/gravity_dam"
+   ],
+   "failures": [
+    "core/failure/erosion"
+   ],
+   "sources": [
+    "usbr_f3_spillway_cavitation",
+    "usbr_em42_cavitation"
+   ],
+   "tags": [
+    "xâm thực",
+    "cavitation",
+    "bọt hơi",
+    "rỗ bề mặt",
+    "chỉ số xâm thực",
+    "cavitation index",
+    "đập tràn",
+    "spillway",
+    "Glen Canyon",
+    "cánh bơm rỗ",
+    "chân vịt rỗ",
+    "vi tia",
+    "microjet"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/corrosion",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "ăn mòn",
+    "en": "corrosion"
+   },
+   "summary": {
+    "vi": "Ăn mòn điện hoá cần đủ bốn điều kiện: anot (kim loại bị ăn), catot, chất điện ly và đường dẫn điện nối hai cực; thiếu một điều kiện (vd có màng sơn) thì dừng. Các dạng chính: ăn mòn đều, rỗ, theo biên hạt, tróc lớp, dạng sợi dưới sơn, galvanic giữa hai kim loại khác nhau, ăn mòn khe hở; kết hợp ứng suất thì thành nứt ăn mòn ứng suất hoặc mỏi ăn mòn.",
+    "en": "Electrochemical attack that needs an anode, a cathode, an electrolyte and an electrical path; forms include uniform, pitting, intergranular, exfoliation, filiform, galvanic and crevice corrosion."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "four_conditions",
+     "value": "anot + catot + chất điện ly + tiếp xúc điện",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "color_aluminium",
+     "value": "bột trắng đến xám",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "color_steel",
+     "value": "gỉ đỏ; sản phẩm sẫm màu hình thành trước",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "color_magnesium",
+     "value": "ụ trắng như tuyết, sơn phồng",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "color_copper",
+     "value": "lớp/bột xanh lam–xanh lục",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "filiform_humidity",
+     "range": [
+      78,
+      90
+     ],
+     "unit": "% RH",
+     "src": "faa_ac_43_4b_corrosion",
+     "note": "vệt dạng giun dưới sơn, khởi từ chỗ sơn hỏng"
+    },
+    {
+     "key": "galvanic_area_rule",
+     "value": "anot nhỏ + catot lớn → ăn mòn nhanh và nặng",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "inspection_interval",
+     "range": [
+      15,
+      90
+     ],
+     "unit": "ngày",
+     "src": "faa_ac_43_4b_corrosion",
+     "note": "môi trường khắc nghiệt 15, vừa 45, nhẹ 90 (máy bay)"
+    },
+    {
+     "key": "carlsbad_pipe_diameter",
+     "value": 30,
+     "unit": "in",
+     "src": "ntsb_par_03_01_carlsbad",
+     "note": "ống khí El Paso Natural Gas vỡ do ăn mòn trong; 12 người chết"
+    },
+    {
+     "key": "aloha_section_lost",
+     "value": 18,
+     "unit": "ft",
+     "src": "faa_ll_aloha_243",
+     "note": "≈ 5,5 m vỏ thân trên; ăn mòn do ẩm thấm vào mối ghép bong keo + mỏi nhiều điểm"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt thành kim loại: bề mặt bị ăn lõm vào (đều hoặc thành hố rỗ hình chén); tróc lớp: các lớp mỏng tách song song bề mặt; dạng sợi: vệt giun dưới lớp sơn.",
+    "parts_order": [
+     "lớp sơn/phủ",
+     "sản phẩm ăn mòn",
+     "kim loại nền",
+     "phía trong (chất lỏng/điện ly)"
+    ],
+    "stages": [
+     "1. Bề mặt có lớp phủ lành; giọt nước/muối (điện ly) đọng ở khe hoặc chỗ sơn trầy.",
+     "2. Bắt đầu: thép có đốm sẫm rồi gỉ đỏ; nhôm có bột trắng xám; đồng xanh lục.",
+     "3. Lan rộng/đào sâu: hố rỗ, thành mỏng dần (mặt cắt cho thấy bề dày giảm), sơn phồng, tróc lớp như trang sách.",
+     "4. Hỏng: thủng/rò hoặc vỡ dưới áp suất (ống Carlsbad), hoặc nứt từ hố rỗ."
+    ],
+    "lod": {
+     "<80px": "mảng màu gỉ trên bề mặt",
+     "80-400px": "mảng gỉ + vệt chảy + sơn bong",
+     ">400px": "hố rỗ, lớp tróc, vệt filiform; mặt cắt thành mỏng"
+    },
+    "motion": "Rất chậm (tháng–năm): dùng đồng hồ/lịch tua nhanh; vùng gỉ lan dần từ khe, chỗ đọng nước.",
+    "colors": "Thép: gỉ đỏ nâu (sẫm trước, đỏ sau); nhôm: trắng xám; magie: trắng; đồng/đồng thau: xanh lục–lam. Không dùng gỉ đỏ cho nhôm.",
+    "pitfalls": [
+     "Gỉ đỏ chỉ cho thép/gang.",
+     "Ăn mòn trong ống không thấy từ ngoài — dùng mặt cắt.",
+     "Galvanic: kim loại ÍT quý hơn bị ăn (anot), không phải cả hai."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Vỡ ống khí 30 in do ăn mòn trong, gần Carlsbad, New Mexico",
+     "date": "2000-08-19",
+     "agency": "NTSB",
+     "report": "PAR-03/01",
+     "src": "ntsb_par_03_01_carlsbad"
+    },
+    {
+     "name": "Aloha Airlines 243 — mối ghép chồng bong keo, ăn mòn và mỏi nhiều điểm",
+     "date": "1988-04-28",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-89/03",
+     "src": "faa_ll_aloha_243"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/hydrogen_embrittlement",
+    "core/failure/fretting",
+    "core/failure/fatigue",
+    "core/material/carbon_steel",
+    "core/material/aluminium_alloy",
+    "oil_gas_mining/structure/pipeline",
+    "chemical_process/component/piping"
+   ],
+   "failures": [
+    "core/failure/stress_corrosion_cracking"
+   ],
+   "sources": [
+    "faa_ac_43_4b_corrosion",
+    "ntsb_par_03_01_carlsbad",
+    "faa_ll_aloha_243"
+   ],
+   "tags": [
+    "ăn mòn",
+    "gỉ",
+    "rỉ sét",
+    "corrosion",
+    "rust",
+    "ăn mòn rỗ",
+    "pitting",
+    "ăn mòn galvanic",
+    "galvanic corrosion",
+    "tróc lớp",
+    "exfoliation",
+    "filiform",
+    "ăn mòn khe",
+    "crevice",
+    "ăn mòn đường ống",
+    "Carlsbad"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/creep",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "rão",
+    "en": "creep"
+   },
+   "summary": {
+    "vi": "Rão là biến dạng dẻo tăng dần theo thời gian dưới ứng suất thấp hơn giới hạn chảy, đáng kể khi nhiệt độ vượt khoảng 0,4 lần nhiệt độ nóng chảy tuyệt đối (T/Tm > ~0,4). Đường cong rão có ba giai đoạn: sơ cấp (tốc độ giảm), thứ cấp (tốc độ ổn định), tam cấp (tăng tốc, thắt cổ, đứt); vật liệu nóng chảy thấp như chì, keo epoxy, polyme rão ngay ở nhiệt độ phòng.",
+    "en": "Time-dependent plastic strain under stress below yield, significant above about 0.4 of the absolute melting temperature; primary, steady secondary and accelerating tertiary stages end in rupture."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "homologous_threshold",
+     "value": 0.4,
+     "unit": "T/Tm",
+     "src": "doitpoms_creep",
+     "note": "Princeton MAE324 cũng dùng 0,4 Tm"
+    },
+    {
+     "key": "steady_state_rate",
+     "value": "ε̇ = A·σⁿ·exp(−Q/RT)",
+     "src": "doitpoms_creep",
+     "note": "A hằng số, σ ứng suất, Q năng lượng hoạt hoá, R hằng số khí, T nhiệt độ tuyệt đối"
+    },
+    {
+     "key": "stress_exponent_diffusion",
+     "range": [
+      1,
+      2
+     ],
+     "src": "doitpoms_creep"
+    },
+    {
+     "key": "stress_exponent_dislocation",
+     "range": [
+      3,
+      6
+     ],
+     "src": "doitpoms_creep"
+    },
+    {
+     "key": "turbine_blade_temperature",
+     "value": 1000,
+     "unit": "°C",
+     "src": "doitpoms_creep",
+     "note": "cánh tuabin siêu hợp kim Ni, ứng suất ~100 MPa"
+    },
+    {
+     "key": "turbine_blade_stress",
+     "value": 100,
+     "unit": "MPa",
+     "src": "doitpoms_creep"
+    },
+    {
+     "key": "lead_homologous_at_300K",
+     "value": 0.5,
+     "src": "doitpoms_creep",
+     "note": "niken ~0,2 ở 300 K"
+    },
+    {
+     "key": "creep_strain_magnitude",
+     "value": "vài chục %",
+     "src": "doitpoms_creep",
+     "note": "biến dạng đàn hồi hiếm khi quá một phần nhỏ của 1%"
+    },
+    {
+     "key": "big_dig_ceiling_mass",
+     "value": 26,
+     "unit": "tấn",
+     "src": "ntsb_har_07_02_big_dig",
+     "note": "tấm trần bê tông + phụ kiện rơi; keo epoxy neo rão, bulông tuột; 1 người chết"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Bulông neo trong bê tông: lỗ khoan, lớp keo epoxy quanh thân bulông; gạch bê tông chấm-tam giác, keo màu hổ phách.",
+    "parts_order": [
+     "kết cấu đỡ",
+     "bulông neo / chi tiết chịu kéo",
+     "lớp keo hoặc vật liệu rão",
+     "tải treo"
+    ],
+    "stages": [
+     "1. Chi tiết chịu tải kéo lâu dài (cánh tuabin quay nóng, bulông treo trần); vạch mốc chiều dài ban đầu.",
+     "2. Sơ cấp → thứ cấp: dài ra rất chậm, đều (đồng hồ tua nhanh hàng năm; thước đo nhích từng chút).",
+     "3. Tam cấp: tốc độ tăng, thắt cổ cục bộ (kim loại) hoặc bulông trượt khỏi keo.",
+     "4. Đứt/tuột: tải rơi (tấm trần), hoặc cánh tuabin dài ra cọ vỏ rồi gãy."
+    ],
+    "lod": {
+     "<80px": "chi tiết dài ra + biểu tượng đồng hồ",
+     "80-400px": "đồ thị biến dạng–thời gian 3 đoạn cạnh hình chi tiết",
+     ">400px": "bulông tuột dần khỏi lớp keo, khe hở mm"
+    },
+    "motion": "Rất chậm, tuyến tính trong giai đoạn thứ cấp, tăng tốc ở cuối (đường cong hàm mũ); luôn kèm chỉ báo thời gian tua nhanh.",
+    "colors": "Siêu hợp kim xám ấm; nhiệt độ cao tô lớp phủ cam chỉ cho khí nóng quanh cánh; keo epoxy hổ phách; bê tông xám.",
+    "pitfalls": [
+     "Rão không xảy ra trong vài giây — đừng vẽ như kéo đứt.",
+     "Thép kết cấu ở nhiệt độ phòng không rão đáng kể; chì, thiếc hàn, polyme, keo thì có.",
+     "Biến dạng rão là vĩnh viễn, không đàn hồi trở lại khi bỏ tải."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Sập trần hầm nối I-90 (Big Dig), Boston — keo epoxy neo bị rão",
+     "date": "2006-07-10",
+     "agency": "NTSB",
+     "report": "HAR-07/02",
+     "src": "ntsb_har_07_02_big_dig"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/overheating",
+    "core/failure/ductile_overload",
+    "core/material/nickel_superalloy",
+    "core/material/polymer_plastic",
+    "aerospace/component/turbine_blade",
+    "mechanical/component/fastener_bolt"
+   ],
+   "failures": [],
+   "sources": [
+    "doitpoms_creep",
+    "princeton_mae324_creep_ductile",
+    "ntsb_har_07_02_big_dig"
+   ],
+   "tags": [
+    "rão",
+    "biến dạng rão",
+    "creep",
+    "từ biến",
+    "creep rupture",
+    "đứt rão",
+    "cánh tuabin",
+    "Norton",
+    "nhiệt độ đồng đẳng",
+    "homologous temperature",
+    "Big Dig",
+    "keo epoxy",
+    "sập trần hầm"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/design_error",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "lỗi thiết kế",
+    "en": "design error"
+   },
+   "summary": {
+    "vi": "Lỗi thiết kế là hỏng có gốc từ khâu thiết kế: tính thiếu tải hay khả năng chịu lực, giả định sai về cách vật được dùng, hoặc đổi chi tiết mà không kiểm lại đường truyền lực. Chi tiết làm đúng bản vẽ vẫn hỏng khi tải thật chạm vào điểm yếu; hình thức hỏng cuối cùng vẫn là một cơ chế cơ học (oằn, quá tải, mỏi), nên khi vẽ phải cho thấy đường truyền lực và điểm yếu.",
+    "en": "Failure rooted in the design itself — under-calculated capacity, wrong assumptions about use, or an unchecked detail change; the physical end is still buckling, overload or fatigue."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "hyatt_casualties",
+     "value": "113 chết, 186 bị thương",
+     "src": "nist_nbs_bss143_hyatt",
+     "note": "17/7/1981, Kansas City"
+    },
+    {
+     "key": "hyatt_load_change",
+     "value": 2,
+     "unit": "×",
+     "src": "nist_nbs_bss143_hyatt",
+     "note": "đổi một thanh treo liên tục thành hai thanh làm tải qua liên kết tầng 4 gần như gấp đôi"
+    },
+    {
+     "key": "hyatt_original_capacity_vs_code",
+     "value": 60,
+     "unit": "%",
+     "src": "nist_nbs_bss143_hyatt",
+     "note": "khả năng tới hạn liên kết theo thiết kế gốc chỉ ~60% mức luật xây dựng yêu cầu"
+    },
+    {
+     "key": "hyatt_load_at_collapse_vs_code",
+     "value": 31,
+     "unit": "%",
+     "src": "nist_nbs_bss143_hyatt"
+    },
+    {
+     "key": "hyatt_hanger_rod_diameter",
+     "value": 32,
+     "unit": "mm",
+     "src": "nist_nbs_bss143_hyatt",
+     "note": "1 1/4 in"
+    },
+    {
+     "key": "i35w_gusset_resistance_ratio",
+     "value": 0.5,
+     "src": "ntsb_har_08_03_i35w",
+     "note": "tấm nút U10 dày 0,5 in chỉ cho ~½ sức kháng cần; D/C về cắt > 2"
+    },
+    {
+     "key": "tk981_latch_actuator_stroke",
+     "value": "277,5 mm thay vì 297 mm",
+     "src": "faa_ll_dc10_tk981",
+     "note": "móc cửa hầm hàng chưa qua điểm chết; chốt khoá hụt 1,6 mm"
+    },
+    {
+     "key": "comet_safe_life_target",
+     "value": 10000,
+     "unit": "chu kỳ",
+     "src": "faa_ll_comet",
+     "note": "Comet sản xuất chỉ đạt ~1.000 chu kỳ; cửa sổ gần vuông tập trung ứng suất"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Sơ đồ đường truyền lực (mũi tên) qua liên kết; so sánh 'thiết kế gốc' và 'bản làm thật' cạnh nhau.",
+    "parts_order": [
+     "tải",
+     "đường truyền lực",
+     "liên kết/điểm yếu",
+     "gối đỡ"
+    ],
+    "stages": [
+     "1. Bản vẽ: đường truyền lực vẽ bằng mũi tên xanh, điểm yếu chưa lộ.",
+     "2. Khoanh điểm yếu (vd đai ốc tầng 4 Hyatt phải đỡ cả hai sàn; tấm nút 0,5 in; cửa sổ góc vuông).",
+     "3. Tải thật tăng (đám đông, vật liệu thi công, chu kỳ điều áp) — mũi tên dày dần.",
+     "4. Cơ chế hỏng cơ học diễn ra tại đúng điểm yếu (thanh tuột qua dầm hộp, tấm nút oằn, nứt mỏi từ góc cửa)."
+    ],
+    "lod": {
+     "<80px": "biểu tượng bản vẽ + dấu X đỏ ở điểm yếu",
+     "80-400px": "sơ đồ hai phương án cạnh nhau với mũi tên tải",
+     ">400px": "chi tiết liên kết: đai ốc, long đen, dầm hộp, đường hàn"
+    },
+    "motion": "Mũi tên tải dày dần/nhấp nháy ở điểm yếu; sau đó chuyển sang hoạt cảnh cơ chế hỏng tương ứng (xem mục oằn/quá tải/mỏi).",
+    "colors": "Bản vẽ nền giấy xanh nhạt nét trắng; đường lực xanh lam; điểm yếu đỏ; kết cấu thép xám.",
+    "pitfalls": [
+     "Không quy lỗi bằng hình người kỹ sư — hãy cho thấy vật lý của điểm yếu.",
+     "Hyatt: hai thanh treo lệch nhau ở dầm tầng 4, không phải một thanh dài.",
+     "Phân biệt với lỗi bảo dưỡng: ở đây chi tiết làm đúng (hoặc theo) bản vẽ."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Sập cầu đi bộ khách sạn Hyatt Regency, Kansas City",
+     "date": "1981-07-17",
+     "agency": "National Bureau of Standards",
+     "report": "NBS BSS 143 (1982)",
+     "src": "nist_nbs_bss143_hyatt"
+    },
+    {
+     "name": "Sập cầu I-35W, Minneapolis — tấm nút thiết kế mỏng",
+     "date": "2007-08-01",
+     "agency": "NTSB",
+     "report": "HAR-08/03",
+     "src": "ntsb_har_08_03_i35w"
+    },
+    {
+     "name": "Turkish Airlines TK981 — cửa hầm hàng DC-10",
+     "date": "1974-03-03",
+     "agency": "Commission of Inquiry (Pháp)",
+     "src": "faa_ll_dc10_tk981"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/buckling",
+    "core/failure/ductile_overload",
+    "core/failure/fatigue",
+    "core/failure/maintenance_error",
+    "civil/structure/truss_bridge",
+    "mechanical/component/fastener_bolt"
+   ],
+   "failures": [],
+   "sources": [
+    "nist_nbs_bss143_hyatt",
+    "ntsb_har_08_03_i35w",
+    "faa_ll_dc10_tk981",
+    "faa_ll_comet"
+   ],
+   "tags": [
+    "lỗi thiết kế",
+    "sai thiết kế",
+    "design error",
+    "design flaw",
+    "Hyatt Regency",
+    "cầu đi bộ sập",
+    "walkway collapse",
+    "I-35W",
+    "DC-10 cửa hầm hàng",
+    "Comet cửa sổ vuông",
+    "đường truyền lực",
+    "load path"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/ductile_overload",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "quá tải dẻo",
+    "en": "ductile overload"
+   },
+   "summary": {
+    "vi": "Quá tải dẻo là khi tải vượt giới hạn bền của vật liệu dẻo: chi tiết chảy, dãn dài, thắt cổ cục bộ rồi đứt, để lại biến dạng nhìn thấy rõ. Mặt gãy kéo điển hình dạng chén–nón: vùng giữa gần vuông góc lực kéo, viền ngoài nghiêng khoảng 45° (môi trượt) nơi ứng suất cắt lớn nhất.",
+    "en": "A one-time load beyond the strength of a ductile material: yielding, necking and a cup-and-cone fracture with 45° shear lips and obvious distortion."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "shear_lip_angle",
+     "value": 45,
+     "unit": "°",
+     "src": "tms_fatigue_fracture_mueller",
+     "note": "viền nghiêng 45°, giữa 90° với trục kéo"
+    },
+    {
+     "key": "signs",
+     "value": "thắt cổ, mặt chén–nón, môi trượt, biến dạng thô",
+     "src": "tms_fatigue_fracture_mueller"
+    },
+    {
+     "key": "aa191_crack_total",
+     "value": 13,
+     "unit": "in",
+     "src": "ntsb_aar_79_17",
+     "note": "mặt bích vách sau giá treo: đoạn mỏi ở đầu, phần sau gãy nhanh do quá ứng suất; văn bản số hoá nhoè — cần đối chiếu"
+    },
+    {
+     "key": "hyatt_connection_failure",
+     "value": "thanh treo tuột qua cánh dưới và trên dầm hộp; cánh xoay lên, bụng chảy cục bộ, mối hàn dọc đứt",
+     "src": "nist_nbs_bss143_hyatt"
+    },
+    {
+     "key": "center_plane_angle",
+     "value": 90,
+     "unit": "°",
+     "src": "princeton_mae324_ductile_fracture_glossary",
+     "note": "vùng giữa vuông góc trục kéo (90°); viền nghiêng 45° so với trục kéo — chén–nón"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Mặt cắt dọc thanh tại cổ thắt: đường viền cong thu hẹp; mặt gãy chén–nón nhìn nghiêng.",
+    "parts_order": [
+     "chi tiết chịu tải",
+     "vùng thắt cổ",
+     "mặt gãy chén (nửa lõm)",
+     "mặt gãy nón (nửa lồi)"
+    ],
+    "stages": [
+     "1. Thanh thẳng, vạch chia đều trên thân, mũi tên kéo.",
+     "2. Dãn dài đều: các vạch giãn cách đều nhau.",
+     "3. Thắt cổ ở một chỗ: đường kính co lại, vạch ở đó giãn mạnh.",
+     "4. Đứt: một nửa chén lõm, một nửa nón lồi viền 45°; hai nửa không còn khít lại với nhau. Uốn quá tải: cong vĩnh viễn, rách xé."
+    ],
+    "lod": {
+     "<80px": "thanh co thắt rồi đứt",
+     "80-400px": "cổ thắt rõ + hai đầu đứt có vai nghiêng",
+     ">400px": "mặt gãy xám xỉn sợi, môi trượt 45°"
+    },
+    "motion": "Chậm hơn gãy giòn: dãn dài thấy được qua nhiều frame, thắt cổ tăng tốc ở cuối, đứt rồi hai nửa đàn hồi giật lùi nhẹ.",
+    "colors": "Thép xám; mặt gãy xám xỉn dạng sợi (không sáng lấm tấm như gãy giòn); mũi tên lực đỏ.",
+    "pitfalls": [
+     "Không vẽ mặt gãy phẳng sắc như gãy giòn.",
+     "Hai nửa không khớp lại được vì đã biến dạng.",
+     "Không có vân sò — trừ khi vết nứt mỏi có trước (như AA191: mỏi trước, quá tải sau)."
+    ]
+   },
+   "cases": [
+    {
+     "name": "American Airlines 191 — vách sau giá treo: nứt do bảo dưỡng, phần cuối gãy quá ứng suất",
+     "date": "1979-05-25",
+     "agency": "NTSB",
+     "report": "AAR-79-17",
+     "src": "ntsb_aar_79_17"
+    },
+    {
+     "name": "Hyatt Regency — liên kết dầm hộp chảy dẻo, thanh treo tuột qua",
+     "date": "1981-07-17",
+     "agency": "NBS",
+     "report": "BSS 143",
+     "src": "nist_nbs_bss143_hyatt"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/brittle_fracture",
+    "core/failure/fatigue",
+    "core/failure/buckling",
+    "core/law/hookes_law",
+    "core/material/carbon_steel",
+    "mechanical/component/fastener_bolt"
+   ],
+   "failures": [],
+   "sources": [
+    "tms_fatigue_fracture_mueller",
+    "princeton_mae324_creep_ductile",
+    "ntsb_aar_79_17",
+    "nist_nbs_bss143_hyatt",
+    "princeton_mae324_ductile_fracture_glossary"
+   ],
+   "tags": [
+    "quá tải",
+    "quá tải dẻo",
+    "đứt dẻo",
+    "gãy dẻo",
+    "ductile fracture",
+    "overload",
+    "thắt cổ",
+    "necking",
+    "chén nón",
+    "cup and cone",
+    "môi trượt",
+    "shear lip"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/failure/electrical_short",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "chập điện",
+    "en": "short circuit"
+   },
+   "summary": {
+    "vi": "Chập điện (ngắn mạch) là khi dòng đi tắt qua một đường điện trở rất thấp thay vì qua tải — do cách điện hỏng, dị vật, nước hay tiếp điểm bẩn; dòng tăng vọt, sinh nhiệt lớn và thường kèm hồ quang. Hồ quang có thể nóng hơn điểm nóng chảy của đồng, làm kim loại hoá hơi, đốt vật liệu quanh đó; trong pin lithium-ion, ngắn mạch bên trong một tế bào có thể gây thoát nhiệt lan sang tế bào bên cạnh.",
+    "en": "Current takes an unintended low-resistance path, surging and heating; arcs can melt copper and ignite surroundings, and an internal short in a lithium-ion cell can trigger thermal runaway."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "arc_gas_temperature",
+     "value": 19400,
+     "unit": "°C",
+     "src": "osha_arc_flash",
+     "note": ">35.000 °F; kèm chớp sáng, tiếng nổ, sóng chấn động, mảnh nóng"
+    },
+    {
+     "key": "arc_vs_copper",
+     "value": "nhiệt cục bộ của hồ quang có thể vượt điểm nóng chảy của đồng",
+     "src": "faa_ll_swissair_111"
+    },
+    {
+     "key": "b787_battery_cells",
+     "value": 8,
+     "src": "ntsb_air_14_01_787_battery",
+     "note": "nối tiếp, 2 hàng × 4; LiCoO2"
+    },
+    {
+     "key": "b787_battery_voltage",
+     "value": 29.6,
+     "unit": "V",
+     "src": "ntsb_air_14_01_787_battery",
+     "note": "3,7 V mỗi tế bào; 75 Ah"
+    },
+    {
+     "key": "b787_flames",
+     "value": 3,
+     "unit": "in",
+     "src": "ntsb_air_14_01_787_battery",
+     "note": "hai ngọn lửa ~3 in ở đầu nối phía trước"
+    },
+    {
+     "key": "b787_decomposition_temp",
+     "value": 550,
+     "unit": "°F",
+     "src": "ntsb_air_14_01_787_battery",
+     "note": "nhiệt độ phân huỷ thấp nhất của vật liệu quanh tế bào 5–8"
+    },
+    {
+     "key": "twa800_intruding_voltage",
+     "value": 115,
+     "unit": "VAC",
+     "src": "faa_ll_twa_800",
+     "note": "ngắn mạch ngoài bồn cho điện áp cao vào dây FQIS điện áp thấp"
+    },
+    {
+     "key": "twa800_aged_probe_arc_voltage",
+     "value": 50,
+     "unit": "V",
+     "src": "faa_ll_twa_800",
+     "note": "đầu đo FQIS lúc chứng nhận phóng ở 2.000 V, sau >30 năm chỉ 50 V"
+    },
+    {
+     "key": "twa800_fatalities",
+     "value": 230,
+     "src": "faa_ll_twa_800"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt dây: lõi đồng, lớp cách điện; ở chỗ hỏng vỏ bị thủng/chảy, lõi lộ ra chạm vật dẫn khác. Pin: mặt cắt tế bào cuộn điện cực, màng ngăn.",
+    "parts_order": [
+     "vỏ bọc/ống",
+     "lớp cách điện",
+     "lõi dẫn",
+     "đường dòng tắt",
+     "tải bị bỏ qua"
+    ],
+    "stages": [
+     "1. Mạch bình thường: dòng (chấm sáng) chạy chậm qua dây tới tải.",
+     "2. Cách điện hỏng/dị vật/nước nối tắt hai dây — đường dòng mới ngắn hơn, bỏ qua tải.",
+     "3. Dòng tăng vọt (chấm chạy nhanh, dày), dây nóng; hồ quang chớp trắng–xanh tím, kim loại bắn tia, khói.",
+     "4. Hậu quả: aptomat/cầu chì ngắt hoặc lửa bén vật liệu xung quanh; pin: tế bào phồng, vỏ toác, lan nhiệt sang tế bào kế."
+    ],
+    "lod": {
+     "<80px": "tia lửa điện + khói",
+     "80-400px": "hai dây chạm nhau, chớp hồ quang, vỏ cháy đen",
+     ">400px": "giọt đồng chảy tròn ở đầu dây, vỏ cách điện than hoá"
+    },
+    "motion": "Hồ quang nháy không đều (2–4 frame sáng/tối), tia kim loại bay đường parabol rơi theo trọng lực; khói bốc lên.",
+    "colors": "Đồng cam-đỏ đồng; cách điện theo màu dây (trắng/vàng); hồ quang lõi trắng, quầng xanh lam–tím; vật cháy đen; lửa cam.",
+    "pitfalls": [
+     "Ngắn mạch: dòng KHÔNG đi qua tải nữa — đèn/máy tắt trong khi dây nóng.",
+     "Hồ quang không phải ngọn lửa cam; lửa là hậu quả.",
+     "Không vẽ tia sét lớn ngoằn ngoèo cho điện hạ áp."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Cháy pin APU lithium-ion Boeing 787 của JAL tại Boston — ngắn mạch trong tế bào",
+     "date": "2013-01-07",
+     "agency": "NTSB",
+     "report": "AIR-14/01",
+     "src": "ntsb_air_14_01_787_battery"
+    },
+    {
+     "name": "TWA 800 — ngắn mạch đưa 115 VAC vào dây đo nhiên liệu, nổ bồn cánh giữa (khả dĩ)",
+     "date": "1996-07-17",
+     "agency": "NTSB",
+     "report": "báo cáo tai nạn NTSB (trang FAA đính kèm PDF; số hiệu chưa kiểm)",
+     "src": "faa_ll_twa_800"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/insulation_breakdown",
+    "core/failure/overheating",
+    "core/law/ohms_law",
+    "core/law/joule_heating",
+    "electronics/component/lithium_ion_cell",
+    "electronics/incident/thermal_runaway",
+    "electrical_power/component/circuit_breaker"
+   ],
+   "failures": [
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "osha_arc_flash",
+    "faa_ll_swissair_111",
+    "ntsb_air_14_01_787_battery",
+    "faa_ll_twa_800",
+    "faa_ll_united_811"
+   ],
+   "tags": [
+    "chập điện",
+    "ngắn mạch",
+    "chạm chập",
+    "short circuit",
+    "hồ quang",
+    "arc flash",
+    "arcing",
+    "tia lửa điện",
+    "pin cháy",
+    "thoát nhiệt",
+    "thermal runaway",
+    "TWA 800",
+    "Boeing 787 pin"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/erosion",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "xói mòn",
+    "en": "erosion"
+   },
+   "summary": {
+    "vi": "Xói mòn là mất vật liệu dần do bề mặt bị dòng chất lỏng tốc độ cao, hạt rắn, giọt mưa hoặc bọt xâm thực đập vào liên tục. Vết xói thường lõm, nhẵn hoặc rỗ theo hướng dòng và tập trung ở chỗ dòng đổi hướng hay va thẳng (cút ống, mép trước cánh, hạ lưu của gờ).",
+    "en": "Progressive material loss from impinging high-speed liquid, solid particles, raindrops or collapsing cavitation bubbles, concentrated where the flow turns or strikes."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "glen_canyon_hole_depth",
+     "value": 35,
+     "unit": "ft",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "lỗ xâm thực lớn nhất trong sa thạch mềm dưới tràn hầm Glen Canyon, 1983"
+    },
+    {
+     "key": "glen_canyon_hole_length",
+     "value": 134,
+     "unit": "ft",
+     "src": "usbr_f3_spillway_cavitation"
+    },
+    {
+     "key": "glen_canyon_hole_width",
+     "value": 50,
+     "unit": "ft",
+     "src": "usbr_f3_spillway_cavitation"
+    },
+    {
+     "key": "glen_canyon_cavitation_index_at_initiation",
+     "range": [
+      0.13,
+      0.14
+     ],
+     "unit": "",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "σ tại chỗ khởi hỏng; bê tông thường có thể hỏng khi σ 0,2–0,5"
+    },
+    {
+     "key": "cavitation_erosion_sequence",
+     "value": "ủ (rỗ bề mặt) → tăng tốc → lỗ dài kéo về hạ lưu",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": "dòng đập vào đầu hạ lưu của lỗ làm lỗ dài thêm"
+    },
+    {
+     "key": "hole_fill_rule_1960",
+     "value": 12,
+     "unit": "mm",
+     "src": "usbr_em42_cavitation",
+     "note": "thực hành 1960: trám lỗ > 12 mm khi vận tốc > 30 m/s"
+    },
+    {
+     "key": "hole_fill_rule_velocity",
+     "value": 30,
+     "unit": "m/s",
+     "src": "usbr_em42_cavitation"
+    },
+    {
+     "key": "surry_elbow_nominal_wall",
+     "value": 0.5,
+     "unit": "in",
+     "src": "nrc_in86_106_surry_feedwater",
+     "note": "ống hút nước cấp 18 in, thép carbon A-234 WPB, Surry 2, 1986"
+    },
+    {
+     "key": "surry_elbow_wall_eroded_general",
+     "value": 0.25,
+     "unit": "in",
+     "src": "nrc_in86_106_surry_feedwater",
+     "note": "thành mòn đều còn khoảng 0,25 in; chỗ mỏng nhất cục bộ ~1/16 in"
+    },
+    {
+     "key": "surry_bulk_velocity",
+     "value": 17,
+     "unit": "ft/s",
+     "src": "nrc_in86_106_s1_surry_cause",
+     "note": "vận tốc dòng trung bình nhánh 18 in"
+    },
+    {
+     "key": "elbow_local_velocity_factor",
+     "range": [
+      2,
+      3
+     ],
+     "unit": "× vận tốc trung bình",
+     "src": "nrc_in86_106_s1_surry_cause",
+     "note": "vận tốc cục bộ trong cút so với dòng trung bình (thí nghiệm)"
+    },
+    {
+     "key": "fac_peak_temperature_range",
+     "range": [
+      250,
+      340
+     ],
+     "unit": "F",
+     "src": "nrc_in86_106_s1_surry_cause",
+     "note": "thép carbon; ngoài dải tốc độ giảm nhanh"
+    },
+    {
+     "key": "chromium_effect",
+     "value": 4,
+     "unit": "× chịu tốt hơn",
+     "src": "nrc_in86_106_s1_surry_cause",
+     "note": "thép 2 1/4 Cr-1 Mo so với thép carbon (kinh nghiệm thực địa)"
+    },
+    {
+     "key": "wind_blade_tip_speed_nrel_5mw",
+     "value": 82,
+     "unit": "m/s",
+     "src": "wes_barfknecht_2024_rain_erosion",
+     "note": "tốc độ đầu cánh tuabin gió tham chiếu; mưa va mép trước gây xói; IEA 15 MW: 95 m/s"
+    },
+    {
+     "key": "wind_blade_tip_speed_iea_15mw",
+     "value": 95,
+     "unit": "m/s",
+     "src": "wes_barfknecht_2024_rain_erosion"
+    },
+    {
+     "key": "rain_erosion_damage_exponent",
+     "range": [
+      5.7,
+      16.92
+     ],
+     "unit": "",
+     "src": "wes_barfknecht_2024_rain_erosion",
+     "note": "số mũ β giữa tốc độ va chạm và tuổi thọ lớp phủ, tuỳ thiết bị thử; chênh nhỏ về vận tốc → chênh lớn về tuổi thọ"
+    },
+    {
+     "key": "aircraft_rain_erosion",
+     "value": "bề mặt máy bay chịu xói do mưa cần lớp phủ chuyên dụng; vệ sinh bằng hơi nước cũng làm xói sơn",
+     "src": "faa_ac_43_4b_corrosion"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt thành ống/cánh: bề dày mỏng dần ở phía dòng đập vào (lưng cút ống, mép trước), phía kia nguyên.",
+    "parts_order": [
+     "dòng mang hạt/giọt",
+     "bề mặt bị đập",
+     "lớp phủ",
+     "kim loại nền"
+    ],
+    "stages": [
+     "1. Dòng (mũi tên + hạt/giọt) đập vào bề mặt ở chỗ đổi hướng.",
+     "2. Lớp phủ/sơn mòn trước, lộ nền.",
+     "3. Nền lõm dần theo hướng dòng, bề mặt nhám hoặc vân sóng.",
+     "4. Thành mỏng tới mức thủng hoặc vỡ dưới áp."
+    ],
+    "lod": {
+     "<80px": "vệt mòn sáng ở chỗ dòng đập",
+     "80-400px": "mặt cắt thành mỏng dần",
+     ">400px": "vân sóng/rỗ theo hướng dòng"
+    },
+    "motion": "Hạt/giọt bay theo dòng, va vào bề mặt rồi văng; bề dày giảm từ từ (tua nhanh).",
+    "colors": "Kim loại bị xói lộ sáng hơn vùng phủ; bê tông lộ cốt liệu; dòng nước xanh trong.",
+    "pitfalls": [
+     "Xói tập trung ở chỗ dòng đập/đổi hướng, không đều khắp.",
+     "Phân biệt với ăn mòn: xói là cơ học (thường không có sản phẩm gỉ đọng lại).",
+     "Xói–ăn mòn (FAC) ở ống nhà máy điện: thành mỏng đều khắp một vùng dòng nhanh (lưng cút) rồi vỡ mảng; bên trong sạch, không có lớp gỉ dày.",
+     "Xâm thực (cavitation) là một cơ chế riêng (bọt sụp), xem mục xâm thực; ở đây chỉ dùng như một nguồn xói."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Vỡ ống nước cấp do xói mòn–ăn mòn, Surry Unit 2",
+     "date": "1986-12-09",
+     "agency": "U.S. NRC",
+     "report": "Information Notice 86-106 (16/12/1986) và Supplement 1 (13/2/1987)",
+     "src": "nrc_in86_106_surry_feedwater",
+     "note": "4 công nhân chết; thành cút 0,5 in mòn còn ~0,25 in; ăn mòn do dòng chảy (FAC), không phải xâm thực"
+    },
+    {
+     "name": "Xói do xâm thực tràn hầm Glen Canyon",
+     "date": "1983",
+     "agency": "U.S. Bureau of Reclamation",
+     "report": "EM42 (Falvey 1990); Best Practices F-3",
+     "src": "usbr_f3_spillway_cavitation",
+     "note": ""
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/cavitation",
+    "core/failure/wear",
+    "core/failure/corrosion",
+    "chemical_process/component/piping",
+    "chemical_process/component/centrifugal_pump",
+    "aerospace/component/compressor_stage",
+    "renewable/component/wind_blade"
+   ],
+   "failures": [],
+   "sources": [
+    "usbr_f3_spillway_cavitation",
+    "usbr_em42_cavitation",
+    "faa_ac_43_4b_corrosion",
+    "nrc_in86_106_surry_feedwater",
+    "nrc_in86_106_s1_surry_cause",
+    "wes_barfknecht_2024_rain_erosion"
+   ],
+   "tags": [
+    "xói mòn",
+    "xói",
+    "erosion",
+    "mài mòn do hạt",
+    "solid particle erosion",
+    "xói do mưa",
+    "rain erosion",
+    "xói cút ống",
+    "ăn mòn do dòng chảy",
+    "flow-accelerated corrosion"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/failure/fatigue",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "mỏi",
+    "en": "fatigue"
+   },
+   "summary": {
+    "vi": "Mỏi là hỏng do tải lặp lại nhiều chu kỳ ở mức ứng suất thấp hơn giới hạn bền: vết nứt khởi ở chỗ tập trung ứng suất (lỗ, góc vuông, khuyết tật, vết xước), mỗi chu kỳ nhích thêm một chút, tới khi phần tiết diện còn lại quá nhỏ thì gãy tức thời. Mặt gãy có vùng mỏi nhẵn với vân sò (beach marks) đồng tâm quanh gốc nứt và một vùng gãy cuối sần; tốc độ lan nứt theo định luật Paris da/dN = C(ΔK)^n.",
+    "en": "Cracks grow a little each load cycle below the static strength, starting at stress raisers, until the remaining section snaps; the fracture shows smooth beach-marked fatigue zone plus a rough final-fracture zone."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "paris_law",
+     "value": "da/dN = C·(ΔK)^n",
+     "src": "tms_fatigue_fracture_mueller",
+     "note": "n ≈ 3 thép, 3–4 nhôm"
+    },
+    {
+     "key": "paris_exponent_steel",
+     "value": 3,
+     "src": "tms_fatigue_fracture_mueller"
+    },
+    {
+     "key": "paris_exponent_aluminium",
+     "range": [
+      3,
+      4
+     ],
+     "src": "tms_fatigue_fracture_mueller"
+    },
+    {
+     "key": "beach_marks",
+     "value": "thấy bằng mắt thường, do tốc độ lan nứt thay đổi (ngừng/khởi động lại)",
+     "src": "tms_fatigue_fracture_mueller"
+    },
+    {
+     "key": "striations",
+     "value": "chỉ thấy dưới SEM; mỗi vân = một chu kỳ tải",
+     "src": "tms_fatigue_fracture_mueller"
+    },
+    {
+     "key": "fatigue_plane",
+     "value": 90,
+     "unit": "°",
+     "src": "tms_fatigue_fracture_mueller",
+     "note": "≈ vuông góc ứng suất kéo; không có môi trượt ở vùng mỏi; nhiều gốc → vết bậc (ratchet marks)"
+    },
+    {
+     "key": "miner_sum_at_failure",
+     "value": 1,
+     "src": "tms_fatigue_fracture_mueller"
+    },
+    {
+     "key": "aloha_cycles",
+     "value": 89680,
+     "unit": "chu kỳ",
+     "src": "faa_ll_aloha_243"
+    },
+    {
+     "key": "ua232_crack_length",
+     "value": 0.5,
+     "unit": "in",
+     "src": "faa_ll_united_232",
+     "note": "ở lần kiểm thẩm thấu cuối, 760 chu kỳ trước tai nạn; đĩa đã chạy 15.503 chu kỳ"
+    },
+    {
+     "key": "comet_tank_test_cycles",
+     "value": 3060,
+     "unit": "chu kỳ",
+     "src": "faa_ll_comet",
+     "note": "1.230 chuyến bay + 1.830 chu kỳ bể nước; vỡ ở góc cửa gần vuông"
+    },
+    {
+     "key": "ci611_main_crack",
+     "value": 15.1,
+     "unit": "in",
+     "src": "faa_ll_china_611",
+     "note": "vết nứt xuyên thành; liên tục ≥ 71 in trước khi vỡ; ngưỡng mất bền ~58 in; 22 năm sau sửa chữa sai"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "Cận cảnh mặt gãy nhìn thẳng: vùng mỏi nhẵn, màu tối/đổi màu, vân sò cong lồi hướng ra xa gốc; vùng gãy cuối sần sáng; gốc nứt đánh dấu bằng mũi tên nhỏ ở mép.",
+    "parts_order": [
+     "chi tiết",
+     "chỗ tập trung ứng suất (lỗ đinh, góc cửa)",
+     "vùng mỏi có vân sò",
+     "vùng gãy cuối"
+    ],
+    "stages": [
+     "1. Chi tiết nguyên, tải lặp (mũi tên lên xuống + bộ đếm chu kỳ); chỗ tập trung ứng suất được khoanh.",
+     "2. Vết nứt rất nhỏ khởi tại đó, không biến dạng thấy được.",
+     "3. Nứt dài dần qua hàng nghìn chu kỳ (bộ đếm chạy nhanh); trên mặt gãy hình thành các vòng vân sò đồng tâm quanh gốc; nhiều lỗ đinh có thể nứt nối nhau (multiple site damage).",
+     "4. Tiết diện còn lại không chịu nổi → gãy tức thời một lần (như gãy giòn hoặc dẻo), chi tiết tách rời."
+    ],
+    "lod": {
+     "<80px": "đường nứt mảnh từ một lỗ/góc",
+     "80-400px": "vết nứt + bộ đếm chu kỳ; mặt gãy hai vùng màu",
+     ">400px": "vân sò đồng tâm, vết bậc ở nhiều gốc, vùng gãy cuối sần"
+    },
+    "motion": "Mỗi chu kỳ tải vết nứt nhích một đoạn rất nhỏ (tăng dần theo da/dN ∝ ΔK^n — càng dài càng nhanh); kết thúc bằng gãy tức thời 1–2 frame.",
+    "colors": "Nhôm xám bạc / thép xám-xanh; vùng mỏi tối hơn hoặc ngả nâu (oxy hoá theo thời gian); vùng gãy cuối sáng mới; vết nứt đen.",
+    "pitfalls": [
+     "Vân sò là vòng cung đồng tâm quanh gốc, không phải sọc song song thẳng.",
+     "Vân mỏi (striations) chỉ thấy dưới kính hiển vi điện tử — không vẽ ở cảnh mắt thường.",
+     "Không cho vùng mỏi có biến dạng hay thắt cổ.",
+     "Gốc nứt luôn ở chỗ tập trung ứng suất hoặc khuyết tật, không ở giữa mặt phẳng trơn."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Aloha Airlines 243 — mỏi nhiều điểm ở mối ghép chồng, mất 18 ft vỏ thân",
+     "date": "1988-04-28",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-89/03",
+     "src": "faa_ll_aloha_243"
+    },
+    {
+     "name": "United Airlines 232 — nứt mỏi từ khuyết tật đĩa quạt titan",
+     "date": "1989-07-19",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-90/06",
+     "src": "faa_ll_united_232"
+    },
+    {
+     "name": "Comet G-ALYP (BOAC 781) — mỏi khoang điều áp tại cửa sổ ADF",
+     "date": "1954-01-10",
+     "agency": "Royal Aircraft Establishment / Bộ Giao thông Anh",
+     "src": "faa_ll_comet"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/law/paris_law",
+    "core/law/basquin_sn",
+    "core/law/miner_rule",
+    "core/law/stress_intensity",
+    "core/failure/fretting",
+    "core/failure/corrosion",
+    "core/failure/resonance_failure",
+    "mechanical/component/connecting_rod",
+    "aerospace/component/turbine_blade",
+    "aerospace/incident/uncontained_engine_failure"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/ductile_overload"
+   ],
+   "sources": [
+    "tms_fatigue_fracture_mueller",
+    "faa_ll_aloha_243",
+    "faa_ll_united_232",
+    "faa_ll_comet",
+    "faa_ll_china_611",
+    "faa_ll_jal_123"
+   ],
+   "tags": [
+    "mỏi",
+    "mỏi kim loại",
+    "nứt mỏi",
+    "fatigue",
+    "metal fatigue",
+    "fatigue crack",
+    "vân sò",
+    "beach marks",
+    "vân mỏi",
+    "striations",
+    "đường cong S-N",
+    "chu kỳ tải",
+    "Comet",
+    "Aloha 243",
+    "United 232"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/fretting",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "mòn rung (fretting)",
+    "en": "fretting"
+   },
+   "summary": {
+    "vi": "Mòn rung (fretting) xảy ra ở hai mặt ghép tưởng như cố định nhưng chịu rung nên trượt qua lại với biên độ rất nhỏ: ma sát phá lớp màng oxit bảo vệ, sinh mài mòn và rỗ nặng; mảnh vụn oxit kẹt lại làm mòn thêm. Vết rỗ do fretting là chỗ tập trung ứng suất, có thể khởi nứt mỏi (mỏi rung, fretting fatigue) ở mối ghép bulông, đinh tán, ổ lắp chặt, chân cánh tuabin.",
+    "en": "Small-amplitude oscillating slip between clamped surfaces wears away protective oxide films, causing abrasive wear and pitting that can seed fatigue cracks."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "mechanism",
+     "value": "rung → hai mặt cọ → phá màng bảo vệ → mòn mài + rỗ nặng",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "minimum_slip_amplitude_inch",
+     "value": 4e-08,
+     "unit": "in",
+     "src": "fsf_amb_1998_fretting",
+     "note": "chuyển động qua lại nhỏ tới mức này đã được chứng minh gây fretting (tương đương 1e-7 mm) — chỉ để nói 'cực nhỏ', không vẽ theo số"
+    },
+    {
+     "key": "minimum_slip_amplitude_mm",
+     "value": 1e-07,
+     "unit": "mm",
+     "src": "fsf_amb_1998_fretting"
+    },
+    {
+     "key": "third_body_debris",
+     "value": "vụn mòn kẹt lại giữa hai mặt (vật thể thứ ba), dễ oxi hoá do nhiệt ma sát; bôi trơn hoặc mài thêm tuỳ cặp kim loại",
+     "src": "fsf_amb_1998_fretting"
+    },
+    {
+     "key": "fretting_fatigue_stress_level",
+     "value": "nứt mỏi do fretting lan ở ứng suất rất thấp, dưới giới hạn mỏi",
+     "src": "fsf_amb_1998_fretting"
+    },
+    {
+     "key": "residual_stress_fatigue_loss",
+     "value": 35,
+     "unit": "% (tối đa)",
+     "src": "fsf_amb_1998_fretting",
+     "note": "ứng suất dư kéo từ gia công có thể giảm sức bền mỏi tới mức này (nguồn nói chung, không riêng fretting)"
+    },
+    {
+     "key": "related_corrosion_fatigue",
+     "value": "mỏi ăn mòn thường khởi từ vết rỗ; có thể hỏng dưới giới hạn mỏi đo trong không khí",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "swa1380_dovetail_shim",
+     "value": "CFM56-7B: tấm đệm hợp kim 718 phủ mỗi chân cánh quạt để chống fretting mặt đĩa; đĩa Ti-6-4; chân cánh phủ đồng–niken–indi, phun bi",
+     "src": "ntsb_aar_19_03_swa1380",
+     "note": "minh hoạ biện pháp chống fretting ở chân cánh; NTSB kết luận nguyên nhân SWA 1380 là nứt mỏi chu kỳ thấp, không quy cho fretting"
+    },
+    {
+     "key": "swa1380_dovetail_relube_interval_cycles",
+     "value": 3000,
+     "unit": "chu kỳ",
+     "src": "ntsb_aar_19_03_swa1380",
+     "note": "chu kỳ tra mỡ lại chân cánh trước sự cố (hoặc 5,000 giờ); sau đó rút còn 1,600 chu kỳ"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt mối ghép (hai tấm + bulông/đinh tán): vùng tiếp xúc giữa hai mặt phóng to; mũi tên rung hai chiều rất ngắn.",
+    "parts_order": [
+     "tấm trên",
+     "vùng tiếp xúc (màng oxit, mảnh vụn)",
+     "tấm dưới",
+     "bulông/đinh tán"
+    ],
+    "stages": [
+     "1. Mối ghép kẹp chặt; mặt tiếp xúc có màng oxit mỏng.",
+     "2. Rung: hai mặt trượt qua lại biên độ cực nhỏ (mũi tên ↔ ngắn, phóng to inset).",
+     "3. Màng oxit vỡ, mảnh vụn oxit tích ở mép vùng tiếp xúc; mặt bị rỗ, nhám.",
+     "4. Từ vết rỗ khởi nứt mỏi, lan vào tấm (xem mục mỏi)."
+    ],
+    "lod": {
+     "<80px": "không vẽ riêng — dùng biểu tượng rung ở mối ghép",
+     "80-400px": "vệt sẫm quanh đầu đinh/mép mối ghép",
+     ">400px": "inset vùng tiếp xúc: rỗ, mảnh vụn, vết nứt chớm"
+    },
+    "motion": "Rung biên độ rất nhỏ, tần số cao (rung mỗi frame vài px); vụn tích dần.",
+    "colors": "Kim loại nền theo vật liệu; mảnh vụn oxit sẫm (với thép là nâu đỏ sẫm — chưa có nguồn cho màu cụ thể, dùng màu oxit chung của vật liệu).",
+    "pitfalls": [
+     "Biên độ trượt cực nhỏ — không vẽ hai tấm trượt xa nhau.",
+     "Khác với mòn trượt thường (mục mòn): ở đây mối ghép vốn được coi là cố định.",
+     "Hay gặp ở: đinh tán lỏng nối vỏ–khung, chân cánh tuabin/quạt, ổ lăn, bản lề điều khiển — vẽ vụn oxit tích ở mép vùng tiếp xúc."
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/failure/fatigue",
+    "core/failure/wear",
+    "core/failure/corrosion",
+    "core/failure/resonance_failure",
+    "mechanical/component/fastener_bolt",
+    "mechanical/component/rolling_bearing",
+    "aerospace/component/turbine_blade",
+    "biomedical/component/artificial_joint"
+   ],
+   "failures": [],
+   "sources": [
+    "faa_ac_43_4b_corrosion",
+    "fsf_amb_1998_fretting",
+    "ntsb_aar_19_03_swa1380"
+   ],
+   "tags": [
+    "mòn rung",
+    "fretting",
+    "fretting corrosion",
+    "ăn mòn cọ xát",
+    "fretting fatigue",
+    "mỏi rung",
+    "mối ghép rung",
+    "chân cánh tuabin"
+   ],
+   "checked": "2026-11-30",
+   "cases": [
+    {
+     "name": "Southwest 1380 — chân cánh quạt CFM56-7B (chống fretting bằng đệm, nứt mỏi chu kỳ thấp ở dovetail)",
+     "date": "2018-04-17",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-19/03",
+     "src": "ntsb_aar_19_03_swa1380",
+     "note": "không phải vụ do fretting; dùng làm ví dụ vị trí hay xảy ra fretting. Chưa tìm được báo cáo chính thức quy nguyên nhân chính cho fretting."
+    }
+   ]
+  },
+  {
+   "id": "core/failure/hydrogen_embrittlement",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "giòn hydro",
+    "en": "hydrogen embrittlement"
+   },
+   "summary": {
+    "vi": "Giòn hydro là khi hydro nguyên tử thấm vào kim loại cường độ cao (từ ăn mòn, mạ điện, tẩy axit hoặc môi trường khí hydro) làm vật liệu mất dẻo và nứt ở ứng suất thấp hơn bình thường. Đặc trưng nguy hiểm: nứt có thể xuất hiện chậm, vài giờ đến vài ngày sau khi chi tiết chịu tải, và gãy có dáng giòn.",
+    "en": "Atomic hydrogen from corrosion, plating or acid pickling enters high-strength alloys and causes delayed cracking at reduced stress, often hours or days after loading."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "hydrogen_sources",
+     "value": "hydro nguyên tử từ ăn mòn, mạ điện, tẩy axit (pickling)",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "delay",
+     "value": "nứt thường xuất hiện vài giờ đến vài ngày sau khi chịu tải",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "susceptible",
+     "value": "hợp kim cường độ cao; chất tẩy sơn có axit gây giòn hydro ở thép cường độ cao và một số thép không gỉ",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "three_conditions",
+     "value": "vật liệu nhạy + có hydro + ứng suất kéo cao",
+     "src": "mtc_tbpoc_a354_report"
+    },
+    {
+     "key": "high_strength_threshold",
+     "value": 150,
+     "unit": "ksi",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "thép trên mức này có cấu trúc kim loại có ái lực với hydro (theo báo cáo TBPOC)"
+    },
+    {
+     "key": "a354bd_max_bulk_hardness",
+     "value": 39,
+     "unit": "HRC",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "quy định A354 BD; các thanh hỏng chênh độ cứng lớn tâm–mép"
+    },
+    {
+     "key": "hot_dip_galvanizing_bath_temperature",
+     "value": 850,
+     "unit": "°F",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "nhúng kẽm nóng chảy ~850 °F; hydro trong thép bị nhốt dưới lớp kẽm"
+    },
+    {
+     "key": "bay_bridge_rods_failed",
+     "value": 32,
+     "unit": "thanh",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "trong 96 thanh neo đường kính 3 in, gãy 8–14/3/2013, vài ngày sau khi căng"
+    },
+    {
+     "key": "bay_bridge_rods_total",
+     "value": 96,
+     "unit": "thanh",
+     "src": "mtc_tbpoc_a354_report"
+    },
+    {
+     "key": "bay_bridge_rod_diameter",
+     "value": 3,
+     "unit": "in",
+     "src": "mtc_tbpoc_a354_report"
+    },
+    {
+     "key": "bay_bridge_preload_initial",
+     "value": 0.75,
+     "unit": "Fu",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "Fu = cường độ kéo tối thiểu quy định; lực tụt về 0.68 Fu; hạ xuống 0.45 Fu sau sự cố"
+    },
+    {
+     "key": "bay_bridge_preload_final",
+     "value": 0.68,
+     "unit": "Fu",
+     "src": "mtc_tbpoc_a354_report"
+    },
+    {
+     "key": "bay_bridge_charpy_range",
+     "range": [
+      13.5,
+      17.7
+     ],
+     "unit": "ft-lb",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "độ dai va đập Charpy thấp của thanh hỏng"
+    },
+    {
+     "key": "fracture_path",
+     "value": "gãy theo biên hạt ở chân ren; vi cấu trúc không đồng nhất (ferit, peclit xen giữa martensit)",
+     "src": "mtc_tbpoc_a354_report"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt bulông/chi tiết thép cường độ cao: chấm hydro nhỏ khuếch tán từ bề mặt vào, tụ ở vùng ứng suất cao (chân ren, đáy rãnh).",
+    "parts_order": [
+     "lớp mạ/bề mặt",
+     "nguyên tử hydro (chấm nhỏ)",
+     "kim loại nền",
+     "vết nứt"
+    ],
+    "stages": [
+     "1. Chi tiết được mạ/tẩy axit hoặc ở môi trường ăn mòn: nguyên tử H (chấm trắng nhỏ) bám bề mặt.",
+     "2. H khuếch tán vào trong, dồn về chân ren/đáy rãnh nơi ứng suất kéo cao.",
+     "3. Chi tiết chịu tải bình thường; sau một khoảng trễ (đồng hồ: giờ → ngày) nứt nhỏ xuất hiện.",
+     "4. Gãy đột ngột dáng giòn ở tải thấp hơn thiết kế."
+    ],
+    "lod": {
+     "<80px": "bulông gãy ở chân ren",
+     "80-400px": "chấm H khuếch tán + vết nứt chân ren",
+     ">400px": "inset mạng tinh thể với nguyên tử H nhỏ chen giữa"
+    },
+    "motion": "Chấm H trôi chậm ngẫu nhiên vào trong; khoảng trễ thời gian rõ trước khi nứt.",
+    "colors": "Thép xám-xanh; lớp mạ cadmi/kẽm bạc ánh vàng nhạt (không có nguồn cụ thể — dùng màu lớp mạ chung); chấm H trắng nhỏ.",
+    "pitfalls": [
+     "Không vẽ bọt khí to — hydro ở dạng nguyên tử, vô hình; chấm chỉ là ký hiệu.",
+     "Gãy dáng giòn, không thắt cổ.",
+     "Có độ trễ — không gãy ngay khi siết.",
+     "Thanh bulông cường độ cao đứt sau vài ngày kể từ lúc siết căng: gãy theo biên hạt ở chân ren, không thắt cổ."
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/failure/brittle_fracture",
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/corrosion",
+    "mechanical/component/fastener_bolt",
+    "core/material/carbon_steel"
+   ],
+   "failures": [],
+   "sources": [
+    "faa_ac_43_4b_corrosion",
+    "mtc_tbpoc_a354_report"
+   ],
+   "tags": [
+    "giòn hydro",
+    "hydrogen embrittlement",
+    "nứt do hydro",
+    "hydrogen cracking",
+    "nứt chậm",
+    "delayed fracture",
+    "bulông gãy",
+    "mạ điện",
+    "tẩy axit"
+   ],
+   "checked": "2026-11-30",
+   "cases": [
+    {
+     "name": "Thanh neo A354 BD gãy ở nhịp đông cầu Bay Bridge (trụ E2)",
+     "date": "2013-03",
+     "agency": "TBPOC (Caltrans/BATA/CTC) — báo cáo của chủ đầu tư, không phải cơ quan điều tra độc lập",
+     "report": "Report on the A354 Grade BD High-Strength Steel Rods ... With Findings and Decisions (2013)",
+     "src": "mtc_tbpoc_a354_report",
+     "note": "cơ chế (giòn hydro trong thép hay hydro môi trường) còn tranh luận ở các báo cáo ngoài"
+    }
+   ]
+  },
+  {
+   "id": "core/failure/insulation_breakdown",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "đánh thủng cách điện",
+    "en": "insulation breakdown"
+   },
+   "summary": {
+    "vi": "Đánh thủng cách điện là khi lớp cách điện không còn chịu nổi điện trường và để dòng xuyên qua, thường kết thúc bằng hồ quang. Nó hiếm khi đến tức thời: bọt khí nhỏ phóng điện cục bộ, cây điện phân nhánh lan từ chỗ trường tập trung, vệt dẫn (tracking) bò trên bề mặt bẩn ẩm, cùng lão hoá nhiệt (mỗi +10 °C tuổi thọ giảm một nửa) và hư cơ học (nứt, cọ) dần mở đường dẫn.",
+    "en": "Insulation fails to withstand the field and lets current through, usually ending in an arc; partial discharges, electrical treeing, surface tracking, thermal ageing and mechanical damage open the path gradually."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "air_dielectric_strength",
+     "value": 31,
+     "unit": "kV/cm",
+     "src": "arxiv_dielectric_insulation_hv",
+     "note": "không khí khô (≈ 3,1 kV/mm); ẩm và bẩn làm giảm"
+    },
+    {
+     "key": "paschen",
+     "value": "V_B phụ thuộc p·d, có cực tiểu cho mỗi chất khí",
+     "src": "arxiv_dielectric_insulation_hv"
+    },
+    {
+     "key": "polyimide_tape_25um_breakdown",
+     "value": 7800,
+     "unit": "V",
+     "src": "arxiv_dielectric_insulation_hv"
+    },
+    {
+     "key": "thermal_ageing_rule",
+     "value": "+10 °C → tuổi thọ giảm một nửa",
+     "src": "arxiv_dielectric_insulation_hv",
+     "note": "Montsinger: tốc độ suy giảm gấp đôi mỗi 8 °C; Arrhenius"
+    },
+    {
+     "key": "thermal_class_life",
+     "value": 20000,
+     "unit": "h",
+     "src": "arxiv_dielectric_insulation_hv",
+     "note": "cấp nhiệt độ: mức dưới đó tuổi thọ > 20.000 h (IEC 60216-1)"
+    },
+    {
+     "key": "swissair_arced_segments",
+     "value": 20,
+     "src": "faa_ll_swissair_111",
+     "note": "đoạn dây có vết hồ quang; 8 thuộc IFEN"
+    },
+    {
+     "key": "swissair_polyimide_share",
+     "value": 95,
+     "unit": "%",
+     "src": "tsb_a98h0003_swissair",
+     "note": ">95% dây vùng cháy là polyimide BXS7007, loại kém chống arc tracking hơn"
+    },
+    {
+     "key": "twa800_aged_arc_voltage",
+     "value": 50,
+     "unit": "V",
+     "src": "faa_ll_twa_800",
+     "note": "đầu đo FQIS cũ phóng hồ quang ở 50 V so với 2.000 V khi mới"
+    },
+    {
+     "key": "apollo1_cabin_atmosphere",
+     "value": 16.7,
+     "unit": "psia",
+     "src": "nasa_apollo204_findings",
+     "note": "100% oxy; nguồn bắt lửa khả dĩ là hồ quang dây điện gần ECU"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt cáp: lõi, lớp cách điện (trong suốt nhạt để thấy bên trong), màn chắn, vỏ. Cây điện vẽ bên trong lớp cách điện; tracking vẽ trên mặt ngoài.",
+    "parts_order": [
+     "vỏ ngoài",
+     "màn chắn",
+     "lớp cách điện",
+     "lõi dẫn"
+    ],
+    "stages": [
+     "1. Cách điện lành: đường sức điện trường đều giữa lõi và màn chắn.",
+     "2. Khuyết tật: bọt khí, vết xước/cọ, ẩm bẩn bề mặt, hoặc lão hoá do nóng (vỏ ngả màu, nứt).",
+     "3. Phóng điện cục bộ nhấp nháy trong bọt; cây điện phân nhánh mảnh lan dần từ lõi/điểm nhọn; hoặc vệt than hoá bò trên bề mặt.",
+     "4. Đường dẫn nối hai điện cực → đánh thủng: hồ quang, lỗ cháy xuyên vỏ, dây chập (xem mục chập điện)."
+    ],
+    "lod": {
+     "<80px": "tia chớp nhỏ ở dây",
+     "80-400px": "vết cháy đen xuyên vỏ dây",
+     ">400px": "cây điện phân nhánh trong khối cách điện; vệt tracking ngoằn ngoèo"
+    },
+    "motion": "Phóng điện cục bộ: chớp tím rất nhỏ lặp lại; cây điện mọc thêm nhánh theo thời gian (tua nhanh); đánh thủng cuối cùng là một chớp lớn.",
+    "colors": "Cách điện theo vật liệu (polyimide vàng hổ phách, PE trắng sữa, sứ trắng); cây điện và tracking nâu–đen than; phóng điện tím–xanh.",
+    "pitfalls": [
+     "Phóng điện cục bộ không nối hai điện cực — đừng vẽ thành tia xuyên suốt.",
+     "Cây điện mảnh, phân nhánh như rễ — không phải vết nứt thẳng.",
+     "Độ bền điện môi không khí giảm mạnh khi ẩm/bẩn."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Swissair 111 — hồ quang dây trên trần buồng lái làm cháy chăn cách nhiệt MPET",
+     "date": "1998-09-02",
+     "agency": "Transportation Safety Board of Canada",
+     "report": "A98H0003",
+     "src": "tsb_a98h0003_swissair"
+    },
+    {
+     "name": "Apollo 1 (AS-204) — hồ quang dây điện trong khoang 100% oxy",
+     "date": "1967-01-27",
+     "agency": "NASA Apollo 204 Review Board",
+     "src": "nasa_apollo204_findings"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/electrical_short",
+    "core/failure/overheating",
+    "electrical_power/component/insulator",
+    "electrical_power/component/transformer",
+    "electrical_power/incident/transformer_fire",
+    "electrical_power/component/transmission_line"
+   ],
+   "failures": [
+    "core/failure/electrical_short"
+   ],
+   "sources": [
+    "arxiv_dielectric_insulation_hv",
+    "faa_ll_swissair_111",
+    "tsb_a98h0003_swissair",
+    "faa_ll_twa_800",
+    "nasa_apollo204_findings"
+   ],
+   "tags": [
+    "đánh thủng cách điện",
+    "hỏng cách điện",
+    "insulation breakdown",
+    "dielectric breakdown",
+    "phóng điện cục bộ",
+    "partial discharge",
+    "cây điện",
+    "electrical treeing",
+    "tracking",
+    "phóng điện bề mặt",
+    "lão hoá cách điện",
+    "dây điện hồ quang",
+    "Swissair 111",
+    "Apollo 1"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/maintenance_error",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "lỗi bảo dưỡng",
+    "en": "maintenance error"
+   },
+   "summary": {
+    "vi": "Lỗi bảo dưỡng là hỏng do việc bảo dưỡng tạo ra hoặc bỏ sót: lắp sai chi tiết, quên lắp lại, làm theo quy trình tự chế, kéo dài chu kỳ bôi trơn/kiểm tra, sửa chữa không theo sổ tay, hoặc bàn giao ca thiếu. Máy thường vẫn chạy bình thường một thời gian sau đó, rồi hỏng bằng một cơ chế cơ học (quá tải, mỏi, mòn) tại đúng chỗ bị can thiệp.",
+    "en": "Failures introduced or missed by maintenance — wrong parts, missing fasteners, unapproved procedures, extended intervals, improper repairs, poor shift handover — that surface later through a mechanical failure mode."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "ba5390_bolts_total",
+     "value": 90,
+     "src": "aaib_g_bjrt_1992",
+     "note": "bulông giữ kính chắn gió trái"
+    },
+    {
+     "key": "ba5390_bolts_undersize",
+     "value": 84,
+     "src": "aaib_g_bjrt_1992",
+     "note": "nhỏ hơn quy định ~0,026 in đường kính (≈ 0,66 mm); 6 bulông khác ngắn 0,1 in"
+    },
+    {
+     "key": "ba5390_undersize_diameter",
+     "value": 0.026,
+     "unit": "in",
+     "src": "aaib_g_bjrt_1992"
+    },
+    {
+     "key": "ba5390_altitude",
+     "value": 17300,
+     "unit": "ft",
+     "src": "aaib_g_bjrt_1992"
+    },
+    {
+     "key": "cont2574_missing_screws",
+     "value": 47,
+     "src": "faa_ll_continental_2574",
+     "note": "vít mặt trên mép trước cánh ổn định ngang trái; tháo ca 2, không bàn giao; 14 chết"
+    },
+    {
+     "key": "alaska261_thread_worn",
+     "value": 90,
+     "unit": "%",
+     "src": "faa_ll_alaska_261",
+     "note": "bề dày ren đai ốc Acme đã mòn; chu kỳ bôi trơn bị kéo dài"
+    },
+    {
+     "key": "jal123_fatalities",
+     "value": 520,
+     "src": "faa_ll_jal_123",
+     "note": "sửa vách áp suất sau sai: tấm nối cắt đôi, 1 hàng đinh chịu tải"
+    },
+    {
+     "key": "ci611_years_after_repair",
+     "value": 22,
+     "unit": "năm",
+     "src": "faa_ll_china_611"
+    },
+    {
+     "key": "aa191_fatalities",
+     "value": 273,
+     "src": "faa_ll_american_191_fatalities",
+     "note": "271 trên máy bay + 2 dưới đất = 273 (tự tính); tháo lắp động cơ–giá treo bằng xe nâng",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "Inset so sánh 'đúng' và 'sai' cạnh nhau: bulông đúng/bulông nhỏ, tấm nối liền/cắt đôi, hàng vít đủ/trống.",
+    "parts_order": [
+     "chi tiết được can thiệp",
+     "chi tiết lắp/sửa sai (khoanh đỏ)",
+     "cụm lắp ráp",
+     "máy hoàn chỉnh"
+    ],
+    "stages": [
+     "1. Cảnh bảo dưỡng: hangar đêm, thợ, phiếu công việc, bàn giao ca.",
+     "2. Chi tiết sai/thiếu được lắp (inset phóng to, khác biệt rất nhỏ so với đúng).",
+     "3. Máy chạy bình thường một thời gian (lịch/bộ đếm chuyến bay chạy) — không có dấu hiệu.",
+     "4. Hỏng tại đúng chỗ can thiệp: kính bung, mép trước rời, giá treo gãy, ren tuốt, vách vỡ."
+    ],
+    "lod": {
+     "<80px": "biểu tượng cờ lê + dấu X ở chi tiết",
+     "80-400px": "inset đúng/sai cạnh nhau",
+     ">400px": "thước đo cho thấy chênh lệch 0,026 in"
+    },
+    "motion": "Cắt cảnh theo thời gian; cảnh hỏng cuối dùng cơ chế tương ứng (quá tải/mỏi/mòn).",
+    "colors": "Hangar ánh đèn vàng; chi tiết sai viền đỏ; chi tiết đúng viền xanh lá (chỉ chú giải).",
+    "pitfalls": [
+     "Khác biệt chi tiết sai thường không thấy bằng mắt — phải có inset phóng to/ thước.",
+     "Đừng cho hỏng ngay khi lắp; thường có độ trễ.",
+     "Phân biệt với lỗi thiết kế: chi tiết/quy trình lệch khỏi tài liệu được duyệt."
+    ]
+   },
+   "cases": [
+    {
+     "name": "British Airways 5390 — kính chắn gió bung do bulông sai cỡ",
+     "date": "1990-06-10",
+     "agency": "UK AAIB",
+     "report": "Aircraft Accident Report 1/92",
+     "src": "aaib_g_bjrt_1992"
+    },
+    {
+     "name": "Continental Express 2574 — 47 vít mép trước không lắp lại",
+     "date": "1991-09-11",
+     "agency": "NTSB",
+     "report": "AAR-92/04 (theo tên tệp báo cáo)",
+     "src": "faa_ll_continental_2574"
+    },
+    {
+     "name": "American Airlines 191 — tháo lắp động cơ bằng xe nâng làm nứt giá treo",
+     "date": "1979-05-25",
+     "agency": "NTSB",
+     "report": "AAR-79-17",
+     "src": "faa_ll_american_191"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/design_error",
+    "core/failure/wear",
+    "core/failure/fatigue",
+    "core/failure/ductile_overload",
+    "mechanical/component/fastener_bolt"
+   ],
+   "failures": [],
+   "sources": [
+    "aaib_g_bjrt_1992",
+    "faa_ll_continental_2574",
+    "faa_ll_american_191",
+    "faa_ll_alaska_261",
+    "faa_ll_jal_123",
+    "faa_ll_china_611",
+    "faa_ll_american_191_fatalities"
+   ],
+   "tags": [
+    "lỗi bảo dưỡng",
+    "sai bảo dưỡng",
+    "maintenance error",
+    "lắp sai",
+    "quên lắp",
+    "bàn giao ca",
+    "shift handover",
+    "sửa chữa sai",
+    "improper repair",
+    "bulông sai cỡ",
+    "BA 5390",
+    "American 191",
+    "Alaska 261",
+    "JAL 123"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/failure/overheating",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "quá nhiệt",
+    "en": "overheating"
+   },
+   "summary": {
+    "vi": "Quá nhiệt là khi nhiệt độ của chi tiết, dầu bôi trơn hay cách điện vượt mức vật liệu chịu được: kim loại mất bền và rão nhanh, dầu có thể tự bốc cháy, cách điện lão hoá nhanh (mỗi +10 °C tuổi thọ giảm một nửa). Nguồn nhiệt thường là ma sát khi thiếu bôi trơn, dòng điện quá lớn, rò dầu/nhiên liệu bốc cháy hoặc làm mát hỏng; hậu quả hay dây chuyền sang hỏng khác.",
+    "en": "Temperature beyond what a part, lubricant or insulation tolerates: metals weaken and creep, oil can auto-ignite and insulation ages fast, often cascading into other failures."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "oil_autoignition",
+     "value": 280,
+     "unit": "°C",
+     "src": "faa_ll_qantas_32",
+     "note": "dầu có thể tự cháy ở chỉ 280 °C; buồng ổ trục Trent 900 vượt 365 °C"
+    },
+    {
+     "key": "bearing_chamber_temperature",
+     "value": 365,
+     "unit": "°C",
+     "src": "faa_ll_qantas_32"
+    },
+    {
+     "key": "qf32_disc_burst_delay",
+     "value": 4,
+     "unit": "s",
+     "src": "faa_ll_qantas_32",
+     "note": "đĩa tuabin IP vỡ ~4 s sau khi tay truyền động bị lửa nung yếu và gãy"
+    },
+    {
+     "key": "qf32_stub_pipe_min_wall",
+     "range": [
+      0.5,
+      0.7
+     ],
+     "unit": "mm",
+     "src": "faa_ll_qantas_32",
+     "note": "bề dày tối thiểu sửa từ 0,5 lên 0,7 mm"
+    },
+    {
+     "key": "insulation_ageing",
+     "value": "+10 °C → tuổi thọ giảm một nửa",
+     "src": "arxiv_dielectric_insulation_hv"
+    },
+    {
+     "key": "superalloy_blade_service",
+     "value": 1000,
+     "unit": "°C",
+     "src": "doitpoms_creep",
+     "note": "cánh tuabin siêu hợp kim Ni làm việc gần mức này — quá nhiệt thêm làm rão tăng theo exp(−Q/RT)"
+    },
+    {
+     "key": "b787_decomposition_temp",
+     "value": 550,
+     "unit": "°F",
+     "src": "ntsb_air_14_01_787_battery",
+     "note": "vật liệu quanh tế bào pin hỏng"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt cụm ổ trục/động cơ với lớp phủ màu nhiệt độ (chú giải) — không đổi màu chính kim loại.",
+    "parts_order": [
+     "nguồn nhiệt (ma sát, dòng, lửa dầu)",
+     "chi tiết bị nung",
+     "vật liệu xung quanh",
+     "hệ làm mát"
+    ],
+    "stages": [
+     "1. Bình thường: dòng dầu/làm mát chạy, nhiệt độ ổn định (thanh đo xanh).",
+     "2. Nguồn nhiệt bất thường: thiếu dầu, rò dầu phun sương, dòng quá lớn.",
+     "3. Vùng nóng lan rộng (lớp phủ vàng → cam → đỏ), khói; dầu tự bốc cháy ở ~280 °C.",
+     "4. Chi tiết mềm, mất bền: trục gãy, đĩa vượt tốc vỡ, cách điện cháy, pin thoát nhiệt."
+    ],
+    "lod": {
+     "<80px": "biểu tượng nhiệt kế đỏ + khói",
+     "80-400px": "lớp phủ màu nhiệt trên chi tiết",
+     ">400px": "thang nhiệt độ có số (280 °C dầu tự cháy, 365 °C buồng ổ trục)"
+    },
+    "motion": "Màu nhiệt lan từ nguồn ra theo dẫn nhiệt (chậm, mềm); khói bốc lên; khi chi tiết gãy thì chuyển sang cơ chế cơ học.",
+    "colors": "Theo art bible: nóng = cam/đỏ chỉ cho khí/lớp phủ nhiệt; kim loại giữ màu vật liệu. Vài trăm °C chưa làm kim loại phát sáng rõ — không tô kim loại tự phát sáng đỏ.",
+    "pitfalls": [
+     "Không cho mọi thứ đỏ rực — dầu tự cháy ở ~280 °C khi kim loại chưa phát sáng.",
+     "Quá nhiệt thường là bước giữa của chuỗi hỏng; hãy vẽ cả nguồn nhiệt và hậu quả."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Qantas 32 — ống dầu nứt, cháy dầu trong buồng ổ trục nung gãy trục, đĩa tuabin IP vỡ",
+     "date": "2010-11-04",
+     "agency": "Australian Transport Safety Bureau (ATSB)",
+     "report": "báo cáo ATSB (trang FAA liên kết; số hiệu chưa kiểm)",
+     "src": "faa_ll_qantas_32"
+    },
+    {
+     "name": "Cháy pin Boeing 787 JAL tại Boston",
+     "date": "2013-01-07",
+     "agency": "NTSB",
+     "report": "AIR-14/01",
+     "src": "ntsb_air_14_01_787_battery"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/creep",
+    "core/failure/insulation_breakdown",
+    "core/failure/electrical_short",
+    "core/failure/wear",
+    "core/law/joule_heating",
+    "core/law/fourier_conduction",
+    "electronics/incident/thermal_runaway",
+    "aerospace/incident/uncontained_engine_failure",
+    "mechanical/component/plain_bearing",
+    "automotive/component/radiator"
+   ],
+   "failures": [
+    "core/failure/creep"
+   ],
+   "sources": [
+    "faa_ll_qantas_32",
+    "arxiv_dielectric_insulation_hv",
+    "doitpoms_creep",
+    "ntsb_air_14_01_787_battery"
+   ],
+   "tags": [
+    "quá nhiệt",
+    "quá nóng",
+    "overheating",
+    "nóng máy",
+    "cháy dầu",
+    "oil fire",
+    "tự bốc cháy",
+    "autoignition",
+    "kẹt ổ do nóng",
+    "Qantas 32",
+    "thoát nhiệt",
+    "lão hoá nhiệt"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/resonance_failure",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "hỏng do cộng hưởng",
+    "en": "resonance failure"
+   },
+   "summary": {
+    "vi": "Hỏng do cộng hưởng xảy ra khi một nguồn kích thích (cánh quạt quay, gió, dòng chảy, máy rung) có tần số trùng tần số riêng của kết cấu và cản dịu quá nhỏ: biên độ dao động lớn dần qua từng chu kỳ tới khi gãy, hoặc gây mỏi nhanh. Với Lockheed Electra, dao động xoáy (whirl) của cụm động cơ–cánh quạt trên giá mềm trùng tần số riêng của cánh, sinh rung lắc (flutter) xé rời cánh.",
+    "en": "When an excitation matches a structure's natural frequency with too little damping, amplitude builds cycle by cycle until fracture; on the Electra, propeller whirl on weakened mounts coupled with wing modes and tore wings off."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "electra_mechanism",
+     "value": "độ cứng giá động cơ + mô-men con quay động cơ–cánh quạt → lắc xoáy không ổn định; trùng tần số riêng cánh → flutter",
+     "src": "faa_ll_electra_whirl"
+    },
+    {
+     "key": "electra_vno_original",
+     "value": 324,
+     "unit": "kt CAS",
+     "src": "faa_ll_electra_whirl"
+    },
+    {
+     "key": "electra_vno_emergency_ad",
+     "value": 275,
+     "unit": "kt CAS",
+     "src": "faa_ll_electra_whirl",
+     "note": "AD khẩn 20/3/1960"
+    },
+    {
+     "key": "electra_vno_ad_60_09_03",
+     "value": 225,
+     "unit": "kt CAS",
+     "src": "faa_ll_electra_whirl",
+     "note": "Vne 245 kt; 25/3/1960"
+    },
+    {
+     "key": "aeroelastic_rule",
+     "value": "14 CFR 25.629 (11/1964)",
+     "src": "faa_ll_electra_whirl",
+     "note": "CAR 4b.308 sửa 10/1964"
+    },
+    {
+     "key": "braniff542_onboard",
+     "value": 34,
+     "src": "faa_ll_electra_whirl_onboard",
+     "note": "28 khách + 6 tổ bay = 34 (tự tính); 29/9/1959; cánh trái gãy",
+     "derived": true
+    },
+    {
+     "key": "nw710_onboard",
+     "value": 63,
+     "src": "faa_ll_electra_whirl_onboard",
+     "note": "57 khách + 6 tổ bay = 63 (tự tính); 17/3/1960; cánh phải gãy",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side",
+     "top"
+    ],
+    "section": "Không cần mặt cắt; vẽ dạng dao động (mode shape) bằng nét đứt mờ quanh hình kết cấu: nút đứng yên, bụng dao động lớn nhất.",
+    "parts_order": [
+     "nguồn kích thích (cánh quạt, gió)",
+     "liên kết mềm (giá động cơ)",
+     "kết cấu (cánh)",
+     "đường bao biên độ"
+    ],
+    "stages": [
+     "1. Kết cấu dao động nhỏ quanh vị trí cân bằng; đồng hồ tần số kích thích và tần số riêng cạnh nhau.",
+     "2. Tần số kích thích tiến tới tần số riêng (hai kim trùng nhau).",
+     "3. Biên độ lớn dần qua từng chu kỳ — vẽ đường bao tăng; đầu cánh quạt vẽ quỹ đạo nón xoáy, cánh uốn/xoắn cùng nhịp.",
+     "4. Ứng suất vượt bền: gãy tại gốc/chỗ ứng suất uốn lớn nhất, mảnh văng."
+    ],
+    "lod": {
+     "<80px": "kết cấu lắc mạnh + vạch rung",
+     "80-400px": "mode shape nét đứt + đường bao biên độ",
+     ">400px": "giá động cơ, nacelle, quỹ đạo whirl, cánh xoắn"
+    },
+    "motion": "Dao động điều hoà; biên độ tăng gần như tuyến tính/hàm mũ theo số chu kỳ khi cản nhỏ; tần số giữ nguyên. Gợi ý: x(t) = A(t)·sin(2πf t), A tăng dần.",
+    "colors": "Nhôm vỏ cánh xám bạc; nét mode shape xanh lam mảnh; vùng ứng suất lớn có thể tô lớp chú giải đỏ.",
+    "pitfalls": [
+     "Biên độ lớn dần qua nhiều chu kỳ — không nhảy ngay lên cực đại.",
+     "Tần số dao động không đổi khi biên độ tăng.",
+     "Nút dao động đứng yên — đừng cho mọi điểm lắc như nhau."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Braniff 542 và Northwest 710 (Lockheed L-188 Electra) — whirl mode gây flutter gãy cánh",
+     "date": "1959-09-29 / 1960-03-17",
+     "agency": "Civil Aeronautics Board (CAB)",
+     "src": "faa_ll_electra_whirl"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/law/resonance",
+    "civil/incident/aeroelastic_flutter",
+    "renewable/incident/blade_failure",
+    "core/failure/fatigue",
+    "core/failure/fretting",
+    "aerospace/component/wing",
+    "aerospace/machine/turboprop"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "faa_ll_electra_whirl",
+    "faa_ll_electra_whirl_onboard"
+   ],
+   "tags": [
+    "cộng hưởng",
+    "hỏng do cộng hưởng",
+    "resonance",
+    "resonance failure",
+    "tần số riêng",
+    "natural frequency",
+    "rung lắc",
+    "flutter",
+    "whirl mode",
+    "dao động xoáy cánh quạt",
+    "Lockheed Electra",
+    "rung động gãy"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/failure/seal_failure",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "hỏng gioăng",
+    "en": "seal failure"
+   },
+   "summary": {
+    "vi": "Hỏng gioăng là khi chi tiết làm kín (vòng O, gioăng phẳng, phớt) không còn chặn được chất lỏng/khí, gây rò. Gioăng cao su kín được nhờ bị nén và đàn hồi bám theo khe; khi lạnh, lão hoá, quá nhiệt, lắp sai hoặc khe hở mở ra nhanh hơn tốc độ gioăng hồi lại thì xuất hiện đường rò — như vòng O của tên lửa đẩy Challenger ở 28 °F.",
+    "en": "A seal stops containing fluid or gas — through cold-stiffened, aged, overheated or mis-installed elastomer, or a gap opening faster than the seal can follow, as with Challenger's O-rings."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "challenger_oring_diameter",
+     "value": 0.28,
+     "unit": "in",
+     "src": "nasa_rogers_ch4",
+     "note": "đường kính tiết diện (+0,005/−0,003) ≈ 7,1 mm; hai vòng O mỗi mối nối"
+    },
+    {
+     "key": "challenger_joint_temperature",
+     "value": 28,
+     "unit": "°F",
+     "src": "nasa_rogers_ch4",
+     "note": "±5 °F (≈ −2 °C), tính cho các mối nối trường"
+    },
+    {
+     "key": "joint_gap_opening_primary",
+     "value": 0.029,
+     "unit": "in",
+     "src": "nasa_rogers_ch4",
+     "note": "khe mở thêm tại vòng O chính khi chịu áp; vòng phụ 0,017 in"
+    },
+    {
+     "key": "seal_test_failure_temp",
+     "value": 25,
+     "unit": "°F",
+     "src": "nasa_rogers_ch4",
+     "note": "khe 0,004 in: không kín ở 25 °F, chập chờn 40–50 °F, ổn định từ 55 °F"
+    },
+    {
+     "key": "challenger_first_smoke",
+     "value": 0.678,
+     "unit": "s",
+     "src": "nasa_rogers_ch4"
+    },
+    {
+     "key": "challenger_leak_seen",
+     "value": 58,
+     "unit": "s",
+     "src": "nasa_rogers_ch4"
+    },
+    {
+     "key": "challenger_breakup",
+     "value": 73,
+     "unit": "s",
+     "src": "nasa_rogers_ch4",
+     "note": "theo trang NASA Challenger; 7 người chết"
+    },
+    {
+     "key": "putty_delay_cold",
+     "value": 1.9,
+     "unit": "s",
+     "src": "nasa_rogers_ch4",
+     "note": "ma tít ở 20 °F làm chậm áp tới vòng O chính"
+    },
+    {
+     "key": "sealant_maintenance",
+     "value": "gioăng/chất trám hỏng phải thay bằng loại không ăn mòn; silicone giải phóng axit axetic khi đóng rắn có thể gây ăn mòn nặng",
+     "src": "faa_ac_43_4b_corrosion"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "Mặt cắt mối nối tang–clevis: thép gạch 45°, vòng O là hai chấm tròn đen đặc trong rãnh, ma tít chắn nhiệt màu nhạt phía khí nóng; phóng to inset vì vòng O chỉ ~7 mm so với thành dày.",
+    "parts_order": [
+     "khí nóng/áp suất bên trong",
+     "ma tít chắn nhiệt",
+     "vòng O chính",
+     "vòng O phụ",
+     "khe hở tang–clevis",
+     "bên ngoài"
+    ],
+    "stages": [
+     "1. Vòng O bị nén trong rãnh, bịt khe; ma tít phía khí nóng.",
+     "2. Trời lạnh: vòng O cứng lại (chỉ báo nhiệt kế 28 °F), hồi chậm.",
+     "3. Đánh lửa: áp suất làm mối nối 'xoay', khe mở thêm ~0,029 in nhanh hơn vòng O nở theo → khe hở hở ra.",
+     "4. Khí nóng lọt qua: phụt khói đen (0,678 s), về sau lửa xuyên mối nối (≈ 58 s) đốt vào bồn ngoài."
+    ],
+    "lod": {
+     "<80px": "vệt khói/lửa phụt từ mối nối",
+     "80-400px": "mặt cắt mối nối với 2 chấm vòng O",
+     ">400px": "inset khe hở có kích thước, vòng O biến dạng/cháy"
+    },
+    "motion": "Khe hở mở ra trong vài trăm ms; vòng O hồi lại chậm (easing chậm hơn khe); khí nóng luồn qua khe như tia.",
+    "colors": "Thép xám; cao su vòng O đen; ma tít xám nhạt/kem; khí nóng cam chỉ ở dòng khí; khói đen.",
+    "pitfalls": [
+     "Vòng O tiết diện tròn và rất nhỏ so với thành — luôn dùng inset phóng to.",
+     "Hỏng không phải vì vòng O 'đứt' mà vì không bám kịp khe đang mở.",
+     "Không tô cao su màu cam."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Tàu con thoi Challenger STS-51L — vòng O mối nối tên lửa đẩy rắn phải không kín ở nhiệt độ thấp",
+     "date": "1986-01-28",
+     "agency": "Presidential Commission on the Space Shuttle Challenger Accident (Rogers Commission)",
+     "report": "Report, Vol. I, Chapter IV (6/1986)",
+     "src": "nasa_rogers_ch4"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/failure/overheating",
+    "core/failure/maintenance_error",
+    "core/material/rubber_elastomer",
+    "fluid_power/component/hydraulic_cylinder",
+    "chemical_process/component/centrifugal_pump",
+    "aerospace/machine/liquid_rocket_engine"
+   ],
+   "failures": [],
+   "sources": [
+    "nasa_rogers_ch4",
+    "faa_ac_43_4b_corrosion"
+   ],
+   "tags": [
+    "hỏng gioăng",
+    "rò gioăng",
+    "seal failure",
+    "vòng O",
+    "O-ring",
+    "gioăng",
+    "phớt",
+    "gasket",
+    "rò rỉ",
+    "leak",
+    "Challenger",
+    "tàu con thoi Challenger",
+    "mối nối tên lửa đẩy"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/failure/stress_corrosion_cracking",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "nứt do ăn mòn ứng suất",
+    "en": "stress corrosion cracking"
+   },
+   "summary": {
+    "vi": "Nứt ăn mòn ứng suất (SCC) cần ba yếu tố cùng lúc: ứng suất kéo (do tải hoặc ứng suất dư khi chế tạo/lắp), môi trường ăn mòn đặc thù và vật liệu nhạy. Vết nứt thường đi theo biên hạt, có thể khởi từ vết rỗ, mảnh và khó thấy sớm; chi tiết có thể gãy dưới tải bình thường mà bề mặt gần như không gỉ.",
+    "en": "Cracking from the combined action of tensile stress (applied or residual), a specific corrosive environment and a susceptible alloy; usually intergranular, fine and hard to detect early."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "three_conditions",
+     "value": "ứng suất kéo (trong hoặc ngoài) + ăn mòn + vật liệu nhạy",
+     "src": "faa_ac_43_4b_corrosion",
+     "note": "ứng suất gần giới hạn chảy thúc đẩy SCC"
+    },
+    {
+     "key": "path",
+     "value": "nứt theo biên hạt; có thể khởi từ vết rỗ",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "susceptible_examples",
+     "value": "dung dịch muối với thép và nhôm cường độ cao; magie trong không khí ẩm; dung môi clo hoá với titan chịu nhiệt",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "detection",
+     "value": "khó nhận ra sớm; siêu âm và thẩm thấu (vết lớn) phát hiện được; mài bỏ vết rỗ ở vùng ứng suất cao để tránh khởi SCC",
+     "src": "faa_ac_43_4b_corrosion"
+    },
+    {
+     "key": "silver_bridge_fatalities",
+     "value": 46,
+     "unit": "người",
+     "src": "ntsb_har_71_01_silver_bridge",
+     "note": "cầu Silver Bridge sập 15/12/1967; 9 bị thương"
+    },
+    {
+     "key": "silver_bridge_service_life",
+     "value": 40,
+     "unit": "năm",
+     "src": "ntsb_har_71_01_silver_bridge",
+     "note": "khuyết tật đạt kích thước tới hạn trong 40 năm tuổi thọ do ăn mòn ứng suất + mỏi ăn mòn"
+    },
+    {
+     "key": "silver_bridge_center_span",
+     "value": 700,
+     "unit": "ft",
+     "src": "ntsb_har_71_01_silver_bridge",
+     "note": "hai nhịp bên 380 ft; sập hoàn toàn trong khoảng 1 phút"
+    },
+    {
+     "key": "silver_bridge_side_span",
+     "value": 380,
+     "unit": "ft",
+     "src": "ntsb_har_71_01_silver_bridge"
+    },
+    {
+     "key": "silver_bridge_collapse_duration",
+     "value": 1,
+     "unit": "phút",
+     "src": "ntsb_har_71_01_silver_bridge"
+    },
+    {
+     "key": "bay_bridge_scc_he_link",
+     "value": "báo cáo TBPOC vẽ chung một sơ đồ ba điều kiện (vật liệu nhạy, ứng suất kéo cao, hydro/môi trường) cho giòn hydro và SCC",
+     "src": "mtc_tbpoc_a354_report"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "Mặt cắt kim loại phóng to thấy hạt (đa giác): vết nứt chạy ngoằn ngoèo theo biên hạt, phân nhánh, từ bề mặt tiếp xúc môi trường vào trong.",
+    "parts_order": [
+     "môi trường ăn mòn",
+     "bề mặt (vết rỗ)",
+     "hạt kim loại",
+     "vết nứt theo biên hạt"
+    ],
+    "stages": [
+     "1. Chi tiết chịu ứng suất kéo (mũi tên) trong môi trường ẩm/muối; bề mặt trông lành.",
+     "2. Vết rỗ nhỏ hoặc điểm tấn công trên bề mặt.",
+     "3. Vết nứt mảnh phân nhánh chạy theo biên hạt vào sâu (inset vi cấu trúc).",
+     "4. Tiết diện còn lại không đủ → gãy dưới tải bình thường; mặt gãy có vùng nứt sẫm và vùng gãy cuối."
+    ],
+    "lod": {
+     "<80px": "đường nứt mảnh trên bề mặt",
+     "80-400px": "mạng nứt nhánh mảnh",
+     ">400px": "inset hạt đa giác với nứt theo biên hạt"
+    },
+    "motion": "Rất chậm (tua nhanh tháng–năm); nứt bò theo biên hạt, đổi hướng ở các góc hạt.",
+    "colors": "Kim loại theo vật liệu; vết nứt đen mảnh; ít sản phẩm ăn mòn nhìn thấy.",
+    "pitfalls": [
+     "Không cần lớp gỉ dày — SCC thường xảy ra khi bề mặt gần như sạch.",
+     "Nứt mảnh, phân nhánh, theo biên hạt — không phải một đường thẳng.",
+     "Thiếu ứng suất kéo thì không có SCC.",
+     "Khuyết tật nằm kín trong mối nối (Silver Bridge: bên trong mắt thanh xích) — không thấy từ ngoài; cầu sập bằng gãy tách, không có biến dạng báo trước."
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/failure/corrosion",
+    "core/failure/hydrogen_embrittlement",
+    "core/failure/fatigue",
+    "core/material/stainless_steel",
+    "core/material/aluminium_alloy",
+    "nuclear/component/steam_generator_nuclear",
+    "oil_gas_mining/structure/pipeline"
+   ],
+   "failures": [],
+   "sources": [
+    "faa_ac_43_4b_corrosion",
+    "ntsb_har_71_01_silver_bridge",
+    "mtc_tbpoc_a354_report"
+   ],
+   "tags": [
+    "nứt ăn mòn ứng suất",
+    "ăn mòn ứng suất",
+    "stress corrosion cracking",
+    "SCC",
+    "nứt theo biên hạt",
+    "intergranular cracking",
+    "nứt clorua",
+    "chloride SCC"
+   ],
+   "checked": "2026-11-30",
+   "cases": [
+    {
+     "name": "Sập cầu Silver Bridge (U.S. 35), Point Pleasant — thanh xích mắt số 330 gãy tách",
+     "date": "1967-12-15",
+     "agency": "NTSB",
+     "report": "HAR-71-01",
+     "src": "ntsb_har_71_01_silver_bridge",
+     "note": "NTSB: ăn mòn ứng suất cùng mỏi ăn mòn; vị trí khuyết tật không kiểm tra bằng mắt được"
+    }
+   ]
+  },
+  {
+   "id": "core/failure/thermal_shock",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "sốc nhiệt",
+    "en": "thermal shock"
+   },
+   "summary": {
+    "vi": "Sốc nhiệt là khi một vật bị đổi nhiệt độ đột ngột: lớp ngoài co hoặc giãn trước trong khi lõi chưa kịp, sinh ứng suất nhiệt lớn; vật liệu giòn (kính, gốm, gang) có thể nứt ngay, còn cơ cấu chính xác có thể kẹt vì khe hở giữa các chi tiết thay đổi. Độ chênh nhiệt càng lớn, hệ số giãn nở càng cao và vật liệu càng giòn thì càng nguy hiểm.",
+    "en": "Sudden temperature change makes surface and core expand differently, creating large thermal stresses that crack brittle materials or jam close-clearance mechanisms."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "thermal_stress_formula",
+     "value": "ΔT_vỡ = σf/(α·E)",
+     "src": "nd_bradt_martens_glass_cookware",
+     "note": "độ chênh nhiệt gây nứt vật giòn; σf bền gãy, α giãn nở nhiệt, E mô-đun"
+    },
+    {
+     "key": "glass_strength_benchmark",
+     "value": 30,
+     "unit": "MPa",
+     "src": "nd_bradt_martens_glass_cookware",
+     "note": "~5,000 psi, độ bền chuẩn của thuỷ tinh dùng trong phép tính"
+    },
+    {
+     "key": "borosilicate_alpha",
+     "value": 3e-06,
+     "unit": "1/°C",
+     "src": "nd_bradt_martens_glass_cookware"
+    },
+    {
+     "key": "soda_lime_alpha",
+     "value": 9e-06,
+     "unit": "1/°C",
+     "src": "nd_bradt_martens_glass_cookware"
+    },
+    {
+     "key": "borosilicate_E",
+     "value": 62,
+     "unit": "GPa",
+     "src": "nd_bradt_martens_glass_cookware"
+    },
+    {
+     "key": "soda_lime_E",
+     "value": 68,
+     "unit": "GPa",
+     "src": "nd_bradt_martens_glass_cookware"
+    },
+    {
+     "key": "borosilicate_dT_fracture",
+     "value": 183,
+     "unit": "°C",
+     "src": "nd_bradt_martens_glass_cookware",
+     "note": "tính theo công thức đơn giản; Carter & Norton (có truyền nhiệt) ~270 °C"
+    },
+    {
+     "key": "soda_lime_dT_fracture",
+     "value": 55,
+     "unit": "°C",
+     "src": "nd_bradt_martens_glass_cookware",
+     "note": "tính theo công thức đơn giản; Carter & Norton ~80 °C. Thành phần soda-lime thay đổi nhiều nên chỉ là độ lớn"
+    },
+    {
+     "key": "corning_thermal_stress_resistance_borosilicate",
+     "value": 54,
+     "unit": "°C",
+     "src": "nd_bradt_martens_glass_cookware",
+     "note": "Corning 7740; định nghĩa khác (gây 1000 psi kéo trên mặt lạnh); soda-lime Corning 0080 chỉ 16 °C"
+    },
+    {
+     "key": "usair427_fatalities",
+     "value": 132,
+     "unit": "người",
+     "src": "ntsb_aar_99_01_usair427"
+    },
+    {
+     "key": "usair427_extreme_test_pcu_temperature",
+     "value": -40,
+     "unit": "°F",
+     "src": "ntsb_aar_99_01_usair427",
+     "note": "PCU làm lạnh; dầu nóng vào 170 °F"
+    },
+    {
+     "key": "usair427_extreme_test_fluid_temperature",
+     "value": 170,
+     "unit": "°F",
+     "src": "ntsb_aar_99_01_usair427"
+    },
+    {
+     "key": "usair427_extreme_test_max_delta_t",
+     "value": 180,
+     "unit": "°F",
+     "src": "ntsb_aar_99_01_usair427",
+     "note": "chênh lệch tối đa đạt sau 25 giây kể từ lúc dầu nóng vào"
+    },
+    {
+     "key": "usair427_extreme_test_time_to_max_delta_t",
+     "value": 25,
+     "unit": "s",
+     "src": "ntsb_aar_99_01_usair427"
+    },
+    {
+     "key": "usair427_baseline_delta_t",
+     "range": [
+      50,
+      60
+     ],
+     "unit": "°F",
+     "src": "ntsb_aar_99_01_usair427",
+     "note": "điều kiện cơ sở: PCU chạy bình thường"
+    },
+    {
+     "key": "usair427_jam_duration",
+     "value": 5,
+     "unit": "s",
+     "src": "ntsb_aar_99_01_usair427",
+     "note": "tay quay đầu vào kẹt ở vị trí trái đầy khoảng 5 s ở lần thử đầu"
+    },
+    {
+     "key": "usair427_thermal_test_realism",
+     "value": "NTSB nêu điều kiện chênh nhiệt cực đoan không xảy ra khi bay bình thường; phép đo bay cho thấy thân PCU thực tế ấm hơn -27 °F; Boeing/FAA không đồng ý kết luận",
+     "src": "ntsb_aar_99_01_usair427"
+    },
+    {
+     "key": "turbine_requirement",
+     "value": "buồng đốt và cánh tuabin phải chịu dao động nhiệt và giữ kích thước",
+     "src": "princeton_mae324_creep_ductile",
+     "note": "không có số"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt vật dày (tấm kính, đĩa gốm, thân van): dải màu nhiệt chú giải từ mặt ngoài vào lõi; vết nứt khởi từ bề mặt bị làm lạnh/nóng đột ngột.",
+    "parts_order": [
+     "bề mặt tiếp xúc nhiệt đột ngột",
+     "lớp ngoài",
+     "lõi",
+     "vết nứt"
+    ],
+    "stages": [
+     "1. Vật ở nhiệt độ đều.",
+     "2. Đổi nhiệt đột ngột ở bề mặt (nước lạnh dội lên vật nóng, hoặc dầu nóng vào chi tiết lạnh).",
+     "3. Lớp ngoài co/giãn trước, lõi chưa đổi: mũi tên kéo ở lớp bị nguội, nén ở lớp bị nóng.",
+     "4. Vật giòn: nứt mạng chân chim từ bề mặt bị nguội; cơ cấu chính xác: chi tiết trong nở trước, khe hở mất → kẹt."
+    ],
+    "lod": {
+     "<80px": "vật nứt + hơi nước bốc",
+     "80-400px": "dải màu nhiệt + vết nứt từ mặt",
+     ">400px": "mạng nứt chân chim; inset khe hở van trước/sau"
+    },
+    "motion": "Nhiệt lan từ bề mặt vào theo dẫn nhiệt (vệt màu tiến vào trong); nứt xuất hiện khi chênh lệch đạt đỉnh, rất nhanh.",
+    "colors": "Nóng = cam, lạnh = xanh chỉ cho lớp phủ nhiệt và chất lỏng/khí; vật liệu giữ màu (kính trong, gốm trắng, thép xám).",
+    "pitfalls": [
+     "Nứt sốc nhiệt khởi từ bề mặt chịu đổi nhiệt, không từ lõi.",
+     "Vật dẻo (đa số kim loại) thường không nứt ngay mà cong/kẹt — đừng vẽ thép vỡ như kính.",
+     "Nguội đột ngột thường nguy hiểm cho vật giòn vì mặt ngoài chịu KÉO.",
+     "Số ΔT gây vỡ phụ thuộc thành phần và truyền nhiệt: soda-lime cỡ vài chục °C, borosilicate cỡ vài trăm °C — chỉ dùng để phân biệt tương đối ('thuỷ tinh thường dễ nứt hơn Pyrex ~3 lần')."
+    ]
+   },
+   "cases": [
+    {
+     "name": "USAir 427 — van servo bộ chấp hành bánh lái kẹt (thử sốc nhiệt là kịch bản được thử; NTSB kết luận con trượt phụ kẹt)",
+     "date": "1994-09-08",
+     "agency": "NTSB",
+     "report": "NTSB/AAR-99/01 (thông qua 24/3/1999)",
+     "src": "ntsb_aar_99_01_usair427",
+     "note": "ví dụ kẹt cơ cấu chính xác, không phải nứt vật giòn; Boeing/FAA không đồng ý kết luận"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/law/thermal_expansion",
+    "core/law/fourier_conduction",
+    "core/failure/brittle_fracture",
+    "core/failure/overheating",
+    "core/material/glass",
+    "core/material/technical_ceramic",
+    "core/material/cast_iron",
+    "fluid_power/component/directional_valve"
+   ],
+   "failures": [],
+   "sources": [
+    "nd_bradt_martens_glass_cookware",
+    "ntsb_aar_99_01_usair427",
+    "faa_ll_usair_427",
+    "princeton_mae324_creep_ductile"
+   ],
+   "tags": [
+    "sốc nhiệt",
+    "thermal shock",
+    "ứng suất nhiệt",
+    "thermal stress",
+    "nứt do nhiệt",
+    "nứt chân chim",
+    "kính nứt khi đổ nước nóng",
+    "van kẹt do nhiệt",
+    "USAir 427"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/failure/wear",
+   "type": "failure",
+   "field": null,
+   "name": {
+    "vi": "mòn",
+    "en": "wear"
+   },
+   "summary": {
+    "vi": "Mòn là mất vật liệu dần ở hai bề mặt trượt hoặc lăn lên nhau, tăng mạnh khi thiếu bôi trơn, có bụi bẩn hoặc tải lớn. Chi tiết mòn mất kích thước (ren mỏng, trục nhỏ, khe hở tăng) tới khi không còn chịu được tải; hai ống cọ vào nhau do rung cũng có thể mòn thủng/nứt. Lượng mòn thường tỉ lệ với tải và quãng trượt (định luật Archard).",
+    "en": "Gradual material loss from surfaces sliding or rolling on each other, accelerated by poor lubrication, contamination or high load, until the worn part can no longer carry its load."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "alaska261_thread_wear",
+     "value": 90,
+     "unit": "%",
+     "src": "faa_ll_alaska_261",
+     "note": "~90% bề dày ren đai ốc Acme đã mòn trước khi phần còn lại bị tuốt; nguyên nhân bôi trơn không đủ"
+    },
+    {
+     "key": "alaska261_fatalities",
+     "value": 88,
+     "src": "faa_ll_alaska_261"
+    },
+    {
+     "key": "alaska261_interval_extension",
+     "value": "chu kỳ bôi trơn và chu kỳ đo độ rơ đều bị kéo dài (FAA chấp thuận)",
+     "src": "faa_ll_alaska_261"
+    },
+    {
+     "key": "air_transat_chafe_crack",
+     "value": 80,
+     "unit": "mm",
+     "src": "faa_ll_air_transat_236",
+     "note": "vết nứt ống nhiên liệu do cọ vào ống thuỷ lực sau khi lắp sai cấu hình"
+    },
+    {
+     "key": "air_transat_leak_rate",
+     "value": 13800,
+     "unit": "kg/h",
+     "src": "faa_ll_air_transat_236",
+     "note": "gấp 2,6 lần tiêu thụ bình thường ~5.300 kg/h"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt ren vít me/đai ốc: ren mới hình thang đầy so với ren mòn mỏng (còn ~10% bề dày); gạch thép và đồng khác chiều.",
+    "parts_order": [
+     "trục/vít (thép)",
+     "màng dầu bôi trơn",
+     "đai ốc/bạc (vật liệu mềm hơn)",
+     "mạt mòn"
+    ],
+    "stages": [
+     "1. Hai bề mặt có màng dầu ngăn cách, ren đầy.",
+     "2. Thiếu dầu/bụi bẩn: màng dầu mỏng đi, kim loại chạm kim loại, mạt mòn sáng xuất hiện.",
+     "3. Ren/bề mặt mỏng dần qua nhiều tháng (lịch tua nhanh); khe hở/độ rơ tăng.",
+     "4. Ren còn lại bị tuốt thành dải xoắn hoặc ống mòn thủng/nứt — chi tiết mất chức năng."
+    ],
+    "lod": {
+     "<80px": "vệt bóng mòn trên bề mặt",
+     "80-400px": "mặt cắt ren mới vs mòn cạnh nhau",
+     ">400px": "mạt kim loại, vệt xước theo hướng trượt"
+    },
+    "motion": "Chuyển động trượt/quay lặp lại; bề dày giảm rất chậm, tỉ lệ với quãng trượt; mạt rơi ra.",
+    "colors": "Thép xám-xanh; đai ốc đồng thau/đồng vàng-nâu; dầu hổ phách; vệt mòn sáng bóng hơn nền.",
+    "pitfalls": [
+     "Chi tiết mềm hơn (đai ốc, bạc) thường mòn trước chi tiết cứng.",
+     "Mòn đều theo hướng trượt — vệt xước song song hướng chuyển động.",
+     "Không lẫn với ăn mòn: mòn không cần môi trường hoá học."
+    ]
+   },
+   "cases": [
+    {
+     "name": "Alaska Airlines 261 — ren đai ốc Acme vít me cánh ổn định ngang mòn ~90%",
+     "date": "2000-01-31",
+     "agency": "NTSB",
+     "report": "AAR-02/01",
+     "src": "faa_ll_alaska_261"
+    },
+    {
+     "name": "Air Transat 236 — ống nhiên liệu cọ vào ống thuỷ lực, nứt 80 mm, rò nhiên liệu",
+     "date": "2001-08-24",
+     "agency": "Cơ quan điều tra tai nạn hàng không Bồ Đào Nha",
+     "src": "faa_ll_air_transat_236"
+    }
+   ],
+   "parts": [],
+   "related": [
+    "core/law/archard_wear",
+    "core/failure/fretting",
+    "core/failure/erosion",
+    "core/failure/maintenance_error",
+    "core/failure/overheating",
+    "mechanical/component/plain_bearing",
+    "mechanical/component/rolling_bearing",
+    "mechanical/mechanism/screw_drive",
+    "mechanical/mechanism/gear_train"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "faa_ll_alaska_261",
+    "faa_ll_air_transat_236"
+   ],
+   "tags": [
+    "mòn",
+    "mài mòn",
+    "hao mòn",
+    "wear",
+    "abrasive wear",
+    "adhesive wear",
+    "mòn ren",
+    "thiếu bôi trơn",
+    "lubrication",
+    "cọ xát",
+    "chafing",
+    "Alaska 261",
+    "vít me"
+   ],
+   "checked": "2026-11-28"
+  }
+ ]
+}

@@ -1,0 +1,2259 @@
+{
+ "group": "fields/civil",
+ "entries": [
+  {
+   "id": "civil/field",
+   "type": "field",
+   "field": "civil",
+   "name": {
+    "vi": "Xây dựng – kết cấu",
+    "en": "Civil and structural engineering"
+   },
+   "summary": {
+    "vi": "Gói ngành Xây dựng – kết cấu."
+   },
+   "status": "draft",
+   "symbols": "quy ước bản vẽ xây dựng theo bộ ISO 128 / ISO 4157 (sẽ kiểm)",
+   "trusted_sources": [
+    "NTSB (cầu, đường ống)",
+    "FHWA",
+    "HABS/HAER",
+    "ASCE",
+    "NIST"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "civil/component/bearing_pad",
+   "type": "component",
+   "field": "civil",
+   "name": {
+    "vi": "gối cầu",
+    "en": "bridge bearing"
+   },
+   "summary": {
+    "vi": "Gối cầu nằm giữa dầm và đỉnh trụ/mố, truyền tải đứng xuống dưới nhưng cho dầm xoay và trượt khi giãn nở nhiệt, co ngót, từ biến. Loại phổ biến: gối cao su cốt thép (cao su biến dạng cắt), gối trượt PTFE trên thép không gỉ, gối chậu, gối đĩa, gối cầu (spherical); gối con lắc kiểu cũ không còn dùng cho cầu mới.",
+    "en": "A bridge bearing transfers vertical load from the superstructure to the pier or abutment while allowing rotation and longitudinal movement (elastomeric shear, PTFE sliding, pot, disk or spherical types)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "elastomer_shear_modulus",
+     "value": 165,
+     "unit": "psi",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "ở 73°F; WSDOT quy định theo mô-đun cắt thay cho độ cứng Shore"
+    },
+    {
+     "key": "elastomer_layer_max_thickness",
+     "value": 0.5,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "≈ 12,7 mm; các lớp xen bản thép"
+    },
+    {
+     "key": "elastomer_total_min_thickness",
+     "value": 1.0,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints"
+    },
+    {
+     "key": "elastomer_total_vs_lateral_movement",
+     "value": 2.0,
+     "unit": "×",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "tổng chiều dày cao su ≥ 2 lần chuyển vị ngang lớn nhất"
+    },
+    {
+     "key": "live_load_deflection_limit",
+     "value": 0.0625,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "1/16 in"
+    },
+    {
+     "key": "ptfe_thickness",
+     "range": [
+      0.1875,
+      0.25
+     ],
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "3/16 in khi cạnh ≤ 24 in; 1/4 in khi > 24 in; chìm một nửa vào bản thép ½ in"
+    },
+    {
+     "key": "ptfe_contact_stress_max",
+     "value": 4500,
+     "unit": "psi",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "mọi tải khai thác; 3.000 psi với tải thường xuyên"
+    },
+    {
+     "key": "sliding_mate_finish",
+     "value": "thép không gỉ đánh bóng gương No. 8",
+     "src": "wsdot_bdm_ch9_bearings_joints"
+    },
+    {
+     "key": "capacity_elastomeric_max",
+     "value": 800,
+     "unit": "kip",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "< 800 kip; đệm vải < 600 kip; gối cầu/đĩa > 800 kip"
+    },
+    {
+     "key": "rotation_allowance",
+     "value": 0.005,
+     "unit": "rad",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "dự phòng sai số chế tạo/lắp"
+    },
+    {
+     "key": "isolation_bearing_displacement",
+     "range": [
+      6,
+      24
+     ],
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "gối cách chấn; chu kỳ hiệu dụng 2–3 s"
+    },
+    {
+     "key": "rocker_bearings",
+     "value": "không còn dùng cho cầu mới",
+     "src": "wsdot_bdm_ch9_bearings_joints"
+    }
+   ],
+   "proportions": {
+    "rubber_total_to_lateral_movement": {
+     "range": [
+      2.0,
+      2.0
+     ],
+     "default": 2.0,
+     "unit": "",
+     "basis": "industry_range",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "tối thiểu 2 lần chuyển vị ngang lớn nhất (WSDOT); khi vẽ có thể lớn hơn"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "Cắt dọc cầu qua tim gối: từ trên xuống bản đế dầm (sole plate) – khối cao su gồm nhiều lớp đen dày ≤ ½ in xen bản thép mỏng (gạch thép) – bản đế dưới (masonry plate) – đá kê gối bê tông. Gối chậu: đĩa cao su nằm trong chậu thép, piston thép đè lên.",
+    "parts_order": [
+     "dầm (bản cánh dưới)",
+     "bản đế trên",
+     "lớp trượt PTFE + thép không gỉ (nếu là gối trượt)",
+     "khối cao su xen bản thép / chậu thép",
+     "bản đế dưới + bu lông neo",
+     "đá kê gối",
+     "xà mũ trụ"
+    ],
+    "lod": {
+     "<80px": "khối chữ nhật đen nhỏ dưới đầu dầm",
+     "80-400px": "thấy sọc lớp cao su/thép, bản đế trên và dưới",
+     ">400px": "bu lông neo, chặn ngang, mép bản thép lùi vào trong cao su, tấm PTFE và mặt gương"
+    },
+    "motion": "Khi dầm giãn nhiệt: khối cao su biến dạng cắt thành hình bình hành (mặt trên dịch, mặt dưới đứng yên); gối trượt: bản trên trượt trên PTFE; khi xe chạy qua: xoay nhỏ ~0,005 rad và lún rất ít (≤ 1/16 in).",
+    "colors": "cao su đen mờ; bản thép xám thép; PTFE trắng sữa; thép không gỉ sáng gương; đá kê gối bê tông xám nhạt.",
+    "pitfalls": [
+     "vẽ cao su một khối đặc — gối thật có bản thép xen kẽ, nhìn cạnh thấy sọc",
+     "cho cao su trượt thay vì biến dạng cắt",
+     "vẽ gối con lắc/bánh lăn cho cầu hiện đại",
+     "phóng đại độ lún do hoạt tải"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/component/expansion_joint",
+    "civil/structure/beam_bridge",
+    "core/law/thermal_expansion",
+    "core/material/rubber_elastomer"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "wsdot_bdm_ch9_bearings_joints"
+   ],
+   "tags": [
+    "gối cầu",
+    "gối cao su",
+    "gối chậu",
+    "gối trượt",
+    "bridge bearing",
+    "elastomeric bearing",
+    "pot bearing",
+    "PTFE"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "civil/component/expansion_joint",
+   "type": "component",
+   "field": "civil",
+   "name": {
+    "vi": "khe co giãn (khe biến dạng) cầu",
+    "en": "bridge expansion joint"
+   },
+   "summary": {
+    "vi": "Khe co giãn là khe hở có thiết bị che giữa hai đầu nhịp hoặc giữa nhịp và mố, cho mặt cầu giãn ra co lại theo nhiệt độ, co ngót và từ biến mà xe vẫn chạy êm và nước không lọt xuống gối. Độ mở khe theo ΔL = α·L·ΔT; khe nhỏ dùng khe nén/keo, khe vừa dùng dải kín (strip seal), khe lớn dùng khe mô-đun hoặc răng lược.",
+    "en": "An expansion joint bridges the gap at deck ends, accommodating thermal and long-term movements (ΔL = α·L·ΔT) while keeping a smooth, sealed riding surface."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "compression_seal_working_width",
+     "range": [
+      40,
+      85
+     ],
+     "unit": "% bề rộng tự do",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "giả định nén 60% khi lắp ở 64°F"
+    },
+    {
+     "key": "strip_seal_blockout_depth",
+     "value": 7,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "neo chuẩn; 9 in với neo đặc biệt"
+    },
+    {
+     "key": "modular_joint_movement_per_seal",
+     "value": 3,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "khe giữa các dầm trung tâm ≤ ~3½ in"
+    },
+    {
+     "key": "modular_joint_max_historic",
+     "value": 85,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "Tacoma Narrows (WA): 48 in khai thác, 60 in động đất"
+    },
+    {
+     "key": "alpha_steel",
+     "value": 6.5e-06,
+     "unit": "1/°F",
+     "src": "wsdot_bdm_ch9_bearings_joints"
+    },
+    {
+     "key": "alpha_concrete",
+     "value": 6e-06,
+     "unit": "1/°F",
+     "src": "wsdot_bdm_ch9_bearings_joints"
+    },
+    {
+     "key": "steel_temp_range_moderate",
+     "range": [
+      0,
+      120
+     ],
+     "unit": "°F",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "vùng ôn hoà; vùng lạnh −30–120°F"
+    },
+    {
+     "key": "example_300ft_steel_span_movement",
+     "value": 2.81,
+     "unit": "in",
+     "derived": true,
+     "note": "ΔL = 6,5e-6 × 3.600 in × 120°F ≈ 2,81 in (≈ 71 mm) → cỡ strip seal"
+    },
+    {
+     "key": "movement_class_small_max",
+     "value": 1.75,
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_movement_classes",
+     "note": "WSDOT BDM: nhỏ < 1¾ in; vừa 1¾–5 in; lớn > 5 in (tổng chuyển vị)"
+    },
+    {
+     "key": "strip_seal_movement",
+     "range": [
+      1.5,
+      5
+     ],
+     "unit": "in",
+     "src": "wsdot_bdm_ch9_movement_classes",
+     "note": "khe strip seal silicone đúc sẵn bán cho khoảng đóng mở 1½–5 in; dưới xe chỉ dùng khi khe hở ở nhiệt độ thiết kế thấp nhất không quá 4 in; chính sách WSDOT cho cỡ vừa (1¾–5 in) dùng gần như chỉ strip seal"
+    }
+   ],
+   "proportions": {
+    "compression_seal_install_ratio": {
+     "range": [
+      0.4,
+      0.85
+     ],
+     "default": 0.6,
+     "unit": "",
+     "basis": "industry_range",
+     "src": "wsdot_bdm_ch9_bearings_joints",
+     "note": "bề rộng nén / bề rộng tự do"
+    }
+   },
+   "draw": {
+    "views": [
+     "top",
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc cầu qua khe: hai mép bản mặt cầu có thép góc/thanh biên neo vào bê tông; giữa là dải cao su hình chữ V (strip seal) kẹp trong rãnh thép; khe mô-đun có nhiều dầm trung tâm song song đặt trên thanh đỡ.",
+    "parts_order": [
+     "lớp phủ mặt đường",
+     "thép biên neo vào bê tông",
+     "dải cao su kín nước",
+     "dầm trung tâm (khe mô-đun)",
+     "thanh đỡ + hộp đỡ",
+     "đầu dầm/mố"
+    ],
+    "lod": {
+     "<80px": "một đường kẻ ngang mặt cầu",
+     "80-400px": "hai thanh thép song song và dải cao su; răng lược lồng nhau nếu là finger joint",
+     ">400px": "neo thép, rãnh kẹp, nhiều dầm trung tâm của khe mô-đun"
+    },
+    "motion": "Khe mở khi lạnh, đóng khi nóng, tuyến tính theo nhiệt độ (ΔL = α·L·ΔT); dải cao su gấp lại/duỗi ra; khe mô-đun chia đều độ mở cho từng dải.",
+    "colors": "thép xám; cao su đen; nhựa đường xám đen; bê tông xám nhạt.",
+    "pitfalls": [
+     "vẽ khe cố định không đổi theo mùa",
+     "quên khe ở đầu nhịp gối di động",
+     "vẽ răng lược trùng khít không có khe hở"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/component/bearing_pad",
+    "core/law/thermal_expansion",
+    "civil/structure/suspension_bridge"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/seal_failure",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "wsdot_bdm_ch9_bearings_joints",
+    "wsdot_bdm_ch9_movement_classes"
+   ],
+   "tags": [
+    "khe co giãn",
+    "khe biến dạng",
+    "khe răng lược",
+    "expansion joint",
+    "strip seal",
+    "modular joint",
+    "finger joint"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "civil/component/foundation_pile",
+   "type": "component",
+   "field": "civil",
+   "name": {
+    "vi": "móng cọc",
+    "en": "pile foundation"
+   },
+   "summary": {
+    "vi": "Móng cọc là móng sâu: các cọc đóng hoặc khoan nhồi đưa tải của trụ/nhà qua lớp đất yếu xuống lớp chịu lực, nhờ ma sát thành cọc và sức chống mũi cọc; đầu cọc liên kết bằng đài cọc. Cầu lớn dùng cọc khoan nhồi đường kính lớn hoặc giếng chìm.",
+    "en": "A deep foundation that carries loads through weak soil to a competent stratum by shaft friction and end bearing, joined at the top by a pile cap."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "drilled_shaft_diameter_example",
+     "value": 10,
+     "unit": "ft",
+     "src": "structuremag_ravenel_2006",
+     "note": "cầu Ravenel; ≈ 3,05 m"
+    },
+    {
+     "key": "bearing_stratum_depth_example",
+     "range": [
+      50,
+      60
+     ],
+     "unit": "ft dưới cao độ 0",
+     "src": "structuremag_ravenel_2006",
+     "note": "lớp Cooper Marl"
+    },
+    {
+     "key": "main_span_shafts_count_example",
+     "value": 11,
+     "unit": "cọc",
+     "src": "structuremag_ravenel_2006",
+     "note": "toàn bộ móng nhịp chính; trụ dẫn thường 2 cọc/trụ"
+    },
+    {
+     "key": "rock_socket_min",
+     "value": 1,
+     "unit": "× đường kính",
+     "src": "txdot_geotech_drilled_shafts",
+     "note": "ngàm đá tối thiểu 1 lần đường kính; đá gần mặt đất: dài ≥ 10 ft hoặc 3 lần đường kính"
+    },
+    {
+     "key": "design_method",
+     "value": "ma sát thành (α cho sét, β cho cát) cộng sức chống mũi",
+     "src": "txdot_geotech_drilled_shafts"
+    },
+    {
+     "key": "shaft_service_load_36in",
+     "value": 400,
+     "unit": "tấn",
+     "src": "txdot_geotech_drilled_shafts",
+     "note": "Ø 36 in; Ø 60 in 1.100 tấn; Ø 120 in 4.475 tấn (bảng tải làm việc tối đa TxDOT)"
+    },
+    {
+     "key": "caisson_example_akashi_outer_diameter",
+     "value": 80,
+     "unit": "m",
+     "src": "iaarc_akashi_caisson_foundation",
+     "note": "giếng thép móng 2P cầu Akashi Kaikyo, thành đôi, trong Ø 56 m; sửa 'cao 70 m' cũ (Wikipedia) → 65 m"
+    },
+    {
+     "key": "caisson_example_akashi_height",
+     "value": 65,
+     "unit": "m",
+     "src": "iaarc_akashi_caisson_foundation"
+    },
+    {
+     "key": "caisson_example_akashi_inner_diameter",
+     "value": 56,
+     "unit": "m",
+     "src": "iaarc_akashi_caisson_foundation"
+    },
+    {
+     "key": "caisson_example_akashi_depth",
+     "value": 60,
+     "unit": "m",
+     "src": "iaarc_akashi_caisson_foundation",
+     "note": "độ sâu nước tối đa"
+    },
+    {
+     "key": "failure_example_shallow_footing",
+     "value": "Schoharie Creek 1987 — móng nông bị xói, 10 chết",
+     "src": "ntsb_har8802_schoharie",
+     "note": "minh hoạ vì sao cần móng sâu/bảo vệ chống xói"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt đứng qua trụ: đài cọc bê tông cốt thép (gạch bê tông) ôm đầu các cọc; cọc xuyên qua lớp bùn/cát (chấm) xuống lớp chịu lực (gạch đá/sét cứng). Mũi tên: tải xuống, ma sát dọc thân cọc hướng lên, phản lực mũi. Cọc ngàm vào đá ít nhất 1 đường kính; qua nước có ống vách đặt từ trên mặt nước.",
+    "parts_order": [
+     "trụ",
+     "đài cọc",
+     "đầu cọc",
+     "thân cọc",
+     "mũi cọc",
+     "lớp chịu lực"
+    ],
+    "lod": {
+     "<80px": "vài đường đứng dưới khối đài",
+     "80-400px": "cọc tròn/vuông, đài cọc, các lớp đất khác màu",
+     ">400px": "cốt thép lồng cọc khoan nhồi, ống vách, mũi tên ma sát và sức chống mũi"
+    },
+    "motion": "Thi công: búa đóng/rung (cọc đóng) hoặc khoan + đổ bê tông trong ống vách (cọc khoan nhồi). Làm việc: tĩnh; hỏng khi xói hở thân cọc hoặc lún.",
+    "colors": "bê tông xám; thép ống xám đậm; đất: bùn nâu xám, cát vàng nhạt, đá xám đậm.",
+    "pitfalls": [
+     "vẽ cọc dừng lơ lửng trong lớp đất yếu",
+     "đài cọc nhỏ hơn bao cọc",
+     "lẫn móng nông (bản móng) với móng cọc"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/incident/scour",
+    "civil/structure/cable_stayed_bridge",
+    "civil/structure/high_rise",
+    "core/material/reinforced_concrete"
+   ],
+   "failures": [
+    "civil/incident/scour",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "structuremag_ravenel_2006",
+    "txdot_geotech_drilled_shafts",
+    "iaarc_akashi_caisson_foundation",
+    "ntsb_har8802_schoharie"
+   ],
+   "tags": [
+    "móng cọc",
+    "cọc khoan nhồi",
+    "cọc đóng",
+    "giếng chìm",
+    "pile",
+    "drilled shaft",
+    "caisson",
+    "deep foundation"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "civil/incident/aeroelastic_flutter",
+   "type": "incident",
+   "field": "civil",
+   "name": {
+    "vi": "dao động tự kích do gió (flutter khí đàn hồi)",
+    "en": "aeroelastic flutter"
+   },
+   "summary": {
+    "vi": "Flutter là dao động tự kích: chuyển động của kết cấu làm đổi lực gió theo cách bơm thêm năng lượng vào chính chuyển động đó, nên biên độ tăng dần dù gió đều. Mặt cầu mảnh, dầm bản đặc, chống xoắn yếu dễ bị flutter xoắn — điển hình là cầu Tacoma Narrows sập ngày 7/11/1940 ở gió chỉ ~42 mph.",
+    "en": "Self-excited oscillation where wind forces feed energy into the structure's own motion; the 1940 Tacoma Narrows Bridge failed by torsional flutter in ~42 mph wind."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "tacoma_collapse_date",
+     "value": "1940-11-07",
+     "src": "britannica_tacoma_narrows"
+    },
+    {
+     "key": "tacoma_wind_speed",
+     "value": 42,
+     "unit": "mph",
+     "src": "asce_tacoma_narrows_landmark",
+     "note": "≈ 67 km/h; WSDOT ghi 38 mph lúc 7:30, 42 mph lúc ~9:30"
+    },
+    {
+     "key": "tacoma_main_span",
+     "value": 2800,
+     "unit": "ft",
+     "src": "britannica_tacoma_narrows",
+     "note": "≈ 853 m (Britannica ghi 840 m); khớp với 8 ft × 350 từ WSDOT"
+    },
+    {
+     "key": "tacoma_girder_depth",
+     "value": 8,
+     "unit": "ft",
+     "src": "wsdot_tnb_lessons",
+     "note": "dầm bản đặc"
+    },
+    {
+     "key": "tacoma_depth_to_span",
+     "value": 0.002857,
+     "src": "wsdot_tnb_lessons",
+     "note": "1/350"
+    },
+    {
+     "key": "tacoma_width_to_span",
+     "value": 0.01389,
+     "src": "wsdot_tnb_lessons",
+     "note": "1/72"
+    },
+    {
+     "key": "tacoma_deck_width",
+     "value": 39,
+     "unit": "ft",
+     "derived": true,
+     "note": "2.800 / 72 ≈ 39 ft"
+    },
+    {
+     "key": "tacoma_twist_angle_max",
+     "value": 45,
+     "unit": "°",
+     "src": "wsdot_tnb_collapse",
+     "note": "mép mặt cầu lên xuống tới 28 ft"
+    },
+    {
+     "key": "tacoma_vertical_period",
+     "value": 5,
+     "unit": "s",
+     "src": "wsdot_tnb_collapse",
+     "note": "lên xuống khoảng mỗi 5 s (giai đoạn trước)"
+    },
+    {
+     "key": "tacoma_early_wave_height",
+     "range": [
+      2,
+      5
+     ],
+     "unit": "ft",
+     "src": "wsdot_tnb_collapse"
+    },
+    {
+     "key": "tacoma_fallen_section",
+     "value": 600,
+     "unit": "ft",
+     "src": "wsdot_tnb_collapse",
+     "note": "rơi 195 ft lúc 11:02"
+    },
+    {
+     "key": "vortex_shedding_typical_wind",
+     "range": [
+      25,
+      35
+     ],
+     "unit": "mph",
+     "src": "wsdot_tnb_lessons",
+     "note": "trang WSDOT nêu dải điển hình; flutter xoắn ~100 mph — chỉ là mốc chung, không phải của riêng Tacoma"
+    },
+    {
+     "key": "cable_wires_broken",
+     "value": 350,
+     "unit": "sợi",
+     "src": "wsdot_tnb_lessons",
+     "note": "đai cáp giữa nhịp phía bắc tuột, hơn 350 sợi đứt"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side",
+     "section"
+    ],
+    "section": "Mặt cắt ngang mặt cầu 1940: hai dầm bản đặc chữ I cao 8 ft, bản mặt kín — gió không lọt qua; so với 1950: giàn hở cao, khe dọc phủ lưới.",
+    "parts_order": [
+     "cáp chính",
+     "dây treo",
+     "dầm bản đặc biên",
+     "dầm ngang",
+     "bản mặt cầu"
+    ],
+    "lod": {
+     "<80px": "mặt cầu nghiêng xen kẽ hai bên",
+     "80-400px": "nhìn dọc trục cầu thấy mặt cầu xoắn quanh tim, dây treo một bên chùng một bên căng",
+     ">400px": "đai cáp tuột, sợi cáp đứt, đèn đường gãy"
+    },
+    "motion": "Giai đoạn 1: sóng dọc chạy dọc nhịp (2–5 ft, chu kỳ ~5 s). Giai đoạn 2: chuyển sang xoắn — hai nửa mặt cắt ngang lên xuống ngược pha, nghiêng tới ±45°, biên độ tăng dần đều (không phải cộng hưởng với gió giật). Giai đoạn 3: đứt đoạn giữa ~600 ft rơi 195 ft.",
+    "colors": "thép xám xanh; bê tông mặt đường xám; nước biển xanh xám; gió: mũi tên trắng/xanh nhạt.",
+    "pitfalls": [
+     "giải thích là 'cộng hưởng với nhịp gió' — WSDOT/ASCE nêu flutter xoắn tự kích",
+     "vẽ mặt cầu dày như giàn 1950",
+     "vẽ gió bão — thực tế chỉ ~42 mph"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/structure/suspension_bridge",
+    "core/law/resonance",
+    "core/failure/resonance_failure",
+    "aerospace/component/wing"
+   ],
+   "failures": [
+    "core/failure/resonance_failure",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "wsdot_tnb_lessons",
+    "wsdot_tnb_collapse",
+    "asce_tacoma_narrows_landmark",
+    "britannica_tacoma_narrows"
+   ],
+   "tags": [
+    "flutter",
+    "Tacoma Narrows",
+    "Galloping Gertie",
+    "dao động gió",
+    "xoắn mặt cầu",
+    "aeroelastic",
+    "vortex shedding"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "civil/incident/scour",
+   "type": "incident",
+   "field": "civil",
+   "name": {
+    "vi": "xói chân trụ cầu",
+    "en": "bridge scour"
+   },
+   "summary": {
+    "vi": "Xói là dòng nước (nhất là khi lũ) cuốn vật liệu lòng sông quanh móng trụ và mố, làm hở móng tới mức trụ lún, nghiêng hay sập. Tổng xói gồm xói lòng sông dài hạn, xói thu hẹp do cầu chắn dòng và xói cục bộ do xoáy quanh trụ; FHWA coi lũ gây xói là nguyên nhân hỏng cầu thường gặp nhất.",
+    "en": "Removal of streambed material around piers and abutments by flowing water; total scour = long-term degradation + contraction + local scour; the most common cause of US bridge failures."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "total_scour_components",
+     "value": "dài hạn + thu hẹp + cục bộ",
+     "src": "fhwa_hec18_scour"
+    },
+    {
+     "key": "csu_equation",
+     "value": "ys/y1 = 2,0·K1·K2·K3·K4·(a/y1)^0,65·Fr1^0,43",
+     "src": "fhwa_hec18_scour"
+    },
+    {
+     "key": "example_pier_scour_depth",
+     "value": 3.03,
+     "unit": "m",
+     "src": "fhwa_hec18_scour",
+     "note": "a = 1,22 m, y1 = 3,12 m, V = 3,36 m/s; góc tấn 20° → ~8,7 m"
+    },
+    {
+     "key": "example_scour_to_pier_width",
+     "value": 2.48,
+     "derived": true,
+     "note": "3,03 / 1,22"
+    },
+    {
+     "key": "scour_hole_topwidth_each_side",
+     "range": [
+      1.0,
+      2.8
+     ],
+     "unit": "× ys",
+     "src": "fhwa_hec18_scour",
+     "note": "thực hành dùng 2,0·ys"
+    },
+    {
+     "key": "bed_angle_of_repose",
+     "range": [
+      30,
+      44
+     ],
+     "unit": "°",
+     "src": "fhwa_hec18_scour"
+    },
+    {
+     "key": "pressure_flow_increase",
+     "range": [
+      200,
+      300
+     ],
+     "unit": "%",
+     "src": "fhwa_hec18_scour",
+     "note": "khi nước chạm đáy dầm"
+    },
+    {
+     "key": "schoharie_date",
+     "value": "1987-04-05",
+     "src": "ntsb_har8802_schoharie"
+    },
+    {
+     "key": "schoharie_deaths",
+     "value": 10,
+     "unit": "người",
+     "src": "ntsb_har8802_schoharie"
+    },
+    {
+     "key": "schoharie_span_drop",
+     "value": 80,
+     "unit": "ft",
+     "src": "ntsb_har8802_schoharie",
+     "note": "hai nhịp rơi ~80 ft sau khi trụ 3 sập"
+    },
+    {
+     "key": "midwest_1993_bridges_damaged",
+     "value": 2500,
+     "unit": "cầu",
+     "src": "fhwa_rd03052_scour_field",
+     "note": "hơn 2.500 cầu hư/sập do lũ 1993"
+    }
+   ],
+   "proportions": {
+    "scour_hole_topwidth_to_depth": {
+     "range": [
+      1.0,
+      2.8
+     ],
+     "default": 2.0,
+     "unit": "",
+     "basis": "industry_range",
+     "src": "fhwa_hec18_scour",
+     "note": "mỗi bên trụ"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "top"
+    ],
+    "section": "Cắt dọc dòng chảy qua trụ: mặt nước, mũi tên vận tốc; trước mặt trụ dòng đi xuống (downflow) cuộn thành xoáy móng ngựa ôm chân trụ; hố xói hình phễu sâu ys, thành dốc ~30–44°, miệng rộng ~2ys mỗi bên; móng nông lộ đáy.",
+    "parts_order": [
+     "mặt nước",
+     "trụ",
+     "đá hộc bảo vệ",
+     "lòng sông",
+     "hố xói",
+     "móng"
+    ],
+    "lod": {
+     "<80px": "trụ trên đáy sông có vết lõm quanh chân",
+     "80-400px": "hố xói phễu, xoáy móng ngựa dạng cuộn trước trụ, xoáy đuôi sau trụ",
+     ">400px": "hạt cát bị cuốn, đá hộc trôi, đáy móng hở, vết nứt trụ"
+    },
+    "motion": "Lũ lên → vận tốc tăng → hố xói sâu dần (nhanh trong lũ, có thể bồi lại khi lũ rút nên khó thấy khi kiểm tra); khi đáy hố vượt đáy móng nông thì trụ lún/nghiêng → nhịp rơi.",
+    "colors": "nước nâu đục khi lũ; cát vàng nâu; đá hộc xám; bê tông trụ xám nhạt; xoáy: đường xanh nhạt.",
+    "pitfalls": [
+     "vẽ hố xói chỉ phía sau trụ — sâu nhất ở mũi trụ phía thượng lưu",
+     "vẽ nước trong và êm",
+     "quên rằng hố có thể bị bồi lấp lại sau lũ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/component/foundation_pile",
+    "civil/structure/beam_bridge",
+    "core/failure/erosion",
+    "core/law/bernoulli"
+   ],
+   "failures": [
+    "core/failure/erosion",
+    "core/failure/maintenance_error"
+   ],
+   "sources": [
+    "fhwa_hec18_scour",
+    "fhwa_rd03052_scour_field",
+    "ntsb_har8802_schoharie"
+   ],
+   "tags": [
+    "xói",
+    "xói trụ cầu",
+    "xói móng",
+    "lũ",
+    "Schoharie Creek",
+    "bridge scour",
+    "horseshoe vortex",
+    "riprap"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "civil/structure/arch_bridge",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "cầu vòm",
+    "en": "arch bridge"
+   },
+   "summary": {
+    "vi": "Cầu vòm chuyển tải chủ yếu thành lực nén dọc vòm, đẩy xiên vào hai mố; mố phải chịu lực đẩy ngang lớn (hoặc dùng thanh giằng nối hai chân vòm). Mặt cầu có thể nằm trên vòm (vòm dưới), xuyên qua vòm (vòm xuyên) hay treo dưới vòm có giằng; thép cho phép vòm nhịp tới ~1.800 ft.",
+    "en": "An arch carries load mainly in compression, thrusting into abutments (or a tie); deck, through and tied-arch forms; steel arches span roughly 200–1,800 ft."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "steel_arch_span_range",
+     "range": [
+      200,
+      1800
+     ],
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type"
+    },
+    {
+     "key": "tied_arch_economic_span",
+     "range": [
+      450,
+      900
+     ],
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type"
+    },
+    {
+     "key": "trussed_arch_economic_from",
+     "value": 1000,
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "vòm sườn đặc hợp nhịp ngắn hơn"
+    },
+    {
+     "key": "nrgb_arch_span",
+     "value": 1700,
+     "unit": "ft",
+     "src": "wvdot_new_river_gorge_bridge",
+     "note": "≈ 518 m; NPS cùng số"
+    },
+    {
+     "key": "nrgb_arch_rise",
+     "value": 370,
+     "unit": "ft",
+     "src": "wvdot_new_river_gorge_bridge"
+    },
+    {
+     "key": "nrgb_total_length",
+     "value": 3030,
+     "unit": "ft",
+     "src": "nps_new_river_gorge_bridge"
+    },
+    {
+     "key": "nrgb_height_above_river",
+     "value": 876,
+     "unit": "ft",
+     "src": "nps_new_river_gorge_bridge"
+    },
+    {
+     "key": "nrgb_deck_width",
+     "value": 69.33,
+     "unit": "ft",
+     "src": "wvdot_new_river_gorge_bridge",
+     "note": "69 ft 4 in giữa bó vỉa, 4 làn"
+    },
+    {
+     "key": "nrgb_structural_steel",
+     "value": 21000,
+     "unit": "short ton",
+     "src": "wvdot_new_river_gorge_bridge",
+     "note": "hộp vòm > 10.000 tấn"
+    },
+    {
+     "key": "nrgb_material",
+     "value": "thép phong hoá Cor-ten, không sơn",
+     "src": "nps_new_river_gorge_bridge"
+    },
+    {
+     "key": "zhaozhou_span_to_rise",
+     "value": 5.2,
+     "src": "wikipedia_arch_bridge",
+     "note": "vòm đá 605 CN, nhịp 37,4 m; tier 4"
+    },
+    {
+     "key": "longest_arch_span",
+     "value": 600,
+     "unit": "m",
+     "src": "wikipedia_arch_bridge",
+     "note": "Tian'e Longtan (2024); tier 4 — kỷ lục có thể đổi"
+    }
+   ],
+   "proportions": {
+    "rise_to_span": {
+     "range": [
+      0.19,
+      0.22
+     ],
+     "default": 0.22,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "wvdot_new_river_gorge_bridge",
+     "derived": true,
+     "note": "theo New River Gorge 370/1700 = 0,218 (derived); cầu đá Triệu Châu 1/5,2 = 0,19 (Wikipedia). Không phải dải chung của ngành"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section"
+    ],
+    "section": "Cắt ngang vòm thép: hộp thép kín (hoặc giàn); vòm đá: các đá chêm hình nêm xếp hướng tâm.",
+    "parts_order": [
+     "mặt cầu",
+     "giàn/dầm mặt cầu",
+     "cột đứng trên vòm (bụng rỗng) hoặc dây treo (vòm xuyên)",
+     "sườn vòm",
+     "chân vòm (khớp/ngàm)",
+     "mố"
+    ],
+    "lod": {
+     "<80px": "một đường cong parabol thấp dưới đường mặt cầu",
+     "80-400px": "hai sườn vòm, cột đứng chia đều, mặt cầu giàn",
+     ">400px": "thanh giằng gió giữa hai sườn, khớp chân vòm, nút giàn"
+    },
+    "motion": "Tĩnh; mũi tên lực nén chạy dọc vòm xuống chân, tách thành thành phần đứng và đẩy ngang vào mố. Thi công thép: hai nửa vòm vươn hẳng giữ bằng cáp neo tạm rồi khép ở đỉnh.",
+    "colors": "thép Cor-ten nâu cam gỉ đều (New River Gorge); thép sơn; đá xám vàng cho vòm cổ.",
+    "pitfalls": [
+     "vẽ vòm nửa tròn cho cầu thép hiện đại (thường dẹt, rise/span ~0,2)",
+     "mố nhỏ yếu — mố phải to để chịu đẩy ngang",
+     "cột đứng không thẳng hàng với nút vòm"
+    ]
+   },
+   "parts": [
+    "civil/component/bearing_pad",
+    "civil/component/expansion_joint"
+   ],
+   "related": [
+    "civil/structure/truss_bridge",
+    "civil/structure/arch_dam",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "core/failure/buckling",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "fhwa_sbdh_bridge_type",
+    "nps_new_river_gorge_bridge",
+    "wvdot_new_river_gorge_bridge",
+    "wikipedia_arch_bridge"
+   ],
+   "tags": [
+    "cầu vòm",
+    "vòm thép",
+    "vòm đá",
+    "New River Gorge",
+    "arch bridge",
+    "tied arch",
+    "deck arch"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "civil/structure/arch_dam",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "đập vòm",
+    "en": "arch dam"
+   },
+   "summary": {
+    "vi": "Đập vòm cong lồi về phía hồ, chuyển áp lực nước thành lực nén vòm đẩy vào hai vai núi đá; vì vậy thân đập mỏng hơn nhiều so với đập trọng lực nhưng cần hẻm hẹp và vai đá tốt. Đập cong hai chiều cong cả mặt bằng lẫn mặt đứng; đập vòm-trọng lực (như Hoover) chịu tải bằng cả vòm và trọng lượng.",
+    "en": "A dam curved upstream that carries water pressure by arch action into the canyon walls; thin and efficient but needs a narrow valley with sound rock abutments."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "crest_length_to_height_favoured",
+     "value": 3,
+     "src": "usace_em1110_2_2201_arch_dam",
+     "note": "tỉ số ≤ 3 thì phải xét đập vòm trước; V hẹp ≤ 2; V rộng ≥ 5; giới hạn thực tế ~10"
+    },
+    {
+     "key": "top_arch_central_angle_max",
+     "range": [
+      100,
+      120
+     ],
+     "unit": "°",
+     "src": "usace_em1110_2_2201_arch_dam"
+    },
+    {
+     "key": "small_thin_dam_midheight_thickness_max",
+     "value": 25,
+     "unit": "ft",
+     "src": "usace_em1110_2_2201_arch_dam",
+     "note": "đập mỏng cong hai chiều cỡ nhỏ"
+    },
+    {
+     "key": "gallery_size",
+     "value": "~5 ft rộng × 7,5 ft cao",
+     "src": "usace_em1110_2_2201_arch_dam"
+    },
+    {
+     "key": "hoover_height",
+     "value": 726.4,
+     "unit": "ft",
+     "src": "usbr_hoover_faq",
+     "note": "vòm-trọng lực; ASCE ghi 726 ft"
+    },
+    {
+     "key": "hoover_base_thickness",
+     "value": 660,
+     "unit": "ft",
+     "src": "asce_hoover_dam_landmark"
+    },
+    {
+     "key": "hoover_crest_thickness",
+     "value": 45,
+     "unit": "ft",
+     "src": "asce_hoover_dam_landmark"
+    },
+    {
+     "key": "hoover_crest_length",
+     "value": 1244,
+     "unit": "ft",
+     "src": "asce_hoover_dam_landmark"
+    },
+    {
+     "key": "hoover_max_water_pressure_base",
+     "value": 45000,
+     "unit": "lb/ft²",
+     "src": "usbr_hoover_faq",
+     "note": "≈ 2,15 MPa"
+    },
+    {
+     "key": "owyhee_height",
+     "value": 417,
+     "unit": "ft",
+     "src": "usbr_owyhee_dam",
+     "note": "đập vòm dày"
+    },
+    {
+     "key": "owyhee_base_width",
+     "value": 265,
+     "unit": "ft",
+     "src": "usbr_owyhee_dam"
+    },
+    {
+     "key": "owyhee_crest_width",
+     "value": 30,
+     "unit": "ft",
+     "src": "usbr_owyhee_dam"
+    },
+    {
+     "key": "owyhee_crest_length",
+     "value": 833,
+     "unit": "ft",
+     "src": "usbr_owyhee_dam"
+    }
+   ],
+   "proportions": {
+    "base_thickness_to_height": {
+     "range": [
+      0.64,
+      0.91
+     ],
+     "default": 0.64,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "usbr_owyhee_dam",
+     "derived": true,
+     "note": "Owyhee (vòm dày) 265/417 = 0,64; Hoover (vòm-trọng lực) 660/726 = 0,91. Đập vòm mỏng nhỏ hơn nhiều — chưa có số nguồn"
+    },
+    "crest_thickness_to_height": {
+     "range": [
+      0.062,
+      0.072
+     ],
+     "default": 0.062,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "asce_hoover_dam_landmark",
+     "derived": true,
+     "note": "Hoover 45/726 = 0,062; Owyhee 30/417 = 0,072"
+    },
+    "crest_length_to_height": {
+     "range": [
+      1.7,
+      3.0
+     ],
+     "default": 2.0,
+     "unit": "",
+     "basis": "industry_range",
+     "src": "usace_em1110_2_2201_arch_dam",
+     "derived": true,
+     "note": "≤ 3 ưu tiên đập vòm (USACE); Hoover 1.244/726 = 1,71; Owyhee 833/417 = 2,0"
+    }
+   },
+   "draw": {
+    "views": [
+     "top",
+     "section",
+     "front"
+    ],
+    "section": "Cắt đứng công-xôn giữa: mặt thượng lưu gần đứng hoặc cong, mặt hạ lưu nhô (overhang) ở phần trên với đập cong hai chiều; Hoover: tam giác dày chân. Mặt bằng: cung tròn lồi về phía hồ, góc tâm ~100–120°, hai đầu tì vào vách đá.",
+    "parts_order": [
+     "hồ chứa",
+     "mặt thượng lưu",
+     "thân bê tông (khối đổ, hành lang)",
+     "mặt hạ lưu",
+     "vai đập (đá)",
+     "nền đá + màn chống thấm"
+    ],
+    "lod": {
+     "<80px": "cung trắng chắn hẻm núi",
+     "80-400px": "đường đỉnh cong, các vạch khối đổ đứng, tràn xả",
+     ">400px": "hành lang kiểm tra, ống làm nguội (Hoover), tháp lấy nước"
+    },
+    "motion": "Tĩnh; mũi tên áp lực nước vuông góc mặt thượng lưu, dài tăng tuyến tính theo độ sâu; mũi tên lực vòm chạy ngang theo cung vào vai đá.",
+    "colors": "bê tông xám trắng ngà; đá hẻm nâu đỏ (Black Canyon); nước xanh đậm.",
+    "pitfalls": [
+     "vẽ cong lõm về phía hồ (sai chiều)",
+     "đặt đập vòm ở thung lũng rộng phẳng",
+     "vẽ chân đập dày như đập trọng lực cho đập vòm mỏng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/structure/gravity_dam",
+    "civil/structure/arch_bridge",
+    "renewable/machine/hydro_turbine_francis",
+    "core/material/concrete"
+   ],
+   "failures": [
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "usace_em1110_2_2201_arch_dam",
+    "usbr_hoover_faq",
+    "asce_hoover_dam_landmark",
+    "usbr_owyhee_dam"
+   ],
+   "tags": [
+    "đập vòm",
+    "đập Hoover",
+    "vòm cong hai chiều",
+    "arch dam",
+    "arch-gravity",
+    "double curvature"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "civil/structure/beam_bridge",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "cầu dầm",
+    "en": "beam (girder) bridge"
+   },
+   "summary": {
+    "vi": "Cầu dầm là dạng cầu đơn giản nhất: dầm nằm ngang gác lên mố và trụ, chịu uốn — thớ trên nén, thớ dưới kéo. Dầm thép cán, dầm thép tổ hợp, dầm bê tông dự ứng lực hay dầm hộp; nhịp ngắn đến trung bình.",
+    "en": "Horizontal girders spanning between supports and carrying load in bending; the simplest and most common bridge for short to medium spans."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "rolled_beam_simple_span_max",
+     "value": 100,
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "liên tục tới ~120 ft"
+    },
+    {
+     "key": "plate_girder_span_range",
+     "range": [
+      90,
+      500
+     ],
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "tới hơn 500 ft"
+    },
+    {
+     "key": "girder_spacing_optimal",
+     "range": [
+      11,
+      14
+     ],
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "khi nhịp > ~125 ft"
+    },
+    {
+     "key": "typical_span_max",
+     "value": 50,
+     "unit": "m",
+     "src": "wikipedia_bridge",
+     "note": "thường dưới ~50 m; tier 4"
+    },
+    {
+     "key": "tacoma_depth_to_span_counterexample",
+     "value": 0.002857,
+     "note": "1/350 = 0,002857 — tỉ lệ dày/nhịp của Tacoma Narrows (theo wsdot_tnb_lessons); mảnh quá mức dẫn tới flutter (cầu treo, không phải cầu dầm)",
+     "derived": true
+    }
+   ],
+   "proportions": {
+    "span_to_depth": {
+     "range": [
+      22.2,
+      31.25
+     ],
+     "default": 25,
+     "unit": "",
+     "src": "caltrans_bdp_6_2_depth_span",
+     "basis": "industry_range",
+     "note": "suy từ tỉ lệ chiều cao toàn phần/nhịp của dầm I liên hợp: Caltrans ưu tiên ≥ 0,045 (nhịp đơn, 1/0,045 = 22,2); AASHTO 2.5.2.6.3-1 tối thiểu 0,04 (1/0,04 = 25) nhịp đơn và 0,032 (1/0,032 = 31,25) nhịp liên tục; phần dầm thép riêng 0,033/0,027. Số cũ 20–30 (Wikipedia, ước lượng). Chỉ cho dầm thép liên hợp; bê tông dự ứng lực khác",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "section",
+     "front"
+    ],
+    "section": "Mặt cắt ngang: bản mặt cầu bê tông trên 4–6 dầm chữ I cách đều (thép: cánh và bụng mỏng; bê tông: chữ I bầu dưới), có dầm ngang/khung giằng giữa dầm; dầm hộp: hộp kín.",
+    "parts_order": [
+     "lớp phủ",
+     "bản mặt cầu",
+     "dầm chủ",
+     "dầm ngang/giằng",
+     "gối",
+     "xà mũ",
+     "trụ",
+     "móng"
+    ],
+    "lod": {
+     "<80px": "dải ngang trên các cột",
+     "80-400px": "dầm có chiều cao ~1/25 nhịp, gối và xà mũ trụ",
+     ">400px": "sườn tăng cứng bụng dầm, bu lông mối nối, khe co giãn ở đầu nhịp"
+    },
+    "motion": "Tĩnh; khi xe qua dầm võng nhẹ giữa nhịp (thớ trên nén – xanh, thớ dưới kéo – đỏ nếu minh hoạ ứng suất).",
+    "colors": "thép sơn xám/xanh hoặc thép gỉ phong hoá; bê tông xám nhạt.",
+    "pitfalls": [
+     "dầm quá mỏng hoặc quá dày so với nhịp (giữ ~1/20–1/30)",
+     "quên gối và khe co giãn ở đầu nhịp",
+     "vẽ nhịp dầm hàng trăm mét không có trụ"
+    ]
+   },
+   "parts": [
+    "civil/component/bearing_pad",
+    "civil/component/expansion_joint",
+    "civil/component/foundation_pile"
+   ],
+   "related": [
+    "civil/structure/truss_bridge",
+    "core/law/hookes_law",
+    "core/material/reinforced_concrete",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "civil/incident/scour"
+   ],
+   "sources": [
+    "fhwa_sbdh_bridge_type",
+    "wikipedia_bridge",
+    "wsdot_tnb_lessons",
+    "caltrans_bdp_6_2_depth_span"
+   ],
+   "tags": [
+    "cầu dầm",
+    "dầm thép",
+    "dầm bê tông dự ứng lực",
+    "beam bridge",
+    "girder bridge",
+    "plate girder"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "civil/structure/cable_stayed_bridge",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "cầu dây văng",
+    "en": "cable-stayed bridge"
+   },
+   "summary": {
+    "vi": "Cầu dây văng treo dầm mặt cầu bằng các dây xiên nối thẳng từ tháp xuống dầm; thành phần ngang của lực dây nén dầm, thành phần đứng đỡ dầm, nên không cần khối neo lớn như cầu treo. Dây bố trí dạng quạt hoặc song song (đàn hạc), một hay hai mặt phẳng dây; tháp dạng H, A, Y ngược, kim cương hoặc một cột.",
+    "en": "The deck hangs from straight inclined stays anchored directly to towers; the deck takes the horizontal stay components in compression, so no ground anchorages are needed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "main_span_range",
+     "range": [
+      200,
+      3000
+     ],
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "từ dưới 200 ft tới gần 3.000 ft; cạnh tranh ở Mỹ khi > ~750 ft"
+    },
+    {
+     "key": "flattest_stay_angle_min",
+     "value": 22,
+     "unit": "°",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "so với phương ngang"
+    },
+    {
+     "key": "ravenel_main_span",
+     "value": 1546,
+     "unit": "ft",
+     "src": "aisc_msc_2005_ravenel",
+     "note": "≈ 471 m"
+    },
+    {
+     "key": "ravenel_side_span",
+     "value": 650,
+     "unit": "ft",
+     "src": "aisc_msc_2005_ravenel",
+     "note": "hai nhịp; thêm hai nhịp neo 225 ft"
+    },
+    {
+     "key": "ravenel_deck_width",
+     "value": 126,
+     "unit": "ft",
+     "src": "aisc_msc_2005_ravenel",
+     "note": "8 làn + lối đi 12 ft"
+    },
+    {
+     "key": "ravenel_edge_girder_depth",
+     "value": 6.5,
+     "unit": "ft",
+     "src": "aisc_msc_2005_ravenel",
+     "note": "hai dầm biên thép chữ I; dầm ngang cách 15 ft 8 in; bản 9½ in"
+    },
+    {
+     "key": "ravenel_tower_height",
+     "value": 572,
+     "unit": "ft",
+     "src": "structuremag_ravenel_2006",
+     "note": "từ mặt nước tới đỉnh; tháp bê tông hình kim cương"
+    },
+    {
+     "key": "ravenel_foundation",
+     "value": "11 cọc khoan nhồi Ø 10 ft cho nhịp chính",
+     "src": "structuremag_ravenel_2006"
+    },
+    {
+     "key": "no_anchorage_needed",
+     "value": true,
+     "src": "wikipedia_bridge",
+     "note": "tier 4"
+    }
+   ],
+   "proportions": {
+    "tower_height_above_water_to_main_span": {
+     "range": [
+      0.37,
+      0.37
+     ],
+     "default": 0.37,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "structuremag_ravenel_2006",
+     "derived": true,
+     "note": "theo Ravenel 572/1546; chiều cao trên mặt cầu nhỏ hơn (chưa có số tĩnh không)"
+    },
+    "side_span_to_main_span": {
+     "range": [
+      0.42,
+      0.42
+     ],
+     "default": 0.42,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "aisc_msc_2005_ravenel",
+     "derived": true,
+     "note": "theo Ravenel 650/1546"
+    },
+    "deck_girder_depth_to_main_span": {
+     "range": [
+      0.0042,
+      0.0042
+     ],
+     "default": 0.0042,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "aisc_msc_2005_ravenel",
+     "derived": true,
+     "note": "Ravenel 6,5/1546 ≈ 1/238 — mặt cầu rất mảnh vì được dây đỡ dày"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section",
+     "top"
+    ],
+    "section": "Mặt cắt ngang: hai dầm biên chữ I ở mép, dầm ngang, bản bê tông; neo dây ở dầm biên. Tháp kim cương: hai chân chụm dưới mặt cầu, tách ra rồi chụm lại trên đỉnh.",
+    "parts_order": [
+     "tháp (cột tháp, dầm ngang tháp)",
+     "dây văng + neo đầu tháp",
+     "neo dây trên dầm",
+     "dầm mặt cầu",
+     "trụ neo nhịp biên",
+     "móng cọc khoan nhồi"
+    ],
+    "lod": {
+     "<80px": "hai tháp nhọn và các đường xiên thẳng tỏa xuống",
+     "80-400px": "đếm được dây, khoảng cách neo đều trên dầm, dạng tháp",
+     ">400px": "ống bọc dây HDPE, ụ neo, giảm chấn dây gần neo"
+    },
+    "motion": "Tĩnh; minh hoạ lực: dây kéo (đỏ) – tháp nén – dầm nén dọc tăng dần về phía tháp. Thi công đúc hẫng/lắp hẫng cân bằng hai bên tháp, mỗi đốt thêm một cặp dây.",
+    "colors": "tháp bê tông xám sáng; dây ống bọc trắng hoặc màu; dầm thép xám; mặt đường đen.",
+    "pitfalls": [
+     "vẽ dây cong võng như cầu treo — dây văng thẳng",
+     "dây thoải hơn ~22°",
+     "vẽ khối neo đất ở hai đầu cầu",
+     "dây nối từ cáp chính xuống (đó là cầu treo)"
+    ]
+   },
+   "parts": [
+    "civil/component/foundation_pile",
+    "civil/component/bearing_pad",
+    "civil/component/expansion_joint"
+   ],
+   "related": [
+    "civil/structure/suspension_bridge",
+    "civil/incident/aeroelastic_flutter",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/corrosion",
+    "core/failure/resonance_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "SCDOT / Parsons Brinckerhoff (EOR)",
+     "model": "Arthur Ravenel Jr. Bridge, Charleston (2005)",
+     "src": "aisc_msc_2005_ravenel"
+    }
+   ],
+   "sources": [
+    "fhwa_sbdh_bridge_type",
+    "aisc_msc_2005_ravenel",
+    "structuremag_ravenel_2006",
+    "wikipedia_bridge"
+   ],
+   "tags": [
+    "cầu dây văng",
+    "dây văng",
+    "tháp cầu",
+    "Ravenel",
+    "cable-stayed",
+    "stay cable",
+    "fan",
+    "harp"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "civil/structure/gravity_dam",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "đập trọng lực",
+    "en": "gravity dam"
+   },
+   "summary": {
+    "vi": "Đập trọng lực giữ nước nhờ chính trọng lượng khối bê tông (hay đá xây): mặt cắt gần tam giác, mặt thượng lưu gần thẳng đứng, đáy rộng để chống trượt và lật trước áp lực nước tăng tuyến tính theo độ sâu và áp lực đẩy nổi ở đáy. Không cần vai đá chịu lực như đập vòm nên đặt được ở thung lũng rộng.",
+    "en": "A massive concrete dam that resists water pressure and uplift by its own weight; roughly triangular section, suited to wide valleys."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "grand_coulee_height",
+     "value": 550,
+     "unit": "ft",
+     "src": "britannica_grand_coulee",
+     "note": "≈ 168 m trên đá gốc"
+    },
+    {
+     "key": "grand_coulee_crest_length",
+     "value": 5223,
+     "unit": "ft",
+     "src": "britannica_grand_coulee",
+     "note": "hình chữ L sau mở rộng; ban đầu 3.867 ft"
+    },
+    {
+     "key": "grand_coulee_concrete",
+     "value": 11975500,
+     "unit": "yd³",
+     "src": "britannica_grand_coulee",
+     "note": "toàn công trình"
+    },
+    {
+     "key": "grand_coulee_crest_length_to_height",
+     "value": 9.5,
+     "derived": true,
+     "note": "5.223 / 550"
+    },
+    {
+     "key": "hydrostatic_pressure_example",
+     "value": 45000,
+     "unit": "lb/ft²",
+     "src": "usbr_hoover_faq",
+     "note": "ở đáy Hoover (cao 726 ft); kiểm: 62,4 × 726 ≈ 45.300 lb/ft²"
+    },
+    {
+     "key": "hydrostatic_law",
+     "value": "p = γ·h (γ nước ≈ 62,4 lb/ft³ ≈ 9,81 kN/m³)",
+     "derived": true,
+     "note": "áp lực tăng tuyến tính theo độ sâu; kiểm bằng số Hoover"
+    }
+   ],
+   "proportions": {
+    "base_width_to_height": {
+     "range": [
+      0.7,
+      0.9
+     ],
+     "default": 0.8,
+     "unit": "",
+     "basis": "industry_range",
+     "note": "ƯỚC LƯỢNG — chưa mở được nguồn USBR/USACE (EM 1110-2-2200) do hết ngân sách tìm; Hoover vòm-trọng lực 660/726 = 0,91 (ASCE) là cận trên"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "top"
+    ],
+    "section": "Cắt ngang thân: tam giác — mặt thượng lưu đứng, mặt hạ lưu dốc, đỉnh hẹp có đường đỉnh; hành lang tiêu nước gần chân thượng lưu, lỗ khoan tiêu nước xuống nền; màn phụt chống thấm dưới chân thượng lưu. Gạch bê tông.",
+    "parts_order": [
+     "hồ chứa",
+     "mặt thượng lưu",
+     "thân bê tông",
+     "hành lang + lỗ tiêu nước",
+     "mặt hạ lưu / tràn",
+     "nền đá + màn phụt"
+    ],
+    "lod": {
+     "<80px": "bức tường thẳng dài, mặt cắt tam giác",
+     "80-400px": "đường đỉnh, tràn xả, khối đổ",
+     ">400px": "hành lang, nhà máy thuỷ điện chân đập, cửa van tràn"
+    },
+    "motion": "Tĩnh; vẽ tam giác áp lực nước ở mặt thượng lưu, áp lực đẩy nổi dưới đáy (giảm nhờ lỗ tiêu nước), trọng lực tại trọng tâm; hợp lực phải rơi trong đáy (giữa 1/3 là quy tắc giáo khoa — chưa có nguồn mở).",
+    "colors": "bê tông xám trắng; nước xanh đậm; nền đá xám nâu.",
+    "pitfalls": [
+     "vẽ đập mỏng đều như tường",
+     "mặt dốc ở phía thượng lưu thay vì hạ lưu",
+     "quên áp lực đẩy nổi dưới đáy"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "civil/structure/arch_dam",
+    "core/law/archimedes",
+    "core/material/concrete",
+    "renewable/machine/hydro_turbine_francis"
+   ],
+   "failures": [
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "britannica_grand_coulee",
+    "usbr_hoover_faq"
+   ],
+   "tags": [
+    "đập trọng lực",
+    "đập bê tông",
+    "Grand Coulee",
+    "gravity dam",
+    "uplift"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "civil/structure/high_rise",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "nhà cao tầng",
+    "en": "high-rise building"
+   },
+   "summary": {
+    "vi": "Nhà cao tầng phải chịu cả tải đứng (trọng lượng, sử dụng) lẫn tải ngang (gió, động đất); càng cao, gió càng chi phối. Hệ kết cấu đổi theo chiều cao: khung + vách/lõi, ống khung (cột ngoài dày đặc), ống giàn, ống bó, ống lồng ống, giàn cánh tay đòn, lõi có chống (Burj Khalifa); móng sâu.",
+    "en": "Tall buildings resist gravity and lateral loads; systems progress from frame+core to framed, trussed and bundled tubes and buttressed cores as height increases."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "tall_building_threshold",
+     "value": 50,
+     "unit": "m",
+     "src": "ctbuh_tall_building_criteria",
+     "note": "gợi ý CTBUH: từ 14 tầng hoặc > 50 m; supertall ≥ 300 m, megatall ≥ 600 m (không phải định nghĩa cứng)"
+    },
+    {
+     "key": "steel_frame_efficient_limit",
+     "value": 40,
+     "unit": "tầng",
+     "src": "wikipedia_skyscraper",
+     "note": "khung thép thuần kém hiệu quả từ ~40 tầng"
+    },
+    {
+     "key": "burj_khalifa_height",
+     "value": 828,
+     "unit": "m",
+     "src": "ctbuh_skyscrapercenter_burj_willis",
+     "note": "CTBUH: 828 m, 163 tầng; lõi có chống (buttressed core)"
+    },
+    {
+     "key": "willis_tower_height",
+     "value": 442,
+     "unit": "m",
+     "src": "ctbuh_skyscrapercenter_burj_willis",
+     "note": "CTBUH: 442,1 m (làm tròn 442 m); ống bó (bundled tube) đầu tiên; số 9 ống chưa kiểm trong thẻ này"
+    },
+    {
+     "key": "wtc1_height",
+     "value": 1368,
+     "unit": "ft",
+     "src": "nist_ncstar1_wtc_towers",
+     "note": "NIST NCSTAR 1: mái WTC 1 cao 1368 ft so với mức Concourse, WTC 2 thấp hơn 6 ft (1362 ft); 110 tầng"
+    },
+    {
+     "key": "wtc_plan_side",
+     "value": 210,
+     "unit": "ft",
+     "src": "nist_ncstar1_wtc_towers",
+     "note": "NIST: cạnh mặt bằng khoảng 210 ft (≈ 64 m), góc vát 9 ft 9 in; số cũ 207 ft (Wikipedia)"
+    },
+    {
+     "key": "wtc_core_columns",
+     "value": 47,
+     "unit": "cột",
+     "src": "nist_ncstar1_wtc_towers",
+     "note": "NIST: 47 cột lõi, lõi khoảng 135 ft × 87 ft"
+    },
+    {
+     "key": "wtc_floor_truss_spans",
+     "range": [
+      35,
+      60
+     ],
+     "unit": "ft",
+     "src": "nist_ncstar1_wtc_towers",
+     "note": "NIST: cặp giàn chính dài 60 ft hoặc 35 ft, cách nhau 6 ft 8 in (≈ 6,67 ft; ghi chú cũ 6,8 ft sai); sàn bê tông nhẹ 4 in"
+    },
+    {
+     "key": "wtc_floor_to_floor_avg",
+     "value": 12.4,
+     "unit": "ft",
+     "derived": true,
+     "note": "1.368 ft / 110 tầng — trung bình thô gồm cả tầng kỹ thuật"
+    },
+    {
+     "key": "wtc_time_to_collapse",
+     "range": [
+      56,
+      102
+     ],
+     "unit": "phút",
+     "src": "nist_ncstar1_wtc_towers",
+     "note": "NIST NCSTAR 1: tháp Nam 56 phút, tháp Bắc 102 phút từ lúc máy bay đâm đến lúc bắt đầu sập"
+    },
+    {
+     "key": "floor_to_floor_office",
+     "value": 3.9,
+     "unit": "m",
+     "src": "ctbuh_height_calculator",
+     "note": "sàn–sàn điển hình văn phòng; nhà ở/khách sạn 3,1 m"
+    },
+    {
+     "key": "wtc_perimeter_column_spacing",
+     "value": 40,
+     "unit": "in",
+     "src": "nist_ncstar1_wtc_towers",
+     "note": "NIST: cột hộp 14 in, khe hở 26 in → khoảng cách tâm 14 + 26 = 40 in (3 ft 4 in); 59 cột mỗi mặt",
+     "derived": true
+    }
+   ],
+   "proportions": {
+    "wtc_height_to_width": {
+     "range": [
+      6.51,
+      6.51
+     ],
+     "default": 6.51,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "nist_ncstar1_wtc_towers",
+     "derived": true,
+     "note": "1368 ft / 210 ft = 6,51 (số cũ 6,6 theo cạnh 207 ft); theo WTC1, không phải dải chung"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "section",
+     "top"
+    ],
+    "section": "Mặt bằng: lõi chữ nhật ở giữa (thang máy, thang bộ) + vòng cột chu vi dày đặc; sàn nhịp từ lõi ra ống ngoài. Mặt đứng cắt: tầng điển hình lặp lại, tầng kỹ thuật/giàn cánh tay đòn mỗi vài chục tầng.",
+    "parts_order": [
+     "vỏ kính/mặt dựng",
+     "cột chu vi (ống)",
+     "dầm/giàn sàn",
+     "sàn bê tông trên tôn sóng",
+     "lõi",
+     "móng sâu"
+    ],
+    "lod": {
+     "<80px": "khối hộp cao, sọc đứng",
+     "80-400px": "đếm được tầng, thấy cột chu vi sát nhau (ống) hoặc dải giằng chéo (ống giàn)",
+     ">400px": "giàn mũ, tầng kỹ thuật, giảm chấn khối lượng ở đỉnh"
+    },
+    "motion": "Đung đưa theo gió (đỉnh lệch nhỏ, chu kỳ vài giây); minh hoạ tải đứng xuống lõi/cột, tải ngang truyền qua sàn vào lõi và ống.",
+    "colors": "thép xám; kính xanh xám phản chiếu; bê tông xám; chống cháy phun màu xám trắng.",
+    "pitfalls": [
+     "vẽ cột chu vi thưa cho nhà ống khung",
+     "tầng cao không đều",
+     "quên lõi — nhà cao tầng không chỉ là vỏ kính"
+    ]
+   },
+   "parts": [
+    "civil/component/foundation_pile"
+   ],
+   "related": [
+    "core/scale/building_storey",
+    "core/law/euler_buckling",
+    "core/failure/buckling",
+    "core/material/carbon_steel",
+    "core/material/reinforced_concrete"
+   ],
+   "failures": [
+    "core/failure/buckling",
+    "core/failure/creep",
+    "core/failure/resonance_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "Port Authority of NY & NJ (chủ đầu tư)",
+     "model": "World Trade Center 1 (1973–2001)",
+     "src": "wikipedia_wtc_collapse"
+    }
+   ],
+   "sources": [
+    "ctbuh_tall_building_criteria",
+    "ctbuh_height_calculator",
+    "wikipedia_skyscraper",
+    "wikipedia_wtc_collapse",
+    "nist_ncstar1_wtc_towers",
+    "ctbuh_skyscrapercenter_burj_willis"
+   ],
+   "tags": [
+    "nhà cao tầng",
+    "nhà chọc trời",
+    "kết cấu ống",
+    "lõi cứng",
+    "WTC",
+    "high-rise",
+    "skyscraper",
+    "framed tube"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "civil/structure/suspension_bridge",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "cầu treo dây võng",
+    "en": "suspension bridge"
+   },
+   "summary": {
+    "vi": "Cầu treo dùng hai cáp chính võng qua đỉnh tháp, neo vào khối neo ở hai bờ; mặt cầu treo vào cáp bằng các dây treo thẳng đứng. Cáp chịu kéo, tháp chịu nén, khối neo giữ lực kéo cáp; dưới tải mặt cầu phân bố đều cáp có dạng parabol. Là loại cầu cho nhịp dài nhất (> 2 km).",
+    "en": "Two main cables draped over towers and anchored at each end carry the deck through vertical suspenders; parabolic cable under uniform deck load; longest-span bridge type."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "economic_main_span_now",
+     "value": 3000,
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "nay chỉ kinh tế khi nhịp chính tiến tới ~3.000 ft; trước đây > ~1.200 ft"
+    },
+    {
+     "key": "gg_main_span",
+     "value": 4200,
+     "unit": "ft",
+     "src": "goldengate_design_stats",
+     "note": "1.280 m"
+    },
+    {
+     "key": "gg_side_span",
+     "value": 1125,
+     "unit": "ft",
+     "src": "goldengate_design_stats"
+    },
+    {
+     "key": "gg_tower_above_water",
+     "value": 746,
+     "unit": "ft",
+     "src": "goldengate_design_stats",
+     "note": "500 ft trên mặt đường"
+    },
+    {
+     "key": "gg_clearance",
+     "value": 220,
+     "unit": "ft",
+     "src": "goldengate_design_stats"
+    },
+    {
+     "key": "gg_width",
+     "value": 90,
+     "unit": "ft",
+     "src": "goldengate_design_stats",
+     "note": "lòng đường 62 ft"
+    },
+    {
+     "key": "gg_suspender_spacing",
+     "value": 50,
+     "unit": "ft",
+     "src": "goldengate_design_stats",
+     "note": "250 cặp, Ø 2-11/16 in"
+    },
+    {
+     "key": "gg_anchorage_weight",
+     "value": 60000,
+     "unit": "short ton",
+     "src": "goldengate_design_stats",
+     "note": "mỗi khối"
+    },
+    {
+     "key": "gg_midspan_deflection",
+     "range": [
+      -10.8,
+      5.8
+     ],
+     "unit": "ft",
+     "src": "goldengate_design_stats",
+     "note": "xuống 10,8 ft / lên 5,8 ft; ngang 27,7 ft"
+    },
+    {
+     "key": "cable_shape",
+     "value": "parabol khi mang mặt cầu đều; dây xích khi chỉ tự trọng",
+     "src": "wikipedia_suspension_bridge"
+    },
+    {
+     "key": "longest_main_span",
+     "value": 2023,
+     "unit": "m",
+     "src": "wikipedia_suspension_bridge",
+     "note": "1915 Çanakkale (2022); kỷ lục có thể đổi"
+    },
+    {
+     "key": "gg_cable_diameter",
+     "value": 36.375,
+     "unit": "in",
+     "src": "goldengate_main_cable_stats",
+     "note": "36 3/8 in = 36,375 in (0,92 m) kể cả lớp bọc; 27.572 sợi Ø 0,192 in; 61 bó"
+    }
+   ],
+   "proportions": {
+    "tower_above_deck_to_main_span": {
+     "range": [
+      0.119,
+      0.119
+     ],
+     "default": 0.119,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "goldengate_design_stats",
+     "derived": true,
+     "note": "theo Golden Gate 500/4200; độ võng cáp hơi nhỏ hơn số này vì điểm thấp cáp nằm trên mặt đường — dùng ~1/9 khi vẽ"
+    },
+    "side_span_to_main_span": {
+     "range": [
+      0.268,
+      0.268
+     ],
+     "default": 0.268,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "goldengate_design_stats",
+     "derived": true,
+     "note": "theo Golden Gate 1125/4200"
+    },
+    "width_to_main_span": {
+     "range": [
+      0.0139,
+      0.0214
+     ],
+     "default": 0.0214,
+     "unit": "",
+     "basis": "reference_product",
+     "src": "goldengate_design_stats",
+     "derived": true,
+     "note": "Golden Gate 90/4200 = 1/47; Tacoma 1940 là 1/72 (WSDOT) — mảnh quá"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section"
+    ],
+    "section": "Cắt ngang mặt cầu: giàn tăng cứng (Golden Gate) hoặc dầm hộp dẹt khí động; dây treo hai bên; cắt ngang cáp chính: bó lục giác 61 bó ép tròn, quấn dây bọc.",
+    "parts_order": [
+     "khối neo",
+     "cáp chính",
+     "yên ngựa đỉnh tháp",
+     "tháp",
+     "đai cáp",
+     "dây treo",
+     "giàn/dầm tăng cứng",
+     "mặt đường"
+    ],
+    "lod": {
+     "<80px": "hai tháp + đường cong võng xuống giữa nhịp",
+     "80-400px": "dây treo đều 50 ft, tháp có dầm ngang, nhịp biên võng nhẹ",
+     ">400px": "đai cáp, yên ngựa, giàn tăng cứng, khối neo bê tông khổng lồ"
+    },
+    "motion": "Tĩnh; khi tải: giữa nhịp võng xuống ~10 ft (Golden Gate), gió đẩy ngang tới ~28 ft. Lực: dây treo kéo (đỏ), cáp kéo, tháp nén, neo giữ.",
+    "colors": "Golden Gate đỏ cam 'International Orange' (tên màu theo hiểu biết chung, chưa mở nguồn); thép xám cho cầu khác; bê tông neo xám.",
+    "pitfalls": [
+     "dây treo xiên (đó là dây văng)",
+     "cáp võng quá sâu hoặc quá nông (~1/9 nhịp)",
+     "quên khối neo hai đầu",
+     "nhịp biên dài bằng nhịp chính"
+    ]
+   },
+   "parts": [
+    "civil/component/expansion_joint",
+    "civil/component/bearing_pad"
+   ],
+   "related": [
+    "civil/structure/cable_stayed_bridge",
+    "civil/incident/aeroelastic_flutter",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "civil/incident/aeroelastic_flutter",
+    "core/failure/corrosion",
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "Golden Gate Bridge, Highway and Transportation District",
+     "model": "Golden Gate Bridge (1937)",
+     "src": "goldengate_design_stats"
+    }
+   ],
+   "sources": [
+    "fhwa_sbdh_bridge_type",
+    "goldengate_design_stats",
+    "wikipedia_suspension_bridge",
+    "goldengate_main_cable_stats"
+   ],
+   "tags": [
+    "cầu treo",
+    "cáp chính",
+    "Golden Gate",
+    "cầu Cổng Vàng",
+    "suspension bridge",
+    "main cable",
+    "suspender",
+    "anchorage"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "civil/structure/truss_bridge",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "cầu giàn",
+    "en": "truss bridge"
+   },
+   "summary": {
+    "vi": "Cầu giàn ghép các thanh thẳng thành tam giác, nối ở nút, nên mỗi thanh chủ yếu chịu kéo hoặc nén dọc trục thay vì uốn; biên trên thường nén, biên dưới kéo, thanh xiên và đứng chịu cắt. Cứng và nhẹ, hợp tải đường sắt; dạng Pratt, Howe, Warren, K… và giàn trên/giàn xuyên/giàn thấp.",
+    "en": "Straight members in triangles carrying mostly axial tension or compression; chords act as flanges and web members carry shear; stiff, suited to rail loads."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "min_depth_to_span",
+     "value": 0.1,
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "AASHTO: cao giàn ≥ 1/10 nhịp (giản đơn); giàn liên tục dùng khoảng giữa điểm uốn"
+    },
+    {
+     "key": "diagonal_angle",
+     "range": [
+      40,
+      60
+     ],
+     "unit": "°",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "so với phương ngang"
+    },
+    {
+     "key": "modern_steel_truss_span",
+     "range": [
+      450,
+      750
+     ],
+     "unit": "ft",
+     "src": "fhwa_sbdh_bridge_type",
+     "note": "không kinh tế dưới ~450 ft; giản đơn tới ~750 ft; liên tục > ~550 ft; chi phí tăng nhanh > 900 ft"
+    },
+    {
+     "key": "span_to_depth_typical",
+     "range": [
+      10,
+      16
+     ],
+     "src": "wikipedia_bridge",
+     "note": "tier 4"
+    },
+    {
+     "key": "pratt_practical_span",
+     "value": 250,
+     "unit": "ft",
+     "src": "wikipedia_truss_bridge",
+     "note": "giàn Pratt cổ điển; tier 4"
+    },
+    {
+     "key": "pratt_year",
+     "value": 1844,
+     "src": "wikipedia_truss_bridge"
+    },
+    {
+     "key": "howe_year",
+     "value": 1840,
+     "src": "wikipedia_truss_bridge"
+    },
+    {
+     "key": "warren_year",
+     "value": 1848,
+     "src": "wikipedia_truss_bridge"
+    },
+    {
+     "key": "fracture_critical",
+     "value": "thanh chịu kéo và thanh đổi dấu ứng suất thường coi là thanh trọng yếu về đứt gãy",
+     "src": "fhwa_sbdh_bridge_type"
+    },
+    {
+     "key": "span_to_depth_optimum",
+     "value": 10,
+     "unit": "",
+     "src": "nptel_iitm_truss_bridge_depth",
+     "note": "NPTEL IIT Madras: tỉ lệ nhịp/chiều cao tiết kiệm vật liệu nhất cỡ 10 (cao ≈ 0,1 nhịp), lớn hơn cho đường bộ so với đường sắt"
+    }
+   ],
+   "proportions": {
+    "diagonal_angle_deg": {
+     "range": [
+      40,
+      60
+     ],
+     "default": 45,
+     "unit": "°",
+     "basis": "industry_range",
+     "src": "fhwa_sbdh_bridge_type"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "section",
+     "top"
+    ],
+    "section": "Giàn xuyên: hai mặt giàn hai bên, giằng ngang trên (portal ở đầu), dầm ngang và dầm dọc đỡ mặt cầu/ray ở biên dưới. Thanh: chữ H, hộp hoặc hai thép góc ghép, nối bằng bản nút bu lông/đinh tán.",
+    "parts_order": [
+     "biên trên",
+     "thanh đứng (cột/thanh treo)",
+     "thanh xiên",
+     "biên dưới",
+     "bản nút",
+     "dầm ngang",
+     "dầm dọc",
+     "mặt cầu/đường ray",
+     "gối"
+    ],
+    "lod": {
+     "<80px": "dải hình răng cưa tam giác",
+     "80-400px": "đúng dạng Pratt/Howe/Warren, cao ~1/10 nhịp, xiên 40–60°",
+     ">400px": "bản nút, đinh tán/bu lông, giằng gió, cổng giàn"
+    },
+    "motion": "Tĩnh; tô màu: kéo đỏ, nén xanh. Pratt: xiên kéo, đứng nén; Howe: ngược lại; Warren: xiên luân phiên. Khi xe đi qua dấu ứng suất thanh xiên gần giữa nhịp có thể đổi.",
+    "colors": "thép sơn xám/đen/xanh; giàn lịch sử có đinh tán; gỗ cho giàn Howe cổ.",
+    "pitfalls": [
+     "vẽ xiên Pratt và Howe ngược chiều mà vẫn ghi đúng tên",
+     "giàn quá thấp so với nhịp",
+     "nối thanh không qua nút (lệch tâm)",
+     "quên giằng ngang trên ở giàn xuyên"
+    ]
+   },
+   "parts": [
+    "civil/component/bearing_pad"
+   ],
+   "related": [
+    "civil/structure/beam_bridge",
+    "civil/structure/arch_bridge",
+    "rail/component/rail_track",
+    "core/law/euler_buckling"
+   ],
+   "failures": [
+    "core/failure/buckling",
+    "core/failure/fatigue",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "fhwa_sbdh_bridge_type",
+    "wikipedia_truss_bridge",
+    "wikipedia_bridge",
+    "nptel_iitm_truss_bridge_depth"
+   ],
+   "tags": [
+    "cầu giàn",
+    "giàn Pratt",
+    "giàn Warren",
+    "giàn Howe",
+    "truss bridge",
+    "through truss",
+    "gusset plate"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "depth_to_span",
+     "range": [
+      0.0625,
+      0.1
+     ],
+     "default": 0.1,
+     "unit": "",
+     "basis": "industry_range",
+     "note": "default 0,1 (1/10) nay có nguồn NPTEL IIT Madras (span_to_depth_optimum = 10) và là tối thiểu AASHTO theo ghi chú trong facts.min_depth_to_span; còn thiếu nguồn tier 1–3 cho đầu dưới 1/16 (0,0625) — Wikipedia nêu nhịp/cao 10–16 (tier 4). AASHTO 2.5.2.6.3 bảng giàn 0,100L: chỉ thấy qua bản Iowa DOT (bị chặn truy cập, 403)",
+     "src_claimed": "fhwa_sbdh_bridge_type"
+    }
+   ]
+  },
+  {
+   "id": "civil/structure/tunnel",
+   "type": "structure",
+   "field": "civil",
+   "name": {
+    "vi": "hầm (đường hầm)",
+    "en": "tunnel"
+   },
+   "summary": {
+    "vi": "Đường hầm là công trình ngầm xuyên núi, dưới đô thị hoặc dưới nước, giữ khoảng không bằng vỏ hầm chống lại áp lực đất đá và nước. Phương pháp chính: đào lộ thiên rồi lấp (cut-and-cover), khoan nổ hoặc đào theo NATM với vỏ phun bê tông, máy đào hầm TBM lắp vỏ đốt bê tông, và hầm dìm (đốt đúc sẵn đánh chìm xuống rãnh đáy).",
+    "en": "An underground passage whose lining resists ground and water pressure; built by cut-and-cover, drill-and-blast/NATM, TBM with segmental lining, or immersed tube."
+   },
+   "status": "draft",
+   "facts": [],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "top"
+    ],
+    "section": "Mặt cắt ngang hầm TBM: vòng tròn vỏ đốt bê tông (các đốt có khe nối hướng tâm), vữa chèn sau đốt, đất đá xung quanh; trong lòng là kết cấu sàn đường/đường ray, lối thoát hiểm, ống thông gió. Hầm dìm: mặt cắt chữ nhật nhiều khoang.",
+    "parts_order": [
+     "đất đá/nước",
+     "vữa chèn",
+     "vỏ hầm (đốt bê tông / bê tông phun + vỏ trong)",
+     "lớp chống thấm",
+     "kết cấu lòng hầm (đường/ray)",
+     "hệ thông gió, chiếu sáng"
+    ],
+    "lod": {
+     "<80px": "cửa hầm tròn/vòm tối trên sườn núi",
+     "80-400px": "vòng vỏ đốt, đường trong hầm, đèn",
+     ">400px": "bu lông nối đốt, gioăng, quạt phản lực trần hầm, lối thoát"
+    },
+    "motion": "Thi công TBM: đầu cắt quay, kích đẩy tì vào vòng đốt vừa lắp, máy tiến từng nhịp bằng một chiều rộng đốt; khai thác: tĩnh.",
+    "colors": "bê tông xám; đất nâu; đá xám; nước xanh xám; đèn vàng cam.",
+    "pitfalls": [
+     "vẽ hầm không có vỏ chống",
+     "lẫn mặt cắt hầm dìm (chữ nhật) với hầm TBM (tròn)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "oil_gas_mining/machine/tunnel_boring_machine",
+    "core/material/reinforced_concrete",
+    "rail/component/rail_track"
+   ],
+   "failures": [
+    "oil_gas_mining/incident/mine_collapse"
+   ],
+   "sources": [],
+   "tags": [
+    "hầm",
+    "đường hầm",
+    "TBM",
+    "NATM",
+    "hầm dìm",
+    "tunnel",
+    "segmental lining",
+    "immersed tube"
+   ],
+   "checked": "2026-11-30"
+  }
+ ]
+}

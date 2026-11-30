@@ -1,0 +1,1466 @@
+{
+ "group": "fields/robotics_control",
+ "entries": [
+  {
+   "id": "robotics_control/field",
+   "type": "field",
+   "field": "robotics_control",
+   "name": {
+    "vi": "Robot – điều khiển",
+    "en": "Robotics and control"
+   },
+   "summary": {
+    "vi": "Gói ngành Robot – điều khiển."
+   },
+   "status": "draft",
+   "symbols": "sơ đồ khối điều khiển",
+   "trusted_sources": [
+    "IEEE",
+    "IFR",
+    "trang kỹ thuật hãng"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "robotics_control/component/encoder",
+   "type": "component",
+   "field": "robotics_control",
+   "name": {
+    "vi": "bộ mã hoá vị trí (encoder)",
+    "en": "rotary encoder"
+   },
+   "summary": {
+    "vi": "Cảm biến biến góc quay (hoặc vị trí thẳng) thành tín hiệu số. Loại quang phổ biến: đĩa mã có vạch trong suốt/đục quay giữa đèn LED và cảm biến quang; hai kênh A/B lệch pha một phần tư chu kỳ (quadrature) cho biết cả số bước lẫn chiều quay, kênh Index cho một xung mỗi vòng. Mẫu E6 của US Digital có 64 đến 10,000 chu kỳ mỗi vòng (CPR), đếm cả cạnh lên xuống của hai kênh thì được gấp 4 lần (256 đến 40,000 xung/vòng). Encoder tuyệt đối đọc mã riêng cho mỗi góc nên không mất vị trí khi mất điện; servo cao cấp (Yaskawa Sigma-7) dùng encoder tuyệt đối 24-bit, khoảng 16 triệu vị trí mỗi vòng.",
+    "en": "Converts shaft angle to digital pulses; optical types read a slotted disc with A/B quadrature channels (and an index pulse). US Digital E6: 64–10,000 CPR (x4 edges = 256–40,000 counts/rev); high-end servo encoders are 24-bit absolute."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "incremental_cpr_range",
+     "range": [
+      64,
+      10000
+     ],
+     "unit": "CPR (chu kỳ/vòng)",
+     "src": "usdigital_e6_datasheet",
+     "note": "encoder kit E6 có 21 mức độ phân giải; không phải dải chung cả ngành"
+    },
+    {
+     "key": "incremental_counts_range",
+     "range": [
+      256,
+      40000
+     ],
+     "unit": "xung/vòng (đếm 4 cạnh)",
+     "src": "usdigital_e6_datasheet",
+     "note": "hãng quy đổi PPR = 4 × CPR"
+    },
+    {
+     "key": "quadrature_count_multiplier",
+     "value": 4,
+     "note": "40000 / 10000 = 4 (đếm cả cạnh lên/xuống của hai kênh)",
+     "derived": true
+    },
+    {
+     "key": "e6_max_rpm_at_2500_cpr",
+     "value": 7200,
+     "unit": "rpm",
+     "src": "usdigital_e6_datasheet",
+     "note": "giới hạn do tần số A/B tối đa 300 kHz"
+    },
+    {
+     "key": "e6_operating_temperature",
+     "range": [
+      -40,
+      100
+     ],
+     "unit": "°C",
+     "src": "usdigital_e6_datasheet",
+     "note": "với CPR < 3600"
+    },
+    {
+     "key": "absolute_encoder_bits",
+     "value": 24,
+     "unit": "bit",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "Yaskawa Sigma-7: encoder tuyệt đối 24-bit"
+    },
+    {
+     "key": "absolute_counts_per_rev",
+     "value": 16777216,
+     "unit": "vị trí/vòng",
+     "note": "2^24 = 16,777,216; hãng nêu 'khoảng 16 triệu xung mỗi vòng'",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt dọc: trục – ổ bi – đĩa mã – LED một bên, mảng cảm biến quang bên kia – mạch in – vỏ",
+    "parts_order": [
+     "vỏ trụ + cáp",
+     "mạch in xử lý",
+     "cảm biến quang (hoặc từ)",
+     "đĩa mã (kính/kim loại có vạch)",
+     "LED + lưới che (mask)",
+     "trục + ổ bi"
+    ],
+    "lod": {
+     "<80px": "lon trụ nhỏ gắn đuôi động cơ, có dây",
+     "80-400px": "đĩa vạch quay giữa LED và cảm biến",
+     ">400px": "hai dãy xung vuông A/B lệch pha một phần tư chu kỳ (A đi trước B khi quay thuận), kênh Index một xung mỗi vòng"
+    },
+    "motion": "đĩa quay cùng trục; ánh sáng bị chắn/qua theo vạch → xung vuông; A đi trước B khi quay thuận, B trước A khi quay ngược",
+    "colors": "vỏ nhôm hoặc nhựa đen; đĩa kính trong có vạch đen mảnh; tia LED đỏ hồng ngoại vẽ đỏ nhạt",
+    "pitfalls": [
+     "chỉ vẽ một kênh xung — không biết chiều quay",
+     "vẽ đĩa có vài lỗ to — vạch thật rất mịn: từ 64 đến 10,000 chu kỳ mỗi vòng ở encoder kit E6 (vẽ ước lệ, ghi 'phóng đại')",
+     "nhầm encoder tuyệt đối (nhiều vòng vạch đồng tâm mã Gray) với tăng dần (một vòng vạch đều)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/component/servo_motor",
+    "robotics_control/system/feedback_loop",
+    "materials_manufacturing/process/machining_cnc"
+   ],
+   "failures": [
+    "core/failure/wear"
+   ],
+   "sources": [
+    "usdigital_e6_datasheet",
+    "yaskawa_sigma7_400v_catalog"
+   ],
+   "tags": [
+    "encoder",
+    "bộ mã hoá",
+    "encoder quang",
+    "rotary encoder",
+    "incremental encoder",
+    "absolute encoder",
+    "quadrature",
+    "xung A B",
+    "PPR",
+    "cảm biến góc"
+   ],
+   "reference_products": [
+    {
+     "maker": "US Digital",
+     "model": "E6 optical kit encoder",
+     "src": "usdigital_e6_datasheet"
+    },
+    {
+     "maker": "Yaskawa",
+     "model": "Sigma-7 SGM7A (encoder 24-bit)",
+     "src": "yaskawa_sigma7_400v_catalog"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "pha lệch đúng 90° giữa A và B: datasheet E6 chỉ nêu A đi trước/sau B theo chiều quay, chưa thấy ghi 90° — giữ trong mô tả như kiến thức chung"
+   ]
+  },
+  {
+   "id": "robotics_control/component/harmonic_drive",
+   "type": "component",
+   "field": "robotics_control",
+   "name": {
+    "vi": "hộp số sóng (Harmonic Drive)",
+    "en": "strain wave gear (harmonic drive)"
+   },
+   "summary": {
+    "vi": "Bộ giảm tốc gồm ba phần: bộ tạo sóng (wave generator: ổ bi mỏng lắp trên moay-ơ elip) quay bên trong một cốc răng mỏng đàn hồi (flexspline), ép nó ăn khớp với vành răng cứng (circular spline) ở hai đầu trục lớn của elip. Flexspline thường ít hơn vành cứng đúng 2 răng nên mỗi vòng của bộ tạo sóng làm flexspline lùi 2 răng; với vành cứng đứng yên, tỉ số = Z_flex / (Z_circ − Z_flex), ví dụ sáng chế của C. W. Musser: 198 và 200 răng cho 99:1. Hãng Harmonic Drive bán dòng CSF với tỉ số 30:1 đến 160:1 một cấp, gần như không rơ; dùng nhiều ở khớp robot.",
+    "en": "Wave generator (elliptical hub + thin bearing) flexes a thin steel cup (flexspline, 2 teeth fewer) into a rigid ring (circular spline) at two lobes; each input turn shifts 2 teeth. Ratio = Z_flex/(Z_circ − Z_flex): 30:1–160:1 per stage in commercial CSF sets, near zero backlash."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "flexspline_fewer_teeth",
+     "value": 2,
+     "unit": "răng",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "flexspline thường ít hơn vành cứng 2 răng (hãng viết 'usually')"
+    },
+    {
+     "key": "flexspline_shift_per_input_turn",
+     "value": 2,
+     "unit": "răng/vòng vào",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "mỗi vòng đầy đủ của wave generator, flexspline lùi 2 răng so với vành cứng"
+    },
+    {
+     "key": "ratio_range_csf",
+     "range": [
+      30,
+      160
+     ],
+     "unit": ":1",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "dòng CSF; 30:1 chỉ có ở 7 cỡ"
+    },
+    {
+     "key": "ratio_range_csg",
+     "range": [
+      50,
+      160
+     ],
+     "unit": ":1",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "dòng CSG mô-men cao"
+    },
+    {
+     "key": "example_ring_teeth",
+     "value": 200,
+     "unit": "răng",
+     "src": "google_patents_us2906143_musser",
+     "note": "ví dụ trong sáng chế US 2,906,143"
+    },
+    {
+     "key": "example_flex_teeth",
+     "value": 198,
+     "unit": "răng",
+     "src": "google_patents_us2906143_musser",
+     "note": "ví dụ trong sáng chế"
+    },
+    {
+     "key": "example_ratio_ring_output",
+     "value": 100,
+     "unit": ":1",
+     "src": "google_patents_us2906143_musser",
+     "note": "bánh 198 răng đứng yên, bánh 200 răng ra: 200/(200−198) = 100"
+    },
+    {
+     "key": "example_ratio_flex_output",
+     "value": 99,
+     "unit": ":1",
+     "src": "google_patents_us2906143_musser",
+     "note": "bánh 200 răng đứng yên, bánh 198 răng ra (ngược chiều): 198/2 = 99; trùng cấu hình tính tỉ số của hãng (vào WG, cố định circular spline, ra flexspline)"
+    },
+    {
+     "key": "patent_filed_year",
+     "value": 1955,
+     "unit": "năm",
+     "src": "google_patents_us2906143_musser",
+     "note": "nộp ngày 1955-03-21, chủ United Shoe Machinery Corp."
+    },
+    {
+     "key": "patent_granted_year",
+     "value": 1959,
+     "unit": "năm",
+     "src": "google_patents_us2906143_musser",
+     "note": "cấp ngày 1959-09-29; thuộc C. Walton Musser"
+    },
+    {
+     "key": "csf25_outer_diameter",
+     "value": 85,
+     "unit": "mm",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "đường kính ngoài phi A của CSF cỡ 25 (mẫu tham chiếu)"
+    },
+    {
+     "key": "csf8_outer_diameter",
+     "value": 30,
+     "unit": "mm",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "CSF cỡ 8, nhỏ nhất"
+    },
+    {
+     "key": "csf100_outer_diameter",
+     "value": 330,
+     "unit": "mm",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "CSF cỡ 100, lớn nhất"
+    },
+    {
+     "key": "csf25_100_rated_torque_2000rpm",
+     "value": 87,
+     "unit": "N·m",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "CSF-25-100, tại 2000 rpm"
+    },
+    {
+     "key": "csf25_max_input_speed_oil",
+     "value": 7500,
+     "unit": "rpm",
+     "src": "harmonicdrive_csg_csf_component_catalog",
+     "note": "CSF-25, bôi dầu"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "nhìn dọc trục (front) là hình quan trọng nhất: vòng răng ngoài tròn, cốc răng mỏng bị ép thành elip, ăn khớp ở hai đỉnh elip; cắt dọc thấy cốc flexspline hình ly",
+    "parts_order": [
+     "vành răng cứng (circular spline)",
+     "flexspline (cốc thép mỏng răng ngoài)",
+     "ổ bi mỏng đàn hồi",
+     "cam elip (wave generator) nối trục vào"
+    ],
+    "lod": {
+     "<80px": "khối tròn dẹt gắn trong khớp robot",
+     "80-400px": "ba vòng đồng tâm, vòng giữa hơi elip",
+     ">400px": "răng nhỏ mịn, vùng ăn khớp ở hai đầu trục dài elip, chấm đánh dấu cho thấy flexspline quay chậm ngược chiều"
+    },
+    "motion": "cam elip quay nhanh (trục vào); vùng ăn khớp chạy vòng theo; flexspline (trục ra) quay rất chậm NGƯỢC chiều cam khi vành cứng cố định — đặt một chấm màu trên flexspline để thấy",
+    "colors": "thép xám bóng; flexspline thép mỏng sáng hơn; mỡ bôi trơn vàng nhạt",
+    "pitfalls": [
+     "vẽ flexspline cứng tròn — nó phải bị uốn elip",
+     "số răng hai vòng bằng nhau — flexspline ít hơn vành cứng 2 răng (vd 198 so với 200 răng trong sáng chế Musser)",
+     "phóng đại độ elip quá mức đến mức răng rời hẳn ở mọi chỗ trừ một điểm — ăn khớp ở HAI phía"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/machine/industrial_arm",
+    "mechanical/mechanism/gear_train",
+    "mechanical/mechanism/planetary_gear",
+    "core/law/gear_ratio"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "google_patents_us2906143_musser",
+    "harmonicdrive_csg_csf_component_catalog"
+   ],
+   "tags": [
+    "hộp số sóng",
+    "harmonic drive",
+    "strain wave gear",
+    "flexspline",
+    "circular spline",
+    "wave generator",
+    "hộp giảm tốc robot",
+    "giảm tốc không rơ"
+   ],
+   "reference_products": [
+    {
+     "maker": "Harmonic Drive LLC",
+     "model": "CSF-25-100 component set",
+     "src": "harmonicdrive_csg_csf_component_catalog"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30"
+  },
+  {
+   "id": "robotics_control/component/servo_motor",
+   "type": "component",
+   "field": "robotics_control",
+   "name": {
+    "vi": "động cơ servo",
+    "en": "servo motor"
+   },
+   "summary": {
+    "vi": "Động cơ (thường là động cơ đồng bộ nam châm vĩnh cửu không chổi than) đi kèm encoder và bộ điều khiển (driver) tạo thành hệ vòng kín: driver liên tục so vị trí/tốc độ đo được với lệnh và chỉnh dòng điện để bám theo. Trong máy CNC, servo kéo vít me bi có phản hồi vị trí. Ví dụ Yaskawa Sigma-7: động cơ từ 50 W đến 15 kW, encoder tuyệt đối 24-bit; mẫu SGM7A-08D 750 W có mô-men định mức 2.39 N·m ở 3000 vòng/phút, thân dài 146.5 mm, trục đường kính 19 mm, nặng khoảng 2.4 kg.",
+    "en": "A motor (usually permanent-magnet brushless) paired with an encoder and drive in a closed loop that corrects position and speed continuously."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cnc_axis_drive",
+     "value": "servo + vít me bi + phản hồi vị trí, vòng kín",
+     "src": "hsmworks_cnc_fundamentals"
+    },
+    {
+     "key": "sigma7_power_range",
+     "range": [
+      50,
+      15000
+     ],
+     "unit": "W",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "hãng nêu 'từ 50 W đến 15 kW' cho cả dòng Sigma-7"
+    },
+    {
+     "key": "sigma7_encoder_bits",
+     "value": 24,
+     "unit": "bit",
+     "src": "yaskawa_sigma7_400v_catalog"
+    },
+    {
+     "key": "sigma7_speed_loop_bandwidth",
+     "value": 3.1,
+     "unit": "kHz",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "băng thông vòng tốc độ của SERVOPACK"
+    },
+    {
+     "key": "sgm7a08d_rated_power",
+     "value": 750,
+     "unit": "W",
+     "src": "yaskawa_sigma7_400v_catalog"
+    },
+    {
+     "key": "sgm7a08d_rated_torque",
+     "value": 2.39,
+     "unit": "N·m",
+     "src": "yaskawa_sigma7_400v_catalog"
+    },
+    {
+     "key": "sgm7a08d_peak_torque",
+     "value": 8.36,
+     "unit": "N·m",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "mô-men tức thời tối đa"
+    },
+    {
+     "key": "sgm7a08d_rated_speed",
+     "value": 3000,
+     "unit": "vòng/phút",
+     "src": "yaskawa_sigma7_400v_catalog"
+    },
+    {
+     "key": "sgm7a08d_max_speed",
+     "value": 6000,
+     "unit": "vòng/phút",
+     "src": "yaskawa_sigma7_400v_catalog"
+    },
+    {
+     "key": "sgm7a08d_length",
+     "value": 146.5,
+     "unit": "mm",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "không phanh; có phanh giữ 193.5 mm"
+    },
+    {
+     "key": "sgm7a08d_pilot_diameter",
+     "value": 70,
+     "unit": "mm",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "đường kính gờ định tâm LB"
+    },
+    {
+     "key": "sgm7a08d_shaft_diameter",
+     "value": 19,
+     "unit": "mm",
+     "src": "yaskawa_sigma7_400v_catalog"
+    },
+    {
+     "key": "sgm7a08d_mass",
+     "value": 2.4,
+     "unit": "kg",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "không phanh; có phanh 3.0 kg"
+    },
+    {
+     "key": "sgm7a04d_length",
+     "value": 125,
+     "unit": "mm",
+     "src": "yaskawa_sigma7_400v_catalog",
+     "note": "mẫu 400 W để so tỉ lệ"
+    },
+    {
+     "key": "sgm7a04d_shaft_diameter",
+     "value": 14,
+     "unit": "mm",
+     "src": "yaskawa_sigma7_400v_catalog"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc: mặt bích + trục ra – ổ bi trước – stato cuộn dây đồng – roto nam châm – ổ bi sau – phanh giữ (nếu có) – encoder ở đuôi – đầu nối",
+    "parts_order": [
+     "vỏ nhôm có cánh tản nhiệt/hình hộp vuông",
+     "mặt bích lắp + trục có then",
+     "stato (lõi thép lá + cuộn đồng)",
+     "roto nam châm vĩnh cửu",
+     "phanh điện từ (tuỳ chọn)",
+     "encoder ở đuôi",
+     "hộp đầu nối nguồn + tín hiệu",
+     "driver (tủ riêng)"
+    ],
+    "lod": {
+     "<80px": "khối trụ/hộp đen có mặt bích vuông và hai dây cáp",
+     "80-400px": "thân động cơ + hộp encoder ở đuôi + cáp nguồn và cáp encoder riêng",
+     ">400px": "mặt cắt stato/roto, sơ đồ khối driver–động cơ–encoder khép vòng"
+    },
+    "motion": "trục quay đến góc lệnh rồi giữ cứng; khi bị đẩy lệch, driver kéo về; vẽ mũi tên tín hiệu encoder quay ngược về driver",
+    "colors": "vỏ đen sơn tĩnh điện hoặc nhôm xám; cuộn dây đồng cam; nam châm xám đậm; cáp cam (nguồn) và xanh/đen (encoder) theo thói quen hãng — chỉ ước lệ",
+    "pitfalls": [
+     "lẫn servo RC đồ chơi (hộp nhựa nhỏ, cần xoay ±90°) với servo công nghiệp",
+     "quên encoder — không có phản hồi thì không phải servo",
+     "vẽ chổi than trong servo AC hiện đại"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/component/encoder",
+    "robotics_control/component/stepper_motor",
+    "robotics_control/system/feedback_loop",
+    "robotics_control/system/pid_control",
+    "materials_manufacturing/process/machining_cnc",
+    "electrical_power/machine/dc_motor"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "hsmworks_cnc_fundamentals",
+    "yaskawa_sigma7_400v_catalog"
+   ],
+   "tags": [
+    "servo",
+    "động cơ servo",
+    "servo motor",
+    "AC servo",
+    "BLDC",
+    "driver servo",
+    "vòng kín",
+    "closed loop"
+   ],
+   "proportions": {
+    "chieu_dai_tren_duong_kinh_truc_08d": {
+     "range": [
+      7.7,
+      7.8
+     ],
+     "default": 7.7,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "theo Yaskawa SGM7A-08D: 146.5/19 = 7.7; không phải dải chung",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Yaskawa",
+     "model": "Sigma-7 SGM7A-08D (750 W, 400 V)",
+     "src": "yaskawa_sigma7_400v_catalog"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "kích thước vuông của mặt bích SGM7A-08D chưa đọc chắc được từ bản vẽ trong catalog (chỉ lấy L, LB, S, khối lượng)"
+   ]
+  },
+  {
+   "id": "robotics_control/component/stepper_motor",
+   "type": "component",
+   "field": "robotics_control",
+   "name": {
+    "vi": "động cơ bước",
+    "en": "stepper motor"
+   },
+   "summary": {
+    "vi": "Động cơ quay từng góc cố định mỗi khi driver đổi dòng qua các cuộn pha. Loại lai (hybrid) phổ biến: roto nam châm kẹp giữa hai đĩa thép có răng lệch nhau nửa bước, stato nhiều cực có răng nhỏ; răng roto bị hút thẳng hàng với răng stato đang có điện. Thường chạy vòng hở (đếm xung, không đo), nên quá tải sẽ 'trượt bước' mà bộ điều khiển không biết. Động cơ lai 2 pha: mỗi rôto có 50 răng nhỏ nên 50 × 4 = 200 bước đầy mỗi vòng (1.8° mỗi bước); vi bước chia nhỏ mỗi bước đến 1/250.",
+    "en": "Rotates in fixed angular steps as the driver switches phase currents; hybrid types use toothed rotor and stator; usually run open-loop and can lose steps."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "step_angle_hybrid",
+     "value": 1.8,
+     "unit": "°",
+     "src": "pololu_stepper_nema17_item1200",
+     "note": "mẫu NEMA 17 của Pololu"
+    },
+    {
+     "key": "steps_per_rev_1_8deg",
+     "value": 200,
+     "unit": "bước/vòng",
+     "src": "pololu_stepper_nema17_item1200"
+    },
+    {
+     "key": "step_angle_alt",
+     "value": 0.9,
+     "unit": "°",
+     "src": "orientalmotor_stepper_technical_reference",
+     "note": "Oriental Motor: động cơ 2 pha có hai loại 1.8° và 0.9°"
+    },
+    {
+     "key": "steps_per_rev_0_9deg",
+     "value": 400,
+     "unit": "bước/vòng",
+     "note": "360 / 0.9 = 400",
+     "derived": true
+    },
+    {
+     "key": "rotor_teeth_per_disc",
+     "value": 50,
+     "unit": "răng",
+     "src": "orientalmotor_stepper_technical_reference",
+     "note": "50 răng nhỏ trên mỗi rôto; 50 × 4 = 200 bước/vòng cho động cơ 2 pha"
+    },
+    {
+     "key": "microstep_max_division",
+     "value": 250,
+     "unit": "1/n bước",
+     "src": "orientalmotor_stepper_technical_reference",
+     "note": "driver Oriental chia bước cơ bản đến 1/250"
+    },
+    {
+     "key": "nema17_width",
+     "value": 42.3,
+     "unit": "mm",
+     "src": "pololu_stepper_nema17_item1200",
+     "note": "vuông 42.3 mm"
+    },
+    {
+     "key": "nema17_length",
+     "value": 48,
+     "unit": "mm",
+     "src": "pololu_stepper_nema17_item1200",
+     "note": "không tính trục"
+    },
+    {
+     "key": "nema17_mass",
+     "value": 350,
+     "unit": "g",
+     "src": "pololu_stepper_nema17_item1200"
+    },
+    {
+     "key": "nema17_shaft_diameter",
+     "value": 5,
+     "unit": "mm",
+     "src": "pololu_stepper_nema17_item1200"
+    },
+    {
+     "key": "nema17_holding_torque",
+     "value": 44,
+     "unit": "oz·in",
+     "src": "pololu_stepper_nema17_item1200",
+     "note": "tương đương 3.2 kg-cm"
+    },
+    {
+     "key": "nema23_width",
+     "value": 56.4,
+     "unit": "mm",
+     "src": "pololu_stepper_nema23_item1476",
+     "note": "vuông 56.4 mm (thường làm tròn 57)"
+    },
+    {
+     "key": "nema23_length",
+     "value": 41,
+     "unit": "mm",
+     "src": "pololu_stepper_nema23_item1476",
+     "note": "mẫu ngắn; có mẫu dài hơn"
+    },
+    {
+     "key": "nema23_holding_torque",
+     "value": 55,
+     "unit": "oz·in",
+     "src": "pololu_stepper_nema23_item1476"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt ngang vuông góc trục: stato vòng ngoài có 8 cực, mỗi cực có răng nhỏ; roto răng mịn bên trong; khe hở rất nhỏ",
+    "parts_order": [
+     "vỏ vuông (mặt bích NEMA) + 4 bulông góc",
+     "stato 8 cực quấn dây",
+     "roto: đĩa răng N – nam châm – đĩa răng S (răng lệch nửa bước)",
+     "trục + ổ bi hai đầu",
+     "dây 4 (lưỡng cực) hoặc 6 (đơn cực)"
+    ],
+    "lod": {
+     "<80px": "khối vuông đen-bạc có trục ngắn và bó dây",
+     "80-400px": "mặt cắt cực stato và roto răng",
+     ">400px": "răng roto nhảy thẳng hàng với cực đang sáng; giản đồ xung pha A/B"
+    },
+    "motion": "chuyển động giật cục từng nấc đều nhau khi xung chậm, mượt khi xung nhanh/vi bước; cực stato 'sáng' lần lượt quanh vòng, roto đuổi theo",
+    "colors": "vỏ đen sơn + hai nắp nhôm bạc; cuộn dây đồng; tô cực đang có điện bằng màu nhấn",
+    "pitfalls": [
+     "vẽ encoder như servo — stepper thường không có",
+     "vẽ roto 2 cực trơn — hybrid có răng mịn",
+     "chuyển động liên tục mượt ở tốc độ thấp — nó đi từng nấc"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/component/servo_motor",
+    "robotics_control/component/encoder",
+    "materials_manufacturing/process/additive_manufacturing"
+   ],
+   "failures": [
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "orientalmotor_stepper_technical_reference",
+    "pololu_stepper_nema17_item1200",
+    "pololu_stepper_nema23_item1476"
+   ],
+   "tags": [
+    "động cơ bước",
+    "step motor",
+    "stepper",
+    "stepper motor",
+    "NEMA 17",
+    "góc bước",
+    "vi bước",
+    "microstepping",
+    "trượt bước"
+   ],
+   "proportions": {
+    "nema17_length_over_width": {
+     "range": [
+      1.13,
+      1.14
+     ],
+     "default": 1.13,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "theo Pololu 1200: 48 / 42.3 = 1.13; độ dài thay đổi theo mô-men (có mẫu 38 mm, 48 mm...)",
+     "derived": true
+    },
+    "nema23_width_over_nema17_width": {
+     "range": [
+      1.33,
+      1.34
+     ],
+     "default": 1.33,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "56.4 / 42.3 = 1.33",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Pololu (SOYO)",
+     "model": "NEMA 17 200 steps/rev 42×48 mm, item 1200",
+     "src": "pololu_stepper_nema17_item1200"
+    },
+    {
+     "maker": "Pololu",
+     "model": "NEMA 23 200 steps/rev 56.4×41 mm, item 1476",
+     "src": "pololu_stepper_nema23_item1476"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30"
+  },
+  {
+   "id": "robotics_control/machine/industrial_arm",
+   "type": "machine",
+   "field": "robotics_control",
+   "name": {
+    "vi": "tay máy robot công nghiệp",
+    "en": "industrial robot arm"
+   },
+   "summary": {
+    "vi": "Cánh tay nối tiếp thường có 6 khớp quay: đế xoay (1), vai (2), khuỷu (3) đưa cổ tay tới vị trí; ba khớp cổ tay (4–6) định hướng dụng cụ. Mỗi khớp có servo + hộp giảm tốc (hộp số sóng hoặc cycloid) + encoder; bộ điều khiển tính động học ngược để đầu dụng cụ (TCP) đi đúng quỹ đạo. Dùng hàn điểm, sơn, gắp đặt, lắp ráp. Cỡ tham chiếu: ABB IRB 6700-205 tải 205 kg, tầm với 2.80 m, nặng 1250–1280 kg, đế 1004 × 720 mm; ở đầu nhỏ, ABB IRB 120 tải 3 kg, tầm với 0.58 m.",
+    "en": "A serial arm, typically six revolute joints (base, shoulder, elbow, three wrist axes), each with servo, reducer and encoder, controlled through inverse kinematics."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "axes",
+     "value": 6,
+     "unit": "trục",
+     "src": "abb_irb6700_brochure_2013"
+    },
+    {
+     "key": "irb6700_205_payload",
+     "value": 205,
+     "unit": "kg",
+     "src": "abb_irb6700_brochure_2013"
+    },
+    {
+     "key": "irb6700_205_reach",
+     "value": 2.8,
+     "unit": "m",
+     "src": "abb_irb6700_brochure_2013"
+    },
+    {
+     "key": "irb6700_mass",
+     "range": [
+      1250,
+      1280
+     ],
+     "unit": "kg",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tuỳ biến thể"
+    },
+    {
+     "key": "irb6700_base_length",
+     "value": 1004,
+     "unit": "mm",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "đế robot 1004 × 720 mm"
+    },
+    {
+     "key": "irb6700_base_width",
+     "value": 720,
+     "unit": "mm",
+     "src": "abb_irb6700_brochure_2013"
+    },
+    {
+     "key": "irb6700_205_position_repeatability",
+     "value": 0.06,
+     "unit": "mm",
+     "src": "abb_irb6700_brochure_2013"
+    },
+    {
+     "key": "axis1_range",
+     "value": 170,
+     "unit": "° mỗi phía (±)",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tốc độ tối đa 100°/s"
+    },
+    {
+     "key": "axis2_range",
+     "range": [
+      -65,
+      85
+     ],
+     "unit": "°",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tốc độ tối đa 90°/s"
+    },
+    {
+     "key": "axis3_range",
+     "range": [
+      -180,
+      70
+     ],
+     "unit": "°",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tốc độ tối đa 90°/s"
+    },
+    {
+     "key": "axis4_range",
+     "value": 300,
+     "unit": "° mỗi phía (±)",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tốc độ tối đa 170°/s"
+    },
+    {
+     "key": "axis5_range",
+     "value": 130,
+     "unit": "° mỗi phía (±)",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tốc độ tối đa 120°/s"
+    },
+    {
+     "key": "axis6_range",
+     "value": 360,
+     "unit": "° mỗi phía (±)",
+     "src": "abb_irb6700_brochure_2013",
+     "note": "tốc độ tối đa 190°/s"
+    },
+    {
+     "key": "irb6700_family_payload",
+     "range": [
+      150,
+      300
+     ],
+     "unit": "kg",
+     "src": "abb_robots_product_range_flyer_2018",
+     "note": "cả họ IRB 6700"
+    },
+    {
+     "key": "irb6700_family_reach",
+     "range": [
+      2.6,
+      3.2
+     ],
+     "unit": "m",
+     "src": "abb_robots_product_range_flyer_2018"
+    },
+    {
+     "key": "irb120_payload",
+     "value": 3,
+     "unit": "kg",
+     "src": "abb_robots_product_range_flyer_2018"
+    },
+    {
+     "key": "irb120_reach",
+     "value": 0.58,
+     "unit": "m",
+     "src": "abb_robots_product_range_flyer_2018"
+    },
+    {
+     "key": "irb1200_payload",
+     "range": [
+      5,
+      7
+     ],
+     "unit": "kg",
+     "src": "abb_robots_product_range_flyer_2018",
+     "note": "tầm với 0.90 m (5 kg) hoặc 0.70 m (7 kg)"
+    },
+    {
+     "key": "irb2600_reach",
+     "range": [
+      1.65,
+      2.0
+     ],
+     "unit": "m",
+     "src": "abb_robots_product_range_flyer_2018",
+     "note": "tải 8–20 kg; cỡ trung"
+    },
+    {
+     "key": "irb7600_payload",
+     "range": [
+      150,
+      500
+     ],
+     "unit": "kg",
+     "src": "abb_robots_product_range_flyer_2018",
+     "note": "tầm với 2.55–3.50 m"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "không cần mặt cắt; có thể cắt khớp để lộ servo + hộp giảm tốc",
+    "parts_order": [
+     "đế bắt sàn",
+     "thân xoay (trục 1)",
+     "cánh tay dưới (trục 2, vai)",
+     "cánh tay trên + động cơ đối trọng (trục 3, khuỷu)",
+     "cổ tay 3 trục (4, 5, 6)",
+     "mặt bích dụng cụ",
+     "dụng cụ cuối (kẹp, súng hàn, đầu phun sơn)",
+     "cáp + ống dẫn bó theo tay",
+     "tủ điều khiển + tay dạy (teach pendant)"
+    ],
+    "lod": {
+     "<80px": "dáng chữ 'cổ thiên nga' màu vàng/cam trên đế",
+     "80-400px": "thấy rõ 6 khớp, động cơ nhô ra ở vai và khuỷu, bó cáp",
+     ">400px": "ký hiệu trục J1–J6 với mũi tên quay, hàng rào an toàn, TCP"
+    },
+    "motion": "các khớp quay đồng thời, tăng giảm tốc mượt (hình thang/chữ S), đầu dụng cụ đi đường thẳng hoặc cung; dừng chính xác, không nảy",
+    "colors": "thân sơn màu nhận diện hãng (vàng, cam, trắng, đỏ — không vẽ logo thật); khớp nhôm đúc; cáp đen",
+    "pitfalls": [
+     "vẽ khớp trượt như cần cẩu — tay 6 trục toàn khớp quay",
+     "cổ tay chỉ 1 khớp",
+     "để người đứng trong vùng làm việc khi robot chạy (cần hàng rào/vùng an toàn)",
+     "in logo hãng thật"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/component/harmonic_drive",
+    "robotics_control/component/servo_motor",
+    "robotics_control/component/encoder",
+    "robotics_control/system/pid_control",
+    "materials_manufacturing/system/assembly_line",
+    "materials_manufacturing/process/welding_arc"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "abb_irb6700_brochure_2013",
+    "abb_robots_product_range_flyer_2018"
+   ],
+   "tags": [
+    "robot công nghiệp",
+    "tay máy",
+    "cánh tay robot",
+    "robot 6 trục",
+    "industrial robot",
+    "robot arm",
+    "6-axis robot",
+    "KUKA",
+    "FANUC",
+    "ABB",
+    "teach pendant",
+    "động học ngược"
+   ],
+   "proportions": {
+    "tam_voi_tren_chieu_dai_de": {
+     "range": [
+      2.79,
+      2.79
+     ],
+     "default": 2.79,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "theo ABB IRB 6700-205: 2800 / 1004 = 2.79 (tầm với chia cạnh dài của đế); không phải dải chung",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "ABB Robotics",
+     "model": "IRB 6700-205/2.80 (robot lớn, tờ rơi 2013)",
+     "src": "abb_irb6700_brochure_2013"
+    },
+    {
+     "maker": "ABB Robotics",
+     "model": "IRB 1200-5/0.9 và IRB 120 (robot nhỏ)",
+     "src": "abb_robots_product_range_flyer_2018"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "chiều dài từng đoạn tay (vai–khuỷu, khuỷu–cổ tay) chưa có số: cần bản vẽ kích thước (dimension drawing) của một mẫu cụ thể để vẽ đúng tỉ lệ khớp",
+    "tờ rơi IRB 6700 là bản 2013 (đã ngừng bán, thay bằng IRB 6710–6740): dùng làm mẫu hình dáng, không dùng làm sản phẩm đang bán"
+   ]
+  },
+  {
+   "id": "robotics_control/machine/quadcopter_drone",
+   "type": "machine",
+   "field": "robotics_control",
+   "name": {
+    "vi": "máy bay bốn cánh quạt (quadcopter)",
+    "en": "quadcopter drone"
+   },
+   "summary": {
+    "vi": "Bốn rô-to cố định bước cánh, hai cặp quay ngược chiều nhau để triệt mô-men xoắn. Không có cánh lái: bộ điều khiển bay đổi tốc độ từng động cơ — tăng đều cả bốn để lên (ga), lệch trái/phải hoặc trước/sau để nghiêng (roll/pitch) rồi trôi theo hướng nghiêng, tăng cặp cùng chiều quay để xoay (yaw). Cảm biến quán tính (con quay + gia tốc kế MEMS) và vòng PID giữ thăng bằng hàng trăm lần mỗi giây. Ví dụ PX4: vòng rate (tốc độ góc) mặc định chạy 400 Hz, chỉnh được 100–2000 Hz, gyro đọc thô khoảng 8 kHz. Mẫu nhỏ DJI Mini 4 Pro nặng dưới 249 g, mở cánh 298 × 373 × 101 mm.",
+    "en": "Four fixed-pitch rotors in counter-rotating pairs; attitude and thrust are controlled only by varying individual motor speeds under an IMU-based control loop."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "faa_registration_threshold",
+     "value": 250,
+     "unit": "g",
+     "src": "faa_recreational_flyers",
+     "note": "FAA: đăng ký nếu từ 250 grams (0.55 lbs) trở lên; trang khác ghi 'greater than 0.55 pounds'; ngoại lệ chỉ cho bay giải trí"
+    },
+    {
+     "key": "faa_registration_threshold_lb",
+     "value": 0.55,
+     "unit": "lb",
+     "src": "faa_recreational_flyers"
+    },
+    {
+     "key": "mini4pro_takeoff_mass_max",
+     "value": 249,
+     "unit": "g",
+     "src": "dji_mini4pro_specs",
+     "note": "dưới 249 g với pin tiêu chuẩn; pin Plus làm nặng hơn 249 g"
+    },
+    {
+     "key": "mini4pro_folded_length",
+     "value": 148,
+     "unit": "mm",
+     "src": "dji_mini4pro_specs",
+     "note": "gập, không cánh quạt: 148 × 94 × 64 mm"
+    },
+    {
+     "key": "mini4pro_unfolded_length",
+     "value": 298,
+     "unit": "mm",
+     "src": "dji_mini4pro_specs",
+     "note": "mở, có cánh quạt: 298 × 373 × 101 mm (D × R × C)"
+    },
+    {
+     "key": "mini4pro_unfolded_width",
+     "value": 373,
+     "unit": "mm",
+     "src": "dji_mini4pro_specs"
+    },
+    {
+     "key": "mini4pro_unfolded_height",
+     "value": 101,
+     "unit": "mm",
+     "src": "dji_mini4pro_specs"
+    },
+    {
+     "key": "mini4pro_max_horizontal_speed",
+     "value": 16,
+     "unit": "m/s",
+     "src": "dji_mini4pro_specs",
+     "note": "chế độ S, đo trong hầm gió"
+    },
+    {
+     "key": "mini4pro_max_flight_time",
+     "value": 34,
+     "unit": "phút",
+     "src": "dji_mini4pro_specs",
+     "note": "pin tiêu chuẩn, điều kiện hầm gió"
+    },
+    {
+     "key": "rate_loop_frequency_default",
+     "value": 400,
+     "unit": "Hz",
+     "src": "px4_parameter_reference",
+     "note": "IMU_GYRO_RATEMAX mặc định (PX4)"
+    },
+    {
+     "key": "rate_loop_frequency_range",
+     "range": [
+      100,
+      2000
+     ],
+     "unit": "Hz",
+     "src": "px4_parameter_reference",
+     "note": "giá trị chọn được của IMU_GYRO_RATEMAX"
+    },
+    {
+     "key": "gyro_raw_sample_rate",
+     "value": 8,
+     "unit": "kHz",
+     "src": "px4_parameter_reference",
+     "note": "gyro thường đọc và lọc ở tốc độ thô khoảng 8 kHz"
+    }
+   ],
+   "draw": {
+    "views": [
+     "top",
+     "side"
+    ],
+    "section": "không cần mặt cắt; nhìn trên để thấy chiều quay cánh",
+    "parts_order": [
+     "khung chữ X/H (sợi carbon/nhựa)",
+     "4 động cơ không chổi than ở đầu cần",
+     "4 cánh quạt (2 CW, 2 CCW)",
+     "bộ điều tốc ESC",
+     "mạch điều khiển bay + IMU",
+     "pin LiPo",
+     "GPS + ăng-ten",
+     "camera + gimbal (tuỳ)",
+     "càng đáp"
+    ],
+    "lod": {
+     "<80px": "dấu X với 4 vòng mờ quay",
+     "80-400px": "khung, 4 động cơ, đĩa mờ cánh quạt, pin dưới bụng",
+     ">400px": "mũi tên chiều quay chéo nhau, mũi tên lực đẩy dài/ngắn khác nhau khi nghiêng"
+    },
+    "motion": "cánh quạt vẽ đĩa mờ; quay chéo: hai cánh đối diện cùng chiều. Nghiêng tới: cánh sau quay nhanh hơn (mũi tên đẩy dài hơn) → thân chúi mũi → trôi tới. Xoay yaw: cặp CW nhanh hơn cặp CCW",
+    "colors": "khung xám/đen/trắng nhựa; sợi carbon đen vân chéo; động cơ chuông kim loại; đèn LED trước/sau khác màu",
+    "pitfalls": [
+     "bốn cánh quay cùng chiều — thân sẽ tự xoay",
+     "vẽ cánh lái/đuôi như máy bay",
+     "để drone bay tới mà thân vẫn nằm ngang — phải nghiêng theo hướng đi",
+     "vẽ biến bước cánh — quadcopter thường bước cố định",
+     "FAA: mốc đăng ký là 250 g (0.55 lbs), nhưng chỉ drone bay giải trí dưới mốc đó mới được miễn; bay thương mại (Part 107) phải đăng ký mọi khối lượng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/system/pid_control",
+    "robotics_control/system/feedback_loop",
+    "electronics/component/sensor_mems",
+    "electronics/component/lithium_ion_cell",
+    "aerospace/component/wing",
+    "core/law/newton_second_law"
+   ],
+   "failures": [
+    "electronics/incident/thermal_runaway"
+   ],
+   "sources": [
+    "dji_mini4pro_specs",
+    "faa_recreational_flyers",
+    "px4_multicopter_pid_tuning_guide",
+    "px4_parameter_reference"
+   ],
+   "tags": [
+    "drone",
+    "flycam",
+    "quadcopter",
+    "quadrotor",
+    "UAV",
+    "máy bay không người lái",
+    "4 cánh quạt",
+    "multirotor",
+    "DJI"
+   ],
+   "proportions": {
+    "mini4pro_unfolded_width_over_length": {
+     "range": [
+      1.25,
+      1.25
+     ],
+     "default": 1.25,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "theo DJI Mini 4 Pro: 373 / 298 = 1.25 (đo mở cánh có cánh quạt)",
+     "derived": true
+    },
+    "mini4pro_unfolded_height_over_length": {
+     "range": [
+      0.34,
+      0.34
+     ],
+     "default": 0.34,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "101 / 298 = 0.34",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "DJI",
+     "model": "Mini 4 Pro",
+     "src": "dji_mini4pro_specs"
+    }
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "to_verify": [
+    "quy định đăng ký ở nước ngoài Mỹ (EU, Việt Nam) chưa kiểm: chỉ có FAA"
+   ]
+  },
+  {
+   "id": "robotics_control/system/feedback_loop",
+   "type": "system",
+   "field": "robotics_control",
+   "name": {
+    "vi": "vòng điều khiển phản hồi (vòng kín)",
+    "en": "feedback control loop"
+   },
+   "summary": {
+    "vi": "Hệ đo đầu ra thật, so với giá trị mong muốn (điểm đặt) để có sai số, rồi bộ điều khiển chỉnh cơ cấu chấp hành để giảm sai số — vòng khép kín liên tục. Ngược với vòng hở (ra lệnh mà không đo). Phản hồi âm làm hệ ổn định và chống nhiễu; nếu trễ hoặc khuếch đại quá lớn, hệ dao động. Ví dụ: bộ điều tốc ly tâm Watt, bộ ổn nhiệt, trục CNC servo. Giáo trình tham khảo: Åström & Murray, Feedback Systems (bản 2, đọc miễn phí): ví dụ bộ điều tốc ly tâm Watt, đường huyết giữ quanh 90 mg/100 mL, và cruise control xe với hằng số thời gian vòng hở khoảng 100 s.",
+    "en": "Measure the output, compare with the setpoint, act on the error — a closed loop; negative feedback rejects disturbances but too much gain or delay causes oscillation."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "example_cnc",
+     "value": "trục máy CNC: servo + vít me bi + phản hồi vị trí khép vòng kín",
+     "src": "hsmworks_cnc_fundamentals"
+    },
+    {
+     "key": "example_governor",
+     "value": "bộ điều tốc ly tâm (centrifugal governor) trên máy hơi nước Watt: tốc độ tăng thì quả văng bung, qua cơ cấu đóng bướm ga",
+     "src": "fbs2e_astrom_murray",
+     "note": "ví dụ kỹ thuật sớm của phản hồi âm"
+    },
+    {
+     "key": "example_blood_glucose",
+     "value": 90,
+     "unit": "mg/100 mL",
+     "src": "fbs2e_astrom_murray",
+     "note": "đường huyết giữ ổn định nhờ insulin và glucagon"
+    },
+    {
+     "key": "example_cruise_open_loop_time_constant",
+     "value": 100,
+     "unit": "s",
+     "src": "fbs2e_astrom_murray",
+     "note": "hằng số thời gian vòng hở 1/a ≈ 100 s của mô hình tốc độ xe; vòng kín chọn ωc 0.5–1.0 thì nhanh hơn nhiều"
+    },
+    {
+     "key": "example_cruise_wc_range",
+     "range": [
+      0.5,
+      1.0
+     ],
+     "src": "fbs2e_astrom_murray",
+     "note": "tần số tự nhiên vòng kín ωc hợp lý cho ví dụ cruise control (ζc = 1 để không vọt lố)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front"
+    ],
+    "section": "không áp dụng — vẽ sơ đồ khối",
+    "parts_order": [
+     "điểm đặt r",
+     "nút so sánh (vòng tròn có dấu + và −)",
+     "bộ điều khiển C",
+     "cơ cấu chấp hành",
+     "đối tượng điều khiển (plant)",
+     "nhiễu d đi vào",
+     "cảm biến H",
+     "đường phản hồi quay về dấu −"
+    ],
+    "lod": {
+     "<80px": "vòng mũi tên khép kín",
+     "80-400px": "sơ đồ khối 4 hộp + nút so sánh",
+     ">400px": "thêm đồ thị đáp ứng: đi lên, vọt lố, dao động tắt dần về điểm đặt"
+    },
+    "motion": "chấm tín hiệu chạy vòng: ra từ plant → cảm biến → quay về so sánh → bộ điều khiển → plant; khi nhiễu đẩy lệch, sai số lớn lên và cơ cấu đẩy ngược lại",
+    "colors": "sơ đồ: đường tín hiệu đen/xám, sai số đỏ, điểm đặt xanh dương; không dùng màu nóng/lạnh",
+    "pitfalls": [
+     "mũi tên phản hồi đi vào dấu + (phản hồi dương → mất ổn định)",
+     "quên khối cảm biến",
+     "vẽ vòng hở rồi gọi là vòng kín"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/system/pid_control",
+    "robotics_control/component/servo_motor",
+    "robotics_control/component/encoder",
+    "biomedical/machine/mechanical_ventilator",
+    "chemical_process/component/control_valve"
+   ],
+   "failures": [
+    "core/failure/resonance_failure",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "fbs2e_astrom_murray",
+    "hsmworks_cnc_fundamentals"
+   ],
+   "tags": [
+    "vòng phản hồi",
+    "vòng kín",
+    "phản hồi âm",
+    "điều khiển tự động",
+    "feedback",
+    "feedback loop",
+    "closed loop",
+    "open loop",
+    "vòng hở",
+    "setpoint",
+    "điểm đặt"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "robotics_control/system/pid_control",
+   "type": "system",
+   "field": "robotics_control",
+   "name": {
+    "vi": "bộ điều khiển PID",
+    "en": "PID controller"
+   },
+   "summary": {
+    "vi": "Bộ điều khiển tính lệnh u từ sai số e = điểm đặt − giá trị đo theo ba thành phần: P tỉ lệ với sai số hiện tại, I cộng dồn sai số quá khứ để xoá sai số tĩnh, D theo tốc độ đổi của sai số để hãm vọt lố. u = Kp·e + Ki·∫e dt + Kd·de/dt. Chỉnh Kp, Ki, Kd quyết định đáp ứng nhanh, vọt lố, dao động. Theo Åström & Murray, hơn 95% bài toán điều khiển công nghiệp giải bằng PID (nhiều bộ thực ra chỉ là PI); khảo sát 100+ tổ máy nồi hơi Quảng Đông: 94.4% PI, 3.7% PID, 1.9% điều khiển nâng cao. Quy tắc chỉnh Ziegler–Nichols (1942, phương pháp tần số): tăng Kp đến khi dao động đều với hệ số tới hạn kc và chu kỳ Tc, rồi đặt Kp = 0.6·kc, Ti = Tc/2, Td = Tc/8 — nhưng hệ kín thu được thiếu độ bền vững.",
+    "en": "u = Kp·e + Ki∫e dt + Kd de/dt: proportional, integral (removes steady-state error) and derivative (damps overshoot) actions on the error."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pid_share_industrial_problems",
+     "value": 95,
+     "unit": "%",
+     "src": "fbs2e_astrom_murray",
+     "note": "'hơn 95%' bài toán điều khiển công nghiệp giải bằng PID (phần lớn là PI)"
+    },
+    {
+     "key": "survey_pi_share",
+     "value": 94.4,
+     "unit": "%",
+     "src": "fbs2e_astrom_murray",
+     "note": "khảo sát bộ điều khiển trên 100 tổ máy nồi hơi–tua-bin Quảng Đông"
+    },
+    {
+     "key": "survey_pid_share",
+     "value": 3.7,
+     "unit": "%",
+     "src": "fbs2e_astrom_murray"
+    },
+    {
+     "key": "survey_advanced_share",
+     "value": 1.9,
+     "unit": "%",
+     "src": "fbs2e_astrom_murray"
+    },
+    {
+     "key": "zn_year",
+     "value": 1942,
+     "unit": "năm",
+     "src": "fbs2e_astrom_murray",
+     "note": "Ziegler & Nichols, Trans. ASME 64:759–768"
+    },
+    {
+     "key": "zn_freq_pid_kp_factor",
+     "value": 0.6,
+     "unit": "× kc",
+     "src": "fbs2e_astrom_murray",
+     "note": "phương pháp đáp ứng tần số, PID"
+    },
+    {
+     "key": "zn_freq_pid_ti_divisor",
+     "value": 2,
+     "unit": "Ti = Tc / n",
+     "src": "fbs2e_astrom_murray"
+    },
+    {
+     "key": "zn_freq_pid_td_divisor",
+     "value": 8,
+     "unit": "Td = Tc / n",
+     "src": "fbs2e_astrom_murray"
+    },
+    {
+     "key": "zn_freq_pi_kp_factor",
+     "value": 0.45,
+     "unit": "× kc",
+     "src": "fbs2e_astrom_murray",
+     "note": "PI: Ti = Tc / 1.2"
+    },
+    {
+     "key": "zn_freq_p_kp_factor",
+     "value": 0.5,
+     "unit": "× kc",
+     "src": "fbs2e_astrom_murray"
+    },
+    {
+     "key": "zn_step_pid_kp_numerator",
+     "value": 1.2,
+     "unit": "kp = 1.2 / a",
+     "src": "fbs2e_astrom_murray",
+     "note": "phương pháp đáp ứng bước: Ti = τ / 0.5, Td = 0.5·τ"
+    },
+    {
+     "key": "rate_loop_example",
+     "value": "PX4: ba PID độc lập cho tốc độ góc roll, pitch, yaw ở vòng trong cùng, chạy mặc định 400 Hz",
+     "src": "px4_multicopter_pid_tuning_guide"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front"
+    ],
+    "section": "không áp dụng — sơ đồ khối và đồ thị đáp ứng",
+    "parts_order": [
+     "sai số e",
+     "ba nhánh song song P, I, D",
+     "nút cộng",
+     "tín hiệu điều khiển u → cơ cấu"
+    ],
+    "lod": {
+     "<80px": "ba chữ P I D trong hộp",
+     "80-400px": "sơ đồ ba nhánh + công thức",
+     ">400px": "so sánh ba đường đáp ứng: chỉ P (còn sai số tĩnh), PI (vọt lố, dao động), PID (lên nhanh, tắt dần gọn)"
+    },
+    "motion": "đồ thị: đường đo bò lên điểm đặt; tăng Kp → lên nhanh hơn nhưng vọt lố; thêm D → vọt lố nhỏ lại; thêm I → khử khoảng hở cuối. Ví dụ trực quan: lái xe giữ làn, drone giữ thăng bằng",
+    "colors": "điểm đặt nét đứt xanh dương; đáp ứng đen; vùng sai số tô đỏ nhạt (diện tích = tích phân)",
+    "pitfalls": [
+     "ghi I khử vọt lố — I khử sai số tĩnh, thường làm vọt lố tăng",
+     "đường đáp ứng chạm điểm đặt ngay không quán tính",
+     "vẽ D phản ứng với giá trị đo đứng yên",
+     "quy tắc Ziegler–Nichols chỉ là điểm xuất phát chỉnh tay; kết quả thường vọt lố mạnh"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/system/feedback_loop",
+    "robotics_control/machine/quadcopter_drone",
+    "robotics_control/component/servo_motor"
+   ],
+   "failures": [
+    "core/failure/resonance_failure"
+   ],
+   "sources": [
+    "fbs2e_astrom_murray",
+    "px4_multicopter_pid_tuning_guide"
+   ],
+   "tags": [
+    "PID",
+    "bộ điều khiển PID",
+    "điều khiển PID",
+    "tỉ lệ tích phân vi phân",
+    "proportional integral derivative",
+    "Kp Ki Kd",
+    "tuning",
+    "vọt lố",
+    "overshoot",
+    "sai số xác lập"
+   ],
+   "checked": "2026-11-30"
+  }
+ ]
+}

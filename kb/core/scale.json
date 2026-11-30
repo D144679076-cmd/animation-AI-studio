@@ -1,0 +1,1941 @@
+{
+ "group": "core/scale",
+ "entries": [
+  {
+   "id": "core/scale/adult_human",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "người trưởng thành",
+    "en": "adult human"
+   },
+   "summary": {
+    "vi": "Mốc tỉ lệ cho mọi cảnh. Theo khảo sát NHANES 2015–2018 (CDC), nam trưởng thành ở Mỹ cao trung bình 175,3 cm, nữ 161,3 cm — mốc 1,75 m kênh đang dùng khớp với nam Mỹ. Chưa có số liệu đo chính thức cho người Việt trong kho.",
+    "en": "Scale reference for every scene; US adult mean stature (NHANES 2015–2018) is 175.3 cm for men and 161.3 cm for women."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "height_men_mean",
+     "value": 175.3,
+     "unit": "cm",
+     "src": "cdc_nchs_anthropometric_2015_2018",
+     "note": "Mỹ, ≥20 tuổi, mọi chủng tộc"
+    },
+    {
+     "key": "height_men_p5_p95",
+     "range": [
+      162.8,
+      187.4
+     ],
+     "unit": "cm",
+     "src": "cdc_nchs_anthropometric_2015_2018",
+     "note": "P5–P95; P50 175,4"
+    },
+    {
+     "key": "height_women_mean",
+     "value": 161.3,
+     "unit": "cm",
+     "src": "cdc_nchs_anthropometric_2015_2018"
+    },
+    {
+     "key": "height_women_p5_p95",
+     "range": [
+      149.8,
+      172.5
+     ],
+     "unit": "cm",
+     "src": "cdc_nchs_anthropometric_2015_2018",
+     "note": "P5–P95"
+    },
+    {
+     "key": "weight_men_mean",
+     "value": 90.6,
+     "unit": "kg",
+     "src": "cdc_nchs_anthropometric_2015_2018"
+    },
+    {
+     "key": "weight_women_mean",
+     "value": 77.5,
+     "unit": "kg",
+     "src": "cdc_nchs_anthropometric_2015_2018"
+    },
+    {
+     "key": "eye_height_on_bicycle_mean",
+     "value": 157,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users",
+     "note": "tầm mắt người ngồi trên xe đạp thường"
+    }
+   ],
+   "proportions": {
+    "channel_reference_height_m": {
+     "range": [
+      1.61,
+      1.753
+     ],
+     "default": 1.75,
+     "unit": "m",
+     "src": "cdc_nchs_anthropometric_2015_2018",
+     "basis": "industry_range",
+     "note": "dải = trung bình nữ (1,613) – nam (1,753) Mỹ; kênh giữ 1,75 m làm người mốc"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "không cắt",
+    "parts_order": [
+     "bóng người (silhouette)",
+     "đầu",
+     "thân",
+     "chân"
+    ],
+    "lod": {
+     "<80px": "bóng người đặc, cao đúng tỉ lệ 1,75 m",
+     "80-400px": "hình người đơn giản có đầu, tay, chân, mũ bảo hộ nếu ở công trường",
+     ">400px": "nhân vật How/Why theo art bible, đứng thẳng cạnh máy"
+    },
+    "motion": "đứng yên hoặc đi bộ chậm làm thước đo; không phóng to/thu nhỏ khi chuyển cảnh",
+    "colors": "theo art bible nhân vật; bóng mốc tỉ lệ dùng xám trung tính",
+    "pitfalls": [
+     "vẽ người cao bằng cửa (cửa phải cao hơn ~0,28 m so với người 1,75 m)",
+     "dùng 1,75 m cho cảnh có nữ/Việt Nam mà không ghi chú",
+     "đổi chiều cao người giữa các cảnh cùng máy"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/door",
+    "core/scale/building_storey",
+    "core/scale/bicycle"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "cdc_nchs_anthropometric_2015_2018",
+    "fhwa_hrt_04_103_trail_users"
+   ],
+   "tags": [
+    "người",
+    "chiều cao người",
+    "người mốc",
+    "human scale",
+    "height",
+    "stature",
+    "1.75 m"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/scale/bicycle",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "xe đạp",
+    "en": "bicycle"
+   },
+   "summary": {
+    "vi": "Mốc kích thước xe đạp. FHWA đo 139 xe đạp thường: dài trung bình 1,68 m, rộng (ghi-đông) 0,61 m; mắt người lái ở ~1,57 m. Khi lưu thông, một người đạp xe cần ~1,07–1,22 m bề ngang.",
+    "en": "Measured US bicycles average 1.68 m long and 0.61 m wide; rider eye height about 1.57 m."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "length_mean",
+     "value": 168,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users",
+     "note": "n=139; P85 178, P95 180 cm"
+    },
+    {
+     "key": "width_mean",
+     "value": 61,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users",
+     "note": "rộng nhất ở ghi-đông; P85 69 cm"
+    },
+    {
+     "key": "rider_eye_height_mean",
+     "value": 157,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users"
+    },
+    {
+     "key": "recumbent_length_mean",
+     "value": 190,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users",
+     "note": "P85 208 cm"
+    },
+    {
+     "key": "bike_with_trailer_length_mean",
+     "value": 290,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users"
+    },
+    {
+     "key": "aashto_design_length",
+     "value": 180,
+     "unit": "cm",
+     "src": "fhwa_hrt_04_103_trail_users",
+     "note": "giá trị thiết kế AASHTO trích trong báo cáo, không phải đo"
+    },
+    {
+     "key": "min_operating_width",
+     "value": 42,
+     "unit": "in",
+     "src": "txdot_bicycle_operating_space",
+     "note": "≈1,07 m; giả định 48 in (1,22 m) mỗi chiều"
+    },
+    {
+     "key": "chain_pitch",
+     "value": 12.7,
+     "unit": "mm",
+     "src": "wikipedia_bicycle_chain",
+     "note": "1/2 in"
+    }
+   ],
+   "proportions": {
+    "length_to_rider_height": {
+     "range": [
+      0.93,
+      1.03
+     ],
+     "default": 0.96,
+     "unit": "",
+     "src": "fhwa_hrt_04_103_trail_users",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "dài xe 163–180 cm (P15–P95) / người 175 cm; default 168/175"
+    }
+   },
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không cắt",
+    "parts_order": [
+     "bánh xe",
+     "khung tam giác kép",
+     "yên, ghi-đông",
+     "đùi đĩa, xích",
+     "người lái"
+    ],
+    "lod": {
+     "<80px": "hai vòng tròn + đường khung",
+     "80-400px": "khung tam giác kép, yên, ghi-đông, đĩa xích",
+     ">400px": "nan hoa, xích từng mắt (bước 12,7 mm), phanh, líp"
+    },
+    "motion": "bánh quay quanh trục; đùi đĩa quay chậm hơn líp theo tỉ số răng; xích chạy thẳng giữa hai đĩa",
+    "colors": "khung thép sơn màu; vành nhôm xám bạc; lốp cao su đen; xích thép xám đậm",
+    "pitfalls": [
+     "bánh xe quá nhỏ so với khung (bánh chiếm ~gần nửa chiều dài xe)",
+     "xích ôm tròn trơn thay vì đa giác mắt xích ở đĩa nhỏ",
+     "người lái quá to: mắt ~1,57 m khi ngồi trên xe"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/adult_human",
+    "mechanical/mechanism/belt_chain_drive",
+    "mechanical/mechanism/ratchet_pawl"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "fhwa_hrt_04_103_trail_users",
+    "txdot_bicycle_operating_space",
+    "wikipedia_bicycle_chain"
+   ],
+   "tags": [
+    "xe đạp",
+    "bicycle",
+    "bike",
+    "kích thước xe đạp",
+    "làn xe đạp"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/scale/building_storey",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "chiều cao tầng nhà",
+    "en": "building storey height (floor-to-floor)"
+   },
+   "summary": {
+    "vi": "Mốc chiều cao một tầng (sàn đến sàn). CTBUH dùng 3,9 m cho tầng văn phòng, 3,1 m cho nhà ở/khách sạn, 3,5 m khi không rõ công năng (giá trị giả định để ước tính, đọc qua bản sao); công trình 'cao tầng' thường từ 14 tầng hoặc 50 m. Quy chuẩn Việt Nam QCVN 04:2021/BXD (bản hợp nhất 95/2026) chỉ quy định chiều cao thông thủy tối thiểu (phòng ở 2,6 m; bếp, vệ sinh 2,3 m), không quy định chiều cao sàn–sàn, nên số 3,1 m nhà ở khớp với 2,6 m + sàn + hoàn thiện (≈ 0,5 m).",
+    "en": "CTBUH uses floor-to-floor heights of 3.9 m (office), 3.1 m (residential/hotel) and 3.5 m (mixed/unknown). Vietnam's QCVN 04:2021/BXD sets only minimum clear height (2.6 m habitable room), not floor-to-floor."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "floor_to_floor_office",
+     "value": 3.9,
+     "unit": "m",
+     "src": "ctbuh_height_calculator",
+     "note": "giá trị CTBUH dùng để ước tính; đọc qua bản sao"
+    },
+    {
+     "key": "floor_to_floor_residential_hotel",
+     "value": 3.1,
+     "unit": "m",
+     "src": "ctbuh_height_calculator"
+    },
+    {
+     "key": "floor_to_floor_mixed_unknown",
+     "value": 3.5,
+     "unit": "m",
+     "src": "ctbuh_height_calculator"
+    },
+    {
+     "key": "height_formula_office",
+     "value": "H = 3,9s + 11,7 + 3,9(s/20)",
+     "unit": "m",
+     "src": "ctbuh_height_calculator",
+     "note": "s = số tầng; phần cộng thêm = sảnh cao + tầng kỹ thuật"
+    },
+    {
+     "key": "height_formula_residential",
+     "value": "H = 3,1s + 7,75 + 1,55(s/30)",
+     "unit": "m",
+     "src": "ctbuh_height_calculator"
+    },
+    {
+     "key": "tall_building_threshold",
+     "value": 50,
+     "unit": "m",
+     "src": "ctbuh_tall_building_criteria",
+     "note": "hoặc ≥14 tầng; gợi ý, không phải định nghĩa cứng"
+    },
+    {
+     "key": "supertall_threshold",
+     "value": 300,
+     "unit": "m",
+     "src": "ctbuh_tall_building_criteria"
+    },
+    {
+     "key": "megatall_threshold",
+     "value": 600,
+     "unit": "m",
+     "src": "ctbuh_tall_building_criteria"
+    },
+    {
+     "key": "vn_min_clear_height_habitable_room",
+     "value": 2.6,
+     "unit": "m",
+     "src": "chinhphu_vn_qcvn_04_2021_vbhn_95_2026",
+     "note": "chiều cao thông thủy tối thiểu phòng ở, QCVN 04:2021/BXD mục 2.2.10; sàn–sàn = thông thủy + bản sàn + hoàn thiện/trần"
+    },
+    {
+     "key": "vn_min_clear_height_kitchen_bath",
+     "value": 2.3,
+     "unit": "m",
+     "src": "chinhphu_vn_qcvn_04_2021_vbhn_95_2026"
+    },
+    {
+     "key": "vn_min_clear_height_basement_technical",
+     "value": 2.0,
+     "unit": "m",
+     "src": "chinhphu_vn_qcvn_04_2021_vbhn_95_2026"
+    },
+    {
+     "key": "vn_fire_height_generator_threshold",
+     "value": 28,
+     "unit": "m",
+     "src": "chinhphu_vn_qcvn_04_2021_vbhn_95_2026",
+     "note": "chiều cao PCCC từ 28 m phải có máy phát điện dự phòng; trên 50 m có họng nước cho lực lượng chữa cháy; tính theo tầng ≈ 9 tầng nhà ở (28/3,1) — tự tính"
+    },
+    {
+     "key": "floor_slab_plus_finish_allowance",
+     "value": 0.5,
+     "unit": "m",
+     "derived": true,
+     "note": "3,1 − 2,6 = 0,5 m: phần dành cho bản sàn, lớp hoàn thiện, trần giả/ống kỹ thuật ở tầng nhà ở theo CTBUH; ƯỚC LƯỢNG, không phải số nguồn"
+    }
+   ],
+   "proportions": {
+    "storey_to_human_height": {
+     "range": [
+      1.77,
+      2.23
+     ],
+     "default": 1.77,
+     "unit": "",
+     "src": "ctbuh_height_calculator",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "3,1/1,75 (nhà ở) đến 3,9/1,75 (văn phòng)"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt đứng qua sàn: bản sàn bê tông gạch chéo, trần treo, khoảng kỹ thuật",
+    "parts_order": [
+     "mặt dựng/kính",
+     "sàn bê tông",
+     "trần",
+     "cột"
+    ],
+    "lod": {
+     "<80px": "dải cửa sổ lặp, mỗi dải = 1 tầng",
+     "80-400px": "sàn, cửa sổ, lan can ban công",
+     ">400px": "bản sàn, dầm, trần treo, ống kỹ thuật, người đứng để so"
+    },
+    "motion": "tĩnh",
+    "colors": "bê tông xám nhạt; kính xanh xám; khung nhôm bạc",
+    "pitfalls": [
+     "tầng nhà ở cao như văn phòng",
+     "tầng trệt/sảnh thường cao hơn tầng điển hình (công thức có phần cộng thêm)",
+     "đếm cửa sổ không khớp số tầng khi ghi chiều cao tòa nhà",
+     "lấy chiều cao thông thủy 2,6 m làm chiều cao tầng (thiếu ≈ 0,5 m bản sàn và hoàn thiện)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/adult_human",
+    "core/scale/door"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "chinhphu_vn_qcvn_04_2021_vbhn_95_2026",
+    "ctbuh_height_calculator",
+    "ctbuh_tall_building_criteria"
+   ],
+   "tags": [
+    "chiều cao tầng",
+    "tầng nhà",
+    "floor height",
+    "storey",
+    "story height",
+    "nhà cao tầng",
+    "skyscraper"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/scale/city_bus",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "xe buýt thành phố",
+    "en": "city bus"
+   },
+   "summary": {
+    "vi": "Mốc kích thước xe buýt. Luật EU giới hạn buýt 2 trục dài 13,5 m, rộng 2,55 m, cao 4 m; buýt khớp nối 18,75 m. Mẫu tham chiếu Mercedes-Benz Citaro: 12,135 × 2,55 × 3,1 m, sàn thấp 0,37 m.",
+    "en": "EU limits: 13.5 m (2-axle bus), 18.75 m (articulated), 2.55 m wide, 4 m high; Mercedes Citaro solo is 12.135 × 2.55 × 3.1 m."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "eu_max_length_2axle",
+     "value": 13.5,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "eu_max_length_more_than_2axle",
+     "value": 15.0,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "eu_max_length_articulated",
+     "value": 18.75,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "eu_max_width",
+     "value": 2.55,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "eu_max_height",
+     "value": 4.0,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "citaro_length",
+     "value": 12135,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts",
+     "note": "basis: reference_product"
+    },
+    {
+     "key": "citaro_width",
+     "value": 2550,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts",
+     "note": "2.950 mm kể gương"
+    },
+    {
+     "key": "citaro_height",
+     "range": [
+      3095,
+      3130
+     ],
+     "unit": "mm",
+     "src": "mercedes_citaro_facts",
+     "note": "không/có điều hòa"
+    },
+    {
+     "key": "citaro_wheelbase",
+     "value": 5900,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts"
+    },
+    {
+     "key": "citaro_front_overhang",
+     "value": 2805,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts"
+    },
+    {
+     "key": "citaro_rear_overhang",
+     "value": 3430,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts"
+    },
+    {
+     "key": "citaro_floor_height",
+     "value": 370,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts",
+     "note": "bậc lên 320 mm"
+    },
+    {
+     "key": "citaro_turning_circle",
+     "value": 22970,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts"
+    },
+    {
+     "key": "citaro_g_length",
+     "value": 18125,
+     "unit": "mm",
+     "src": "mercedes_citaro_facts",
+     "note": "khớp nối; cơ sở 5.900 + 5.990 mm"
+    }
+   ],
+   "proportions": {
+    "length_to_height": {
+     "default": 3.92,
+     "range": [
+      3.88,
+      3.92
+     ],
+     "unit": "",
+     "src": "mercedes_citaro_facts",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Mercedes-Benz Citaro, không phải dải chung: 12.135/3.130 – 12.135/3.095"
+    },
+    "wheelbase_to_length": {
+     "default": 0.486,
+     "range": [
+      0.486,
+      0.486
+     ],
+     "unit": "",
+     "src": "mercedes_citaro_facts",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "5.900/12.135; đầu nhô sau dài hơn đầu nhô trước"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "cắt dọc thân: sàn thấp, động cơ phía sau",
+    "parts_order": [
+     "vỏ thân/kính",
+     "khung",
+     "sàn",
+     "trục, bánh"
+    ],
+    "lod": {
+     "<80px": "hộp dài có dải kính và hai bánh",
+     "80-400px": "2 cửa đôi, kính lớn, bánh gần hai đầu",
+     ">400px": "bậc lên thấp, gương, điều hòa trên nóc, hành khách đứng"
+    },
+    "motion": "tịnh tiến; bánh quay; thân nghiêng nhẹ khi phanh",
+    "colors": "sơn theo hãng; kính xanh xám; lốp đen",
+    "pitfalls": [
+     "vẽ cao như xe khách 2 tầng (buýt thường chỉ ~3,1 m)",
+     "đặt bánh trước sát đầu xe (đầu nhô trước ~2,8 m)",
+     "sàn cao như xe tải (buýt sàn thấp chỉ 0,37 m)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/rigid_truck",
+    "core/scale/road_lane",
+    "core/scale/adult_human"
+   ],
+   "failures": [],
+   "reference_products": [
+    {
+     "maker": "Mercedes-Benz (Daimler Buses)",
+     "model": "Citaro (solo) và Citaro G",
+     "src": "mercedes_citaro_facts"
+    }
+   ],
+   "sources": [
+    "eu_directive_96_53_dimensions",
+    "mercedes_citaro_facts"
+   ],
+   "tags": [
+    "xe buýt",
+    "bus",
+    "city bus",
+    "Citaro",
+    "kích thước xe buýt",
+    "buýt khớp nối"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "core/scale/door",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "cửa ra vào",
+    "en": "doorway"
+   },
+   "summary": {
+    "vi": "Mốc kích thước cửa. Chuẩn tiếp cận ADA (Mỹ) yêu cầu lối thông thủy rộng tối thiểu 32 in (813 mm) và cao tối thiểu 80 in (2.032 mm); IBC dùng cùng mốc 32 in / 80 in. Chưa mở được quy chuẩn Việt Nam.",
+    "en": "US ADA/IBC: door clear width ≥ 32 in (813 mm), clear height ≥ 80 in (2,032 mm)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "min_clear_width",
+     "value": 32,
+     "unit": "in",
+     "src": "ada_guide_doors",
+     "note": "đo khi cánh mở 90°, từ nẹp chặn tới mặt cánh"
+    },
+    {
+     "key": "min_clear_width_mm",
+     "value": 813,
+     "unit": "mm",
+     "src": "ada_guide_doors",
+     "note": "32 × 25,4",
+     "derived": true
+    },
+    {
+     "key": "min_clear_width_deep_doorway",
+     "value": 36,
+     "unit": "in",
+     "src": "ada_guide_doors",
+     "note": "ô cửa sâu > 24 in"
+    },
+    {
+     "key": "min_clear_height",
+     "value": 80,
+     "unit": "in",
+     "src": "ada_guide_doors",
+     "note": "78 in tại tay đóng cửa/chặn cửa"
+    },
+    {
+     "key": "min_clear_height_mm",
+     "value": 2032,
+     "unit": "mm",
+     "src": "ada_guide_doors",
+     "note": "80 × 25,4",
+     "derived": true
+    },
+    {
+     "key": "max_threshold_height",
+     "value": 0.5,
+     "unit": "in",
+     "src": "ada_guide_doors",
+     "note": "công trình mới"
+    },
+    {
+     "key": "hardware_height",
+     "range": [
+      34,
+      48
+     ],
+     "unit": "in",
+     "src": "ada_guide_doors",
+     "note": "tay nắm"
+    },
+    {
+     "key": "ibc_clear_width",
+     "value": 32,
+     "unit": "in",
+     "src": "idighardware_clear_opening",
+     "note": "IBC dùng cùng mốc với ADA"
+    }
+   ],
+   "proportions": {
+    "clear_height_to_human": {
+     "default": 1.16,
+     "range": [
+      1.16,
+      1.16
+     ],
+     "unit": "",
+     "src": "ada_guide_doors",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "2,032 m / 1,75 m"
+    },
+    "clear_width_to_height": {
+     "default": 0.4,
+     "range": [
+      0.4,
+      0.4
+     ],
+     "unit": "",
+     "src": "ada_guide_doors",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "32/80 = 0,4; cánh cửa thật rộng hơn lối thông thủy vì trừ nẹp và độ dày cánh"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "top"
+    ],
+    "section": "cắt bằng qua khung: khung cửa, cánh, nẹp chặn",
+    "parts_order": [
+     "khung bao",
+     "cánh cửa",
+     "bản lề",
+     "tay nắm"
+    ],
+    "lod": {
+     "<80px": "chữ nhật cao ~1,16 lần người",
+     "80-400px": "khung, cánh, tay nắm ở ~0,86–1,22 m",
+     ">400px": "bản lề, nẹp chặn, ngưỡng thấp"
+    },
+    "motion": "cánh quay quanh trục bản lề (tối đa ~90° khi tính thông thủy)",
+    "colors": "gỗ nâu hoặc thép sơn; tay nắm kim loại bạc",
+    "pitfalls": [
+     "cửa thấp bằng đầu người",
+     "tay nắm đặt quá cao/thấp (34–48 in = 0,86–1,22 m)",
+     "nhầm bề rộng cánh với bề rộng thông thủy"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/adult_human",
+    "core/scale/building_storey"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "ada_guide_doors",
+    "idighardware_clear_opening"
+   ],
+   "tags": [
+    "cửa",
+    "cửa ra vào",
+    "door",
+    "doorway",
+    "chiều cao cửa",
+    "ADA"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/scale/motorcycle_scooter",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "xe máy (xe số và xe ga)",
+    "en": "motorcycle / scooter"
+   },
+   "summary": {
+    "vi": "Mốc kích thước xe máy phổ biến ở Việt Nam, lấy theo hai mẫu Honda Việt Nam: xe số Wave Alpha 110 (1.913 × 689 × 1.076 mm, bánh 17 inch) và xe ga Vision (1.871 × 686 × 1.101 mm, bánh 14 inch). Không có số trung bình ngành có nguồn.",
+    "en": "Reference: Honda Wave Alpha 110 (1,913 × 689 × 1,076 mm) and Honda Vision (1,871 × 686 × 1,101 mm)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "wave_alpha_length",
+     "value": 1913,
+     "unit": "mm",
+     "src": "honda_vn_wave_alpha_110",
+     "note": "basis: reference_product"
+    },
+    {
+     "key": "wave_alpha_width",
+     "value": 689,
+     "unit": "mm",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "key": "wave_alpha_height",
+     "value": 1076,
+     "unit": "mm",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "key": "wave_alpha_wheelbase",
+     "value": 1224,
+     "unit": "mm",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "key": "wave_alpha_seat_height",
+     "value": 770,
+     "unit": "mm",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "key": "wave_alpha_ground_clearance",
+     "value": 134,
+     "unit": "mm",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "key": "wave_alpha_mass",
+     "value": 96,
+     "unit": "kg",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "key": "wave_alpha_wheel_rim",
+     "value": 17,
+     "unit": "in",
+     "src": "honda_vn_wave_alpha_110",
+     "note": "lốp 70/90-17 trước, 80/90-17 sau"
+    },
+    {
+     "key": "vision_length",
+     "value": 1871,
+     "unit": "mm",
+     "src": "honda_vn_vision",
+     "note": "bản tiêu chuẩn; bản thể thao 1.925"
+    },
+    {
+     "key": "vision_width",
+     "value": 686,
+     "unit": "mm",
+     "src": "honda_vn_vision"
+    },
+    {
+     "key": "vision_height",
+     "value": 1101,
+     "unit": "mm",
+     "src": "honda_vn_vision"
+    },
+    {
+     "key": "vision_wheelbase",
+     "value": 1255,
+     "unit": "mm",
+     "src": "honda_vn_vision"
+    },
+    {
+     "key": "vision_seat_height",
+     "value": 761,
+     "unit": "mm",
+     "src": "honda_vn_vision"
+    },
+    {
+     "key": "vision_wheel_rim",
+     "value": 14,
+     "unit": "in",
+     "src": "honda_vn_vision",
+     "note": "bản thể thao bánh trước 16 in"
+    }
+   ],
+   "proportions": {
+    "length_to_height": {
+     "default": 1.78,
+     "range": [
+      1.7,
+      1.78
+     ],
+     "unit": "",
+     "src": "honda_vn_wave_alpha_110",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Honda Wave Alpha 110 (1913/1076=1,78) và Vision (1871/1101=1,70), không phải dải chung"
+    },
+    "wheelbase_to_length": {
+     "default": 0.64,
+     "range": [
+      0.64,
+      0.67
+     ],
+     "unit": "",
+     "src": "honda_vn_vision",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "Wave 1224/1913=0,64; Vision 1255/1871=0,67"
+    },
+    "seat_height_to_human": {
+     "default": 0.44,
+     "range": [
+      0.43,
+      0.44
+     ],
+     "unit": "",
+     "src": "honda_vn_wave_alpha_110",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "yên 761–770 mm / người 1,75 m"
+    }
+   },
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không cắt; nếu cắt động cơ thì cắt ngang xi lanh nằm ngang (xe số) hoặc khối động cơ–càng sau (xe ga)",
+    "parts_order": [
+     "vỏ nhựa",
+     "khung",
+     "động cơ",
+     "bánh, giảm xóc"
+    ],
+    "lod": {
+     "<80px": "hai bánh + yên + đầu đèn",
+     "80-400px": "xe số: khung lộ, bình xăng dưới yên, ống xả bên phải; xe ga: sàn để chân phẳng, thân bọc kín",
+     ">400px": "giảm xóc trước ống lồng, xích (xe số) hoặc hộp CVT (xe ga), đèn, gương"
+    },
+    "motion": "bánh quay; xe số: xích truyền tới bánh sau; xe ga: động cơ và hộp truyền lắc cùng càng sau",
+    "colors": "nhựa sơn màu; khung thép đen; ống xả thép/inox; lốp đen",
+    "pitfalls": [
+     "bánh xe ga to như xe số (14 vs 17 in)",
+     "yên cao quá nửa người (thực ~0,44 lần)",
+     "vẽ xe số không có xích lộ hoặc xe ga có xích"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/adult_human",
+    "core/scale/bicycle",
+    "mechanical/mechanism/belt_chain_drive"
+   ],
+   "failures": [],
+   "reference_products": [
+    {
+     "maker": "Honda Việt Nam",
+     "model": "Wave Alpha 110",
+     "src": "honda_vn_wave_alpha_110"
+    },
+    {
+     "maker": "Honda Việt Nam",
+     "model": "Vision (110 cc)",
+     "src": "honda_vn_vision"
+    }
+   ],
+   "sources": [
+    "honda_vn_wave_alpha_110",
+    "honda_vn_vision"
+   ],
+   "tags": [
+    "xe máy",
+    "xe số",
+    "xe ga",
+    "Wave Alpha",
+    "Vision",
+    "motorbike",
+    "scooter",
+    "motorcycle"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2027-11-28"
+  },
+  {
+   "id": "core/scale/narrow_body_airliner",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "máy bay chở khách thân hẹp",
+    "en": "narrow-body airliner"
+   },
+   "summary": {
+    "vi": "Mốc kích thước máy bay thân hẹp một lối đi, lấy theo Airbus A320 (tài liệu quy hoạch sân bay của Airbus): dài 37,57 m, sải cánh 35,80 m (có sharklet), cao ~11,1 m, thân rộng 3,95 m, 6 ghế mỗi hàng.",
+    "en": "Reference: Airbus A320 — 37.57 m long, 35.80 m span with sharklets, ~11.1 m tall, 3.95 m fuselage width."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "a320_length",
+     "value": 37.57,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "A320ceo và A320neo; basis: reference_product"
+    },
+    {
+     "key": "a320_span_sharklets",
+     "value": 35.8,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "A320neo và ceo có sharklet"
+    },
+    {
+     "key": "a320_span_wingtip_fence",
+     "value": 34.1,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "A320ceo đời cũ"
+    },
+    {
+     "key": "a320_height",
+     "range": [
+      11.12,
+      11.19
+     ],
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "ceo 11,12–11,19 theo động cơ; neo 11,14"
+    },
+    {
+     "key": "fuselage_width",
+     "value": 3.95,
+     "unit": "m",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "fuselage_height",
+     "value": 4.14,
+     "unit": "m",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "cabin_width",
+     "value": 3.63,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "hạng phổ thông 6 ghế/hàng"
+    },
+    {
+     "key": "wheelbase",
+     "value": 12.64,
+     "unit": "m",
+     "src": "airbus_a320_ac",
+     "note": "càng mũi – càng chính"
+    },
+    {
+     "key": "main_gear_track",
+     "value": 7.59,
+     "unit": "m",
+     "src": "airbus_a320_ac"
+    },
+    {
+     "key": "horizontal_stabilizer_span",
+     "value": 12.45,
+     "unit": "m",
+     "src": "airbus_a320_ac"
+    }
+   ],
+   "proportions": {
+    "length_to_span": {
+     "default": 1.05,
+     "range": [
+      1.05,
+      1.1
+     ],
+     "unit": "",
+     "src": "airbus_a320_ac",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Airbus A320, không phải dải chung: 37,57/35,80 (sharklet) – 37,57/34,10 (fence)"
+    },
+    "fuselage_width_to_length": {
+     "default": 0.105,
+     "range": [
+      0.105,
+      0.105
+     ],
+     "unit": "",
+     "src": "airbus_a320_ac",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "3,95/37,57"
+    },
+    "height_to_human": {
+     "default": 6.37,
+     "range": [
+      6.35,
+      6.39
+     ],
+     "unit": "",
+     "src": "airbus_a320_ac",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "11,12–11,19 m / 1,75 m"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "front"
+    ],
+    "section": "cắt ngang thân: vòng thân gần tròn, sàn cabin, khoang hàng dưới sàn",
+    "parts_order": [
+     "vỏ thân",
+     "cánh, động cơ treo dưới cánh",
+     "đuôi đứng, đuôi ngang",
+     "càng đáp"
+    ],
+    "lod": {
+     "<80px": "bóng chữ thập: thân dài, cánh xuôi, đuôi",
+     "80-400px": "2 động cơ dưới cánh, dãy cửa sổ, cửa trước/sau, sharklet",
+     ">400px": "cánh tà, càng mũi/chính, cửa khoang hàng, người đứng để so (cao ~1/6 máy bay)"
+    },
+    "motion": "lăn bánh; cánh tà, cánh liệng xoay; động cơ quạt quay",
+    "colors": "vỏ nhôm sơn trắng/màu hãng; động cơ vỏ bạc/trắng; lốp đen",
+    "pitfalls": [
+     "sải cánh ngắn hơn hẳn thân (thực gần bằng)",
+     "thân quá béo (rộng chỉ ~1/10 chiều dài)",
+     "động cơ đặt sau thân (A320/737 treo dưới cánh)",
+     "đuôi ngang quá nhỏ (sải ~1/3 sải cánh)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/adult_human",
+    "core/scale/shipping_container"
+   ],
+   "failures": [],
+   "reference_products": [
+    {
+     "maker": "Airbus",
+     "model": "A320 (ceo/neo)",
+     "src": "airbus_a320_ac"
+    }
+   ],
+   "sources": [
+    "airbus_a320_ac"
+   ],
+   "tags": [
+    "máy bay",
+    "A320",
+    "narrow-body",
+    "máy bay thân hẹp",
+    "airliner",
+    "sải cánh",
+    "wingspan"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/scale/passenger_car",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "ô tô con (sedan hạng B)",
+    "en": "passenger car (B-segment sedan)"
+   },
+   "summary": {
+    "vi": "Mốc kích thước xe con, theo mẫu Toyota Vios 2023 bán tại Việt Nam (catalogue Toyota Việt Nam): dài 4.425 mm, rộng 1.730 mm, cao 1.475 mm, chiều dài cơ sở 2.550 mm. Không có số trung bình ngành có nguồn.",
+    "en": "Reference: Toyota Vios 2023 (Vietnam) — 4,425 × 1,730 × 1,475 mm, 2,550 mm wheelbase."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "vios_length",
+     "value": 4425,
+     "unit": "mm",
+     "src": "toyota_vn_vios_2023",
+     "note": "basis: reference_product"
+    },
+    {
+     "key": "vios_width",
+     "value": 1730,
+     "unit": "mm",
+     "src": "toyota_vn_vios_2023"
+    },
+    {
+     "key": "vios_height",
+     "value": 1475,
+     "unit": "mm",
+     "src": "toyota_vn_vios_2023"
+    },
+    {
+     "key": "vios_wheelbase",
+     "value": 2550,
+     "unit": "mm",
+     "src": "toyota_vn_vios_2023"
+    },
+    {
+     "key": "vios_ground_clearance",
+     "value": 133,
+     "unit": "mm",
+     "src": "toyota_vn_vios_2023"
+    },
+    {
+     "key": "vios_min_turning_radius",
+     "value": 5.1,
+     "unit": "m",
+     "src": "toyota_vn_vios_2023"
+    },
+    {
+     "key": "vios_tyre",
+     "value": "185/60R15",
+     "src": "toyota_vn_vios_2023",
+     "note": "đường kính vành 15 in"
+    },
+    {
+     "key": "vios_engine_displacement",
+     "value": 1496,
+     "unit": "cm3",
+     "src": "toyota_vn_vios_2023",
+     "note": "2NR-FE"
+    }
+   ],
+   "proportions": {
+    "length_to_height": {
+     "default": 3.0,
+     "range": [
+      3.0,
+      3.0
+     ],
+     "unit": "",
+     "src": "toyota_vn_vios_2023",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Toyota Vios 2023, không phải dải chung: 4425/1475"
+    },
+    "wheelbase_to_length": {
+     "default": 0.576,
+     "range": [
+      0.576,
+      0.576
+     ],
+     "unit": "",
+     "src": "toyota_vn_vios_2023",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "2550/4425"
+    },
+    "height_to_human": {
+     "default": 0.84,
+     "range": [
+      0.84,
+      0.84
+     ],
+     "unit": "",
+     "src": "toyota_vn_vios_2023",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "1,475/1,75"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "top"
+    ],
+    "section": "cắt dọc: khoang động cơ trước, khoang khách, cốp sau",
+    "parts_order": [
+     "vỏ thân",
+     "kính",
+     "khung sàn",
+     "bánh, phanh"
+    ],
+    "lod": {
+     "<80px": "hộp 3 khối, hai bánh",
+     "80-400px": "cửa, kính, đèn, mâm 15 in",
+     ">400px": "đĩa phanh sau nan mâm, gương, tay nắm cửa, người đứng cạnh (nóc xe ngang ngực)"
+    },
+    "motion": "bánh quay; thân chúi khi phanh, nghiêng khi vào cua",
+    "colors": "thép sơn; kính xanh xám; mâm hợp kim nhôm bạc; lốp đen",
+    "pitfalls": [
+     "nóc xe cao ngang đầu người (thực ~ngực, 0,84 lần)",
+     "bánh quá nhỏ hoặc quá to (lốp 15 in ≈ 0,6 m đường kính ngoài)",
+     "trục cơ sở quá ngắn (chiếm ~58% chiều dài)"
+    ]
+   },
+   "parts": [
+    "mechanical/component/brake",
+    "mechanical/component/clutch"
+   ],
+   "related": [
+    "core/scale/road_lane",
+    "core/scale/adult_human"
+   ],
+   "failures": [],
+   "reference_products": [
+    {
+     "maker": "Toyota Motor Vietnam",
+     "model": "Vios 2023 (1.5G/1.5E)",
+     "src": "toyota_vn_vios_2023"
+    }
+   ],
+   "sources": [
+    "toyota_vn_vios_2023"
+   ],
+   "tags": [
+    "ô tô",
+    "xe con",
+    "sedan",
+    "Vios",
+    "passenger car",
+    "kích thước ô tô",
+    "chiều dài cơ sở",
+    "wheelbase"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2027-11-28"
+  },
+  {
+   "id": "core/scale/railway_gauge",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "khổ đường ray",
+    "en": "railway track gauge"
+   },
+   "summary": {
+    "vi": "Khổ đường là khoảng cách giữa hai má trong đầu ray. Luật Đường sắt 2025 của Việt Nam quy định khổ tiêu chuẩn 1.435 mm và khổ hẹp 1.000 mm. Quy định FRA (Mỹ) đo khổ ở mức 5/8 in dưới đỉnh ray, cho phép từ 4 ft 8 in đến tối đa 4 ft 9½–4 ft 10¼ in tùy cấp đường.",
+    "en": "Gauge is measured between inner faces of rail heads; Vietnam law: standard 1,435 mm and narrow 1,000 mm; US FRA measures 5/8 in below top of rail."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "standard_gauge",
+     "value": 1435,
+     "unit": "mm",
+     "src": "vn_luat_duong_sat_2025_kho",
+     "note": "= 4 ft 8½ in"
+    },
+    {
+     "key": "vietnam_narrow_gauge",
+     "value": 1000,
+     "unit": "mm",
+     "src": "vn_luat_duong_sat_2025_kho",
+     "note": "khổ mét"
+    },
+    {
+     "key": "measuring_plane_below_rail_top",
+     "value": 0.625,
+     "unit": "in",
+     "src": "cornell_lii_49cfr213_53",
+     "note": "5/8 in ≈ 15,9 mm"
+    },
+    {
+     "key": "fra_min_gage",
+     "value": 56,
+     "unit": "in",
+     "note": "4 ft 8 in, mọi cấp trừ đường ngoại lệ (thẻ ghi dạng ft-in; điều phối đã đối chiếu)",
+     "src": "cornell_lii_49cfr213_53"
+    },
+    {
+     "key": "fra_max_gage_class4_5",
+     "value": 57.5,
+     "unit": "in",
+     "note": "4 ft 9½ in (thẻ ghi dạng ft-in; điều phối đã đối chiếu)",
+     "src": "cornell_lii_49cfr213_53"
+    },
+    {
+     "key": "fra_max_gage_class1",
+     "value": 58,
+     "unit": "in",
+     "note": "4 ft 10 in (thẻ ghi dạng ft-in; điều phối đã đối chiếu)",
+     "src": "cornell_lii_49cfr213_53"
+    }
+   ],
+   "proportions": {
+    "meter_to_standard": {
+     "default": 0.697,
+     "range": [
+      0.697,
+      0.697
+     ],
+     "unit": "",
+     "src": "vn_luat_duong_sat_2025_kho",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "1000/1435"
+    },
+    "standard_gauge_to_human": {
+     "default": 0.82,
+     "range": [
+      0.82,
+      0.82
+     ],
+     "unit": "",
+     "src": "vn_luat_duong_sat_2025_kho",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "1,435/1,75"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "top",
+     "section"
+    ],
+    "section": "cắt ngang tuyến: tà vẹt, đá ba-lát, hai ray; ghi kích thước khổ giữa má trong đầu ray",
+    "parts_order": [
+     "đá ba-lát",
+     "tà vẹt",
+     "đệm, cóc ray",
+     "ray"
+    ],
+    "lod": {
+     "<80px": "hai đường song song",
+     "80-400px": "ray + tà vẹt cách đều",
+     ">400px": "tiết diện ray chữ I (đầu, thân, đế), cóc ray, mũi tên kích thước khổ ở mức dưới đỉnh ray"
+    },
+    "motion": "tĩnh; bánh xe có gờ (flange) ở phía trong ray",
+    "colors": "ray thép xám, mặt lăn sáng bóng; tà vẹt bê tông xám hoặc gỗ nâu; đá ba-lát xám",
+    "pitfalls": [
+     "đo khổ từ tâm ray hoặc mép ngoài",
+     "gờ bánh vẽ phía ngoài ray (thực ở phía trong)",
+     "vẽ đường Bắc–Nam Việt Nam bằng khổ 1.435"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/adult_human"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "vn_luat_duong_sat_2025_kho",
+    "cornell_lii_49cfr213_53"
+   ],
+   "tags": [
+    "khổ ray",
+    "khổ đường sắt",
+    "track gauge",
+    "standard gauge",
+    "1435",
+    "khổ mét",
+    "meter gauge"
+   ],
+   "checked": "2026-11-28",
+   "to_verify": []
+  },
+  {
+   "id": "core/scale/rigid_truck",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "xe tải thùng (xe tải đơn)",
+    "en": "rigid truck"
+   },
+   "summary": {
+    "vi": "Mốc kích thước xe tải đơn (không kéo moóc). Luật EU giới hạn xe cơ giới dài 12 m, rộng 2,55 m, cao 4 m. Mẫu tham chiếu hạng trung Hino 500 FC (GVM 11 t): rộng 2,19 m, cabin cao ~2,45 m, dài sát-xi 6,1–8,4 m tùy chiều dài cơ sở.",
+    "en": "EU limits a rigid motor vehicle to 12 m × 2.55 m × 4 m; reference Hino 500 FC (11 t GVM): 2.19 m wide, ~2.45 m cab height, 6.1–8.4 m long."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "eu_max_length_rigid",
+     "value": 12.0,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "eu_max_width",
+     "value": 2.55,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions",
+     "note": "thùng lạnh 2,60 m"
+    },
+    {
+     "key": "eu_max_height",
+     "value": 4.0,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions"
+    },
+    {
+     "key": "eu_max_length_articulated",
+     "value": 16.5,
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions",
+     "note": "đầu kéo + sơ-mi rơ-moóc"
+    },
+    {
+     "key": "eu_turning_annulus",
+     "range": [
+      5.3,
+      12.5
+     ],
+     "unit": "m",
+     "src": "eu_directive_96_53_dimensions",
+     "note": "bán kính trong 5,30 – ngoài 12,50"
+    },
+    {
+     "key": "hino_fc_width",
+     "value": 2190,
+     "unit": "mm",
+     "src": "hino_nz_fc1124",
+     "note": "basis: reference_product"
+    },
+    {
+     "key": "hino_fc_cab_height",
+     "range": [
+      2445,
+      2450
+     ],
+     "unit": "mm",
+     "src": "hino_nz_fc1124",
+     "note": "hai giá trị trong bảng"
+    },
+    {
+     "key": "hino_fc_wheelbase",
+     "range": [
+      3420,
+      4990
+     ],
+     "unit": "mm",
+     "src": "hino_nz_fc1124",
+     "note": "4 phiên bản"
+    },
+    {
+     "key": "hino_fc_overall_length",
+     "range": [
+      6095,
+      8435
+     ],
+     "unit": "mm",
+     "src": "hino_nz_fc1124",
+     "note": "sát-xi, tương ứng cơ sở"
+    },
+    {
+     "key": "hino_fc_front_overhang",
+     "value": 1145,
+     "unit": "mm",
+     "src": "hino_nz_fc1124"
+    },
+    {
+     "key": "hino_fc_gvm",
+     "value": 11000,
+     "unit": "kg",
+     "src": "hino_nz_fc1124"
+    },
+    {
+     "key": "hino_fc_tyre",
+     "value": "235/75R17.5",
+     "src": "hino_nz_fc1124"
+    }
+   ],
+   "proportions": {
+    "cab_height_to_human": {
+     "default": 1.4,
+     "range": [
+      1.4,
+      1.4
+     ],
+     "unit": "",
+     "src": "hino_nz_fc1124",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Hino 500 FC, không phải dải chung: 2,45/1,75"
+    },
+    "wheelbase_to_length": {
+     "default": 0.57,
+     "range": [
+      0.56,
+      0.59
+     ],
+     "unit": "",
+     "src": "hino_nz_fc1124",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "3420/6095=0,56 … 4990/8435=0,59"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "không cắt; nếu cần, cắt dọc sát-xi chữ C",
+    "parts_order": [
+     "thùng hàng",
+     "cabin",
+     "sát-xi chữ C",
+     "trục, nhíp lá, bánh"
+    ],
+    "lod": {
+     "<80px": "cabin vuông + hộp thùng",
+     "80-400px": "cabin đầu bằng, bánh đôi phía sau, thùng hở hoặc kín",
+     ">400px": "sát-xi, bình nhiên liệu, nhíp lá, bậc lên cabin"
+    },
+    "motion": "bánh quay; nhíp nhún; cabin chúi nhẹ khi phanh",
+    "colors": "cabin sơn trắng/màu hãng; sát-xi thép đen; thùng tôn/nhôm; lốp đen",
+    "pitfalls": [
+     "thùng hàng cao quá 4 m",
+     "bánh sau đơn (xe tải trung thường bánh đôi)",
+     "cabin ngắn như xe con"
+    ]
+   },
+   "parts": [
+    "mechanical/component/spring",
+    "mechanical/component/brake"
+   ],
+   "related": [
+    "core/scale/city_bus",
+    "core/scale/shipping_container",
+    "core/scale/road_lane"
+   ],
+   "failures": [],
+   "reference_products": [
+    {
+     "maker": "Hino Motors",
+     "model": "500 Series FC 1124 (cab chassis, NZ spec)",
+     "src": "hino_nz_fc1124"
+    }
+   ],
+   "sources": [
+    "eu_directive_96_53_dimensions",
+    "hino_nz_fc1124"
+   ],
+   "tags": [
+    "xe tải",
+    "truck",
+    "rigid truck",
+    "Hino 500",
+    "kích thước xe tải",
+    "xe tải thùng"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "core/scale/road_lane",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "bề rộng làn xe",
+    "en": "traffic lane width"
+   },
+   "summary": {
+    "vi": "Mốc bề rộng một làn xe ô tô. TCVN 4054:2005 quy định làn 3,75 m cho đường cấp I–II (100–120 km/h) và 3,5 m cho cấp III–IV; đường đô thị Mỹ dùng làn 10–12 ft (3,0–3,7 m).",
+    "en": "Vietnam TCVN 4054:2005: 3.75 m lanes on grade I–II roads, 3.5 m on grade III–IV; US urban lanes 10–12 ft."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "vn_lane_grade_I_II",
+     "value": 3.75,
+     "unit": "m",
+     "src": "atld_tcvn_4054_2005",
+     "note": "đồng bằng/đồi; 120 và 100 km/h"
+    },
+    {
+     "key": "vn_lane_grade_III_IV",
+     "value": 3.5,
+     "unit": "m",
+     "src": "atld_tcvn_4054_2005",
+     "note": "80 và 60 km/h"
+    },
+    {
+     "key": "vn_lane_grade_V",
+     "value": 2.75,
+     "unit": "m",
+     "src": "atld_tcvn_4054_2005",
+     "note": "40 km/h, 2 làn"
+    },
+    {
+     "key": "vn_shoulder_grade_I",
+     "value": 3.5,
+     "unit": "m",
+     "src": "atld_tcvn_4054_2005",
+     "note": "phần gia cố 3,0 m"
+    },
+    {
+     "key": "vn_mountain_lane_grade_III",
+     "value": 3.0,
+     "unit": "m",
+     "src": "atld_tcvn_4054_2005",
+     "note": "Bảng 7"
+    },
+    {
+     "key": "us_urban_lane",
+     "range": [
+      10,
+      12
+     ],
+     "unit": "ft",
+     "src": "fhwa_css_lane_width",
+     "note": "NACTO/ITE; ≈3,05–3,66 m"
+    }
+   ],
+   "proportions": {
+    "lane_to_car_width": {
+     "default": 2.17,
+     "range": [
+      2.02,
+      2.17
+     ],
+     "unit": "",
+     "src": "atld_tcvn_4054_2005",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "3,5–3,75 m chia bề rộng Toyota Vios 1,73 m (toyota_vn_vios_2023)"
+    },
+    "lane_to_truck_width": {
+     "default": 1.6,
+     "range": [
+      1.6,
+      1.71
+     ],
+     "unit": "",
+     "src": "atld_tcvn_4054_2005",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "3,5–3,75 / 2,19 (Hino FC)"
+    }
+   },
+   "draw": {
+    "views": [
+     "top",
+     "section"
+    ],
+    "section": "cắt ngang đường: mặt đường, lề gia cố, lề đất, vạch sơn",
+    "parts_order": [
+     "lề đất",
+     "lề gia cố",
+     "làn xe",
+     "vạch phân làn"
+    ],
+    "lod": {
+     "<80px": "dải xám với vạch trắng",
+     "80-400px": "làn, vạch đứt/liền, lề",
+     ">400px": "xe con chiếm ~1/2 làn, xe tải ~2/3 làn"
+    },
+    "motion": "tĩnh; xe chạy trong làn",
+    "colors": "bê tông nhựa xám đen; vạch sơn trắng/vàng",
+    "pitfalls": [
+     "làn hẹp ngang bề rộng xe",
+     "xe tải tràn hai làn",
+     "quên lề gia cố ở đường cấp cao"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/passenger_car",
+    "core/scale/rigid_truck",
+    "core/scale/city_bus"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "atld_tcvn_4054_2005",
+    "fhwa_css_lane_width",
+    "toyota_vn_vios_2023",
+    "hino_nz_fc1124"
+   ],
+   "tags": [
+    "làn xe",
+    "bề rộng làn",
+    "lane width",
+    "TCVN 4054",
+    "đường ô tô",
+    "road lane"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/scale/shipping_container",
+   "type": "scale",
+   "field": null,
+   "name": {
+    "vi": "công-te-nơ ISO",
+    "en": "ISO shipping container"
+   },
+   "summary": {
+    "vi": "Mốc kích thước công-te-nơ tiêu chuẩn: ngoài 20 ft 6.058 × 2.438 × 2.591 mm, 40 ft 12.192 × 2.438 × 2.591 mm, 40 ft cao (high cube) cao 2.896 mm (theo bảng kích thước ISO in trong tài liệu Hapag-Lloyd).",
+    "en": "20 ft: 6,058 × 2,438 × 2,591 mm; 40 ft: 12,192 × 2,438 × 2,591 mm; 40 ft high cube 2,896 mm tall."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "c20_external_length",
+     "value": 6058,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec"
+    },
+    {
+     "key": "c40_external_length",
+     "value": 12192,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec",
+     "note": "DHL ghi 12,129 m cho 40'HC — nhiều khả năng lỗi đánh máy"
+    },
+    {
+     "key": "external_width",
+     "value": 2438,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec",
+     "note": "8 ft"
+    },
+    {
+     "key": "external_height_standard",
+     "value": 2591,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec",
+     "note": "8 ft 6 in"
+    },
+    {
+     "key": "external_height_high_cube",
+     "value": 2896,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec",
+     "note": "9 ft 6 in"
+    },
+    {
+     "key": "c20_internal_length",
+     "value": 5900,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec",
+     "note": "sàn gỗ; danh định"
+    },
+    {
+     "key": "c20_internal_width",
+     "value": 2352,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec"
+    },
+    {
+     "key": "c20_internal_height",
+     "value": 2393,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec"
+    },
+    {
+     "key": "door_opening_width",
+     "value": 2340,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec"
+    },
+    {
+     "key": "door_opening_height",
+     "value": 2292,
+     "unit": "mm",
+     "src": "hapag_lloyd_container_spec",
+     "note": "HC 2.597 mm"
+    },
+    {
+     "key": "c20_tare",
+     "value": 2300,
+     "unit": "kg",
+     "src": "hapag_lloyd_container_spec",
+     "note": "DHL: 2.250 kg; thay đổi theo hãng"
+    },
+    {
+     "key": "c40_tare",
+     "value": 3700,
+     "unit": "kg",
+     "src": "hapag_lloyd_container_spec"
+    },
+    {
+     "key": "max_gross_mass",
+     "value": 32500,
+     "unit": "kg",
+     "src": "hapag_lloyd_container_spec",
+     "note": "DHL ghi 30.480 kg (giá trị cũ hơn)"
+    },
+    {
+     "key": "c20_capacity",
+     "value": 33.2,
+     "unit": "m3",
+     "src": "hapag_lloyd_container_spec"
+    },
+    {
+     "key": "c40_capacity",
+     "value": 67.7,
+     "unit": "m3",
+     "src": "hapag_lloyd_container_spec",
+     "note": "HC 76,3 m³"
+    }
+   ],
+   "proportions": {
+    "c20_height_to_human": {
+     "default": 1.48,
+     "range": [
+      1.48,
+      1.48
+     ],
+     "unit": "",
+     "src": "hapag_lloyd_container_spec",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "2,591/1,75"
+    },
+    "c40_length_to_c20": {
+     "default": 2.01,
+     "range": [
+      2.01,
+      2.01
+     ],
+     "unit": "",
+     "src": "hapag_lloyd_container_spec",
+     "basis": "industry_range",
+     "derived": true,
+     "note": "12192/6058: hai 20' + khe ~76 mm = một 40'"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "front",
+     "top"
+    ],
+    "section": "cắt ngang: vách tôn sóng, sàn gỗ, dầm đáy",
+    "parts_order": [
+     "vách tôn sóng",
+     "khung góc + góc đúc (corner casting)",
+     "cửa đôi + thanh khóa",
+     "sàn"
+    ],
+    "lod": {
+     "<80px": "hộp chữ nhật có sóng dọc",
+     "80-400px": "vách sóng, 4 góc đúc, cửa đôi có 4 thanh khóa dọc",
+     ">400px": "lỗ góc đúc, bản lề cửa, mã số chủ hàng, người đứng cạnh (~2/3 chiều cao)"
+    },
+    "motion": "cẩu nâng bằng khung chụp móc 4 góc đúc trên nóc; xếp chồng thẳng góc",
+    "colors": "thép corten sơn màu hãng; góc đúc thép đen; sàn gỗ nâu",
+    "pitfalls": [
+     "vẽ vách phẳng không sóng",
+     "container 40' không gấp đôi 20'",
+     "high cube cao như thường (chênh 305 mm)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/scale/rigid_truck",
+    "core/scale/adult_human"
+   ],
+   "failures": [],
+   "reference_products": [],
+   "sources": [
+    "hapag_lloyd_container_spec",
+    "dhl_container_sizes"
+   ],
+   "tags": [
+    "container",
+    "công-te-nơ",
+    "contenơ",
+    "20ft",
+    "40ft",
+    "high cube",
+    "TEU",
+    "ISO 668"
+   ],
+   "checked": "2026-11-28"
+  }
+ ]
+}

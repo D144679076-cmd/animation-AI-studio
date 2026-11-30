@@ -1,0 +1,1802 @@
+{
+ "group": "fields/nuclear",
+ "entries": [
+  {
+   "id": "nuclear/field",
+   "type": "field",
+   "field": "nuclear",
+   "name": {
+    "vi": "Hạt nhân",
+    "en": "Nuclear engineering"
+   },
+   "summary": {
+    "vi": "Gói ngành Hạt nhân."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "NRC",
+    "IAEA",
+    "World Nuclear Association"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "nuclear/component/containment",
+   "type": "component",
+   "field": "nuclear",
+   "name": {
+    "vi": "nhà lò (vỏ bọc lò, containment)",
+    "en": "containment building"
+   },
+   "summary": {
+    "vi": "Kết cấu kín bằng bê tông cốt thép có lót thép (hoặc vỏ thép) bao toàn bộ vòng sơ cấp; là hàng rào cuối cùng giữ phóng xạ và chịu áp khi có vỡ ống sơ cấp. Bên trong có phun sương, quạt làm mát và hố thu để giảm áp, giảm nhiệt sau sự cố.",
+    "en": "Leak-tight steel or steel-lined reinforced-concrete structure enclosing the primary system; the last barrier against release, designed to hold the pressure of a primary pipe rupture."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "wall_thickness_typical",
+     "range": [
+      3,
+      5
+     ],
+     "unit": "ft",
+     "src": "nrc_pwr_page",
+     "note": "bê tông + thép; ≈ 0,9–1,5 m (derived); NRC nêu cho cả PWR và BWR"
+    },
+    {
+     "key": "ap1000_inside_diameter",
+     "value": 130,
+     "unit": "ft",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "≈ 39,6 m; nhà lò vỏ thép; OSTI cũng ghi 130 ft"
+    },
+    {
+     "key": "ap1000_height",
+     "value": 215.33,
+     "unit": "ft",
+     "src": "osti_ap1000_passive_study",
+     "note": "≈ 65,6 m (vỏ thép, chưa kể nhà che chắn bê tông)"
+    },
+    {
+     "key": "ap1000_design_pressure",
+     "value": 59,
+     "unit": "psig",
+     "src": "osti_ap1000_passive_study",
+     "note": "≈ 0,41 MPa; AP600 là 45 psig"
+    },
+    {
+     "key": "ap1000_free_volume",
+     "value": 2070000.0,
+     "unit": "ft3",
+     "src": "osti_ap1000_passive_study",
+     "note": "DCD 1.3 ghi 2,06×10^6 ft³"
+    },
+    {
+     "key": "ap1000_passive_cooling_tank",
+     "value": 800000,
+     "unit": "gal",
+     "src": "osti_ap1000_passive_study",
+     "note": "bể nước trên nóc nhà che chắn, chảy xuống mặt vỏ thép"
+    },
+    {
+     "key": "steel_liner",
+     "value": "lớp lót thép mặt trong làm màng kín hơi",
+     "src": "nrc_reactor_concepts_manual"
+    },
+    {
+     "key": "bwr_types",
+     "value": "Mark I (giếng khô hình bóng đèn + xuyến dập hơi), Mark II, Mark III",
+     "src": "wiki_boiling_water_reactor",
+     "note": "tier 4, chỉ định hướng"
+    }
+   ],
+   "proportions": {
+    "height_to_diameter_ap1000": {
+     "range": [
+      1.4,
+      1.7
+     ],
+     "default": 1.66,
+     "unit": "",
+     "src": "osti_ap1000_passive_study",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Westinghouse AP1000 (215,33/130 = 1,66) và AP600 (189,83/130 = 1,46), không phải dải chung"
+    },
+    "wall_to_diameter_concrete": {
+     "range": [
+      0.023,
+      0.038
+     ],
+     "default": 0.03,
+     "unit": "",
+     "src": "nrc_pwr_page",
+     "derived": true,
+     "basis": "industry_range",
+     "note": "tường 3–5 ft chia đường kính ~130 ft; ước cho nhà lò bê tông cỡ lớn"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc qua tâm: tường bê tông gạch chéo 45° kiểu bê tông (chấm + gạch), lớp lót thép là nét đậm mỏng ở mặt trong; nhà lò thép AP1000 là vỏ mỏng nét đậm, bên ngoài có nhà che chắn bê tông và khe gió.",
+    "parts_order": [
+     "nhà che chắn bê tông (nếu có)",
+     "vỏ/tường nhà lò",
+     "lớp lót thép",
+     "vòng phun sương ở vòm",
+     "cầu trục vòng",
+     "thùng lò + bình sinh hơi + bình điều áp",
+     "hố thu đáy"
+    ],
+    "lod": {
+     "<80px": "trụ đứng mái vòm bán cầu, xám bê tông",
+     "80-400px": "thấy độ dày tường, thùng lò và 2–4 bình sinh hơi bên trong",
+     ">400px": "lót thép, vòng phun sương, cầu trục, cửa thiết bị, bể nước thụ động trên nóc (AP1000)"
+    },
+    "motion": "Khi vỡ ống: hơi trắng lan đầy không gian, áp tăng; phun sương rơi từ vòm làm hơi ngưng (mũi tên xanh), áp giảm.",
+    "colors": "bê tông xám ấm; thép lót xám xanh; hơi/nước nóng cam, nước làm mát xanh",
+    "pitfalls": [
+     "Không vẽ tháp giải nhiệt hyperbol làm nhà lò — tháp giải nhiệt là công trình riêng, không chứa lò",
+     "Tường dày 0,9–1,5 m: so với đường kính ~40 m thì rất mỏng, đừng phóng đại",
+     "Vòng thứ cấp (tuabin) nằm ngoài nhà lò đối với PWR"
+    ]
+   },
+   "parts": [
+    "nuclear/component/reactor_pressure_vessel",
+    "nuclear/component/steam_generator_nuclear"
+   ],
+   "related": [
+    "nuclear/machine/pwr",
+    "nuclear/machine/bwr",
+    "nuclear/incident/loss_of_coolant"
+   ],
+   "failures": [
+    "nuclear/incident/loss_of_coolant"
+   ],
+   "reference_products": [
+    {
+     "maker": "Westinghouse",
+     "model": "AP1000 (nhà lò thép)",
+     "src": "osti_ap1000_passive_study"
+    }
+   ],
+   "sources": [
+    "nrc_pwr_page",
+    "nrc_reactor_concepts_manual",
+    "nrc_ap1000_dcd_1_3",
+    "osti_ap1000_passive_study",
+    "wiki_boiling_water_reactor"
+   ],
+   "tags": [
+    "nhà lò",
+    "vỏ bọc lò",
+    "containment",
+    "containment building",
+    "Mark I",
+    "AP1000",
+    "lò hạt nhân"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "nuclear/component/control_rod",
+   "type": "component",
+   "field": "nuclear",
+   "name": {
+    "vi": "thanh điều khiển",
+    "en": "control rod"
+   },
+   "summary": {
+    "vi": "Thanh chứa chất hấp thụ nơtron (Ag-In-Cd, bo cacbua, hafni) cắm vào vùng hoạt để giảm số nơtron, điều chỉnh hoặc dập tắt phản ứng dây chuyền. PWR dùng cụm 24 thanh con treo trên giá hình nhện cắm từ trên; BWR dùng lưỡi chữ thập cắm từ dưới bằng thuỷ lực.",
+    "en": "Neutron-absorber rods inserted into the core to control or stop the chain reaction; spider-mounted clusters from the top in PWRs, cruciform blades from below in BWRs."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pwr_rodlets_per_rcca",
+     "value": 24,
+     "unit": "thanh",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "cắm vào 24 ống dẫn hướng của bó 17×17"
+    },
+    {
+     "key": "pwr_absorber",
+     "value": "Ag-In-Cd 80-15-5 %",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "key": "rodlet_clad_thickness",
+     "value": 0.0185,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "inox 304; ≈ 0,47 mm"
+    },
+    {
+     "key": "rcca_mass",
+     "value": 157,
+     "unit": "lb",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 71 kg"
+    },
+    {
+     "key": "rcca_travel",
+     "value": 144,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 3,66 m = chiều dài nhiên liệu hoạt động"
+    },
+    {
+     "key": "rcca_count_4loop",
+     "value": 53,
+     "unit": "cụm",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "193 bó; AP1000 cũng 53 RCCA + 16 cụm thanh xám (nrc_ap1000_dcd_1_3)"
+    },
+    {
+     "key": "ap1000_crdm_penetrations",
+     "value": 69,
+     "unit": "lỗ",
+     "src": "nrc_ap1000_dcd_5_3",
+     "note": "lỗ CRDM trên nắp thùng lò"
+    },
+    {
+     "key": "bwr_layout",
+     "value": "1 lưỡi chữ thập giữa 4 bó, cắm từ đáy",
+     "src": "nrc_reactor_concepts_bwr"
+    },
+    {
+     "key": "absorber_materials_general",
+     "value": "cadmi, hafni, bo",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "bwr_absorber",
+     "value": "bo cacbua (B4C)",
+     "src": "wiki_boiling_water_reactor",
+     "note": "tier 4"
+    }
+   ],
+   "proportions": {
+    "rodlet_od_to_fuel_rod_od": {
+     "range": [
+      1.0,
+      1.3
+     ],
+     "default": 1.29,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "thanh con nằm trong ống dẫn hướng OD 0,482 in so với thanh nhiên liệu 0,374 in → 0,482/0,374 = 1,29 là cận trên; Westinghouse 17×17"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "Cắt ngang thanh con: vòng vỏ inox mỏng, lõi Ag-In-Cd đặc màu xám bạc; BWR: lưỡi chữ thập gồm các ống B4C nhỏ trong vỏ chữ U.",
+    "parts_order": [
+     "cần dẫn động (drive shaft)",
+     "giá hình nhện (spider) với 16 càng",
+     "24 thanh con",
+     "đầu thanh tròn"
+    ],
+    "lod": {
+     "<80px": "một nhóm vạch thẳng đứng đen thả vào vùng hoạt",
+     "80-400px": "spider + chùm 24 thanh mảnh",
+     ">400px": "càng spider, lò xo giảm chấn, đầu thanh viên đạn"
+    },
+    "motion": "PWR: rút lên/hạ xuống từng bước bởi CRDM trên nắp; khi dừng khẩn (scram) nhả kẹp, rơi tự do nhờ trọng lực vài giây. BWR: đẩy lên từ đáy bằng nước áp lực.",
+    "colors": "inox xám sáng; Ag-In-Cd xám bạc; B4C xám đen",
+    "pitfalls": [
+     "Không vẽ thanh điều khiển PWR cắm từ dưới hoặc BWR cắm từ trên",
+     "Thanh con rất mảnh (Ø ~ 1 cm) — không vẽ to như thanh nhiên liệu cỡ cột",
+     "RCCA không thay thế bó nhiên liệu; nó cắm vào trong ống dẫn hướng của bó"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/component/fuel_assembly",
+    "nuclear/process/fission_chain_reaction",
+    "nuclear/machine/pwr",
+    "nuclear/machine/bwr"
+   ],
+   "failures": [],
+   "reference_products": [
+    {
+     "maker": "Westinghouse",
+     "model": "RCCA 17×17 (lò 4 vòng)",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    }
+   ],
+   "sources": [
+    "nrc_hrtd_w_3_1_vessel_internals",
+    "nrc_ap1000_dcd_1_3",
+    "nrc_ap1000_dcd_5_3",
+    "nrc_reactor_concepts_bwr",
+    "wna_nuclear_power_reactors",
+    "wiki_boiling_water_reactor"
+   ],
+   "tags": [
+    "thanh điều khiển",
+    "control rod",
+    "RCCA",
+    "scram",
+    "dừng lò khẩn cấp",
+    "Ag-In-Cd",
+    "B4C"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "nuclear/component/fuel_assembly",
+   "type": "component",
+   "field": "nuclear",
+   "name": {
+    "vi": "bó nhiên liệu (bó thanh nhiên liệu)",
+    "en": "fuel assembly"
+   },
+   "summary": {
+    "vi": "Chùm thanh nhiên liệu (ống zircaloy chứa viên gốm UO2) được giữ bằng các lưới định vị giữa vòi trên và vòi dưới. Bó PWR 17×17 có 264 thanh, 24 ống dẫn hướng cho thanh điều khiển và 1 ống đo ở tâm; bó BWR nhỏ hơn và có hộp kênh vuông bao ngoài.",
+    "en": "Bundle of zircaloy-clad UO2 fuel rods held by spacer grids between top and bottom nozzles; a PWR 17×17 assembly has 264 rods, 24 guide thimbles and 1 instrument tube."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pwr_array",
+     "value": "17×17",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "key": "pwr_fuel_rods",
+     "value": 264,
+     "unit": "thanh",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "key": "pwr_guide_thimbles",
+     "value": 24,
+     "unit": "ống",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "+1 ống đo ở tâm = 289 vị trí"
+    },
+    {
+     "key": "grids",
+     "value": 8,
+     "unit": "lưới",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "lò 4 vòng"
+    },
+    {
+     "key": "rod_od",
+     "value": 0.374,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 9,5 mm; AP1000 cùng giá trị"
+    },
+    {
+     "key": "clad_thickness",
+     "value": 0.0225,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 0,57 mm Zircaloy-4"
+    },
+    {
+     "key": "pellet_diameter",
+     "value": 0.3225,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 8,2 mm"
+    },
+    {
+     "key": "pellet_length",
+     "value": 0.53,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 13,5 mm"
+    },
+    {
+     "key": "rod_total_length_4loop",
+     "value": 151.6,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 3,85 m"
+    },
+    {
+     "key": "assembly_height",
+     "range": [
+      4,
+      5
+     ],
+     "unit": "m",
+     "src": "wna_fuel_fabrication"
+    },
+    {
+     "key": "assembly_width",
+     "value": 20,
+     "unit": "cm",
+     "src": "wna_fuel_fabrication",
+     "note": "xấp xỉ"
+    },
+    {
+     "key": "assembly_mass",
+     "value": 500,
+     "unit": "kg",
+     "src": "wna_fuel_fabrication",
+     "note": "khoảng nửa tấn"
+    },
+    {
+     "key": "pwr_assemblies_per_core",
+     "range": [
+      121,
+      193
+     ],
+     "unit": "bó",
+     "src": "nrc_reactor_concepts_manual",
+     "note": "2 vòng 121, 3 vòng 157, 4 vòng 193; NRC trang PWR nêu 150–200, WNA 150–250"
+    },
+    {
+     "key": "bwr_assemblies_per_core",
+     "range": [
+      370,
+      800
+     ],
+     "unit": "bó",
+     "src": "nrc_bwr_page"
+    },
+    {
+     "key": "bwr_rods_per_assembly",
+     "range": [
+      90,
+      100
+     ],
+     "unit": "thanh",
+     "src": "wna_nuclear_power_reactors",
+     "note": "Wikipedia nêu 74–100"
+    },
+    {
+     "key": "enrichment",
+     "range": [
+      3.5,
+      5.0
+     ],
+     "unit": "% U-235",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "refuel_fraction",
+     "value": "1/3 hoặc 1/4 vùng hoạt mỗi 12–18 tháng",
+     "src": "wna_fuel_fabrication"
+    },
+    {
+     "key": "active_fuel_length_4loop",
+     "value": 144,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈3,66 m, Westinghouse 4 vòng"
+    },
+    {
+     "key": "active_fuel_length_ap1000",
+     "value": 168,
+     "unit": "in",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "≈4,27 m, AP1000"
+    }
+   ],
+   "proportions": {
+    "length_to_width": {
+     "range": [
+      20,
+      25
+     ],
+     "default": 20,
+     "unit": "",
+     "src": "wna_fuel_fabrication",
+     "derived": true,
+     "basis": "industry_range",
+     "note": "cao 4–5 m chia rộng ~0,2 m"
+    },
+    "pellet_length_to_diameter": {
+     "range": [
+      1.6,
+      1.7
+     ],
+     "default": 1.64,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "0,530/0,3225; theo Westinghouse 17×17, không phải dải chung"
+    },
+    "rod_pitch_mm": {
+     "range": [
+      12,
+      13
+     ],
+     "default": 12.6,
+     "unit": "mm",
+     "src": "wna_fuel_fabrication",
+     "derived": true,
+     "basis": "industry_range",
+     "note": "ước = rộng bó ~214 mm / 17; dùng để chia lưới khi vẽ mặt cắt"
+    }
+   },
+   "draw": {
+    "views": [
+     "side",
+     "top",
+     "section"
+    ],
+    "section": "Cắt ngang: lưới 17×17 vòng tròn nhỏ; 24 ống dẫn hướng to hơn chút (OD 0,482 in) xếp đối xứng, 1 ống đo ở tâm. Cắt dọc thanh: chồng viên trụ có lõm hai đầu, lò xo ở khoang khí phía trên (plenum ~6 in).",
+    "parts_order": [
+     "vòi trên (top nozzle) có lò xo giữ",
+     "lưới định vị (8)",
+     "thanh nhiên liệu",
+     "ống dẫn hướng",
+     "vòi dưới có lưới lọc"
+    ],
+    "lod": {
+     "<80px": "thanh hộp vuông dài xám có vạch ngang (lưới)",
+     "80-400px": "thấy các lưới cách đều ~20 in, vòi trên/dưới",
+     ">400px": "từng thanh, cánh trộn trên lưới, viên UO2 đen trong mặt cắt"
+    },
+    "motion": "Thường tĩnh; khi nạp liệu được cẩu thẳng đứng dưới nước bể; có thể minh hoạ phát sáng Cherenkov xanh dưới nước.",
+    "colors": "zircaloy xám bạc mờ; viên UO2 đen nâu; inox vòi xám sáng",
+    "pitfalls": [
+     "Bó PWR không có hộp bao (hở để nước chảy ngang); bó BWR có hộp kênh",
+     "Viên nhiên liệu nhỏ cỡ đầu ngón tay, không vẽ cỡ lon nước",
+     "Tỉ lệ rất mảnh ~1:20, đừng vẽ bè ra"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/component/control_rod",
+    "nuclear/component/reactor_pressure_vessel",
+    "nuclear/process/fission_chain_reaction"
+   ],
+   "failures": [
+    "nuclear/incident/loss_of_coolant",
+    "nuclear/incident/decay_heat"
+   ],
+   "reference_products": [
+    {
+     "maker": "Westinghouse",
+     "model": "17×17 standard (lò 4 vòng)",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "maker": "Westinghouse",
+     "model": "AP1000 17×17, 168 in hoạt động",
+     "src": "nrc_ap1000_dcd_1_3"
+    }
+   ],
+   "sources": [
+    "nrc_hrtd_w_3_1_vessel_internals",
+    "nrc_ap1000_dcd_1_3",
+    "wna_fuel_fabrication",
+    "wna_nuclear_power_reactors",
+    "nrc_reactor_concepts_manual",
+    "nrc_bwr_page"
+   ],
+   "tags": [
+    "bó nhiên liệu",
+    "thanh nhiên liệu",
+    "viên UO2",
+    "fuel assembly",
+    "fuel rod",
+    "17x17",
+    "zircaloy"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "nuclear/component/reactor_pressure_vessel",
+   "type": "component",
+   "field": "nuclear",
+   "name": {
+    "vi": "thùng lò áp lực",
+    "en": "reactor pressure vessel"
+   },
+   "summary": {
+    "vi": "Bình trụ thép hợp kim thấp rèn, thành dày ~20 cm, mặt trong phủ inox, đáy bán cầu và nắp bán cầu bắt bu lông; chứa vùng hoạt, vỏ vùng hoạt và các tấm đỡ. Ở PWR nó chịu ~15,5 MPa và ~320 °C; nắp mang các cơ cấu dẫn động thanh điều khiển.",
+    "en": "Thick forged low-alloy-steel cylinder with stainless cladding and hemispherical heads that holds the core and internals at about 15.5 MPa in a PWR."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "height_4loop",
+     "value": 525.8,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 13,4 m (Westinghouse 4 vòng)"
+    },
+    {
+     "key": "inside_diameter_4loop",
+     "value": 173,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 4,39 m; 2 vòng 132 in, 3 vòng 156–159 in (nrc_reactor_concepts_manual)"
+    },
+    {
+     "key": "beltline_wall_4loop",
+     "value": 8.5,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 216 mm; nắp 6,5 in, đáy 5,5 in"
+    },
+    {
+     "key": "cladding_4loop",
+     "value": 0.156,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 4 mm inox; AP1000 0,22 in"
+    },
+    {
+     "key": "closure_studs_4loop",
+     "value": "54 × Ø7 in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "key": "design_pressure",
+     "value": 2485,
+     "unit": "psig",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 17,1 MPa; thử thuỷ lực 3.107 psig"
+    },
+    {
+     "key": "design_temperature",
+     "value": 650,
+     "unit": "°F",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "note": "≈ 343 °C"
+    },
+    {
+     "key": "core_barrel",
+     "value": "Ø147,25 in × 330,75 in",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "key": "ap1000_inside_diameter",
+     "value": 159,
+     "unit": "in",
+     "src": "nrc_ap1000_dcd_5_3",
+     "note": "≈ 4,04 m"
+    },
+    {
+     "key": "ap1000_wall_min",
+     "value": 8,
+     "unit": "in",
+     "src": "nrc_ap1000_dcd_5_3"
+    },
+    {
+     "key": "ap1000_mass",
+     "value": 417,
+     "unit": "short ton",
+     "src": "nrc_ap1000_dcd_5_3",
+     "note": "≈ 378 t, kể cả nắp và CRDM"
+    },
+    {
+     "key": "ap1000_nozzles",
+     "value": "4 vào Ø22 in, 2 ra Ø31 in, 2 DVI",
+     "src": "nrc_ap1000_dcd_5_3"
+    },
+    {
+     "key": "material",
+     "value": "thép hợp kim thấp rèn dạng vòng (SA-508), phủ inox austenit",
+     "src": "nrc_ap1000_dcd_5_3"
+    },
+    {
+     "key": "bwr_vs_pwr",
+     "value": "BWR cùng công suất: đường kính lớn hơn, thành mỏng hơn",
+     "src": "britannica_nuclear_reactor_types"
+    },
+    {
+     "key": "ap1000_overall_height",
+     "value": "45 ft 9 in",
+     "src": "nrc_ap1000_dcd_5_3",
+     "note": "≈13,9 m tính tới đỉnh cơ cấu dẫn động thanh (CRDM); riêng thùng khoảng 40 ft"
+    }
+   ],
+   "proportions": {
+    "height_to_inside_diameter": {
+     "range": [
+      3.0,
+      3.5
+     ],
+     "default": 3.04,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "Westinghouse 4 vòng 525,8/173 = 3,04; AP1000 549/159 = 3,45 nhưng tính cả CRDM; không phải dải chung"
+    },
+    "wall_to_inside_diameter": {
+     "range": [
+      0.049,
+      0.05
+     ],
+     "default": 0.049,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "8,5/173 (4 vòng), 8/159 (AP1000)"
+    },
+    "core_barrel_to_vessel_id": {
+     "range": [
+      0.85,
+      0.86
+     ],
+     "default": 0.85,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_1_vessel_internals",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "147,25/173; khe giữa là ống xuống (downcomer)"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc qua vòi vào/ra: thành thép gạch 45° dày (~5 % đường kính), lớp phủ inox là nét mảnh mặt trong; bên trong vẽ vỏ vùng hoạt và khe downcomer; nước lạnh đi xuống khe, nóng đi lên qua vùng hoạt rồi ra vòi.",
+    "parts_order": [
+     "cơ cấu dẫn động thanh (CRDM) trên nắp",
+     "nắp bán cầu + bu lông",
+     "mặt bích",
+     "vòi vào/ra",
+     "thân trụ (vùng hoạt)",
+     "vỏ vùng hoạt + tấm đỡ",
+     "vùng hoạt",
+     "đáy bán cầu + ống đo"
+    ],
+    "lod": {
+     "<80px": "viên thuốc con nhộng đứng màu thép, chùm ống trên đầu",
+     "80-400px": "thấy vòi vào/ra ngang, mặt bích, khe downcomer",
+     ">400px": "bu lông nắp, tấm đỡ dưới dày, lưới bó nhiên liệu, ống đo đáy"
+    },
+    "motion": "Dòng chảy: lạnh (xanh) vào vòi lạnh → xuống downcomer → quay đầu ở đáy → lên qua vùng hoạt (đổi dần sang cam) → ra vòi nóng.",
+    "colors": "thép hợp kim xám đậm; inox phủ xám sáng; nước lạnh xanh, nóng cam",
+    "pitfalls": [
+     "Vòi vào và ra cùng cao độ, phía trên vùng hoạt — không đặt vòi vào ở đáy",
+     "Thùng lò PWR nhỏ hơn bình sinh hơi",
+     "Thành dày ~20 cm nhưng mỏng so với đường kính 4 m (tỉ lệ 1:20)"
+    ]
+   },
+   "parts": [
+    "nuclear/component/fuel_assembly",
+    "nuclear/component/control_rod"
+   ],
+   "related": [
+    "nuclear/machine/pwr",
+    "nuclear/machine/bwr",
+    "nuclear/component/containment"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/corrosion",
+    "core/failure/thermal_shock"
+   ],
+   "reference_products": [
+    {
+     "maker": "Westinghouse",
+     "model": "lò 4 vòng (HRTD 3.1)",
+     "src": "nrc_hrtd_w_3_1_vessel_internals"
+    },
+    {
+     "maker": "Westinghouse",
+     "model": "AP1000",
+     "src": "nrc_ap1000_dcd_5_3"
+    }
+   ],
+   "sources": [
+    "nrc_hrtd_w_3_1_vessel_internals",
+    "nrc_ap1000_dcd_5_3",
+    "nrc_reactor_concepts_manual",
+    "britannica_nuclear_reactor_types"
+   ],
+   "tags": [
+    "thùng lò",
+    "thùng lò áp lực",
+    "RPV",
+    "reactor vessel",
+    "vỏ vùng hoạt",
+    "downcomer"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  },
+  {
+   "id": "nuclear/component/steam_generator_nuclear",
+   "type": "component",
+   "field": "nuclear",
+   "name": {
+    "vi": "bình sinh hơi (lò PWR)",
+    "en": "steam generator (PWR)"
+   },
+   "summary": {
+    "vi": "Bộ trao đổi nhiệt khổng lồ dạng ống chữ U: nước sơ cấp nóng có áp chảy trong hàng nghìn ống, nước thứ cấp bên ngoài ống sôi thành hơi; phần trên có bộ tách ẩm cánh xoáy và tấm chevron để hơi khô trước khi tới tuabin. Nó vừa là ranh giới áp lực sơ cấp vừa ngăn phóng xạ sang vòng hơi.",
+    "en": "Vertical U-tube heat exchanger where primary coolant inside thousands of tubes boils secondary water outside them, with moisture separators on top."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "model51_height",
+     "value": 67.75,
+     "unit": "ft",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 20,7 m"
+    },
+    {
+     "key": "model51_shell_od",
+     "value": 175.75,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 4,46 m (vỏ trên, phần chứa bộ tách ẩm)"
+    },
+    {
+     "key": "model51_tubes",
+     "value": 3388,
+     "unit": "ống chữ U",
+     "src": "nrc_hrtd_w_3_2_rcs"
+    },
+    {
+     "key": "model51_tube_od",
+     "value": 0.875,
+     "unit": "in",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 22 mm; nhãn bảng nguồn bị lỗi nên giá trị suy theo vị trí"
+    },
+    {
+     "key": "steam_pressure_full_load",
+     "value": 895,
+     "unit": "psig",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 6,2 MPa; 533 °F ≈ 278 °C"
+    },
+    {
+     "key": "steam_flow_per_sg",
+     "value": 3770000.0,
+     "unit": "lb/h",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 475 kg/s (derived)"
+    },
+    {
+     "key": "moisture_carryover",
+     "value": 0.25,
+     "unit": "%",
+     "src": "nrc_hrtd_w_3_2_rcs"
+    },
+    {
+     "key": "ap1000_tubes",
+     "value": 10025,
+     "unit": "ống",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "Delta-125, Alloy 690 TT"
+    },
+    {
+     "key": "ap1000_area",
+     "value": 123538,
+     "unit": "ft2",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "≈ 11.480 m² mỗi bình"
+    },
+    {
+     "key": "tube_count_range",
+     "range": [
+      300,
+      16000
+     ],
+     "unit": "ống",
+     "src": "wna_nuclear_power_reactors",
+     "note": "ống Ø ~2 cm; bình nặng tới 800 t"
+    },
+    {
+     "key": "sg_per_plant",
+     "range": [
+      2,
+      4
+     ],
+     "unit": "bình",
+     "src": "nrc_reactor_concepts_manual",
+     "note": "một bình mỗi vòng; WNA: tới 6 vòng"
+    }
+   ],
+   "proportions": {
+    "height_to_diameter": {
+     "range": [
+      4.5,
+      4.8
+     ],
+     "default": 4.63,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "theo Westinghouse Model 51: 813/175,75 = 4,63, không phải dải chung"
+    },
+    "height_to_rpv_height": {
+     "range": [
+      1.4,
+      1.6
+     ],
+     "default": 1.55,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "813 in / 525,8 in (thùng lò 4 vòng, nrc_hrtd_w_3_1_vessel_internals)"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc: phần dưới thon (bó ống chữ U đứng trên tấm ống dày), hộp nước bán cầu dưới chia đôi vào/ra; phần trên phình to chứa bộ tách cánh xoáy và tấm chevron; ống thứ cấp nước cấp vào vòng phân phối.",
+    "parts_order": [
+     "vỏ trên (bộ sấy chevron, bộ tách cánh xoáy)",
+     "côn chuyển tiếp",
+     "vỏ dưới + áo bó ống (wrapper)",
+     "bó ống chữ U + tấm đỡ ống",
+     "tấm ống",
+     "hộp nước sơ cấp chia ngăn"
+    ],
+    "lod": {
+     "<80px": "chai đứng cổ thon ở dưới, phình ở trên",
+     "80-400px": "bó chữ U, tấm ống, vòi hơi ở đỉnh",
+     ">400px": "cánh xoáy, chevron, tấm đỡ ống, vòi nước cấp"
+    },
+    "motion": "Sơ cấp: cam vào nhánh nóng → lên ống chữ U → xuống nhánh lạnh xanh. Thứ cấp: nước cấp xuống khe ngoài wrapper, sủi bọt lên giữa bó ống, hơi trắng qua bộ tách lên đỉnh.",
+    "colors": "vỏ thép xám đậm; ống hợp kim niken sáng; sơ cấp cam→xanh; hơi trắng",
+    "pitfalls": [
+     "Không vẽ ống thẳng một lần qua (trừ thiết kế B&W) — phổ biến là chữ U",
+     "Phần to là phần trên, không phải dưới",
+     "Bình sinh hơi cao hơn thùng lò khoảng 1,5 lần"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/machine/pwr",
+    "nuclear/component/reactor_pressure_vessel",
+    "chemical_process/component/heat_exchanger"
+   ],
+   "failures": [
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/fretting",
+    "core/failure/corrosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "Westinghouse",
+     "model": "Model 51",
+     "src": "nrc_hrtd_w_3_2_rcs"
+    },
+    {
+     "maker": "Westinghouse",
+     "model": "Delta-125 (AP1000)",
+     "src": "nrc_ap1000_dcd_1_3"
+    }
+   ],
+   "sources": [
+    "nrc_hrtd_w_3_2_rcs",
+    "nrc_ap1000_dcd_1_3",
+    "wna_nuclear_power_reactors",
+    "nrc_reactor_concepts_manual"
+   ],
+   "tags": [
+    "bình sinh hơi",
+    "steam generator",
+    "ống chữ U",
+    "U-tube",
+    "PWR",
+    "trao đổi nhiệt"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "nuclear/incident/decay_heat",
+   "type": "incident",
+   "field": "nuclear",
+   "name": {
+    "vi": "nhiệt dư phân rã",
+    "en": "decay heat"
+   },
+   "summary": {
+    "vi": "Sau khi thanh điều khiển dập phản ứng dây chuyền, các sản phẩm phân hạch phóng xạ vẫn phân rã và toả nhiệt: khoảng 6,5 % công suất ngay khi dừng, 1,5 % sau 1 giờ, 0,4 % sau 1 ngày. Nếu mất làm mát, nhiệt này đủ làm cạn nước và nóng chảy vùng hoạt (TMI-2 1979, Fukushima 2011).",
+    "en": "Heat from radioactive decay of fission products after shutdown, about 6.5% of full power at first and 1.5% after an hour; without cooling it can melt the core."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "at_shutdown",
+     "value": 6.5,
+     "unit": "% công suất trước dừng",
+     "src": "wna_nuclear_power_reactors",
+     "note": "sau thời gian vận hành dài; Wikipedia LOCA nêu 5–6 %"
+    },
+    {
+     "key": "after_1_hour",
+     "value": 1.5,
+     "unit": "%",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "after_1_day",
+     "value": 0.4,
+     "unit": "%",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "after_1_week",
+     "value": 0.2,
+     "unit": "%",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "spent_fuel_1_year",
+     "value": 10,
+     "unit": "kW/tấn",
+     "src": "wna_physics_nuclear_energy"
+    },
+    {
+     "key": "spent_fuel_10_years",
+     "value": 1,
+     "unit": "kW/tấn",
+     "src": "wna_physics_nuclear_energy"
+    },
+    {
+     "key": "example_ap1000_at_shutdown",
+     "value": 221,
+     "unit": "MW",
+     "derived": true,
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "3.400 MWt × 6,5 %; sau 1 giờ ≈ 51 MW (×1,5 %)"
+    },
+    {
+     "key": "tmi2_decay_heat_initial",
+     "value": 6,
+     "unit": "%",
+     "src": "wiki_three_mile_island",
+     "note": "tier 4"
+    },
+    {
+     "key": "passive_no_operator_action",
+     "value": 72,
+     "unit": "h",
+     "src": "osti_ap1000_passive_study",
+     "note": "AP1000 thải nhiệt dư thụ động không cần người vận hành"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Không cần mặt cắt riêng; dùng mặt cắt thùng lò với vùng hoạt còn đỏ cam sau khi thanh điều khiển đã cắm hết.",
+    "parts_order": [
+     "đồ thị P/P0 theo thời gian (trục log)",
+     "vùng hoạt",
+     "nước làm mát",
+     "đường thải nhiệt ra bộ trao đổi nhiệt/bể"
+    ],
+    "lod": {
+     "<80px": "biểu tượng lò với mũi tên nhiệt cam nhỏ sau khi tắt",
+     "80-400px": "đồ thị đường cong giảm nhanh rồi kéo dài",
+     ">400px": "đồ thị log-log có mốc 6,5 % → 1,5 % (1 h) → 0,4 % (1 ngày) → 0,2 % (1 tuần)"
+    },
+    "motion": "Thanh điều khiển rơi → công suất phân hạch về ~0 tức thì nhưng vạch nhiệt dư chỉ giảm dần theo đường cong; nếu bơm dừng, mực nước hạ dần, vùng hoạt lộ ra từ trên xuống.",
+    "colors": "nhiệt cam nhạt dần; nước xanh; hơi trắng",
+    "pitfalls": [
+     "Không vẽ lò 'nguội ngay' khi scram",
+     "Không vẽ nhiệt dư ngang công suất đầy (chỉ vài %)",
+     "Trục thời gian nên log; trục tuyến tính làm mất đoạn đầu"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/incident/loss_of_coolant",
+    "nuclear/process/fission_chain_reaction",
+    "nuclear/component/control_rod",
+    "nuclear/component/containment"
+   ],
+   "failures": [
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "wna_nuclear_power_reactors",
+    "wna_physics_nuclear_energy",
+    "nrc_ap1000_dcd_1_3",
+    "osti_ap1000_passive_study",
+    "wiki_three_mile_island"
+   ],
+   "tags": [
+    "nhiệt dư",
+    "nhiệt phân rã",
+    "decay heat",
+    "residual heat",
+    "Fukushima",
+    "TMI",
+    "bể nhiên liệu đã cháy"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "nuclear/incident/loss_of_coolant",
+   "type": "incident",
+   "field": "nuclear",
+   "name": {
+    "vi": "sự cố mất chất tải nhiệt (LOCA)",
+    "en": "loss-of-coolant accident (LOCA)"
+   },
+   "summary": {
+    "vi": "Vỡ ống hoặc van kẹt mở làm nước sơ cấp thoát ra, áp giảm, vùng hoạt có thể lộ khỏi nước; nhiệt dư làm vỏ zircaloy quá nhiệt, phản ứng với hơi sinh hydro và có thể nóng chảy. Hệ ECCS (bình tích áp, bơm áp cao/áp thấp, tuần hoàn từ hố thu) được thiết kế để giữ vỏ thanh dưới 2.200 °F.",
+    "en": "Break or stuck-open valve drains primary coolant; decay heat can uncover and melt the core unless emergency core cooling keeps cladding below 2,200 °F."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "clad_damage_onset",
+     "value": 1800,
+     "unit": "°F",
+     "src": "nrc_reactor_concepts_manual",
+     "note": "≈ 982 °C: vỏ có thể hỏng"
+    },
+    {
+     "key": "significant_fuel_damage",
+     "value": 2200,
+     "unit": "°F",
+     "src": "nrc_reactor_concepts_manual",
+     "note": "≈ 1.204 °C kéo dài; cũng là giới hạn LPCI của BWR (nrc_reactor_concepts_bwr)"
+    },
+    {
+     "key": "normal_clad_surface_temp",
+     "value": 650,
+     "unit": "°F",
+     "src": "nrc_reactor_concepts_manual",
+     "note": "≈ 343 °C khi đầy tải (để so sánh)"
+    },
+    {
+     "key": "eccs_sequence",
+     "value": "bình tích áp N2 → phun áp thấp từ bể nước nạp liệu → tuần hoàn từ hố thu qua bộ trao đổi nhiệt",
+     "src": "nrc_reactor_concepts_manual"
+    },
+    {
+     "key": "bwr_low_pressure_ecc_threshold",
+     "value": 100,
+     "unit": "psig",
+     "src": "nrc_reactor_concepts_bwr"
+    },
+    {
+     "key": "decay_heat_at_shutdown",
+     "value": 6.5,
+     "unit": "%",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "tmi2_porv_open_pressure",
+     "value": 2255,
+     "unit": "psi",
+     "src": "wiki_three_mile_island",
+     "note": "tier 4; ≈ 15,5 MPa"
+    },
+    {
+     "key": "tmi2_coolant_lost",
+     "value": 32000,
+     "unit": "US gal",
+     "src": "wiki_three_mile_island",
+     "note": "≈ 120 m³ trước khi đóng van chặn; tier 4"
+    },
+    {
+     "key": "tmi2_core_melted_fraction",
+     "value": 0.5,
+     "unit": "",
+     "src": "wiki_three_mile_island",
+     "note": "khoảng nửa vùng hoạt; ~90 % vỏ thanh hỏng; tier 4"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt thùng lò + vòng sơ cấp trong nhà lò; vẽ mực nước hạ dần, vùng hoạt lộ từ trên xuống, vỏ thanh đổi màu cam → đỏ → biến dạng.",
+    "parts_order": [
+     "nhà lò",
+     "chỗ vỡ/van PORV",
+     "bình điều áp",
+     "thùng lò",
+     "vùng hoạt",
+     "ECCS: bình tích áp, bơm, bể nước, hố thu"
+    ],
+    "lod": {
+     "<80px": "lò với mũi tên hơi phụt ra và mực nước tụt",
+     "80-400px": "thấy vị trí vỡ, mực nước, ECCS bơm vào",
+     ">400px": "bọt hydro, vỏ phồng/vỡ, đống corium ở đáy"
+    },
+    "motion": "Giai đoạn: (1) phụt hơi/nước, áp tụt nhanh; (2) ECCS bơm nước xanh vào; (3) nếu ECCS không đủ: nước sôi cạn, vùng hoạt lộ, vỏ zirconi + hơi → hydro (bọt khí), nóng chảy, chảy xuống đáy.",
+    "colors": "nước xanh; hơi trắng; vỏ quá nhiệt cam-đỏ; corium vàng cam; hydro bong bóng không màu viền mảnh",
+    "pitfalls": [
+     "LOCA không phải nổ hạt nhân",
+     "TMI là LOCA nhỏ do van kẹt mở, không phải vỡ ống lớn",
+     "Vùng hoạt lộ từ trên xuống, không phải từ dưới lên"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/incident/decay_heat",
+    "nuclear/component/containment",
+    "nuclear/machine/pwr",
+    "nuclear/machine/bwr"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/seal_failure",
+    "core/failure/maintenance_error"
+   ],
+   "sources": [
+    "nrc_reactor_concepts_manual",
+    "nrc_reactor_concepts_bwr",
+    "wna_nuclear_power_reactors",
+    "wiki_three_mile_island"
+   ],
+   "tags": [
+    "LOCA",
+    "mất chất tải nhiệt",
+    "mất nước làm mát",
+    "loss of coolant",
+    "ECCS",
+    "Three Mile Island",
+    "TMI-2",
+    "nóng chảy vùng hoạt",
+    "meltdown"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "nuclear/machine/bwr",
+   "type": "machine",
+   "field": "nuclear",
+   "name": {
+    "vi": "lò nước sôi (BWR)",
+    "en": "boiling water reactor (BWR)"
+   },
+   "summary": {
+    "vi": "Lò nước nhẹ một vòng: nước sôi ngay trong vùng hoạt ở ~7,6 MPa, ~285 °C; hỗn hợp hơi–nước qua bộ tách ẩm và bộ sấy trên vùng hoạt rồi đi thẳng tới tuabin. Bơm tuần hoàn và bơm phun trong thùng điều chỉnh lưu lượng (và công suất); thanh điều khiển chữ thập cắm từ đáy.",
+    "en": "Single-loop light-water reactor in which water boils in the core at about 7.6 MPa and steam goes directly to the turbine; control blades enter from below."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "pressure",
+     "value": 75,
+     "unit": "atm",
+     "src": "wna_nuclear_power_reactors",
+     "note": "≈ 7,6 MPa (1.000–1.100 psi theo Wikipedia)"
+    },
+    {
+     "key": "core_temperature",
+     "value": 285,
+     "unit": "°C",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "steam_fraction_top",
+     "range": [
+      12,
+      15
+     ],
+     "unit": "% khối lượng",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "core_void_fraction",
+     "value": 40,
+     "unit": "%",
+     "src": "wiki_boiling_water_reactor",
+     "note": "tier 4"
+    },
+    {
+     "key": "fuel_assemblies",
+     "range": [
+      370,
+      800
+     ],
+     "unit": "bó",
+     "src": "nrc_bwr_page",
+     "note": "WNA: tới 750"
+    },
+    {
+     "key": "rods_per_assembly",
+     "range": [
+      90,
+      100
+     ],
+     "unit": "thanh",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "control_cell",
+     "value": "1 lưỡi chữ thập / 4 bó, cắm từ đáy",
+     "src": "nrc_reactor_concepts_bwr"
+    },
+    {
+     "key": "uranium_per_core",
+     "value": 140,
+     "unit": "t",
+     "src": "wna_nuclear_power_reactors",
+     "note": "tối đa"
+    },
+    {
+     "key": "containment_wall",
+     "range": [
+      3,
+      5
+     ],
+     "unit": "ft",
+     "src": "nrc_bwr_page"
+    },
+    {
+     "key": "vessel_vs_pwr",
+     "value": "cùng công suất: đường kính thùng lớn hơn PWR, thành mỏng hơn (không có số; kích thước thùng BWR chưa tìm được nguồn)",
+     "src": "britannica_nuclear_reactor_types"
+    },
+    {
+     "key": "moisture_separation_stages",
+     "value": "hai tầng tách ẩm: bộ tách hơi rồi bộ sấy hơi",
+     "src": "nrc_bwr_page"
+    },
+    {
+     "key": "jet_pumps_per_loop",
+     "value": 10,
+     "unit": "cái",
+     "src": "unipi_peach_bottom2_bwr4_plant",
+     "note": "thiết kế tham chiếu BWR/4 Peach Bottom-2: hai vòng tuần hoàn ngoài, mỗi vòng 10 bơm phun"
+    },
+    {
+     "key": "jet_pumps",
+     "value": 20,
+     "unit": "cái",
+     "derived": true,
+     "note": "2 vòng × 10 bơm phun mỗi vòng = 20 (BWR/4 Peach Bottom-2; thiết kế khác có thể khác)"
+    },
+    {
+     "key": "operable_units_world",
+     "value": 43,
+     "unit": "lò",
+     "src": "iaea_rds2_45_reactors_by_type",
+     "note": "lò BWR đang vận hành ngày 31/12/2024 (IAEA PRIS, RDS-2 bản 2025); thêm lò tạm ngừng, chủ yếu ở Nhật; số đổi theo thời gian; số 60 cũ không có nguồn"
+    }
+   ],
+   "proportions": {},
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc thùng lò cao: từ dưới lên — ống dẫn động thanh dưới đáy, vùng hoạt (bó có hộp vuông, lưỡi chữ thập), khoang trộn, các ống tách ẩm đứng, bộ sấy hơi dạng tấm, vòm hơi; bơm phun ở khe vành khuyên quanh vùng hoạt.",
+    "parts_order": [
+     "nhà lò (giếng khô + bể dập hơi)",
+     "thùng lò",
+     "bộ sấy hơi",
+     "bộ tách ẩm",
+     "vùng hoạt",
+     "bơm phun vành khuyên",
+     "CRD dưới đáy",
+     "đường hơi chính → tuabin → bình ngưng → bơm cấp"
+    ],
+    "lod": {
+     "<80px": "một thùng cao, đường hơi đi thẳng sang tuabin",
+     "80-400px": "vùng hoạt dưới, tách ẩm trên, bơm tuần hoàn ngoài",
+     ">400px": "bơm phun, lưỡi chữ thập, bể xuyến Mark I"
+    },
+    "motion": "Nước đi lên qua vùng hoạt, sủi bọt dần (bọt dày ở trên); hơi lên qua tách ẩm; nước tách ra quay xuống khe vành khuyên, được bơm phun hút xuống lại.",
+    "colors": "thép thùng xám đậm; nước xanh → bọt trắng; hơi trắng; vùng hoạt cam",
+    "pitfalls": [
+     "Không vẽ bình sinh hơi cho BWR",
+     "Thanh điều khiển ở đáy, không trên nắp",
+     "Tuabin BWR có hoạt độ (N-16) nên được che chắn"
+    ]
+   },
+   "parts": [
+    "nuclear/component/reactor_pressure_vessel",
+    "nuclear/component/fuel_assembly",
+    "nuclear/component/control_rod",
+    "nuclear/component/containment"
+   ],
+   "related": [
+    "nuclear/machine/pwr",
+    "nuclear/process/fission_chain_reaction",
+    "electrical_power/machine/synchronous_generator"
+   ],
+   "failures": [
+    "nuclear/incident/loss_of_coolant",
+    "nuclear/incident/decay_heat"
+   ],
+   "sources": [
+    "nrc_bwr_page",
+    "nrc_reactor_concepts_bwr",
+    "wna_nuclear_power_reactors",
+    "britannica_nuclear_reactor_types",
+    "wiki_boiling_water_reactor",
+    "unipi_peach_bottom2_bwr4_plant",
+    "iaea_rds2_45_reactors_by_type"
+   ],
+   "tags": [
+    "BWR",
+    "lò nước sôi",
+    "boiling water reactor",
+    "Fukushima",
+    "Mark I",
+    "jet pump"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-28",
+   "to_verify": []
+  },
+  {
+   "id": "nuclear/machine/pwr",
+   "type": "machine",
+   "field": "nuclear",
+   "name": {
+    "vi": "lò nước áp lực (PWR)",
+    "en": "pressurized water reactor (PWR)"
+   },
+   "summary": {
+    "vi": "Lò nước nhẹ hai vòng: nước sơ cấp ở ~15,5 MPa không sôi dù ~320 °C, vừa làm chậm nơtron vừa mang nhiệt sang bình sinh hơi; vòng thứ cấp sinh hơi chạy tuabin. Bình điều áp giữ áp, 2–4 vòng mỗi vòng một bình sinh hơi và một (hoặc hai) bơm; thanh điều khiển cắm từ trên.",
+    "en": "Two-loop light-water reactor: primary water at about 15.5 MPa stays liquid at ~320 °C and heats secondary water in steam generators; the most common power reactor type."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "primary_pressure_ap1000",
+     "value": 2250,
+     "unit": "psia",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "≈ 15,5 MPa; WNA: ~150 lần khí quyển"
+    },
+    {
+     "key": "hot_leg_ap1000",
+     "value": 610,
+     "unit": "°F",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "≈ 321 °C; WNA: ~325 °C"
+    },
+    {
+     "key": "hot_cold_leg_example",
+     "value": "Th 617 °F / Tc 556 °F",
+     "src": "nrc_hrtd_w_1_2_intro",
+     "note": "≈ 325 / 291 °C, chương trình Tavg trượt"
+    },
+    {
+     "key": "steam_pressure",
+     "value": 895,
+     "unit": "psig",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 6,2 MPa, Model 51 đầy tải"
+    },
+    {
+     "key": "loops",
+     "range": [
+      2,
+      4
+     ],
+     "unit": "vòng",
+     "src": "nrc_reactor_concepts_manual",
+     "note": "2 vòng ~500 MWe, 3 vòng ~700–900, 4 vòng ~950–1.250 MWe"
+    },
+    {
+     "key": "fuel_assemblies",
+     "range": [
+      150,
+      200
+     ],
+     "unit": "bó",
+     "src": "nrc_pwr_page",
+     "note": "WNA: 150–250"
+    },
+    {
+     "key": "ap1000_thermal_power",
+     "value": 3400,
+     "unit": "MWt",
+     "src": "nrc_ap1000_dcd_1_3"
+    },
+    {
+     "key": "ap1000_electric_power",
+     "value": 1000,
+     "unit": "MWe",
+     "src": "nrc_ap1000_dcd_1_3",
+     "note": "≥1.000 MWe; OSTI nêu net ~1.090"
+    },
+    {
+     "key": "ap1000_efficiency",
+     "range": [
+      0.29,
+      0.32
+     ],
+     "unit": "",
+     "derived": true,
+     "src": "osti_ap1000_passive_study",
+     "note": "1.000–1.090 MWe / 3.400 MWt"
+    },
+    {
+     "key": "pressurizer_volume_4loop",
+     "value": 1800,
+     "unit": "ft3",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 51 m³; 60 % nước 40 % hơi khi đầy tải; Ø trong 84 in"
+    },
+    {
+     "key": "rcp_flow",
+     "value": 88500,
+     "unit": "gpm",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "note": "≈ 5,6 m³/s mỗi bơm; 6.000 hp, 1.200 vg/ph"
+    },
+    {
+     "key": "operable_units_world",
+     "value": 308,
+     "unit": "lò",
+     "src": "iaea_rds2_45_reactors_by_type",
+     "note": "lò PWR đang vận hành ngày 31/12/2024 (IAEA PRIS, RDS-2 bản 2025), tổng 417 lò mọi loại; số đổi theo thời gian; số 319 cũ không có nguồn"
+    }
+   ],
+   "proportions": {
+    "sg_height_to_rpv_height": {
+     "range": [
+      1.4,
+      1.6
+     ],
+     "default": 1.55,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "Model 51 813 in / thùng lò 525,8 in; Westinghouse 4 vòng"
+    },
+    "rcp_height_to_rpv_height": {
+     "range": [
+      0.6,
+      0.7
+     ],
+     "default": 0.65,
+     "unit": "",
+     "src": "nrc_hrtd_w_3_2_rcs",
+     "derived": true,
+     "basis": "reference_product",
+     "note": "bơm 28,5 ft = 342 in / 525,8 in"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "top",
+     "side"
+    ],
+    "section": "Sơ đồ cắt nhà lò: thùng lò ở giữa, 2–4 bình sinh hơi cao hơn đặt quanh, bình điều áp (trụ cao mảnh) nối nhánh nóng một vòng, bơm ở nhánh lạnh. Ngoài nhà lò: tuabin, máy phát, bình ngưng, tháp giải nhiệt/nước biển.",
+    "parts_order": [
+     "nhà lò",
+     "thùng lò",
+     "bình sinh hơi",
+     "bình điều áp",
+     "bơm chất tải nhiệt",
+     "đường hơi chính",
+     "tuabin",
+     "máy phát",
+     "bình ngưng",
+     "bơm cấp"
+    ],
+    "lod": {
+     "<80px": "hai vòng tròn nối nhau: vòng cam (sơ cấp) trong vòm, vòng xanh-trắng (thứ cấp) ra tuabin",
+     "80-400px": "thùng lò + bình sinh hơi + bình điều áp + tuabin",
+     ">400px": "đủ 4 vòng, bơm, van an toàn bình điều áp, ECCS"
+    },
+    "motion": "Sơ cấp: tuần hoàn cưỡng bức, cam từ thùng lò → bình sinh hơi → xanh về bơm → thùng lò. Thứ cấp: nước → hơi trắng → tuabin quay → ngưng → bơm về.",
+    "colors": "sơ cấp nóng cam, lạnh xanh; hơi trắng; thép xám; bê tông nhà lò xám ấm",
+    "pitfalls": [
+     "Không cho nước sơ cấp sôi (trừ trong bình điều áp)",
+     "Bình sinh hơi to hơn thùng lò",
+     "Tháp giải nhiệt hyperbol chỉ thải hơi nước sạch từ vòng làm mát bình ngưng, không phải 'khói phóng xạ'"
+    ]
+   },
+   "parts": [
+    "nuclear/component/reactor_pressure_vessel",
+    "nuclear/component/steam_generator_nuclear",
+    "nuclear/component/fuel_assembly",
+    "nuclear/component/control_rod",
+    "nuclear/component/containment"
+   ],
+   "related": [
+    "nuclear/machine/bwr",
+    "nuclear/process/fission_chain_reaction",
+    "hvac_thermal/component/cooling_tower",
+    "electrical_power/machine/synchronous_generator"
+   ],
+   "failures": [
+    "nuclear/incident/loss_of_coolant",
+    "nuclear/incident/decay_heat"
+   ],
+   "reference_products": [
+    {
+     "maker": "Westinghouse",
+     "model": "AP1000",
+     "src": "nrc_ap1000_dcd_1_3"
+    },
+    {
+     "maker": "Westinghouse",
+     "model": "lò 4 vòng (HRTD)",
+     "src": "nrc_hrtd_w_3_2_rcs"
+    }
+   ],
+   "sources": [
+    "nrc_pwr_page",
+    "nrc_reactor_concepts_manual",
+    "nrc_hrtd_w_1_2_intro",
+    "nrc_hrtd_w_3_2_rcs",
+    "nrc_ap1000_dcd_1_3",
+    "osti_ap1000_passive_study",
+    "wna_nuclear_power_reactors",
+    "iaea_rds2_45_reactors_by_type"
+   ],
+   "tags": [
+    "PWR",
+    "lò nước áp lực",
+    "pressurized water reactor",
+    "AP1000",
+    "bình điều áp",
+    "pressurizer",
+    "nhà máy điện hạt nhân"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-28",
+   "to_verify": []
+  },
+  {
+   "id": "nuclear/process/fission_chain_reaction",
+   "type": "process",
+   "field": "nuclear",
+   "name": {
+    "vi": "phản ứng phân hạch dây chuyền",
+    "en": "fission chain reaction"
+   },
+   "summary": {
+    "vi": "Một nơtron chậm bị hạt nhân U-235 hấp thụ làm nó tách thành hai mảnh (khối lượng ~95 và ~135), giải phóng ~200 MeV và trung bình ~2,45 nơtron nhanh; chất làm chậm (nước) hãm các nơtron này để chúng gây phân hạch tiếp. Lò giữ trạng thái tới hạn (mỗi thế hệ đúng một nơtron gây phân hạch tiếp) nhờ thanh điều khiển và bo hoà tan; nơtron trễ (0,66 %) làm cho việc điều khiển khả thi.",
+    "en": "A neutron splits U-235 into two fragments releasing ~200 MeV and ~2.45 neutrons; moderated neutrons sustain a critical chain controlled by absorbers and delayed neutrons."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "energy_per_fission_u235",
+     "value": 200,
+     "unit": "MeV",
+     "src": "wna_physics_nuclear_energy",
+     "note": "3,2×10^-11 J; ~85 % là động năng mảnh vỡ"
+    },
+    {
+     "key": "neutrons_per_fission_u235",
+     "value": 2.45,
+     "unit": "nơtron",
+     "src": "wna_physics_nuclear_energy"
+    },
+    {
+     "key": "delayed_neutron_fraction_u235",
+     "value": 0.66,
+     "unit": "%",
+     "src": "wna_physics_nuclear_energy",
+     "note": "Pu-239: 0,23 %"
+    },
+    {
+     "key": "longest_delayed_group_half_life",
+     "value": 56,
+     "unit": "s",
+     "src": "wna_physics_nuclear_energy"
+    },
+    {
+     "key": "fission_neutron_energy",
+     "value": 1,
+     "unit": "MeV (trở lên)",
+     "src": "wna_physics_nuclear_energy"
+    },
+    {
+     "key": "thermal_neutron_energy",
+     "value": 0.02,
+     "unit": "eV",
+     "src": "wna_physics_nuclear_energy",
+     "note": "tốc độ cỡ vài km/s, so với ~20.000 km/s của nơtron nhanh"
+    },
+    {
+     "key": "fragment_mass_peaks",
+     "value": "~95 và ~135",
+     "src": "wna_physics_nuclear_energy"
+    },
+    {
+     "key": "natural_u235",
+     "value": 0.7,
+     "unit": "%",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "lwr_enrichment",
+     "range": [
+      3.5,
+      5.0
+     ],
+     "unit": "%",
+     "src": "wna_nuclear_power_reactors"
+    },
+    {
+     "key": "energy_density",
+     "value": 82,
+     "unit": "TJ/kg U-235 phân hạch",
+     "derived": true,
+     "note": "3,2×10^-11 J mỗi phân hạch (thẻ WNA) × 6,022×10^23 nguyên tử/mol ÷ 0,235 kg/mol = 8,2×10^13 J/kg = 82 TJ/kg"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "Không cắt; sơ đồ hạt: hạt nhân to, nơtron chấm nhỏ, mảnh vỡ hai cỡ khác nhau.",
+    "parts_order": [
+     "nơtron tới",
+     "hạt nhân U-235",
+     "hạt nhân kích thích (dạng quả tạ)",
+     "hai mảnh vỡ",
+     "2–3 nơtron nhanh",
+     "chất làm chậm",
+     "chất hấp thụ"
+    ],
+    "lod": {
+     "<80px": "cây nhánh 1 → 2–3 → ...",
+     "80-400px": "từng hạt nhân tách đôi, nơtron có vệt tốc độ",
+     ">400px": "thêm nơtron bị nước làm chậm (đường zigzag), bị thanh điều khiển hút, thoát ra ngoài"
+    },
+    "motion": "Thế hệ nơtron cách nhau rất ngắn; ở trạng thái tới hạn mỗi phân hạch chỉ có đúng 1 nơtron gây phân hạch tiếp (các nơtron còn lại bị hấp thụ hoặc thoát). Nơtron nhanh chạy thẳng, sau va chạm trong nước thì đi zigzag chậm lại.",
+    "colors": "nơtron xám/trắng; U-235 xanh lá; mảnh vỡ cam/đỏ; năng lượng tia vàng",
+    "pitfalls": [
+     "Không vẽ phản ứng trong lò bùng nổ hình nấm — lò được giữ tới hạn (hệ số nhân = 1)",
+     "Hai mảnh vỡ không bằng nhau",
+     "Số nơtron trung bình ~2,5, không phải luôn 3"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/component/control_rod",
+    "nuclear/component/fuel_assembly",
+    "nuclear/incident/decay_heat",
+    "nuclear/machine/pwr",
+    "nuclear/machine/bwr"
+   ],
+   "failures": [],
+   "sources": [
+    "wna_physics_nuclear_energy",
+    "wna_nuclear_power_reactors"
+   ],
+   "tags": [
+    "phân hạch",
+    "phản ứng dây chuyền",
+    "fission",
+    "chain reaction",
+    "tới hạn",
+    "criticality",
+    "nơtron",
+    "U-235"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": []
+  }
+ ]
+}

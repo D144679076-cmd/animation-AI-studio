@@ -1,0 +1,1378 @@
+{
+ "group": "fields/hvac_thermal",
+ "entries": [
+  {
+   "id": "hvac_thermal/field",
+   "type": "field",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "Nhiệt lạnh – HVAC",
+    "en": "HVAC and thermal systems"
+   },
+   "summary": {
+    "vi": "Gói ngành Nhiệt lạnh – HVAC."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "ASHRAE",
+    "giáo trình nhiệt"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "hvac_thermal/component/compressor_hvac",
+   "type": "component",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "máy nén môi chất lạnh",
+    "en": "refrigerant compressor"
+   },
+   "summary": {
+    "vi": "Trái tim của máy lạnh nén hơi: hút hơi môi chất áp thấp từ dàn bay hơi, nén lên áp cao và nhiệt cao để có thể thải nhiệt ở dàn ngưng. Dân dụng dùng máy nén piston, rô to lăn hoặc xoắn ốc (scroll) kín hoàn toàn; công trình lớn dùng trục vít và ly tâm.",
+    "en": "Pumps low-pressure refrigerant vapour from the evaporator up to condenser pressure; reciprocating, rotary, scroll, screw or centrifugal, often hermetic."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "centrifugal_chiller_capacity",
+     "range": [
+      200,
+      21000
+     ],
+     "unit": "kW lạnh (chiller)",
+     "src": "epa_snap_chillers",
+     "note": "60–6.000 tấn lạnh; máy nén kiểu khí động, giải nhiệt nước"
+    },
+    {
+     "key": "screw_chiller_capacity",
+     "range": [
+      10,
+      7000
+     ],
+     "unit": "kW lạnh (chiller)",
+     "src": "epa_snap_chillers",
+     "note": "3–2.000 tấn lạnh; một hoặc hai trục vít, giải nhiệt gió hoặc nước"
+    },
+    {
+     "key": "reciprocating_chiller_capacity",
+     "range": [
+      10,
+      1800
+     ],
+     "unit": "kW lạnh (chiller)",
+     "src": "epa_snap_chillers",
+     "note": "3–510 tấn lạnh; giải nhiệt gió hoặc nước; nhỏ hơn ly tâm"
+    },
+    {
+     "key": "scroll_chiller_capacity",
+     "range": [
+      10,
+      1800
+     ],
+     "unit": "kW lạnh (chiller)",
+     "src": "epa_snap_chillers",
+     "note": "3–510 tấn lạnh"
+    },
+    {
+     "key": "scroll_mechanism",
+     "value": "một xoắn ốc cố định + một xoắn ốc quay; không van",
+     "src": "epa_snap_chillers",
+     "note": "EPA: xoắn ốc cố định trong xoắn ốc quay; 'không van' và 'quay quỹ đạo lệch tâm' lấy từ wiki, tier 4"
+    },
+    {
+     "key": "screw_mechanism",
+     "value": "nén bằng giảm thể tích giữa các trục vít quay; cặp rô to đực/cái không chạm nhau",
+     "src": "epa_snap_chillers",
+     "note": "EPA: giảm thể tích giữa các trục vít quay; chi tiết đực/cái từ wermac, tier 4"
+    },
+    {
+     "key": "inverter_drive",
+     "value": "điều tốc thay vì bật/tắt",
+     "src": "wermac_compressor",
+     "note": "tier 4, chưa đối chiếu nguồn tier 1–3"
+    },
+    {
+     "key": "housings",
+     "value": "kín hoàn toàn (hàn), nửa kín (bắt bu lông), hở (trục qua phớt)",
+     "src": "wiki_gas_compressor",
+     "note": "tier 4, chưa đối chiếu nguồn tier 1–3"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Scroll: cắt ngang thấy hai xoắn ốc lồng nhau tạo các túi hình lưỡi liềm nhỏ dần về tâm, cửa đẩy ở tâm. Piston: xi lanh, piston, van lá hút/đẩy trên đầu. Vỏ kín: lon thép, động cơ ở dưới, đáy chứa dầu.",
+    "parts_order": [
+     "vỏ thép kín",
+     "ống hút (to) / ống đẩy (nhỏ)",
+     "cơ cấu nén",
+     "trục khuỷu/trục lệch tâm",
+     "động cơ điện (stato đồng, rô to)",
+     "dầu bôi trơn đáy",
+     "hộp đấu điện"
+    ],
+    "lod": {
+     "<80px": "lon đen đứng có hai ống đồng",
+     "80-400px": "chân cao su, hộp đấu điện, bình tách lỏng cạnh",
+     ">400px": "cắt lộ xoắn ốc hoặc piston và cuộn dây động cơ"
+    },
+    "motion": "Scroll: xoắn ốc động quay quỹ đạo nhỏ (không xoay), túi khí bị đẩy dần vào tâm và nhỏ lại; piston: lên xuống, van lá mở đóng.",
+    "colors": "vỏ thép sơn đen/xám; ống đồng; cuộn dây đồng; hơi hút xanh (lạnh), hơi đẩy cam (nóng)",
+    "pitfalls": [
+     "Máy nén chỉ nén hơi — hút lỏng vào là hỏng (nên có bình tách lỏng)",
+     "Ống hút to hơn ống đẩy",
+     "Xoắn ốc động không tự quay quanh tâm của nó"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "hvac_thermal/system/vapor_compression_refrigeration",
+    "hvac_thermal/machine/heat_pump",
+    "fluid_power/component/compressor_reciprocating"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/overheating",
+    "core/failure/electrical_short"
+   ],
+   "sources": [
+    "epa_snap_chillers",
+    "wiki_gas_compressor",
+    "wermac_compressor"
+   ],
+   "tags": [
+    "máy nén",
+    "máy nén lạnh",
+    "block máy lạnh",
+    "compressor",
+    "scroll",
+    "máy nén piston",
+    "trục vít",
+    "ly tâm",
+    "inverter"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "household_reciprocating",
+     "value": 1.5,
+     "unit": "hp (tối đa)",
+     "note": "wiki_gas_compressor; không có nguồn tier 1–3; EPA chỉ có chiller từ 10 kW lạnh"
+    },
+    {
+     "key": "rolling_piston_max",
+     "value": 5,
+     "unit": "tấn lạnh",
+     "note": "wiki_gas_compressor; chưa kiểm"
+    },
+    {
+     "key": "screw_range_hp",
+     "value": [
+      3,
+      1200
+     ],
+     "unit": "hp",
+     "note": "wiki; EPA cho chiller trục vít 10–7.000 kW lạnh, khác đại lượng (công suất lạnh, không phải công suất trục)"
+    },
+    {
+     "key": "centrifugal_min_hp",
+     "value": 100,
+     "unit": "hp",
+     "note": "wiki; ≤3,5:1 mỗi cấp, dễ surge: chưa kiểm"
+    }
+   ]
+  },
+  {
+   "id": "hvac_thermal/component/cooling_tower",
+   "type": "component",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "tháp giải nhiệt",
+    "en": "cooling tower"
+   },
+   "summary": {
+    "vi": "Thải nhiệt của nước làm mát bình ngưng ra khí quyển chủ yếu bằng bay hơi: nước nóng được phun/nhỏ giọt qua lớp đệm (fill), không khí đi qua làm một phần nước bay hơi (mỗi kg lấy ~2.300 kJ), phần còn lại nguội. Lượng bay hơi khoảng 1 % lưu lượng tuần hoàn cho mỗi 10 °F nước giảm; nước bù = bay hơi + xả đáy + drift. Có loại thông gió tự nhiên (vỏ hyperbol bê tông, cao tới ~200 m, kích thước chỉ có nguồn tier 4) và thông gió cơ khí (quạt).",
+    "en": "Rejects condenser heat mainly by evaporating part of the circulating water (~1 % of flow per 10 °F of cooling); make-up = evaporation + blowdown + drift. Natural-draft hyperbolic shells up to ~200 m (tier-4 figure) or fan-driven mechanical-draft cells."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "evaporation_per_10F_drop",
+     "value": 1,
+     "unit": "% lưu lượng tuần hoàn mỗi 10 °F",
+     "src": "epa_watersense_cooling_towers",
+     "note": "khoảng 5,6 K giảm nhiệt độ nước qua tháp"
+    },
+    {
+     "key": "evaporation_per_10C_range",
+     "value": 1.8,
+     "unit": "% lưu lượng tuần hoàn mỗi 10 °C",
+     "src": "epa_watersense_cooling_towers",
+     "note": "1 % mỗi 10 °F × 1,8 (10 K = 18 °F); thay giá trị cũ 1,85 % của bản nháp (tính từ nhiệt dung/ẩn nhiệt, cùng bậc)",
+     "derived": true
+    },
+    {
+     "key": "drift_standard",
+     "range": [
+      0.05,
+      0.2
+     ],
+     "unit": "% lưu lượng qua tháp",
+     "src": "epa_watersense_cooling_towers",
+     "note": "bản nháp ghi 0,3–1 % cho tháp tự nhiên không chắn (wiki, tier 4); chọn EPA"
+    },
+    {
+     "key": "drift_with_modern_eliminators",
+     "value": 0.005,
+     "unit": "% (dưới)",
+     "src": "epa_watersense_cooling_towers",
+     "note": "bản nháp ghi 0,001–0,005 % (wiki)"
+    },
+    {
+     "key": "cycles_of_concentration_typical",
+     "range": [
+      2,
+      4
+     ],
+     "unit": "chu kỳ",
+     "src": "epa_watersense_cooling_towers",
+     "note": "6 chu kỳ hoặc hơn có thể đạt được; DOE FEMP cùng số; bản nháp ghi 3–7 (wiki, tier 4)"
+    },
+    {
+     "key": "cycles_possible",
+     "value": 6,
+     "unit": "chu kỳ (hoặc hơn)",
+     "src": "doe_femp_bmp10_cooling_tower"
+    },
+    {
+     "key": "makeup_saving_3_to_6_cycles",
+     "value": 20,
+     "unit": "% nước bù",
+     "src": "doe_femp_bmp10_cooling_tower",
+     "note": "tăng từ 3 lên 6 chu kỳ"
+    },
+    {
+     "key": "blowdown_saving_3_to_6_cycles",
+     "value": 50,
+     "unit": "% nước xả đáy",
+     "src": "doe_femp_bmp10_cooling_tower",
+     "note": "tăng từ 3 lên 6 chu kỳ"
+    },
+    {
+     "key": "water_balance",
+     "value": "nước bù = bay hơi + xả đáy + drift (+ rò rỉ/tràn)",
+     "src": "doe_femp_bmp10_cooling_tower"
+    },
+    {
+     "key": "share_of_facility_water",
+     "range": [
+      20,
+      50
+     ],
+     "unit": "% tổng nước dùng (hoặc hơn)",
+     "src": "epa_watersense_cooling_towers",
+     "note": "ở cơ sở thương mại và tổ chức"
+    },
+    {
+     "key": "tower_ton_heat_rejection",
+     "value": 4.396,
+     "unit": "kW mỗi tấn tháp",
+     "src": "engineeringtoolbox_cooling_loads_ton",
+     "note": "15.000 Btu/h = 1,25 × tấn chiller 3,517 kW; ứng COP chiller 4,0 (nhiệt lạnh + công nén)"
+    },
+    {
+     "key": "heat_per_kg_evaporated",
+     "value": 2300,
+     "unit": "kJ/kg",
+     "src": "wiki_cooling_tower",
+     "note": "tier 4; kiểm chéo: 1 %/10 °F của EPA ngụ ý khoảng 2,3 MJ/kg (4,19 kJ/kg·K × 5,56 K ÷ 0,01)"
+    },
+    {
+     "key": "hyperbolic_max_height",
+     "value": 200,
+     "unit": "m",
+     "src": "wiki_cooling_tower",
+     "note": "ƯỚC, tier 4; cao nhất 210 m (Pingshan II) theo wiki; chưa có nguồn tier 1–3 mở được"
+    },
+    {
+     "key": "hyperbolic_max_diameter",
+     "value": 100,
+     "unit": "m",
+     "src": "wiki_cooling_tower",
+     "note": "ƯỚC, tier 4; không rõ đo ở đâu (đáy hay eo); chưa kiểm"
+    },
+    {
+     "key": "nuclear_plant_example",
+     "value": "3 tháp thông gió cơ khí + 4 bơm tuần hoàn 25 %",
+     "src": "nrc_hrtd_bw_crosstraining_1_0",
+     "note": "nhà máy mẫu B&W"
+    }
+   ],
+   "proportions": {
+    "hyperbolic_height_to_base_diameter": {
+     "range": [
+      1.2,
+      2.0
+     ],
+     "default": 1.4,
+     "unit": "",
+     "basis": "industry_range",
+     "src": "wiki_cooling_tower",
+     "note": "ƯỚC, không có nguồn tier 1–3 đã mở: cận trên 2,0 = 200 m / 100 m (wiki, tier 4, có lẽ lệch vì 100 m không chắc là đường kính chân); tìm kiếm gợi ý Niederaussem 200 m / chân ~152 m ≈ 1,3 và Kalisindh 202 m / 142 m ≈ 1,4 (chưa mở được nguồn, nên mặc định 1,4 là ước)",
+     "derived": true
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Tháp hyperbol: vỏ bê tông mỏng (gạch bê tông), cột chéo chữ V ở chân tạo cửa gió, khối đệm và ống phân phối ngay trên cửa gió, bể nước dưới; phần trên rỗng để khí nóng ẩm bốc lên. Tháp cơ khí: hộp với quạt trên nóc, cửa gió chớp hai bên (dòng ngang) hoặc dưới (ngược dòng).",
+    "parts_order": [
+     "vỏ/thân",
+     "quạt (tháp cơ khí)",
+     "bộ chắn giọt",
+     "ống phân phối + vòi phun",
+     "khối đệm (fill)",
+     "cửa gió",
+     "bể nước",
+     "ống về bình ngưng"
+    ],
+    "lod": {
+     "<80px": "ống khói eo thắt màu xám nhạt với cột hơi trắng",
+     "80-400px": "chân cột chữ V, viền đỉnh, cửa gió tối dưới chân",
+     ">400px": "lưới đệm, vòi phun, mưa nước rơi, mặt bể"
+    },
+    "motion": "Nước ấm (cam nhạt) phun xuống, rơi qua đệm thành màng/giọt, nguội dần (xanh) vào bể; không khí vào chân, đi lên, ra đỉnh thành cột hơi trắng ngưng tụ.",
+    "colors": "bê tông xám nhạt; hơi trắng; nước ấm cam, nước nguội xanh",
+    "pitfalls": [
+     "Cột trắng là hơi nước ngưng, không phải khói",
+     "Tháp không chứa lò phản ứng",
+     "Tháp hyperbol rỗng bên trong ở phần trên — không vẽ đặc"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "nuclear/machine/pwr",
+    "renewable/machine/geothermal_plant",
+    "chemical_process/component/heat_exchanger",
+    "hvac_thermal/system/vapor_compression_refrigeration"
+   ],
+   "failures": [
+    "core/failure/resonance_failure",
+    "core/failure/corrosion"
+   ],
+   "sources": [
+    "epa_watersense_cooling_towers",
+    "doe_femp_bmp10_cooling_tower",
+    "engineeringtoolbox_cooling_loads_ton",
+    "nrc_hrtd_bw_crosstraining_1_0",
+    "wiki_cooling_tower"
+   ],
+   "tags": [
+    "tháp giải nhiệt",
+    "cooling tower",
+    "tháp hyperbol",
+    "natural draft",
+    "mechanical draft",
+    "bay hơi",
+    "Legionella"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "hyperbolic_dimensions",
+     "note": "cần nguồn tier 1–3 cho kích thước tháp hyperbol (cao, đường kính chân, eo, bề dày vỏ); trang NRC/Britannica/USGS/ScienceDirect bị chặn khi truy cập"
+    },
+    {
+     "key": "example_700MWth_circulation",
+     "value": 71600,
+     "unit": "m3/h",
+     "note": "wiki: nhà máy than 700 MWth, nước bù ~5 %; chưa kiểm"
+    },
+    {
+     "key": "ferrybridge_1965",
+     "note": "wiki: 3/8 tháp sập trong gió 85 mph ngày 1/11/1965; chưa có nguồn chính thức"
+    },
+    {
+     "key": "legionella",
+     "note": "wiki: Legionella gặp ở 40–60 % tháp được khảo sát; chưa kiểm"
+    }
+   ]
+  },
+  {
+   "id": "hvac_thermal/component/expansion_valve",
+   "type": "component",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "van tiết lưu (van giãn nở)",
+    "en": "expansion valve"
+   },
+   "summary": {
+    "vi": "Thiết bị đặt giữa dàn ngưng và dàn bay hơi, làm lỏng môi chất áp cao tụt áp đột ngột qua một khe hẹp; một phần hoá hơi tức thì và nhiệt độ hạ xuống dưới nhiệt độ cần làm lạnh. Van tiết lưu nhiệt (TXV) dùng bầu cảm biến ở ống ra dàn bay hơi đẩy màng để giữ độ quá nhiệt ổn định; ống mao và lỗ cố định là dạng đơn giản, van điện tử (EEV) dùng động cơ bước.",
+    "en": "Throttling device between condenser and evaporator that drops refrigerant pressure; TXVs meter flow to hold evaporator superheat, alternatives are capillary tubes, orifices and EEVs."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "txv_function",
+     "value": "điều khiển lượng môi chất lỏng phun vào dàn bay hơi theo nhiệt độ và áp suất ở cửa ra dàn (độ quá nhiệt)",
+     "src": "danfoss_txv_how_it_works"
+    },
+    {
+     "key": "txv_common_parts",
+     "value": "màng, phần tử công suất (power element), lò xo chỉnh, lỗ van",
+     "src": "danfoss_txv_how_it_works"
+    },
+    {
+     "key": "txv_forces",
+     "value": "ba lực trên màng: áp bầu cảm biến (đẩy xuống, mở van), áp lò xo (đẩy lên, hiệu chỉnh khi lắp), áp dàn bay hơi (đẩy lên)",
+     "src": "danfoss_txv_how_it_works"
+    },
+    {
+     "key": "sensing_bulb_location",
+     "value": "bầu gắn ở cửa ra dàn bay hơi, cảm nhiệt độ đường hút; nhiệt độ hút tăng thì đẩy màng xuống mở van",
+     "src": "danfoss_txv_how_it_works"
+    },
+    {
+     "key": "equalization",
+     "value": "cân bằng áp trong (lấy áp ở cửa ra van) hoặc ngoài (ống cân bằng nối cửa ra dàn); cân bằng ngoài dùng cho hệ nhiều mạch và hầu hết điều hoà dùng TXV ở Mỹ",
+     "src": "danfoss_txv_how_it_works"
+    },
+    {
+     "key": "conventional_port_limit",
+     "value": 5,
+     "unit": "tấn lạnh (dưới)",
+     "src": "danfoss_txv_how_it_works",
+     "note": "cửa thông thường hợp hệ dưới 5 tấn lạnh; hệ lớn hơn nên dùng cửa cân bằng (balanced port, cần gioăng O), nhưng dùng cho hệ nhỏ cũng không hiếm"
+    },
+    {
+     "key": "hunting",
+     "value": "bầu nạp vạn năng có thể làm van đóng mở dồn dập (hunting); nạp chống hunting thêm khối ballast (thường gạch đất sét) để làm chậm đáp ứng",
+     "src": "danfoss_txv_how_it_works"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc TXV: thân đồng thau, màng mỏng ở đầu trên chịu áp từ bầu cảm biến (qua ống mao cuộn), chốt kim đẩy xuống mở lỗ van; lò xo dưới đẩy ngược; cổng vào lỏng bên hông, cổng ra phía dưới.",
+    "parts_order": [
+     "bầu cảm biến kẹp ở ống hút",
+     "ống mao nối bầu",
+     "đầu màng",
+     "chốt truyền",
+     "kim van + lỗ",
+     "lò xo + vít chỉnh",
+     "thân đồng thau",
+     "ống cân bằng (nếu có)"
+    ],
+    "lod": {
+     "<80px": "khối đồng thau nhỏ với một sợi ống mao cuộn",
+     "80-400px": "đầu màng tròn, bầu cảm biến kẹp ống",
+     ">400px": "mặt cắt màng, kim, lò xo, dòng lỏng → bọt"
+    },
+    "motion": "Ống ra dàn bay hơi nóng lên (quá nhiệt tăng) → chất trong bầu nở → màng đẩy kim mở rộng → nhiều môi chất hơn; ngược lại thì đóng bớt. Qua lỗ: lỏng xanh đặc thành hỗn hợp bọt lạnh hơn.",
+    "colors": "đồng thau vàng; ống đồng; môi chất lỏng áp cao xanh đậm, sau van xanh nhạt có bọt",
+    "pitfalls": [
+     "Van tiết lưu không có bơm hay quạt — chỉ là chỗ thắt",
+     "Đặt trước dàn bay hơi, không phải trước máy nén",
+     "Bầu cảm biến kẹp ở ống ra dàn bay hơi, không ở ống vào"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "hvac_thermal/system/vapor_compression_refrigeration",
+    "hvac_thermal/machine/heat_pump",
+    "chemical_process/component/control_valve"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/seal_failure"
+   ],
+   "sources": [
+    "danfoss_txv_how_it_works"
+   ],
+   "tags": [
+    "van tiết lưu",
+    "van giãn nở",
+    "expansion valve",
+    "TXV",
+    "EEV",
+    "ống mao",
+    "capillary tube",
+    "độ quá nhiệt"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "alternatives",
+     "note": "ống mao, lỗ cố định và van điện tử EEV (động cơ bước) nêu trong summary: chưa mở nguồn tier 1–3"
+    }
+   ],
+   "review_by": "2027-11-30"
+  },
+  {
+   "id": "hvac_thermal/incident/boiler_explosion",
+   "type": "incident",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "nổ nồi hơi",
+    "en": "boiler explosion"
+   },
+   "summary": {
+    "vi": "Vỏ bình hơi/nồi hơi vỡ khi nước nóng áp suất cao mất bao kín đột ngột (do thép mỏng vì ăn mòn, quá nhiệt khi nước thiếu hoặc không ai trông coi, quá áp), nước quá nhiệt tụt áp, sôi bùng và nở thành hơi tức thì (BLEVE), có thể phóng cả bình. Hai vụ có tư liệu: Grover Shoe Factory, Brockton (20/3/1905, 58 người chết, nồi hơi ống lửa), dẫn tới luật của Massachusetts rồi bộ luật nồi hơi ASME; Loy-Lange Box Company, St. Louis (3/4/2017, 4 người chết, báo cáo CSB 2017-04-I-MO) do bình áp lực bị ăn mòn mỏng và sửa chữa kém.",
+    "en": "Sudden containment loss of hot pressurised water (corrosion thinning, overheating, overpressure) makes it flash to steam (BLEVE). Cases: Grover Shoe Factory 1905 (58 dead) and Loy-Lange 2017 (CSB 2017-04-I-MO, 4 dead)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "loy_lange_date",
+     "value": "3/4/2017, khoảng 7 giờ 20 sáng; Loy-Lange Box Company, St. Louis, Missouri",
+     "src": "csb_loy_lange_2022",
+     "note": "báo cáo cuối của CSB công bố 29/7/2022"
+    },
+    {
+     "key": "loy_lange_report",
+     "value": "CSB, báo cáo 2017-04-I-MO (khuyến nghị 2017-04-I-MO-1 đến -8)",
+     "src": "csb_loy_lange_2022"
+    },
+    {
+     "key": "loy_lange_deaths",
+     "value": 4,
+     "unit": "người",
+     "src": "csb_loy_lange_2022",
+     "note": "1 nhân viên Loy-Lange + 3 người ở công ty bên cạnh = 4",
+     "derived": true
+    },
+    {
+     "key": "loy_lange_vessel",
+     "value": "bình áp lực Semi-Closed Receiver trong hệ hơi nước; đáy bình vỡ gây BLEVE",
+     "src": "csb_loy_lange_2022",
+     "note": "không phải thân nồi hơi"
+    },
+    {
+     "key": "loy_lange_flight",
+     "value": 10,
+     "unit": "giây",
+     "src": "csb_loy_lange_2022",
+     "note": "bình bay khoảng 10 s, đi ngang khoảng 520 ft (≈ 158 m) và rơi xuyên mái công ty cách một dãy nhà"
+    },
+    {
+     "key": "loy_lange_flight_distance",
+     "value": 520,
+     "unit": "ft",
+     "src": "csb_loy_lange_2022",
+     "note": "≈ 158 m (520 × 0,3048)"
+    },
+    {
+     "key": "loy_lange_design_mawp",
+     "value": 150,
+     "unit": "psi",
+     "src": "csb_loy_lange_2022",
+     "note": "áp làm việc cho phép tối đa; nhiệt độ thiết kế tối đa 450 °F"
+    },
+    {
+     "key": "loy_lange_design_thickness",
+     "value": 0.25,
+     "unit": "in",
+     "src": "csb_loy_lange_2022",
+     "note": "chiều dày danh nghĩa; chiều dày tối thiểu thiết kế 0,2204 in; không có dư ăn mòn"
+    },
+    {
+     "key": "loy_lange_min_thickness",
+     "value": 0.2204,
+     "unit": "in",
+     "src": "csb_loy_lange_2022"
+    },
+    {
+     "key": "loy_lange_operating_pressure",
+     "value": 100,
+     "unit": "psig (thường)",
+     "src": "csb_loy_lange_2022",
+     "note": "nhiệt độ nước thường khoảng 330 °F"
+    },
+    {
+     "key": "loy_lange_relief_valve_at_failure",
+     "value": 200,
+     "unit": "psi",
+     "src": "csb_loy_lange_2022",
+     "note": "van xả ban đầu chỉnh 150 psi, sau sự cố thấy ở 200 psi (cao hơn áp làm việc cho phép)"
+    },
+    {
+     "key": "loy_lange_cause",
+     "value": "ăn mòn rỗ do oxy và ăn mòn chung làm mỏng đáy; biết ăn mòn từ 2004 nhưng không có chương trình kiểm tra; thành phố chưa từng kiểm tra; sửa chữa 2012 chỉ thay một phần đáy, để lại thép mỏng quá mức tối thiểu",
+     "src": "csb_loy_lange_2022"
+    },
+    {
+     "key": "bleve_conditions",
+     "value": "(1) chất lỏng ở trên điểm sôi khí quyển, (2) bị giữ bằng áp suất, (3) mất bao kín đột ngột; không cần chất cháy; có thể xảy ra khi van xả vẫn làm việc đúng",
+     "src": "csb_loy_lange_2022"
+    },
+    {
+     "key": "grover_date",
+     "value": "20/3/1905, xưởng giày Grover, Brockton, Massachusetts; nồi hơi ống lửa không có người trông coi quá nhiệt rồi nổ",
+     "src": "nationalboard_blowback_grover",
+     "note": "ASME ghi 10/3 (lệch); báo thời đó và Thư viện Quốc hội ghi 20/3, chọn 20/3"
+    },
+    {
+     "key": "grover_deaths",
+     "value": 58,
+     "unit": "người",
+     "src": "nationalboard_blowback_grover",
+     "note": "ASME cũng ghi 58; Thư viện Quốc hội ghi 'ít nhất 35' (số sớm); chọn 58"
+    },
+    {
+     "key": "grover_aftermath",
+     "value": "nồi hơi xuyên mái toà nhà bốn tầng, xuyên qua một ngôi nhà cách 112 ft; toà nhà sập và cháy trong vòng một giờ",
+     "src": "nationalboard_blowback_grover",
+     "note": "LOC: nổ lúc 7 giờ 50 sáng"
+    },
+    {
+     "key": "grover_response",
+     "value": "1906: ASME lập Ban Quy tắc Nồi hơi 5 người, soạn quy tắc được cơ quan lập pháp Massachusetts thông qua (hệ gang đúc tối đa 25 psi)",
+     "src": "asme_true_harnessing_of_steam"
+    },
+    {
+     "key": "asme_code_first_edition",
+     "value": 1914,
+     "unit": "năm",
+     "src": "asme_true_harnessing_of_steam",
+     "note": "Boiler Code đầu tiên; B&PVC hoàn chỉnh xuất bản 1915, ý tưởng hình thành 1911 (ASME lịch sử B&PVC)"
+    },
+    {
+     "key": "safety_valve_first",
+     "value": 1679,
+     "unit": "năm",
+     "src": "britannica_boiler",
+     "note": "Denis Papin; van an toàn bắt buộc trên mọi nồi hơi"
+    },
+    {
+     "key": "closed_vessel_heating",
+     "value": "đun bình kín không có đường xả hơi: áp tăng tới nổ",
+     "src": "britannica_boiler"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt nồi hơi ống lửa: mực nước trong ống thuỷ; giai đoạn cạn nước thấy nóc buồng lửa (crown sheet) lộ ra khỏi nước, đỏ lên và võng xuống.",
+    "parts_order": [
+     "vỏ nồi",
+     "buồng lửa / ống lửa",
+     "mực nước + ống thuỷ",
+     "van an toàn",
+     "áp kế",
+     "nút chảy"
+    ],
+    "lod": {
+     "<80px": "thùng trụ nổ toang, mây hơi trắng",
+     "80-400px": "vỏ xé dọc theo đường đinh tán, mảnh bay",
+     ">400px": "mép thép rách, ăn mòn mỏng ở đáy, cáu cặn trong ống"
+    },
+    "motion": "Giai đoạn: (1) thép dần yếu đi (đáy mỏng vì ăn mòn, hoặc quá nhiệt khi thiếu nước); áp kế hoặc van an toàn có thể không báo trước; (2) vết nứt mở ở chỗ yếu; (3) áp tụt đột ngột, nước quá nhiệt sôi bùng (BLEVE) — mây hơi nở cực nhanh, vỏ hoặc cả bình bị phóng như tên lửa.",
+    "colors": "vỏ thép xám đen; thép quá nhiệt đỏ cam; hơi trắng; nước xanh",
+    "pitfalls": [
+     "Không vẽ quả cầu lửa — BLEVE của nước nóng là nổ hơi nước, không cần chất cháy",
+     "Đừng vẽ van an toàn đang xì nếu kịch bản là van kẹt; BLEVE vẫn xảy ra được khi van hoạt động đúng",
+     "Vụ Loy-Lange là bình chứa nước nóng trong hệ hơi nước, đáy bình rách rồi bình bay lên, không phải thân nồi hơi nổ tung"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "hvac_thermal/machine/steam_boiler",
+    "chemical_process/incident/bleve",
+    "chemical_process/component/relief_valve",
+    "rail/machine/steam_locomotive"
+   ],
+   "failures": [
+    "core/failure/corrosion",
+    "core/failure/overheating",
+    "core/failure/ductile_overload",
+    "core/failure/maintenance_error"
+   ],
+   "sources": [
+    "csb_loy_lange_2022",
+    "nationalboard_blowback_grover",
+    "asme_true_harnessing_of_steam",
+    "asme_bpvc_history",
+    "loc_grover_shoe_factory_guide",
+    "britannica_boiler"
+   ],
+   "tags": [
+    "nổ nồi hơi",
+    "boiler explosion",
+    "van an toàn",
+    "cạn nước",
+    "Grover Shoe Factory",
+    "ASME",
+    "BLEVE"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "steam_expansion_ratio",
+     "value": 1000,
+     "unit": "lần (trên)",
+     "note": "wiki_boiler: nước thành hơi nở hơn 1.000 lần; chưa mở nguồn tier 1–3"
+    },
+    {
+     "key": "grover_low_water_cold_feed",
+     "note": "một nguồn thứ cấp nói người vận hành thấy mực nước thấp rồi cấp nước lạnh; National Board chỉ nói 'nồi hơi không người trông coi quá nhiệt'; cơ chế cạn nước–cấp nước chưa kiểm"
+    },
+    {
+     "key": "massachusetts_rules_1907",
+     "value": 1907,
+     "unit": "năm",
+     "note": "bản nháp (wiki_asme_bpvc) ghi 1907; ASME ghi Ban Quy tắc lập 1906, tài liệu được Massachusetts thông qua; năm ban hành luật chưa xác nhận"
+    },
+    {
+     "key": "national_board_founded",
+     "value": 1919,
+     "unit": "năm",
+     "note": "wiki_asme_bpvc; chưa mở nguồn National Board về năm thành lập"
+    },
+    {
+     "key": "hartford_loop",
+     "value": 1919,
+     "unit": "năm",
+     "note": "wiki_boiler; chưa kiểm"
+    },
+    {
+     "key": "grover_injured",
+     "value": 150,
+     "unit": "người",
+     "note": "bản nháp ghi 150 bị thương (wiki); search ghi 117 theo một trang ASME; chưa mở được nguồn"
+    }
+   ]
+  },
+  {
+   "id": "hvac_thermal/machine/heat_pump",
+   "type": "machine",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "bơm nhiệt",
+    "en": "heat pump"
+   },
+   "summary": {
+    "vi": "Máy lạnh nén hơi chạy theo chiều 'sưởi': dàn ngoài (bay hơi) lấy nhiệt từ không khí, đất hoặc nước lạnh, máy nén nâng nhiệt độ, dàn trong (ngưng) toả nhiệt vào nhà; van đảo chiều cho phép chuyển sang làm mát. Vì chỉ 'chuyển' nhiệt, nhiệt cấp ra gấp khoảng 2–4 lần điện tiêu thụ trong thực tế (COP; lý thuyết Carnot cao hơn nhiều); bơm nhiệt gió hiện đại giảm điện khoảng 50 % so với lò sưởi điện trở, bơm nhiệt địa nhiệt giảm 30–60 %.",
+    "en": "Vapour-compression machine that moves heat from a cold source (air, ground, water) into a building; practical COP about 2–4, reversible for cooling."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cop_definition",
+     "value": "COP = nhiệt cấp ra ÷ điện vào; COP 2,0 tương đương 'hiệu suất 200 %'",
+     "src": "engineeringtoolbox_cop_eer"
+    },
+    {
+     "key": "cop_heating_relation",
+     "value": "COP_sưởi = COP_lạnh + 1 cho cùng một máy",
+     "note": "suy từ cân bằng năng lượng: Q_nóng = Q_lạnh + công nén; bản nháp lấy từ wiki, ở đây là suy diễn",
+     "derived": true
+    },
+    {
+     "key": "carnot_cop_heating",
+     "value": "T_nóng ÷ (T_nóng − T_lạnh) (K)",
+     "src": "engineeringtoolbox_heat_pump_ratings"
+    },
+    {
+     "key": "example_carnot_minus5C_40C",
+     "value": 6.95,
+     "src": "engineeringtoolbox_heat_pump_ratings",
+     "note": "bơm nhiệt gió–gió giữa −5 °C (lạnh) và 40 °C (nóng); máy thật thấp hơn nhiều"
+    },
+    {
+     "key": "typical_practical_cop",
+     "range": [
+      2,
+      4
+     ],
+     "src": "engineeringtoolbox_heat_pump_ratings",
+     "note": "giá trị thực tế điển hình; ví dụ trong ETB: cấp 4,8 kW nhiệt từ 1,2 kW điện được COP 4; bản nháp ghi điều hoà 3,5–5 (wiki), chưa kiểm"
+    },
+    {
+     "key": "rating_outdoor_temps",
+     "value": "đánh giá ở hai nhiệt độ ngoài trời chuẩn: 47 °F (8,3 °C) và 17 °F (−8,3 °C)",
+     "src": "engineeringtoolbox_cop_eer"
+    },
+    {
+     "key": "air_source_electricity_saving",
+     "value": 50,
+     "unit": "% so với lò sưởi và sưởi chân tường",
+     "src": "doe_pump_your_savings_heat_pumps",
+     "note": "bơm nhiệt gió hiện đại; dùng được cả vùng lạnh dưới 0 °C kéo dài nhờ công nghệ mới"
+    },
+    {
+     "key": "ground_source_energy_saving",
+     "range": [
+      30,
+      60
+     ],
+     "unit": "%",
+     "src": "doe_pump_your_savings_heat_pumps",
+     "note": "giảm năng lượng của bơm nhiệt địa nhiệt; lắp đặt đắt hơn, vận hành rẻ vì nhiệt độ đất/nước ổn định"
+    },
+    {
+     "key": "ground_temp_10ft",
+     "range": [
+      50,
+      60
+     ],
+     "unit": "°F",
+     "src": "eia_geothermal_heat_pumps",
+     "note": "≈ 10–16 °C quanh năm"
+    },
+    {
+     "key": "us_homes_main_heating_2020",
+     "value": 13,
+     "unit": "% hộ",
+     "src": "eia_homes_energy_use"
+    },
+    {
+     "key": "us_units_with_heat_pump_2020",
+     "value": 17,
+     "unit": "triệu đơn vị nhà ở (hơn)",
+     "src": "doe_pump_your_savings_heat_pumps",
+     "note": "và chiếm hơn một nửa doanh số thiết bị sưởi dân dụng"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side",
+     "front"
+    ],
+    "section": "Sơ đồ vòng môi chất: dàn ngoài – máy nén – van đảo chiều 4 ngả – dàn trong – van tiết lưu; mũi tên đổi màu theo nhiệt độ.",
+    "parts_order": [
+     "dàn ngoài + quạt",
+     "máy nén",
+     "van đảo chiều",
+     "dàn trong (FCU / sàn sưởi / bình nước)",
+     "van tiết lưu",
+     "ống đồng + cách nhiệt",
+     "(nguồn đất: ống vòng kín chôn đất + bơm nước)"
+    ],
+    "lod": {
+     "<80px": "hộp ngoài trời có quạt tròn + mũi tên nhiệt vào nhà",
+     "80-400px": "hai dàn, ống nối xuyên tường",
+     ">400px": "lá tản nhiệt nhôm, máy nén trong hộp, van đảo chiều"
+    },
+    "motion": "Mùa đông: không khí ngoài lạnh qua dàn ngoài còn lạnh hơn (xanh), máy nén đẩy hơi nóng (cam) vào dàn trong; mùa hè van đảo chiều đổi hướng dòng. Có chu kỳ xả băng: dàn ngoài đóng băng rồi tan.",
+    "colors": "vỏ dàn ngoài trắng/xám; ống đồng; cánh nhôm; dòng lạnh xanh, nóng cam",
+    "pitfalls": [
+     "Bơm nhiệt không 'đốt' gì — chỉ chuyển nhiệt",
+     "COP giảm khi trời ngoài càng lạnh",
+     "Dàn ngoài mùa đông lạnh hơn không khí, có thể đóng tuyết"
+    ]
+   },
+   "parts": [
+    "hvac_thermal/component/compressor_hvac",
+    "hvac_thermal/component/expansion_valve"
+   ],
+   "related": [
+    "hvac_thermal/system/vapor_compression_refrigeration",
+    "renewable/machine/geothermal_plant",
+    "core/law/carnot_efficiency"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/seal_failure"
+   ],
+   "sources": [
+    "engineeringtoolbox_heat_pump_ratings",
+    "engineeringtoolbox_cop_eer",
+    "doe_pump_your_savings_heat_pumps",
+    "eia_geothermal_heat_pumps",
+    "eia_homes_energy_use"
+   ],
+   "tags": [
+    "bơm nhiệt",
+    "heat pump",
+    "COP",
+    "điều hoà hai chiều",
+    "bơm nhiệt địa nhiệt",
+    "ground source",
+    "air source"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "ground_source_best_test_cop",
+     "value": 4.5,
+     "unit": "",
+     "note": "wiki_coefficient_of_performance; COP mùa thực tế ~3,5 hoặc thấp hơn; chưa kiểm"
+    },
+    {
+     "key": "air_conditioner_cop",
+     "value": [
+      3.5,
+      5
+     ],
+     "unit": "",
+     "note": "wiki; ví dụ ETB cho điều hoà COP 4,2 nằm trong khoảng nhưng khoảng 3,5–5 chưa có nguồn tier 1–3"
+    }
+   ]
+  },
+  {
+   "id": "hvac_thermal/machine/steam_boiler",
+   "type": "machine",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "nồi hơi",
+    "en": "steam boiler"
+   },
+   "summary": {
+    "vi": "Bình áp lực đun nước thành hơi bằng nhiệt đốt nhiên liệu (hoặc nguồn nhiệt khác). Ống lửa: khí cháy đi trong ống, nước bao ngoài trong vỏ lớn, nhiều nước nên ít dao động áp nhưng lâu khởi động; kiểu Scotch marine thường không dùng khi cần trên 300 psig; cỡ lớn nhất trên 1.500 mã lực nồi hơi (~50.000 lb/h hơi). Ống nước: nước trong ống, khí cháy bên ngoài, ống chịu áp tốt hơn vỏ nên dùng cho áp 3.000 psi hoặc cao hơn, sinh được hơi quá nhiệt. Van an toàn (giữ áp không vượt áp làm việc cho phép), điều khiển mực nước và khoá liên động ngọn lửa là bắt buộc.",
+    "en": "Pressure vessel that turns water into steam. Fire-tube: gases inside tubes, water in a large shell, Scotch marine not normally used above 300 psig, largest over 1,500 boiler hp (~50,000 lb/h). Water-tube: water in tubes, used for 3,000 psi and higher, can make superheated steam."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "types",
+     "value": "ống lửa (khí cháy trong ống) / ống nước (nước trong ống)",
+     "src": "britannica_boiler",
+     "note": "DOE sourcebook cũng chia hai loại cơ bản này; bản nháp ghi thêm express, flash (wiki, bỏ)"
+    },
+    {
+     "key": "firetube_most_common_industrial",
+     "value": "Scotch marine là ống lửa công nghiệp phổ biến nhất; ống lửa vẫn chiếm đa số về số lượng bán",
+     "src": "doe_steam_sourcebook"
+    },
+    {
+     "key": "firetube_pressure_limit",
+     "value": 300,
+     "unit": "psig (Scotch marine thường không dùng trên mức này)",
+     "src": "doe_steam_sourcebook",
+     "note": "≈ 2,1 MPa; hơi sinh ở phía vỏ diện tích lớn nên giới hạn áp"
+    },
+    {
+     "key": "firetube_largest_size",
+     "value": 1500,
+     "unit": "mã lực nồi hơi (trên)",
+     "src": "doe_steam_sourcebook",
+     "note": "cỡ ống lửa lớn nhất hiện nay"
+    },
+    {
+     "key": "firetube_largest_steam_flow",
+     "value": 50000,
+     "unit": "lb/h hơi (khoảng)",
+     "src": "doe_steam_sourcebook",
+     "note": "≈ 22,7 t/h (50.000 × 0,4536)"
+    },
+    {
+     "key": "watertube_pressure",
+     "value": 3000,
+     "unit": "psi (và đôi khi cao hơn)",
+     "src": "doe_steam_sourcebook",
+     "note": "≈ 20,7 MPa; ống chịu áp trong tốt hơn vỏ lớn; sinh được hơi bão hoà hoặc quá nhiệt"
+    },
+    {
+     "key": "firetube_water_mass",
+     "value": "chứa nhiều nước: ít đổi áp khi tải đổi nhưng lâu khởi động",
+     "src": "doe_steam_sourcebook"
+    },
+    {
+     "key": "superheater_economizer",
+     "value": "bộ quá nhiệt cấp thêm nhiệt cho hơi; bộ hâm nước (economizer) thu nhiệt khói về nước cấp",
+     "src": "doe_steam_sourcebook"
+    },
+    {
+     "key": "mandatory_safety_valve",
+     "value": "bắt buộc trên mọi nồi hơi; giữ áp không vượt áp làm việc cho phép (MAWP)",
+     "src": "britannica_boiler",
+     "note": "DOE sourcebook: van quan trọng nhất của nồi hơi"
+    },
+    {
+     "key": "interlocks",
+     "value": "hệ khoá liên động: bảo vệ ngọn lửa, công tắc giới hạn áp, cắt khi mực nước thấp",
+     "src": "doe_steam_sourcebook"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Ống lửa: thân trụ nằm, buồng lửa tròn ở dưới, chùm ống lửa nằm ngang, nước ngập ống, khoang hơi phía trên; cắt dọc gạch thép. Ống nước: bao hơi trên, bao nước dưới, dàn ống đứng quanh buồng đốt, bộ quá nhiệt ở đường khói.",
+    "parts_order": [
+     "vỏ / bao hơi",
+     "buồng đốt + đầu đốt",
+     "ống lửa hoặc ống nước",
+     "bộ quá nhiệt",
+     "bộ hâm nước",
+     "van an toàn",
+     "ống thuỷ",
+     "áp kế",
+     "bơm cấp",
+     "ống khói"
+    ],
+    "lod": {
+     "<80px": "thùng trụ nằm có ống khói và van trên nóc",
+     "80-400px": "cửa lò, ống thuỷ, van an toàn, đường hơi ra",
+     ">400px": "mặt sàng ống, đinh tán/mối hàn, cách nhiệt bọc ngoài"
+    },
+    "motion": "Ngọn lửa/khí nóng (cam) đi trong ống (ống lửa) hoặc quanh ống (ống nước); bọt sủi trên mặt nước; hơi trắng lên bao hơi ra van chính; mực nước dao động trong ống thuỷ.",
+    "colors": "thép xám đen; cách nhiệt bọc bạc/trắng; lửa cam; nước xanh; hơi trắng",
+    "pitfalls": [
+     "Ống lửa ≠ ống nước — xác định đúng chất nào đi trong ống",
+     "Không vẽ nồi hơi thiếu van an toàn và ống thuỷ",
+     "Nồi hơi nhà máy điện là kết cấu cao nhiều tầng, không phải thùng nhỏ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "hvac_thermal/incident/boiler_explosion",
+    "rail/machine/steam_locomotive",
+    "chemical_process/component/heat_exchanger"
+   ],
+   "failures": [
+    "hvac_thermal/incident/boiler_explosion",
+    "core/failure/corrosion",
+    "core/failure/creep",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "britannica_boiler",
+    "doe_steam_sourcebook"
+   ],
+   "tags": [
+    "nồi hơi",
+    "lò hơi",
+    "boiler",
+    "steam boiler",
+    "ống lửa",
+    "ống nước",
+    "fire-tube",
+    "water-tube",
+    "van an toàn"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "supercritical_pressure",
+     "value": 22,
+     "unit": "MPa (trên)",
+     "note": "wiki_boiler (≈ 3.200 psi); chưa kiểm"
+    },
+    {
+     "key": "example_navy_ww2",
+     "value": "600 psi (41 bar), quá nhiệt 850 °F (454 °C)",
+     "note": "wiki_boiler; chưa kiểm"
+    },
+    {
+     "key": "superheater_gas_temp",
+     "value": [
+      1300,
+      1600
+     ],
+     "unit": "°C",
+     "note": "wiki_boiler; chưa kiểm"
+    },
+    {
+     "key": "materials",
+     "note": "thép cacbon/hợp kim, không dùng inox austenit cho phần ướt (wiki); chưa kiểm"
+    },
+    {
+     "key": "efficiency_test_standards",
+     "note": "ASME PTC 4, EN 12952-15 (wiki); chưa mở tiêu chuẩn"
+    }
+   ]
+  },
+  {
+   "id": "hvac_thermal/system/vapor_compression_refrigeration",
+   "type": "system",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "chu trình lạnh nén hơi (máy lạnh nén hơi)",
+    "en": "vapour-compression refrigeration"
+   },
+   "summary": {
+    "vi": "Vòng kín bốn bộ phận: máy nén nén hơi môi chất lên áp và nhiệt cao, dàn ngưng thải nhiệt ra ngoài và ngưng hơi thành lỏng, van tiết lưu hạ áp làm môi chất lạnh xuống, dàn bay hơi hút nhiệt của không gian cần làm lạnh, sôi thành hơi rồi về máy nén. COP thực tế thường 2–4 (ví dụ điều hoà đo được 4,2); công suất lạnh tính bằng tấn lạnh (1 tấn = 12.000 Btu/h ≈ 3,5 kW); nhiệt thải ở dàn ngưng bằng nhiệt lạnh cộng công nén (1 tấn tháp giải nhiệt = 4,4 kW).",
+    "en": "Closed loop of compressor, condenser, expansion valve and evaporator; practical COP about 2–4; 1 refrigeration ton = 12,000 Btu/h = 3.517 kW."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cop_cooling_definition",
+     "value": "COP làm lạnh = nhiệt lấy đi ÷ công suất điện vào máy nén",
+     "src": "engineeringtoolbox_cop_eer"
+    },
+    {
+     "key": "carnot_cop_cooling",
+     "value": "T_lạnh ÷ (T_nóng − T_lạnh) (K)",
+     "src": "engineeringtoolbox_heat_pump_ratings"
+    },
+    {
+     "key": "typical_practical_cop",
+     "range": [
+      2,
+      4
+     ],
+     "src": "engineeringtoolbox_heat_pump_ratings",
+     "note": "giá trị thực tế điển hình cho bơm nhiệt; điều hoà ví dụ trong ETB: 4,2 (2,5 kW lạnh / 0,6 kW điện); bản nháp ghi 3,5–5 (wiki) nay chuyển vào to_verify"
+    },
+    {
+     "key": "example_air_conditioner_cop",
+     "value": 4.2,
+     "src": "engineeringtoolbox_cop_eer",
+     "note": "làm mát khí 30 °C 70 % ẩm xuống 20 °C 100 % ẩm, 0,1 m³/s, 600 W điện"
+    },
+    {
+     "key": "refrigeration_ton",
+     "value": 3.517,
+     "unit": "kW",
+     "src": "engineeringtoolbox_cooling_loads_ton",
+     "note": "1 tấn lạnh = 12.000 Btu/h; định nghĩa: làm tan 1 tấn (2.000 lb) nước đá trong 24 giờ"
+    },
+    {
+     "key": "refrigeration_ton_btu",
+     "value": 12000,
+     "unit": "Btu/h",
+     "src": "engineeringtoolbox_cooling_loads_ton"
+    },
+    {
+     "key": "condenser_heat_per_ton",
+     "value": 4.396,
+     "unit": "kW mỗi tấn tháp giải nhiệt",
+     "src": "engineeringtoolbox_cooling_loads_ton",
+     "note": "= nhiệt lạnh + công máy nén, ứng COP chiller 4,0; 15.000 Btu/h"
+    },
+    {
+     "key": "kw_per_ton_to_cop",
+     "value": "1 kW/tấn tương đương COP 3,52 và EER 12; EER = COP × 3,412",
+     "src": "engineeringtoolbox_cop_eer"
+    },
+    {
+     "key": "compressor_types",
+     "value": "piston, scroll, trục vít, ly tâm",
+     "src": "epa_snap_chillers",
+     "note": "EPA phân loại chiller theo bốn loại máy nén; bản nháp có thêm rô to lăn (wiki, dân dụng)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Sơ đồ vòng chữ nhật: trên phải máy nén, trên dàn ngưng (ngoài trời), trái van tiết lưu, dưới dàn bay hơi (trong nhà); đường cao áp đỏ/cam, thấp áp xanh. Có thể kèm đồ thị p–h dạng 'vòm' với 4 điểm.",
+    "parts_order": [
+     "máy nén",
+     "dàn ngưng + quạt",
+     "đường lỏng (+ phin lọc)",
+     "van tiết lưu",
+     "dàn bay hơi + quạt",
+     "đường hút"
+    ],
+    "lod": {
+     "<80px": "vòng 4 ô với mũi tên nhiệt ra ngoài, vào trong",
+     "80-400px": "ký hiệu từng thiết bị, màu áp cao/áp thấp",
+     ">400px": "trạng thái môi chất tại 4 điểm: hơi quá nhiệt nóng, lỏng áp cao, hỗn hợp lạnh, hơi áp thấp"
+    },
+    "motion": "Môi chất chảy một chiều theo vòng; ở dàn ngưng hơi thành giọt lỏng, ở dàn bay hơi lỏng sôi thành bọt; quạt thổi khí qua hai dàn (gió nóng ra ngoài, gió lạnh vào phòng).",
+    "colors": "áp cao nóng cam/đỏ; áp thấp lạnh xanh; ống đồng; cánh nhôm",
+    "pitfalls": [
+     "Máy lạnh không 'tạo ra lạnh' — nó chuyển nhiệt ra ngoài",
+     "Nhiệt thải ở dàn ngưng lớn hơn nhiệt lấy ở dàn bay hơi (cộng thêm công nén)",
+     "Van tiết lưu nằm giữa dàn ngưng và dàn bay hơi"
+    ]
+   },
+   "parts": [
+    "hvac_thermal/component/compressor_hvac",
+    "hvac_thermal/component/expansion_valve"
+   ],
+   "related": [
+    "hvac_thermal/machine/heat_pump",
+    "hvac_thermal/component/cooling_tower",
+    "core/law/carnot_efficiency",
+    "core/law/adiabatic_compression"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "engineeringtoolbox_heat_pump_ratings",
+    "engineeringtoolbox_cop_eer",
+    "engineeringtoolbox_cooling_loads_ton",
+    "epa_snap_chillers"
+   ],
+   "tags": [
+    "máy lạnh",
+    "chu trình lạnh",
+    "nén hơi",
+    "vapor compression",
+    "refrigeration cycle",
+    "điều hoà",
+    "dàn nóng",
+    "dàn lạnh",
+    "môi chất lạnh"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "ac_cop",
+     "value": [
+      3.5,
+      5
+     ],
+     "unit": "",
+     "note": "wiki_coefficient_of_performance; chưa kiểm"
+    }
+   ]
+  },
+  {
+   "id": "hvac_thermal/system/ventilation",
+   "type": "system",
+   "field": "hvac_thermal",
+   "name": {
+    "vi": "thông gió",
+    "en": "ventilation"
+   },
+   "summary": {
+    "vi": "Thay không khí trong nhà bằng không khí ngoài để pha loãng CO2, hơi ẩm, mùi và chất ô nhiễm. Thông gió tự nhiên dựa vào gió và hiệu ứng ống khói (khí nóng nhẹ bốc lên); thông gió cơ khí dùng quạt hút, quạt cấp hoặc hệ cân bằng có bộ thu hồi nhiệt, đi qua ống gió, lọc và miệng gió.",
+    "en": "Exchanging indoor air with outdoor air to dilute CO2, moisture and pollutants, by natural (wind, stack effect) or mechanical (fans, ducts, heat recovery) means."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "whole_house_rate_62_2001",
+     "value": 0.35,
+     "unit": "lần đổi khí/giờ (ACH), không dưới 15 cfm/người (7,5 l/s)",
+     "src": "lbnl_sherman_ashrae_62_2_2003",
+     "note": "tiêu chuẩn ASHRAE 62-2001 (nhà ở); số người mặc định 2 cho phòng ngủ đầu + 1 cho mỗi phòng ngủ thêm"
+    },
+    {
+     "key": "area_rate_62_2_2003",
+     "value": 3,
+     "unit": "cfm mỗi 100 ft² sàn (15 l/s mỗi 100 m²)",
+     "src": "lbnl_sherman_ashrae_62_2_2003",
+     "note": "ASHRAE 62.2-2003, cộng với lưu lượng theo người; đã có phiên bản mới hơn, hệ số có thể đổi"
+    },
+    {
+     "key": "per_person_rate_62_2_2003",
+     "value": 7.5,
+     "unit": "cfm mỗi người (3,5 l/s)",
+     "src": "lbnl_sherman_ashrae_62_2_2003",
+     "note": "ASHRAE 62.2-2003"
+    },
+    {
+     "key": "typical_whole_house_fan",
+     "range": [
+      40,
+      60
+     ],
+     "unit": "cfm",
+     "src": "lbnl_sherman_ashrae_62_2_2003",
+     "note": "quạt cả nhà theo 62.2-2003 với tín dụng thấm khí mặc định"
+    },
+    {
+     "key": "kitchen_exhaust_intermittent",
+     "value": 100,
+     "unit": "cfm (50 l/s)",
+     "src": "lbnl_sherman_ashrae_62_2_2003",
+     "note": "hoặc 5 lần đổi khí mỗi giờ khi chạy liên tục; dưới mức đó bắt buộc dùng chụp hút"
+    },
+    {
+     "key": "bathroom_exhaust_intermittent",
+     "value": 50,
+     "unit": "cfm (25 l/s)",
+     "src": "lbnl_sherman_ashrae_62_2_2003"
+    },
+    {
+     "key": "bathroom_exhaust_continuous",
+     "value": 20,
+     "unit": "cfm (10 l/s)",
+     "src": "lbnl_sherman_ashrae_62_2_2003"
+    },
+    {
+     "key": "continuous_operation",
+     "value": "thông gió cả nhà hiệu quả nhất khi chạy liên tục; cửa sổ thường không đủ cho yêu cầu cả nhà",
+     "src": "lbnl_sherman_ashrae_62_2_2003"
+    },
+    {
+     "key": "pressure_imbalance",
+     "value": "hệ thông gió mất cân bằng cộng nhà kín có thể gây tăng hoặc giảm áp nhà, ảnh hưởng thiết bị đốt và độ ẩm",
+     "src": "lbnl_sherman_ashrae_62_2_2003"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Mặt cắt nhà: mũi tên gió vào cửa thấp phía đón gió, ra cửa cao phía khuất gió; hệ cơ khí vẽ ống gió cấp (xanh) và hồi/thải (cam nhạt) đi trên trần, qua bộ thu hồi nhiệt dạng tấm chéo.",
+    "parts_order": [
+     "cửa lấy gió + lưới",
+     "lọc",
+     "quạt",
+     "bộ thu hồi nhiệt",
+     "ống gió",
+     "van gió (damper)",
+     "miệng gió cấp",
+     "miệng hồi",
+     "quạt thải"
+    ],
+    "lod": {
+     "<80px": "mũi tên gió vào một bên, ra bên kia",
+     "80-400px": "ống gió, miệng gió, quạt",
+     ">400px": "bộ thu hồi nhiệt, lọc, damper"
+    },
+    "motion": "Không khí sạch (xanh nhạt) vào, quét qua phòng, khí ô nhiễm (xám) ra; hiệu ứng ống khói: khí ấm bốc lên ra cửa cao.",
+    "colors": "ống gió tôn mạ kẽm xám; gió tươi xanh nhạt; khí thải xám/cam nhạt",
+    "pitfalls": [
+     "Thông gió ≠ điều hoà nhiệt độ (có thể không làm lạnh)",
+     "Cửa vào và ra nên ở hai phía/hai độ cao khác nhau",
+     "Không đặt cửa lấy gió sát miệng thải"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "hvac_thermal/system/vapor_compression_refrigeration",
+    "hvac_thermal/machine/heat_pump"
+   ],
+   "failures": [],
+   "sources": [
+    "lbnl_sherman_ashrae_62_2_2003"
+   ],
+   "tags": [
+    "thông gió",
+    "ventilation",
+    "HVAC",
+    "ống gió",
+    "quạt hút",
+    "thu hồi nhiệt",
+    "HRV",
+    "ERV",
+    "hiệu ứng ống khói",
+    "stack effect"
+   ],
+   "checked": "2026-11-30",
+   "to_verify": [
+    {
+     "key": "current_62_2_formula",
+     "note": "phiên bản mới của ASHRAE 62.2 đổi hệ số diện tích (kết quả tìm kiếm từ trang bán hàng ghi 0,03 cfm/ft² + 7,5 cfm × (số phòng ngủ + 1)); chưa mở tiêu chuẩn hiện hành hay tài liệu DOE/phòng thí nghiệm quốc gia"
+    },
+    {
+     "key": "hrv_erv_efficiency",
+     "note": "hiệu suất thu hồi nhiệt (HRV/ERV) trong summary: chưa có nguồn tier 1–3"
+    },
+    {
+     "key": "stack_effect",
+     "note": "hiệu ứng ống khói: mô tả định tính, chưa có nguồn tier 1–3 đã mở"
+    }
+   ],
+   "review_by": "2027-11-30"
+  }
+ ]
+}

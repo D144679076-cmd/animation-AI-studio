@@ -1,0 +1,1475 @@
+{
+ "group": "fields/biomedical",
+ "entries": [
+  {
+   "id": "biomedical/field",
+   "type": "field",
+   "field": "biomedical",
+   "name": {
+    "vi": "Thiết bị y sinh",
+    "en": "Biomedical devices"
+   },
+   "summary": {
+    "vi": "Gói ngành Thiết bị y sinh."
+   },
+   "status": "draft",
+   "symbols": "—",
+   "trusted_sources": [
+    "FDA (cơ sở dữ liệu báo cáo thiết bị)",
+    "IEC 60601"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "biomedical/component/artificial_joint",
+   "type": "component",
+   "field": "biomedical",
+   "name": {
+    "vi": "khớp nhân tạo (thay khớp háng, gối)",
+    "en": "joint replacement implant (hip, knee)"
+   },
+   "summary": {
+    "vi": "Bộ phận cấy thay mặt khớp bị hư. Khớp háng toàn phần: chuôi kim loại cắm vào lòng tuỷ xương đùi, chỏm cầu (kim loại hoặc gốm) gắn đầu chuôi, quay trong ổ cối kim loại có lớp lót polyetylen (hoặc gốm) bắt vào xương chậu. Khớp gối: phần đùi kim loại cong, phần chày kim loại phẳng có miếng đệm polyetylen. Gắn bằng xi măng xương hoặc bề mặt xốp cho xương mọc vào.",
+    "en": "Implants that replace damaged joint surfaces; a total hip has a femoral stem, ball head and acetabular cup with a polyethylene or ceramic liner."
+   },
+   "status": "estimate",
+   "facts": [
+    {
+     "key": "femoral_head_diameter_classic",
+     "range": [
+      22,
+      32
+     ],
+     "unit": "mm",
+     "src": "rieker_efort_tribology_2016",
+     "note": "chuẩn của ổ trục kim loại-polyetylen đến giữa những năm 2000 (tổng quan Rieker 2016, tác giả thuộc Zimmer Biomet)"
+    },
+    {
+     "key": "femoral_head_diameter_common",
+     "range": [
+      28,
+      36
+     ],
+     "unit": "mm",
+     "src": "rieker_efort_tribology_2016",
+     "note": "28, 32, 36 mm là các cỡ được bài so sánh; 32 và 36 mm có tỷ lệ trật khớp thấp. Ghi 28–36 thay cho '28–36 kiến thức chung' trước đây"
+    },
+    {
+     "key": "volumetric_wear_per_10um_linear_28mm",
+     "value": 0.25,
+     "unit": "mm3/năm",
+     "src": "rieker_efort_tribology_2016",
+     "note": "chỏm 28 mm; độ mòn tuyến tính 10 µm/năm"
+    },
+    {
+     "key": "volumetric_wear_per_10um_linear_32mm",
+     "value": 0.3,
+     "unit": "mm3/năm",
+     "src": "rieker_efort_tribology_2016",
+     "note": "chỏm 32 mm"
+    },
+    {
+     "key": "volumetric_wear_per_10um_linear_36mm",
+     "value": 0.4,
+     "unit": "mm3/năm",
+     "src": "rieker_efort_tribology_2016",
+     "note": "chỏm 36 mm"
+    },
+    {
+     "key": "volumetric_wear_per_10um_linear_40mm",
+     "value": 0.5,
+     "unit": "mm3/năm",
+     "src": "rieker_efort_tribology_2016",
+     "note": "chỏm 40 mm"
+    },
+    {
+     "key": "neck_angle_insignia",
+     "value": 132,
+     "unit": "độ",
+     "src": "stryker_insignia_design_rationale",
+     "note": "theo Stryker Insignia, không phải dải chung (các hãng khác khác nhau)"
+    },
+    {
+     "key": "ha_coating_thickness_insignia",
+     "value": 50,
+     "unit": "µm",
+     "src": "stryker_insignia_design_rationale",
+     "note": "lớp hydroxyapatite phun plasma trên titan, theo Stryker Insignia"
+    },
+    {
+     "key": "collar_width_insignia",
+     "range": [
+      5,
+      7
+     ],
+     "unit": "mm",
+     "src": "stryker_insignia_design_rationale",
+     "note": "collar theo cỡ, Stryker Insignia"
+    },
+    {
+     "key": "ceramic_head_diameter_insignia",
+     "value": 36,
+     "unit": "mm",
+     "src": "stryker_insignia_design_rationale",
+     "note": "chỏm gốm Biolox Delta 36 mm có trong hệ Insignia"
+    },
+    {
+     "key": "mom_total_hip_pma_effective",
+     "value": "tháng 5/2016",
+     "src": "fda_mom_hip_implant_systems",
+     "note": "từ 05/2016 mọi khớp háng toàn phần kim loại-kim loại phải có PMA; hiện không có loại nào được FDA phê duyệt để bán ở Mỹ; 2 hệ tái tạo bề mặt kim loại-kim loại đang được phê duyệt"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt đứng qua xương đùi và chậu: chuôi trong ống tuỷ, chỏm trong ổ cối, lớp lót mỏng giữa; xương vỏ gạch thưa, xương xốp chấm",
+    "parts_order": [
+     "xương chậu",
+     "ổ cối kim loại (vỏ xốp/ốc)",
+     "lớp lót polyetylen hoặc gốm",
+     "chỏm cầu",
+     "cổ + chuôi đùi",
+     "xi măng xương (nếu có)",
+     "xương đùi"
+    ],
+    "lod": {
+     "<80px": "hình chiếc 'gậy chống có quả cầu' trong bóng xương",
+     "80-400px": "như ảnh X-quang: kim loại trắng sáng, xương xám",
+     ">400px": "thấy bề mặt xốp, lót, vết mòn"
+    },
+    "motion": "chỏm quay trong ổ cối khi gập/duỗi/xoay đùi; khớp gối: lăn-trượt của lồi cầu đùi trên mâm chày",
+    "colors": "hợp kim CoCr và titan xám bạc sáng; chỏm gốm trắng ngà/hồng nhạt; polyetylen trắng sữa; xi măng xương trắng đục",
+    "pitfalls": [
+     "vẽ chỏm cầu là một phần của xương chậu — chỏm thuộc phía đùi",
+     "quên lớp lót giữa chỏm và ổ cối",
+     "tỉ lệ chuôi quá ngắn — chuôi cắm sâu vào thân xương đùi",
+     "vẽ khớp kim loại-kim loại là loại 'hiện nay' ở Mỹ — từ 2016 không còn khớp háng toàn phần kim loại-kim loại được phê duyệt bán; chỉ dùng khi kể chuyện hỏng (ion coban/crom, ALTR)",
+     "vẽ chỏm 28/32/36 mm bằng một cỡ khác nhau theo cốc — chỉ dùng một cỡ nhất quán trong cảnh"
+    ],
+    "failure_note": "Hỏng kinh điển: mòn polyetylen → hạt → tiêu xương và lỏng (Rieker 2016); kim loại-kim loại → ion coban/crom và phản ứng mô quanh khớp (FDA)."
+   },
+   "parts": [],
+   "related": [
+    "core/material/titanium_alloy",
+    "core/material/technical_ceramic",
+    "core/material/polymer_plastic",
+    "core/scale/adult_human"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/fretting",
+    "core/failure/corrosion",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "rieker_efort_tribology_2016",
+    "stryker_insignia_design_rationale",
+    "fda_mom_hip_implant_systems",
+    "fda_mom_hip_concerns"
+   ],
+   "tags": [
+    "khớp nhân tạo",
+    "thay khớp háng",
+    "thay khớp gối",
+    "hip replacement",
+    "knee replacement",
+    "prosthesis",
+    "implant",
+    "chỏm xương đùi",
+    "ổ cối",
+    "polyethylene liner"
+   ],
+   "to_verify": [
+    "chiều dài chuôi và đường kính ngoài ổ cối (cup) chưa có số có nguồn — cần IFU/kỹ thuật mổ hãng (Corail, Accolade...; trang DePuy bị chặn khi mở)",
+    "khớp gối: chưa tìm số kích thước có nguồn"
+   ],
+   "checked": "2026-11-30",
+   "proportions": {
+    "femoral_head_diameter": {
+     "range": [
+      28,
+      36
+     ],
+     "default": 32,
+     "unit": "mm",
+     "basis": "industry_range",
+     "note": "28/32/36 là cỡ thường gặp; chuôi/ổ cối cỡ lớn dùng chỏm lớn hơn. Chọn 32 mm làm mặc định vẽ.",
+     "src": "rieker_efort_tribology_2016"
+    },
+    "neck_shaft_angle": {
+     "range": [
+      132,
+      132
+     ],
+     "default": 132,
+     "unit": "độ",
+     "basis": "reference_product",
+     "note": "theo Stryker Insignia, không phải dải chung",
+     "src": "stryker_insignia_design_rationale"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Stryker",
+     "model": "Insignia hip stem (chuôi có collar, phủ HA)",
+     "src": "stryker_insignia_design_rationale"
+    }
+   ],
+   "review_by": "2027-11-30"
+  },
+  {
+   "id": "biomedical/component/pacemaker",
+   "type": "component",
+   "field": "biomedical",
+   "name": {
+    "vi": "máy tạo nhịp tim",
+    "en": "cardiac pacemaker"
+   },
+   "summary": {
+    "vi": "Thiết bị cấy dưới da ngực gồm hộp kín titan (hàn laser) chứa pin lithium-iod và mạch, có khối đầu nối polyurethane ở trên, nối với một hoặc hai dây điện cực luồn qua tĩnh mạch vào buồng tim. Pin chiếm khoảng một nửa thể tích hộp. Máy liên tục 'nghe' điện tim; khi nhịp tự nhiên quá chậm hoặc bị ngắt, nó phát xung điện ngắn để kích thích cơ tim co. Loại không dây đời mới (Micra) là viên nang titan dài 25.9 mm, nặng 1.75 g, gắn thẳng trong tâm thất phải qua catheter tĩnh mạch đùi.",
+    "en": "An implanted titanium can with battery and circuit, connected by leads to the heart; it senses intrinsic rhythm and delivers pacing pulses when needed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "micra_length",
+     "value": 25.9,
+     "unit": "mm",
+     "src": "fda_p150033_micra_ssed",
+     "note": "Medtronic Micra MC1VR01, thử 10 mẫu, dung sai ±0.5; thay cho '2.6 cm' chưa kiểm"
+    },
+    {
+     "key": "micra_diameter",
+     "value": 6.7,
+     "unit": "mm",
+     "src": "fda_p150033_micra_ssed",
+     "note": "dung sai ±0.2"
+    },
+    {
+     "key": "micra_length_tines_unfolded_max",
+     "value": 34,
+     "unit": "mm",
+     "src": "fda_p150033_micra_ssed",
+     "note": "khi các tine (chân móc) bung ra"
+    },
+    {
+     "key": "micra_mass",
+     "value": 1.75,
+     "unit": "g",
+     "src": "fda_p150033_micra_ssed",
+     "note": "dung sai ±0.5"
+    },
+    {
+     "key": "micra_electrode_spacing",
+     "value": 18,
+     "unit": "mm",
+     "src": "fda_p150033_micra_ssed"
+    },
+    {
+     "key": "micra_delivery_catheter",
+     "value": 23,
+     "unit": "Fr",
+     "src": "fda_p150033_micra_ssed",
+     "note": "catheter lái được; 7.8 mm"
+    },
+    {
+     "key": "micra_battery_longevity_estimate",
+     "value": 12.5,
+     "unit": "năm",
+     "src": "fda_p150033_micra_ssed",
+     "note": "ước tính trung bình từ điều kiện dùng thực tế qua 6 tháng theo dõi"
+    },
+    {
+     "key": "micra_fda_approval",
+     "value": "6/4/2016",
+     "src": "fda_p150033_micra_ssed",
+     "note": "PMA P150033"
+    },
+    {
+     "key": "generator_thickness",
+     "range": [
+      6,
+      8
+     ],
+     "unit": "mm",
+     "src": "mallela_pacemaker_batteries_2004",
+     "note": "năm mẫu liệt kê trong bài tổng quan 2004: 49x46x6, 47x41x7, 45x52x7, 44x42x8, 41x50x7 mm"
+    },
+    {
+     "key": "generator_face_width_height",
+     "range": [
+      41,
+      52
+     ],
+     "unit": "mm",
+     "src": "mallela_pacemaker_batteries_2004",
+     "note": "kích thước mặt rộng của năm mẫu trong bài"
+    },
+    {
+     "key": "lithium_iodine_introduced",
+     "value": 1975,
+     "src": "mallela_pacemaker_batteries_2004",
+     "note": "pin lithium-iod thay pin thuỷ ngân-kẽm; hơn 10 năm ở một số mẫu"
+    },
+    {
+     "key": "battery_share_of_volume",
+     "value": 0.5,
+     "src": "mallela_pacemaker_batteries_2004",
+     "note": "pin chiếm khoảng một nửa thể tích bên trong"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "cắt hộp máy: pin chiếm phần lớn, mạch điện tử, khối đầu nối nhựa trong (header) ở trên",
+    "parts_order": [
+     "da và mô dưới da",
+     "hộp titan (can)",
+     "khối đầu nối (header) polyurethane trong (đời cũ: thuỷ tinh)",
+     "dây điện cực (lead) bọc silicone/polyurethane",
+     "tĩnh mạch dưới đòn → tĩnh mạch chủ trên",
+     "nhĩ phải / thất phải",
+     "đầu điện cực (vít hoặc móc) bám thành tim"
+    ],
+    "lod": {
+     "<80px": "đồng xu bạc dưới xương đòn có dây đi vào tim",
+     "80-400px": "hộp + 1–2 dây vòng qua tĩnh mạch tới tim",
+     ">400px": "ECG: gai nhọn hẹp ngay trước phức bộ QRS rộng"
+    },
+    "motion": "xung điện ngắn đi từ hộp dọc dây tới đầu điện cực; cơ tim co lan từ điểm đầu dây; nhịp đều",
+    "colors": "titan xám bạc mờ; header trong suốt hoặc hổ phách; dây trắng/xanh; xung điện vẽ vàng; tim đỏ thịt",
+    "pitfalls": [
+     "đặt hộp máy trong lồng ngực cạnh tim — hộp nằm dưới da dưới xương đòn",
+     "dây đi xuyên thành ngực — dây đi trong tĩnh mạch",
+     "nhầm với máy khử rung (ICD) to hơn, có cuộn sốc trên dây",
+     "viên Micra dài 25.9 mm — nhỏ hơn ngón tay út, không phải 'hộp titan thu nhỏ' tỉ lệ máy thường",
+     "coi mọi máy tạo nhịp là cấm MRI — NIBIB ghi nhóm này không nên vào MRI, nhưng Micra là MR Conditional (FDA); phải ghi điều kiện"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/titanium_alloy",
+    "electronics/component/integrated_circuit",
+    "biomedical/machine/mri_scanner"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/insulation_breakdown",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "fda_p150033_micra_ssed",
+    "mallela_pacemaker_batteries_2004",
+    "nhlbi_pacemakers"
+   ],
+   "tags": [
+    "máy tạo nhịp",
+    "máy tạo nhịp tim",
+    "pacemaker",
+    "cardiac pacemaker",
+    "leadless pacemaker",
+    "Micra",
+    "dây điện cực",
+    "nhịp chậm"
+   ],
+   "to_verify": [
+    "tuổi thọ máy có dây thường 5–15 năm: chưa kiểm số; nguồn mở được chỉ nói 'hơn 10 năm ở một số mẫu' (Mallela 2004) và Micra ước 12.5 năm; không dùng dải 5–15 cho đến khi có nguồn"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "proportions": {
+    "micra_length_to_diameter": {
+     "range": [
+      3.8,
+      3.9
+     ],
+     "default": 3.87,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "25.9 / 6.7 theo Micra MC1VR01",
+     "src": "fda_p150033_micra_ssed",
+     "derived": true
+    },
+    "generator_thickness": {
+     "range": [
+      6,
+      8
+     ],
+     "default": 7,
+     "unit": "mm",
+     "basis": "industry_range",
+     "note": "bộ phát hai buồng/một buồng đời 2004, bài tổng quan; máy mới có thể mỏng hơn",
+     "src": "mallela_pacemaker_batteries_2004"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Medtronic",
+     "model": "Micra MC1VR01 transcatheter pacing system",
+     "src": "fda_p150033_micra_ssed"
+    }
+   ]
+  },
+  {
+   "id": "biomedical/incident/radiation_overdose_device",
+   "type": "incident",
+   "field": "biomedical",
+   "name": {
+    "vi": "quá liều bức xạ do lỗi thiết bị (Therac-25)",
+    "en": "radiation overdose from device failure (Therac-25)"
+   },
+   "summary": {
+    "vi": "Máy xạ trị hoặc chụp phát liều lớn gấp nhiều lần dự định vì phần mềm hoặc khoá liên động sai. Vụ kinh điển Therac-25 (máy gia tốc tuyến tính điều trị của AECL): 6 vụ quá liều nặng từ 06/1985 đến 01/1987, 11 máy được lắp (5 Mỹ, 6 Canada). Khoá phần cứng của đời trước (Therac-20) không được nhân đôi, giao việc an toàn cho phần mềm. Hai lỗi phần mềm chính: lỗi tranh chấp khi thao tác viên sửa lệnh quá nhanh (Tyler 1986), và biến Class3 dài 1 byte tràn về 0 (Yakima 1987), khiến chùm electron năng lượng cao bắn ra khi bàn xoay chưa ở đúng vị trí. Liều ước tính từ 13000 đến 25000 rad so với 200 rad điều trị thông thường; một số bệnh nhân tử vong.",
+    "en": "Therac-25 (AECL linac): six massive overdoses Jun 1985-Jan 1987 (11 machines installed); hardware interlocks of the Therac-20 were not duplicated, software race condition (Tyler 1986) and a 1-byte Class3 overflow (Yakima 1987) let the beam fire with the turntable out of position; doses 13000-25000 rad vs ~200 rad prescribed."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "known_overdose_accidents",
+     "value": 6,
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "06/1985 đến 01/1987; do Therac-25 gây quá liều nặng"
+    },
+    {
+     "key": "units_installed_total",
+     "value": 11,
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "5 ở Mỹ, 6 ở Canada"
+    },
+    {
+     "key": "units_installed_us",
+     "value": 5,
+     "src": "mit_leveson_turner_therac25_1993"
+    },
+    {
+     "key": "units_installed_canada",
+     "value": 6,
+     "src": "mit_leveson_turner_therac25_1993"
+    },
+    {
+     "key": "max_photon_energy",
+     "value": 25,
+     "unit": "MeV",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "Therac-25 phát photon 25 MeV hoặc electron nhiều mức; Therac-20: 20 MeV"
+    },
+    {
+     "key": "typical_therapeutic_single_dose",
+     "value": 200,
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "liều điều trị đơn thông thường (so với quá liều)"
+    },
+    {
+     "key": "whole_body_lethal_dose_50",
+     "value": 500,
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "liều toàn thân giết 50% người"
+    },
+    {
+     "key": "tyler_first_overdose_estimate",
+     "range": [
+      16500,
+      25000
+     ],
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "21/3/1986; trong dưới 1 giây trên vùng khoảng 1 cm; bệnh nhân chết 5 tháng sau"
+    },
+    {
+     "key": "tyler_first_prescribed_dose_per_session",
+     "value": 180,
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "electron 22 MeV, trường 10 x 17 cm; tổng 6000 rad trong 6 tuần rưỡi"
+    },
+    {
+     "key": "tyler_first_monitor_units_requested",
+     "value": 202,
+     "unit": "monitor unit",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "màn hình chỉ hiện 6 đơn vị"
+    },
+    {
+     "key": "tyler_second_dose_aecl_measured",
+     "value": 25000,
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "11/4/1986, electron 10 MeV; vật lý viên đo trên 4000 rad (ion chamber bão hoà); bệnh nhân chết 1/5/1986"
+    },
+    {
+     "key": "marietta_overdose_estimate",
+     "range": [
+      15000,
+      20000
+     ],
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "3/6/1985; không thể dưới 8000 rad"
+    },
+    {
+     "key": "hamilton_overdose_estimate",
+     "range": [
+      13000,
+      17000
+     ],
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "26/7/1985; bệnh nhân chết 3/11/1985 vì ung thư"
+    },
+    {
+     "key": "yakima_1987_prescribed_total",
+     "value": 86,
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "17/1/1987; 4 + 3 rad phim kiểm + 79 rad photon"
+    },
+    {
+     "key": "yakima_1987_overdose_estimate",
+     "range": [
+      8000,
+      10000
+     ],
+     "unit": "rad",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "sau hai lần quét, mỗi lần 4000 đến 5000 rad (ước tính sơ bộ); turntable ở vị trí field-light"
+    },
+    {
+     "key": "magnet_setting_time",
+     "value": 8,
+     "unit": "giây",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "các sửa đổi thao tác trong thời gian chỉnh nam châm uốn không được nhận ra"
+    },
+    {
+     "key": "class3_counter_size",
+     "value": 1,
+     "unit": "byte",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "tối đa 255; mỗi lần qua Set-Up Test tăng 1"
+    },
+    {
+     "key": "class3_overflow_pass",
+     "value": 256,
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "lượt quét thứ 256 tràn về 0 nên kiểm tra vị trí collimator bị bỏ qua"
+    },
+    {
+     "key": "beam_shutoff_delay",
+     "value": 0.3,
+     "unit": "giây",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "thời gian từ lỗi tới khi khoá liên động ngắt chùm (liều thực tế khác nhau giữa các máy)"
+    },
+    {
+     "key": "patients_treated_before_first_tyler",
+     "value": 500,
+     "unit": "bệnh nhân",
+     "src": "mit_leveson_turner_therac25_1993",
+     "note": "hơn 500 bệnh nhân đã điều trị tại ETCC trước tai nạn đầu tiên ở đó"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "cắt đầu máy gia tốc: chùm electron → bàn xoay (turntable) với vị trí bia tia X/bộ làm phẳng hoặc vị trí electron; minh hoạ bàn xoay ở sai vị trí",
+    "parts_order": [
+     "bàn điều khiển + màn hình thao tác",
+     "máy tính PDP-11 + phần mềm",
+     "máy gia tốc tuyến tính",
+     "bàn xoay chọn chế độ (bia, bộ làm phẳng, gương)",
+     "đầu chiếu (gantry) quay quanh bệnh nhân",
+     "giường bệnh nhân"
+    ],
+    "lod": {
+     "<80px": "máy xạ trị hình chữ C trên giường, chớp sáng cảnh báo",
+     "80-400px": "phòng điều trị + phòng điều khiển ngăn tường, màn hình hiện thông báo lỗi mơ hồ",
+     ">400px": "ba giai đoạn: (1) thao tác viên gõ x rồi sửa thành e bằng phím mũi tên lên, Enter trong vài giây; (2) phần mềm thoát khỏi pha nhập liệu sớm, bàn xoay theo electron nhưng thông số chùm giữ giá trị cũ; (3) chùm đậm đặc đi thẳng vào bệnh nhân; màn hình báo Malfunction 54, chỉ hiện 6 đơn vị đã phát"
+    },
+    "motion": "dòng thời gian thao tác: gõ, sửa, Enter trong vài giây; bàn xoay chậm hơn phần mềm; chùm tia vẽ sáng đậm",
+    "colors": "chùm bức xạ không nhìn thấy — vẽ ước lệ vùng mờ tím/vàng có chú thích; phòng điều khiển dùng màn hình terminal 1980 (màu cụ thể chưa kiểm)",
+    "pitfalls": [
+     "vẽ tia đỏ như laser — bức xạ ion hoá không nhìn thấy, phải chú thích là ước lệ",
+     "đổ lỗi một cá nhân thao tác viên — điều tra chỉ ra lỗi thiết kế hệ thống/phần mềm",
+     "dùng máy hiện đại có khoá phần cứng để minh hoạ vụ 1985"
+    ],
+    "tyler_vs_yakima": "Tyler 1986: lỗi tranh chấp khi sửa lệnh nhanh (cửa sổ 8 giây). Yakima 1987: biến Class3 1 byte tràn về 0 ở lượt 256, bỏ kiểm tra vị trí collimator, bàn xoay ở vị trí field-light. Hamilton 1985 nghi do công tắc vi mô nhưng tác giả cho rằng nhiều khả năng cùng lỗi phần mềm."
+   },
+   "parts": [],
+   "related": [
+    "biomedical/machine/ct_scanner",
+    "robotics_control/system/feedback_loop"
+   ],
+   "failures": [
+    "core/failure/design_error",
+    "core/failure/maintenance_error"
+   ],
+   "sources": [
+    "mit_leveson_turner_therac25_1993",
+    "fda_mita_letter_ct_lessons"
+   ],
+   "tags": [
+    "Therac-25",
+    "quá liều bức xạ",
+    "xạ trị",
+    "lỗi phần mềm",
+    "race condition",
+    "khoá liên động",
+    "interlock",
+    "radiation overdose",
+    "linac",
+    "máy gia tốc tuyến tính"
+   ],
+   "to_verify": [
+    "vụ CT tưới máu não 2009 (Cedars-Sinai, 206/250/385 bệnh nhân): thư FDA gửi MITA đã mở xác nhận báo cáo đầu tiên 09/2009 liên quan CT tưới máu não, nhưng trang FDA 'Safety Investigation of CT Brain Perfusion Scans' và các con số bệnh nhân CHƯA mở được — chưa dùng",
+    "màu màn hình terminal (VT100, xanh lá) chưa kiểm nguồn"
+   ],
+   "period_traits": [
+    "Therac-25 do AECL sản xuất (hợp tác ban đầu với CGR), máy tính DEC PDP 11; bản thương mại hoàn toàn bằng máy tính cuối 1982",
+    "1985–1987: Therac-25 dựa vào phần mềm, không nhân đôi các khoá liên động phần cứng như Therac-20; sau tai nạn thêm potentiometer độc lập đo vị trí turntable và mạch ngắt xung đơn bằng phần cứng; máy bị thu hồi năm 1987"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "biomedical/machine/ct_scanner",
+   "type": "machine",
+   "field": "biomedical",
+   "name": {
+    "vi": "máy chụp cắt lớp vi tính (CT)",
+    "en": "CT scanner"
+   },
+   "summary": {
+    "vi": "Ống phát tia X và dãy đầu thu đặt đối diện trên một vòng (gantry) quay nhanh quanh bệnh nhân nằm trên bàn trượt qua lỗ giữa (lỗ 70 đến 78 cm ở hai mẫu Siemens tham chiếu). Mỗi vòng quay (0.25 đến 0.5 s) thu nhiều hình chiếu suy giảm tia X theo nhiều góc; máy tính tái tạo thành ảnh lát cắt ngang dày khoảng 1 đến 10 mm. Máy đầu tiên chụp đầu ngày 1/10/1971 (EMI, Hounsfield). Bàn có thể chạy liên tục khi vòng quay tạo quỹ đạo xoắn (chụp xoắn ốc).",
+    "en": "An X-ray tube and opposing detector array spin on a gantry around the patient; projections from many angles are reconstructed into cross-sectional slices."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "rotation_time_dual_source",
+     "value": 0.25,
+     "unit": "s",
+     "src": "siemens_somatom_force_page",
+     "note": "SOMATOM Force: đến 0.25 s"
+    },
+    {
+     "key": "rotation_time_single_source_compact",
+     "value": 0.5,
+     "unit": "s",
+     "src": "siemens_somatom_go_now_page",
+     "note": "SOMATOM go.Now: đến 0.5 s"
+    },
+    {
+     "key": "gantry_opening_force",
+     "value": 78,
+     "unit": "cm",
+     "src": "siemens_somatom_force_page",
+     "note": "lỗ gantry; tuỳ chọn 80 cm"
+    },
+    {
+     "key": "bore_go_now",
+     "value": 70,
+     "unit": "cm",
+     "src": "siemens_somatom_go_now_page"
+    },
+    {
+     "key": "max_table_speed_force",
+     "value": 737,
+     "unit": "mm/s",
+     "src": "siemens_somatom_force_page",
+     "note": "với Turbo Flash"
+    },
+    {
+     "key": "table_load_force",
+     "value": 307,
+     "unit": "kg",
+     "src": "siemens_somatom_force_page"
+    },
+    {
+     "key": "table_load_go_now",
+     "value": 160,
+     "unit": "kg",
+     "src": "siemens_somatom_go_now_page",
+     "note": "tuỳ chọn 227 kg"
+    },
+    {
+     "key": "tube_voltage_force",
+     "range": [
+      70,
+      150
+     ],
+     "unit": "kV",
+     "src": "siemens_somatom_force_page",
+     "note": "bước 10 kV"
+    },
+    {
+     "key": "slice_thickness_typical",
+     "range": [
+      1,
+      10
+     ],
+     "unit": "mm",
+     "src": "nibib_computed_tomography",
+     "note": "độ dày mô mỗi lát tuỳ máy"
+    },
+    {
+     "key": "first_clinical_scan_date",
+     "value": "1/10/1971",
+     "src": "ieee_spectrum_ct_invention",
+     "note": "EMI, Hayes; bệnh viện Atkinson Morley, London; chỉ chụp đầu"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "nhìn chính diện bỏ vỏ: vòng quay mang ống tia X ở một phía, dãy đầu thu cong ở phía đối diện, bệnh nhân ở tâm; chùm tia hình quạt",
+    "parts_order": [
+     "vỏ gantry hình bánh rán",
+     "vòng quay (ống tia X + bộ chuẩn trực + dãy đầu thu + bộ cao áp)",
+     "vành trượt (slip ring) truyền điện",
+     "lỗ (bore)",
+     "bàn bệnh nhân trượt",
+     "bàn điều khiển sau kính chì"
+    ],
+    "lod": {
+     "<80px": "vòng bánh rán dày với giường thò ra",
+     "80-400px": "bỏ vỏ thấy ống và đầu thu đối diện quay",
+     ">400px": "chùm quạt xuyên người, đường xoắn ốc quét quanh bàn, ảnh lát cắt hiện bên màn hình"
+    },
+    "motion": "vòng trong quay rất nhanh (vẽ vệt mờ), bàn trượt từ từ qua lỗ; khác MRI: vòng CT mỏng, lỗ ngắn",
+    "colors": "vỏ trắng; ống tia X kim loại; tia X không nhìn thấy — vẽ quạt mờ ước lệ; ảnh CT xám: xương trắng, khí đen",
+    "pitfalls": [
+     "nhầm với MRI (đường hầm dài, không có bộ phận quay nhìn thấy)",
+     "ống tia X và đầu thu cùng một phía",
+     "vẽ ống tia X đứng yên, chỉ đầu thu quay — cả hai quay cùng nhau (máy thế hệ 3)"
+    ],
+    "dual_source": "mẫu 'hai nguồn' (Force) có hai ống tia X và hai dãy đầu thu lệch nhau trên cùng vòng quay; mẫu thường chỉ một cặp."
+   },
+   "parts": [],
+   "related": [
+    "biomedical/machine/mri_scanner",
+    "biomedical/incident/radiation_overdose_device",
+    "core/scale/adult_human"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/wear"
+   ],
+   "sources": [
+    "nibib_computed_tomography",
+    "ieee_spectrum_ct_invention",
+    "siemens_somatom_force_page",
+    "siemens_somatom_go_now_page",
+    "fda_mita_letter_ct_lessons"
+   ],
+   "tags": [
+    "CT",
+    "chụp cắt lớp",
+    "máy CT",
+    "CT scan",
+    "CAT scan",
+    "computed tomography",
+    "gantry",
+    "tia X",
+    "chụp xoắn ốc",
+    "helical CT"
+   ],
+   "to_verify": [
+    "chụp xoắn ốc (helical) và vành trượt slip ring: nguồn NIBIB mở được chỉ mô tả giường tiến từng bước; chưa mở nguồn cho helical/slip ring",
+    "SOMATOM X.ceed lỗ 82 cm: chỉ thấy trong kết quả tìm kiếm, chưa mở trang"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "proportions": {
+    "bore_diameter": {
+     "range": [
+      70,
+      78
+     ],
+     "default": 78,
+     "unit": "cm",
+     "basis": "reference_product",
+     "note": "78 cm theo Siemens SOMATOM Force, 70 cm theo SOMATOM go.Now; không phải dải ngành",
+     "src": "siemens_somatom_force_page"
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Siemens Healthineers",
+     "model": "SOMATOM Force (hai nguồn)",
+     "src": "siemens_somatom_force_page"
+    },
+    {
+     "maker": "Siemens Healthineers",
+     "model": "SOMATOM go.Now",
+     "src": "siemens_somatom_go_now_page"
+    }
+   ]
+  },
+  {
+   "id": "biomedical/machine/dialysis_machine",
+   "type": "machine",
+   "field": "biomedical",
+   "name": {
+    "vi": "máy chạy thận nhân tạo (thẩm tách máu)",
+    "en": "hemodialysis machine"
+   },
+   "summary": {
+    "vi": "Máu được bơm từ hai kim ở cánh tay (cầu nối động–tĩnh mạch) qua bộ lọc (dialyzer) chứa rất nhiều sợi rỗng có màng bán thấm, rồi trả về cơ thể. Dịch lọc đi ngược chiều bên ngoài sợi; chất thải (urê, kali) và nước thừa chuyển qua màng. Một quả lọc điển hình (FX CorAL 60) có màng 1.4 m2, thể tích mồi máu 80 mL, sợi trong 185 µm, thành 35 µm; lưu lượng máu 150–400 mL/min và dịch lọc 300–1000 mL/min theo hãng. Buổi chạy ở trung tâm khoảng 4 giờ, 3 buổi/tuần. Máy pha dịch lọc, giữ nhiệt độ, theo dõi áp suất, bẫy bọt khí và chống đông bằng heparin.",
+    "en": "A roller pump drives blood through a hollow-fibre dialyzer while dialysate flows counter-current outside the fibres; wastes and excess water cross the membrane."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "session_duration_centre",
+     "value": 4,
+     "unit": "giờ",
+     "src": "niddk_hemodialysis",
+     "note": "khoảng 4 giờ mỗi buổi tại trung tâm"
+    },
+    {
+     "key": "sessions_per_week_centre",
+     "value": 3,
+     "unit": "buổi/tuần",
+     "src": "niddk_hemodialysis"
+    },
+    {
+     "key": "session_duration_home",
+     "range": [
+      2,
+      10
+     ],
+     "unit": "giờ",
+     "src": "niddk_hemodialysis",
+     "note": "chạy thận tại nhà, 3 đến 7 buổi mỗi tuần"
+    },
+    {
+     "key": "dialyzer_surface_area_fx_coral_60",
+     "value": 1.4,
+     "unit": "m2",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "FX CorAL 60; dải 1.4–2.5 m2 cho FX CorAL 60–120"
+    },
+    {
+     "key": "dialyzer_blood_priming_volume_fx_coral_60",
+     "value": 80,
+     "unit": "mL",
+     "src": "fresenius_fx_coral_hd_ifu"
+    },
+    {
+     "key": "blood_flow_range_fx_coral_60",
+     "range": [
+      150,
+      400
+     ],
+     "unit": "mL/min",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "tối thiểu–tối đa theo hãng; FX CorAL 120: 300–600 mL/min"
+    },
+    {
+     "key": "dialysate_flow_range_fx_coral_60",
+     "range": [
+      300,
+      1000
+     ],
+     "unit": "mL/min",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "FX CorAL 60; FX CorAL 120: 500–1000"
+    },
+    {
+     "key": "test_condition_blood_flow",
+     "value": 300,
+     "unit": "mL/min",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "điều kiện đo hiệu năng in vitro theo hãng (ISO 8637-1)"
+    },
+    {
+     "key": "test_condition_dialysate_flow",
+     "value": 500,
+     "unit": "mL/min",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "điều kiện đo; thay cho '500–800' chưa kiểm"
+    },
+    {
+     "key": "fibre_inner_diameter",
+     "value": 185,
+     "unit": "µm",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "FX CorAL HD; màng Helixone hydro"
+    },
+    {
+     "key": "fibre_wall_thickness",
+     "value": 35,
+     "unit": "µm",
+     "src": "fresenius_fx_coral_hd_ifu"
+    },
+    {
+     "key": "fibre_outer_diameter",
+     "value": 255,
+     "unit": "µm",
+     "note": "185 + 2 x 35 µm",
+     "derived": true
+    },
+    {
+     "key": "max_transmembrane_pressure",
+     "value": 600,
+     "unit": "mmHg",
+     "src": "fresenius_fx_coral_hd_ifu"
+    },
+    {
+     "key": "urea_clearance_fx_coral_60_qb300",
+     "value": 270,
+     "unit": "mL/min",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "note": "tại QB 300 mL/min và QD 500 mL/min"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "cắt dọc quả lọc: ống trụ chứa bó sợi rỗng, máu đi trong sợi từ đầu này sang đầu kia, dịch lọc đi ngoài sợi chiều ngược; phóng to một sợi để thấy urê đi qua màng",
+    "parts_order": [
+     "kim/catheter ở cầu nối AV",
+     "dây máu động mạch (đỏ)",
+     "bơm con lăn",
+     "bơm heparin",
+     "quả lọc (dialyzer)",
+     "bẫy khí + cảm biến bọt khí + kẹp",
+     "dây máu tĩnh mạch (xanh) về người",
+     "mạch dịch lọc: nước tinh khiết + dịch đậm đặc → gia nhiệt → quả lọc → thải",
+     "màn hình + cảm biến áp suất"
+    ],
+    "lod": {
+     "<80px": "tủ máy đứng có màn hình, ống trụ trắng bên hông, dây đỏ nối tay người",
+     "80-400px": "vòng máu: tay → bơm con lăn → quả lọc → bẫy khí → tay",
+     ">400px": "mặt cắt sợi rỗng (trong 185 µm, thành 35 µm, tỉ lệ thành/trong 0.19), mũi tên dòng ngược chiều, hạt chất thải đi qua màng"
+    },
+    "motion": "con lăn ép ống tạo dòng nhịp nhàng; máu chảy trong sợi một chiều, dịch lọc ngoài sợi chiều ngược lại; chất thải chuyển từ máu sang dịch lọc",
+    "colors": "dây máu đỏ (động mạch) và xanh dương (tĩnh mạch) theo mã màu thường dùng; dịch lọc trong/vàng nhạt; quả lọc nhựa trong",
+    "pitfalls": [
+     "máu và dịch lọc chảy cùng chiều — phải ngược chiều",
+     "máu trộn trực tiếp với dịch lọc — luôn ngăn bởi màng",
+     "quên bẫy khí trước khi trả máu"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/conservation_of_mass_continuity",
+    "chemical_process/component/heat_exchanger",
+    "chemical_process/component/centrifugal_pump"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "niddk_hemodialysis",
+    "fresenius_fx_coral_hd_ifu"
+   ],
+   "tags": [
+    "chạy thận",
+    "lọc máu",
+    "thận nhân tạo",
+    "hemodialysis",
+    "dialysis machine",
+    "dialyzer",
+    "quả lọc",
+    "sợi rỗng",
+    "hollow fiber",
+    "fistula",
+    "cầu nối động tĩnh mạch"
+   ],
+   "to_verify": [
+    "số lượng sợi trong một quả lọc ('hàng nghìn'): chưa kiểm số hãng",
+    "bơm con lăn, bơm heparin, bẫy khí: mô tả kiến thức chung, nguồn NIDDK chỉ ghi 'máy bơm máu' — chưa có tài liệu máy (vd Fresenius 5008X) để dẫn"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "proportions": {
+    "fibre_wall_to_inner_diameter": {
+     "range": [
+      0.18,
+      0.2
+     ],
+     "default": 0.19,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "35 / 185 theo FX CorAL HD; sợi rất mảnh so với vỏ nhựa",
+     "src": "fresenius_fx_coral_hd_ifu",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Fresenius Medical Care",
+     "model": "FX CorAL 60-120 (HD dialyzer)",
+     "src": "fresenius_fx_coral_hd_ifu"
+    }
+   ]
+  },
+  {
+   "id": "biomedical/machine/mechanical_ventilator",
+   "type": "machine",
+   "field": "biomedical",
+   "name": {
+    "vi": "máy thở (thông khí cơ học)",
+    "en": "mechanical ventilator"
+   },
+   "summary": {
+    "vi": "Máy đẩy hỗn hợp khí giàu oxy vào phổi qua ống nội khí quản hoặc mặt nạ bằng áp lực dương, theo nhịp đặt sẵn hoặc khi bệnh nhân tự hít (trigger); thở ra là thụ động nhờ phổi và ngực đàn hồi. Máy điều khiển thể tích khí lưu thông hoặc áp lực, tần số, tỉ lệ oxy (FiO2) và áp lực dương cuối thì thở ra (PEEP) để giữ phế nang mở, có van thở ra và báo động.",
+    "en": "Pushes oxygen-enriched gas into the lungs by positive pressure through a tube or mask; exhalation is passive; settings include tidal volume or pressure, rate, FiO2 and PEEP."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "lung_protective_tidal_volume",
+     "value": 6,
+     "unit": "mL/kg PBW",
+     "src": "ardsnet_ventilator_protocol",
+     "note": "mục tiêu của phác đồ ARDSNet (NIH NHLBI): bắt đầu 8 mL/kg PBW rồi giảm 1 mL/kg mỗi ≤2 giờ"
+    },
+    {
+     "key": "initial_tidal_volume",
+     "value": 8,
+     "unit": "mL/kg PBW",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "plateau_pressure_goal_max",
+     "value": 30,
+     "unit": "cmH2O",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "peep_minimum",
+     "value": 5,
+     "unit": "cmH2O",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "fio2_range_in_protocol",
+     "range": [
+      0.3,
+      1.0
+     ],
+     "src": "ardsnet_ventilator_protocol",
+     "note": "bảng FiO2/PEEP"
+    },
+    {
+     "key": "peep_at_fio2_1_0_max",
+     "value": 24,
+     "unit": "cmH2O",
+     "src": "ardsnet_ventilator_protocol",
+     "note": "nhóm PEEP thấp: PEEP 18–24 khi FiO2 1.0"
+    },
+    {
+     "key": "initial_rate_max",
+     "value": 35,
+     "unit": "nhịp/phút",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "pbw_male_base",
+     "value": 50,
+     "unit": "kg",
+     "src": "ardsnet_ventilator_protocol",
+     "note": "PBW nam = 50 + 2.3 x [chiều cao (inch) - 60]"
+    },
+    {
+     "key": "pbw_slope",
+     "value": 2.3,
+     "unit": "kg/inch",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "pbw_female_base",
+     "value": 45.5,
+     "unit": "kg",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "spo2_goal",
+     "range": [
+      88,
+      95
+     ],
+     "unit": "%",
+     "src": "ardsnet_ventilator_protocol"
+    },
+    {
+     "key": "sbt_max_duration",
+     "value": 120,
+     "unit": "phút",
+     "src": "ardsnet_ventilator_protocol",
+     "note": "thử thở tự nhiên"
+    },
+    {
+     "key": "evita_v800_tidal_volume_adult",
+     "range": [
+      100,
+      3000
+     ],
+     "unit": "mL",
+     "src": "draeger_evita_v800_datasheet",
+     "note": "Dräger Evita V800, người lớn"
+    },
+    {
+     "key": "evita_v800_peep",
+     "range": [
+      0,
+      50
+     ],
+     "unit": "cmH2O",
+     "src": "draeger_evita_v800_datasheet"
+    },
+    {
+     "key": "evita_v800_fio2",
+     "range": [
+      21,
+      100
+     ],
+     "unit": "%",
+     "src": "draeger_evita_v800_datasheet"
+    },
+    {
+     "key": "evita_v800_resp_rate_adult",
+     "range": [
+      0.5,
+      98
+     ],
+     "unit": "nhịp/phút",
+     "src": "draeger_evita_v800_datasheet"
+    },
+    {
+     "key": "evita_v800_weight_nominal",
+     "value": 58.5,
+     "unit": "kg",
+     "src": "draeger_evita_v800_datasheet",
+     "note": "danh định, gồm xe đẩy"
+    },
+    {
+     "key": "evita_v800_screen",
+     "value": 18.5,
+     "unit": "inch",
+     "src": "draeger_evita_v800_datasheet"
+    },
+    {
+     "key": "evita_v800_width_on_trolley",
+     "value": 579,
+     "unit": "mm",
+     "note": "22.8 inch x 25.4",
+     "derived": true
+    },
+    {
+     "key": "evita_v800_height_on_trolley",
+     "value": 1412,
+     "unit": "mm",
+     "note": "55.6 inch x 25.4",
+     "derived": true
+    },
+    {
+     "key": "evita_v800_depth_on_trolley",
+     "value": 775,
+     "unit": "mm",
+     "note": "30.5 inch x 25.4",
+     "derived": true
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "sơ đồ khí: nguồn khí nén + oxy → bộ trộn → van hít vào → nhánh hít vào → bộ làm ẩm → chữ Y → ống nội khí quản → phổi; nhánh thở ra → van thở ra (PEEP) → thải",
+    "parts_order": [
+     "nguồn khí và oxy (ổ tường)",
+     "bộ trộn + van điều lưu lượng",
+     "cảm biến lưu lượng/áp suất",
+     "van hít vào",
+     "bộ làm ẩm-làm ấm",
+     "dây thở hai nhánh + chữ Y",
+     "ống nội khí quản có bóng chèn",
+     "van thở ra/PEEP",
+     "màn hình đồ thị áp suất – lưu lượng – thể tích"
+    ],
+    "lod": {
+     "<80px": "máy có màn hình trên chân đẩy, dây gấp nếp tới đầu giường",
+     "80-400px": "hai nhánh dây, ống vào miệng, ngực nâng hạ",
+     ">400px": "đồ thị sóng áp suất và lưu lượng trên màn hình, phế nang phồng xẹp"
+    },
+    "motion": "hít vào: van mở, khí đẩy vào, ngực nâng; thở ra: van thở ra mở, ngực hạ tự nhiên nhưng không xẹp hết (PEEP giữ một mức); nhịp đều như thở chậm",
+    "colors": "máy trắng/xám; dây thở trong hoặc xanh nhạt gấp nếp; ống oxy mã màu (Mỹ: xanh lá; quốc tế ISO: trắng) — cần kiểm theo nước",
+    "pitfalls": [
+     "vẽ máy hút khí ra khỏi phổi khi thở ra — thở ra là thụ động",
+     "nhầm với máy CPAP gia đình (chỉ áp lực liên tục)",
+     "quên bóng chèn ống nội khí quản"
+    ],
+    "note_settings": "Thông số bệnh nhân (6 mL/kg PBW, PEEP ≥5, plateau ≤30) là phác đồ ARDS, không phải mặc định mọi bệnh nhân."
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/system/feedback_loop",
+    "core/law/ideal_gas",
+    "core/law/pascal_hydraulics"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "ardsnet_ventilator_protocol",
+    "draeger_evita_v800_datasheet",
+    "nhlbi_ventilator"
+   ],
+   "tags": [
+    "máy thở",
+    "thở máy",
+    "ventilator",
+    "mechanical ventilation",
+    "PEEP",
+    "tidal volume",
+    "thể tích khí lưu thông",
+    "FiO2",
+    "đặt nội khí quản",
+    "ICU"
+   ],
+   "to_verify": [
+    "mã màu ống oxy (Mỹ xanh lá, ISO trắng) chưa kiểm nguồn — kiểm theo nước khi vẽ",
+    "trang FDA 'ventilators' chưa mở; thử nghiệm ARDSNet gốc (NEJM 2000) chưa mở được (PubMed/NEJM chặn) — số 6 mL/kg dẫn từ phác đồ NIH ARDSNet 2008"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "proportions": {
+    "height_to_width_on_trolley": {
+     "range": [
+      2.4,
+      2.5
+     ],
+     "default": 2.44,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "55.6 / 22.8 theo Dräger Evita V800 trên xe đẩy; không phải dải chung",
+     "src": "draeger_evita_v800_datasheet",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Dräger",
+     "model": "Evita V800",
+     "src": "draeger_evita_v800_datasheet"
+    }
+   ]
+  },
+  {
+   "id": "biomedical/machine/mri_scanner",
+   "type": "machine",
+   "field": "biomedical",
+   "name": {
+    "vi": "máy chụp cộng hưởng từ (MRI)",
+    "en": "MRI scanner"
+   },
+   "summary": {
+    "vi": "Nam châm siêu dẫn hình ống (cuộn dây ngâm heli lỏng) tạo từ trường mạnh, đều, luôn bật, làm hạt nhân hydro trong cơ thể hướng theo. Cuộn RF phát xung sóng radio lật các spin rồi thu tín hiệu khi chúng hồi phục; ba cuộn gradient thay đổi từ trường theo vị trí để định vị tín hiệu (gây tiếng gõ lớn). Không dùng tia X; nguy hiểm chính là vật sắt từ bị hút bay.",
+    "en": "A superconducting, always-on magnet aligns hydrogen nuclei; RF pulses tip them and gradient coils encode position; no ionising radiation, but ferromagnetic objects become projectiles."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "field_strength_typical_clinical",
+     "value": 1.5,
+     "unit": "T",
+     "src": "maglab_mri_guided_tour",
+     "note": "máy 1.5 T là ví dụ trong bài; bài nói từ trường máy bệnh viện có thể đến 3 T"
+    },
+    {
+     "key": "field_strength_max_clinical_in_source",
+     "value": 3,
+     "unit": "T",
+     "src": "maglab_mri_guided_tour",
+     "note": "gấp 60000 lần từ trường Trái Đất"
+    },
+    {
+     "key": "earth_field",
+     "value": 0.5,
+     "unit": "gauss",
+     "src": "maglab_mri_guided_tour"
+    },
+    {
+     "key": "one_tesla_in_gauss",
+     "value": 10000,
+     "unit": "gauss",
+     "src": "maglab_mri_guided_tour"
+    },
+    {
+     "key": "helium_boiling_temperature",
+     "value": 4.2,
+     "unit": "K",
+     "src": "maglab_mri_guided_tour",
+     "note": "bài ghi 452.4 độ F dưới 0 (≈ 4.2 K, quy đổi)",
+     "derived": true
+    },
+    {
+     "key": "bore_diameter_vida",
+     "value": 70,
+     "unit": "cm",
+     "src": "siemens_magnetom_vida_page",
+     "note": "MAGNETOM Vida 3T"
+    },
+    {
+     "key": "system_length_vida",
+     "value": 186,
+     "unit": "cm",
+     "src": "siemens_magnetom_vida_page",
+     "note": "cả vỏ"
+    },
+    {
+     "key": "system_weight_vida",
+     "value": 7.35,
+     "unit": "tấn",
+     "src": "siemens_magnetom_vida_page",
+     "note": "khi vận hành"
+    },
+    {
+     "key": "gradient_amplitude_xq",
+     "value": 45,
+     "unit": "mT/m",
+     "src": "siemens_magnetom_vida_page",
+     "note": "45/200 mT/m, T/m/s đồng thời"
+    },
+    {
+     "key": "gradient_amplitude_xt",
+     "value": 60,
+     "unit": "mT/m",
+     "src": "siemens_magnetom_vida_page",
+     "note": "XT 60/200 đồng thời"
+    },
+    {
+     "key": "gradient_coil_count",
+     "value": 3,
+     "src": "maglab_mri_guided_tour",
+     "note": "x, y, z"
+    },
+    {
+     "key": "acoustic_noise_max",
+     "value": 120,
+     "unit": "dB",
+     "src": "nibib_mri",
+     "note": "ở một số máy"
+    },
+    {
+     "key": "scan_duration_typical",
+     "range": [
+      30,
+      60
+     ],
+     "unit": "phút",
+     "src": "maglab_mri_guided_tour"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc đường hầm: lớp ngoài cùng vỏ, bình chân không, bình heli chứa cuộn siêu dẫn, cuộn gradient, cuộn RF thân sát lỗ; bệnh nhân trên bàn trong lỗ",
+    "parts_order": [
+     "vỏ nhựa",
+     "bình cách nhiệt chân không (cryostat)",
+     "cuộn dây siêu dẫn ngâm heli lỏng",
+     "cuộn gradient X/Y/Z",
+     "cuộn RF thân",
+     "lỗ (bore)",
+     "cuộn thu bề mặt (đặt trên vùng chụp)",
+     "bàn bệnh nhân",
+     "phòng chắn RF (lồng Faraday) + ống thoát khí heli (quench pipe)",
+     "phòng điều khiển"
+    ],
+    "lod": {
+     "<80px": "khối hộp vuông lớn có đường hầm tròn dài, giường thò ra",
+     "80-400px": "đường hầm sâu, bệnh nhân vào gần hết người, cuộn thu ở đầu",
+     ">400px": "mặt cắt các lớp cuộn, đường sức từ dọc trục đường hầm, mũi tên spin lật"
+    },
+    "motion": "không có bộ phận quay nhìn thấy; bàn trượt vào; âm thanh gõ nhịp khi chụp (vẽ ký hiệu âm); minh hoạ spin: mũi tên nhỏ nghiêng rồi xoay quanh trục từ trường và trở về",
+    "colors": "vỏ trắng, đèn xanh trong lỗ; cuộn siêu dẫn đồng/niobi-titan; heli lỏng xanh lạnh nhạt (chỉ khi minh hoạ nhiệt)",
+    "pitfalls": [
+     "vẽ vòng quay như CT",
+     "tắt nam châm sau khi chụp — từ trường luôn bật",
+     "cho xe lăn/bình oxy sắt vào phòng",
+     "vẽ tia phóng xạ",
+     "coi mọi người có máy tạo nhịp là cấm tuyệt đối — NIBIB liệt kê nhóm này, nhưng máy MR Conditional (vd Micra, FDA 2016) được chụp trong điều kiện quy định"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "biomedical/machine/ct_scanner",
+    "core/law/faraday_induction",
+    "core/law/lorentz_force",
+    "biomedical/component/pacemaker"
+   ],
+   "failures": [
+    "core/failure/design_error"
+   ],
+   "sources": [
+    "nibib_mri",
+    "maglab_mri_guided_tour",
+    "siemens_magnetom_vida_page"
+   ],
+   "tags": [
+    "MRI",
+    "cộng hưởng từ",
+    "chụp cộng hưởng từ",
+    "máy MRI",
+    "magnetic resonance imaging",
+    "nam châm siêu dẫn",
+    "tesla",
+    "heli lỏng",
+    "quench",
+    "gradient coil",
+    "RF coil"
+   ],
+   "to_verify": [
+    "lỗ 60 cm ở đời cũ / máy 1.5 T thường 60–70 cm: chỉ xác nhận 70 cm ở MAGNETOM Vida 3T",
+    "khối lượng heli lỏng và áp suất/thoát khí quench chưa tìm nguồn"
+   ],
+   "checked": "2026-11-30",
+   "review_by": "2027-11-30",
+   "proportions": {
+    "length_to_bore_ratio": {
+     "range": [
+      2.6,
+      2.7
+     ],
+     "default": 2.66,
+     "unit": "",
+     "basis": "reference_product",
+     "note": "186 / 70 theo Siemens MAGNETOM Vida 3T; không phải dải chung",
+     "src": "siemens_magnetom_vida_page",
+     "derived": true
+    }
+   },
+   "reference_products": [
+    {
+     "maker": "Siemens Healthineers",
+     "model": "MAGNETOM Vida 3T",
+     "src": "siemens_magnetom_vida_page"
+    }
+   ]
+  }
+ ]
+}

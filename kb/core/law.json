@@ -1,0 +1,3875 @@
+{
+ "group": "core/law",
+ "entries": [
+  {
+   "id": "core/law/adiabatic_compression",
+   "type": "law",
+   "name": {
+    "vi": "nén và giãn đoạn nhiệt",
+    "en": "adiabatic compression and expansion"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Không trao đổi nhiệt: p2/p1 = r^γ, T2/T1 = r^(γ−1) khi nén với tỉ số r; giãn thì ngược lại. Dùng cho màu nhiệt khí khi nén và khi sinh công."
+   },
+   "facts": [
+    {
+     "key": "pressure",
+     "value": "p3/p2 = r^γ",
+     "src": "nasa_otto_cycle"
+    },
+    {
+     "key": "temperature",
+     "value": "T3/T2 = r^(γ−1)",
+     "src": "nasa_otto_cycle"
+    }
+   ],
+   "sources": [
+    "nasa_otto_cycle"
+   ],
+   "related": [
+    "core/law/compression_ratio"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/law/archard_wear",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "phương trình mòn Archard",
+    "en": "Archard wear equation"
+   },
+   "summary": {
+    "vi": "Thể tích mòn V = K·W·L/H: tỉ lệ với tải pháp tuyến W và quãng trượt L, nghịch với độ cứng H của mặt mềm hơn. Mòn sinh ra khi các mấu nhấp nhô chạm nhau bị xén thành mảnh; K (không thứ nguyên) gom xác suất một lần chạm tạo mảnh mòn và thay đổi tới khoảng 5 bậc độ lớn.",
+    "en": "Archard's law: sliding wear volume V = K·W·L/H, proportional to load and sliding distance and inversely proportional to the hardness of the softer surface; K spans several orders of magnitude."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "V = K·W·L/H",
+     "src": "doitpoms_archard",
+     "note": "V thể tích mòn (m³), W tải pháp tuyến (N), L quãng trượt (m), H độ cứng lõm của mặt mềm hơn (Pa), K không thứ nguyên. DoITPoMS viết theo thể tích mòn trên đơn vị quãng trượt Q = K·W/H."
+    },
+    {
+     "key": "specific_wear_rate",
+     "value": "k = K/H",
+     "unit": "mm³/(N·m)",
+     "src": "stle_wear",
+     "note": "Hệ số mòn có thứ nguyên: thể tích/(tải·quãng đường); dùng khi không biết H."
+    },
+    {
+     "key": "depth_form",
+     "value": "h = k'·P·L",
+     "src": "nasa_bisson_1968_wear_modes",
+     "note": "Chia cho diện tích danh nghĩa: chiều sâu mòn h tỉ lệ áp suất tiếp xúc P và quãng trượt L — dùng để vẽ mặt mòn lõm dần đều."
+    },
+    {
+     "key": "validity_pressure_limit",
+     "value": 0.333,
+     "unit": "× độ cứng H",
+     "src": "nasa_bisson_1968_wear_modes",
+     "note": "Hệ số mòn gần như hằng tới khi áp suất trung bình ≈ 1/3 độ cứng lõm, sau đó tăng vọt (thí nghiệm thép 223 HB và ~430 HB)."
+    },
+    {
+     "key": "K_span_orders_of_magnitude",
+     "value": 5,
+     "unit": "bậc độ lớn",
+     "src": "aston_dunckley_1977_wear",
+     "note": "Theo Archard & Hirst, trích trong luận án Dunckley 1977."
+    },
+    {
+     "key": "K_severe_wear_typical",
+     "value": 0.001,
+     "src": "aston_dunckley_1977_wear",
+     "note": "≈ mỗi điểm bề mặt bị cọ ~1000 lần mới sinh một mảnh mòn."
+    },
+    {
+     "key": "K_mild_steel_on_mild_steel",
+     "value": 0.007,
+     "src": "wikipedia_wear_coefficient",
+     "note": "Tier 4 (Wikipedia, không ghi nguồn bảng; trùng bảng kinh điển Archard–Hirst 1956). Cần đối chiếu sách."
+    },
+    {
+     "key": "K_alpha_beta_brass",
+     "value": 0.0006,
+     "src": "wikipedia_wear_coefficient",
+     "note": "Tier 4."
+    },
+    {
+     "key": "K_hard_tool_steel",
+     "value": 0.00013,
+     "src": "wikipedia_wear_coefficient",
+     "note": "Tier 4."
+    },
+    {
+     "key": "K_PTFE",
+     "value": 2.5e-05,
+     "src": "wikipedia_wear_coefficient",
+     "note": "Tier 4."
+    },
+    {
+     "key": "K_polythene",
+     "value": 1.3e-07,
+     "src": "wikipedia_wear_coefficient",
+     "note": "Tier 4. Polythene thấp hơn thép mềm ~5 bậc — khớp với nhận định K trải 5 bậc."
+    },
+    {
+     "key": "mild_vs_severe_debris",
+     "value": "mòn nhẹ: mảnh oxit; mòn nặng: mảnh kim loại",
+     "src": "doitpoms_wear_intro",
+     "note": "Mòn nặng khi màng oxit bị xuyên, kim loại chạm kim loại; tải rất lớn → dính kẹt."
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Phóng to vùng tiếp xúc (cắt ngang hai bề mặt): mặt trên và dưới nhấp nhô răng cưa thưa, chỉ chạm ở vài đỉnh; gạch 45° khác chiều cho hai vật.",
+    "parts_order": [
+     "vật trên (trượt)",
+     "màng oxit/dầu (nếu có)",
+     "mấu nhấp nhô",
+     "mảnh mòn",
+     "vật dưới"
+    ],
+    "lod": {
+     "<80px": "hai khối chồng nhau, mũi tên trượt, vài chấm bụi",
+     "80-400px": "bề mặt răng cưa, 2–3 điểm chạm, mảnh mòn bay ra sau",
+     ">400px": "mấu bị xén dần, rãnh cào song song phương trượt, mảnh oxit (nâu) hoặc vảy kim loại (sáng)"
+    },
+    "motion": "Vật trên trượt đều; thể tích mảnh mòn tích luỹ tăng TUYẾN TÍNH theo quãng trượt và theo tải (gấp đôi tải → gấp đôi mòn); bề mặt hạ thấp đều h = k'·P·L.",
+    "colors": "thép xám lạnh, đồng thau vàng; mảnh oxit nâu đỏ/đen, mảnh kim loại xám sáng",
+    "pitfalls": [
+     "Không vẽ hai bề mặt phẳng tiếp xúc toàn phần — tiếp xúc thật chỉ ở đỉnh mấu",
+     "Mòn không phụ thuộc diện tích danh nghĩa trong mô hình này — đừng vẽ mặt rộng mòn chậm hơn",
+     "Mòn nặng và mòn nhẹ khác màu mảnh mòn (kim loại sáng vs oxit tối)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/failure/wear",
+    "core/failure/fretting",
+    "mechanical/component/plain_bearing",
+    "mechanical/component/rolling_bearing",
+    "core/law/hookes_law"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/fretting"
+   ],
+   "sources": [
+    "doitpoms_archard",
+    "doitpoms_wear_intro",
+    "stle_wear",
+    "nasa_bisson_1968_wear_modes",
+    "aston_dunckley_1977_wear",
+    "wikipedia_wear_coefficient"
+   ],
+   "tags": [
+    "mòn",
+    "hao mòn",
+    "mòn trượt",
+    "hệ số mòn",
+    "Archard",
+    "wear",
+    "sliding wear",
+    "wear coefficient",
+    "tribology",
+    "ma sát học"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/archimedes",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "nguyên lý Archimedes",
+    "en": "Archimedes' principle"
+   },
+   "summary": {
+    "vi": "Vật nhúng trong chất lỏng (hoặc khí) chịu lực đẩy hướng lên bằng trọng lượng phần chất lỏng bị vật chiếm chỗ: F_B = ρ_lỏng·g·V_chìm. Lực này là hiệu áp suất giữa mặt dưới (sâu hơn, áp suất lớn hơn) và mặt trên; vật nổi khi chìm vừa đủ để lực đẩy bằng trọng lượng.",
+    "en": "The upward buoyant force on an immersed body equals the weight of the fluid it displaces (F_B = ρ_fluid·g·V_displaced)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "F_B = ρ_lỏng·g·V_chìm",
+     "unit": "N",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "Trang NASA phát biểu bằng lời và minh hoạ bằng ví dụ số (ρ·g·V)."
+    },
+    {
+     "key": "g",
+     "value": 980,
+     "unit": "cm/s²",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "= 9,80 m/s²"
+    },
+    {
+     "key": "example_al_cube_weight",
+     "value": 2744,
+     "unit": "dyn",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "Khối nhôm 1 cm³, tỉ trọng 2,8"
+    },
+    {
+     "key": "example_al_cube_buoyancy",
+     "value": 980,
+     "unit": "dyn",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "Trong nước tỉ trọng 1,0"
+    },
+    {
+     "key": "example_al_cube_apparent_weight",
+     "value": 1764,
+     "unit": "dyn",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "= 2744 − 980; tức 1 − 1/2,8 ≈ 0,64 trọng lượng trong không khí"
+    },
+    {
+     "key": "weight_density_seawater",
+     "value": 64,
+     "unit": "lb/ft³",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "≈ 1025 kg/m³ (quy đổi)"
+    },
+    {
+     "key": "weight_density_fresh_water",
+     "value": 62,
+     "unit": "lb/ft³",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "nước bể bơi (≈ 62,4 thường dùng)"
+    },
+    {
+     "key": "weight_density_air_sea_level",
+     "value": 0.08,
+     "unit": "lb/ft³",
+     "src": "nasa_glenn_buoyancy_archimedes"
+    },
+    {
+     "key": "weight_density_iron",
+     "value": 480,
+     "unit": "lb/ft³",
+     "src": "nasa_glenn_buoyancy_archimedes"
+    },
+    {
+     "key": "weight_density_aluminium",
+     "value": 170,
+     "unit": "lb/ft³",
+     "src": "nasa_glenn_buoyancy_archimedes"
+    },
+    {
+     "key": "density_helium",
+     "value": 0.18,
+     "unit": "kg/m³",
+     "src": "nasa_glenn_buoyancy_archimedes",
+     "note": "số trong bài tập khinh khí cầu, so với không khí 1,30 kg/m³"
+    },
+    {
+     "key": "floating_fraction_submerged",
+     "value": "V_chìm/V = ρ_vật/ρ_lỏng",
+     "derived": true,
+     "note": "Từ cân bằng ρ_vật·g·V = ρ_lỏng·g·V_chìm (vật nổi đồng chất)."
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc bể/thân tàu: nước gạch ngang mảnh màu xanh, vật cắt gạch 45°; đường mặt nước nằm ngang.",
+    "parts_order": [
+     "mặt thoáng",
+     "chất lỏng",
+     "vật (phần nổi/phần chìm)",
+     "mũi tên áp suất"
+    ],
+    "lod": {
+     "<80px": "vật + mặt nước + một mũi tên lên",
+     "80-400px": "mũi tên áp suất bốn phía, mặt dưới dài hơn mặt trên; mũi tên trọng lực xuống ở trọng tâm",
+     ">400px": "tâm nổi (tâm phần chìm) và trọng tâm tách biệt; khối nước 'ma' bị chiếm chỗ vẽ nét đứt"
+    },
+    "motion": "Thả vật: chìm dần tới khi phần chìm đủ để lực đẩy = trọng lượng; chất thêm tải → chìm sâu thêm tuyến tính theo khối lượng (thành thẳng đứng). Mũi tên áp suất dài dần theo độ sâu (tuyến tính).",
+    "colors": "nước xanh trong; khí nóng trong khinh khí cầu cam, khí lạnh ngoài xanh (chỉ cho khí/nhiệt)",
+    "pitfalls": [
+     "Lực đẩy đặt tại tâm phần chìm, không phải trọng tâm vật",
+     "Lực đẩy phụ thuộc thể tích chìm, không phụ thuộc độ sâu khi vật đã chìm hẳn (chất lỏng không nén)",
+     "Tàu thép nổi vì vỏ rỗng chiếm chỗ nhiều nước, không phải vì thép nhẹ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/pascal_hydraulics",
+    "marine/system/ship_stability",
+    "marine/component/ballast_tank",
+    "marine/component/ship_hull"
+   ],
+   "failures": [
+    "marine/incident/capsizing"
+   ],
+   "sources": [
+    "nasa_glenn_buoyancy_archimedes"
+   ],
+   "tags": [
+    "lực đẩy",
+    "lực đẩy Archimedes",
+    "nổi",
+    "chìm",
+    "tỉ trọng",
+    "buoyancy",
+    "buoyant force",
+    "displacement",
+    "Archimedes"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/basquin_sn",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "đường cong mỏi S–N (Basquin)",
+    "en": "S–N curve (Basquin's law)"
+   },
+   "summary": {
+    "vi": "Đường S–N cho biết biên độ ứng suất xoay chiều càng lớn thì số chu kỳ tới khi gãy mỏi càng ít; trên trục log–log vùng mỏi chu kỳ cao gần như thẳng: σ_a = σ_f'·(2N)^b (Basquin). Thép có 'gối' — giới hạn mỏi ≈ 0,5 bền kéo từ khoảng 10⁶ chu kỳ; nhôm không có giới hạn mỏi.",
+    "en": "Basquin's law σa = σf'(2N)^b: higher stress amplitude, fewer cycles to failure; steels show an endurance limit near 0.5·UTS beyond ~10^6 cycles, aluminium alloys do not."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "σ_a = σ_f'·(2N_f)^b",
+     "src": "efunda_fatigue_strain_life",
+     "note": "σ_a biên độ ứng suất, 2N_f số nửa chu kỳ tới gãy, σ_f' hệ số bền mỏi ≈ ứng suất thật lúc đứt. Trang hiển thị công thức bằng ảnh; dạng chữ là dạng chuẩn suy từ định nghĩa biến."
+    },
+    {
+     "key": "fatigue_strength_exponent_b",
+     "range": [
+      -0.12,
+      -0.05
+     ],
+     "src": "efunda_fatigue_strain_life",
+     "note": "kim loại thông dụng"
+    },
+    {
+     "key": "fatigue_ductility_exponent_c",
+     "range": [
+      -0.7,
+      -0.5
+     ],
+     "src": "efunda_fatigue_strain_life",
+     "note": "Coffin–Manson, vùng mỏi chu kỳ thấp"
+    },
+    {
+     "key": "steel_endurance_limit_ratio",
+     "value": 0.5,
+     "unit": "× Sut",
+     "src": "wpi_me3320_fatigue_lect14",
+     "note": "Se' ≈ 0,5·Sut khi Sut ≤ 1400 MPa; chưa hiệu chỉnh bề mặt, kích thước, tải…"
+    },
+    {
+     "key": "steel_endurance_limit_cap",
+     "value": 700,
+     "unit": "MPa",
+     "src": "wpi_me3320_fatigue_lect14",
+     "note": "khi Sut > 1400 MPa"
+    },
+    {
+     "key": "steel_knee_cycles",
+     "value": 1000000.0,
+     "unit": "chu kỳ",
+     "src": "wpi_me3320_fatigue_lect14",
+     "note": "NASA TN D-3883 (1967) cũng định nghĩa giới hạn mỏi ở 10⁶ chu kỳ"
+    },
+    {
+     "key": "strength_at_1e3_cycles_bending",
+     "value": 0.9,
+     "unit": "× Sut",
+     "src": "wpi_me3320_fatigue_lect14",
+     "note": "0,75 khi kéo–nén dọc trục"
+    },
+    {
+     "key": "aluminium_fatigue_strength_5e8",
+     "value": 0.4,
+     "unit": "× Sut",
+     "src": "wpi_me3320_fatigue_lect14",
+     "note": "nhôm không có gối; lấy tại 5·10⁸ chu kỳ; trần 130 MPa. Slide trích bị lỗi một phần — số nhôm cần đối chiếu Norton ch.6"
+    },
+    {
+     "key": "aluminium_reference_cycles",
+     "value": 500000000.0,
+     "unit": "chu kỳ",
+     "src": "wpi_me3320_fatigue_lect14"
+    },
+    {
+     "key": "life_factor_when_stress_doubles",
+     "value": "N₂/N₁ = 2^(1/b); b = −0,1 → ≈ 1/1024",
+     "derived": true,
+     "note": "Từ Basquin: N ∝ σ_a^(1/b). Với b = −0,1, gấp đôi biên độ ứng suất → tuổi thọ giảm ~1000 lần."
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "Không cắt; biểu đồ log–log: trục ngang log N (10³–10⁹), trục đứng biên độ ứng suất (log). Có thể kèm hình mặt gãy mỏi (vỏ sò + beach marks).",
+    "parts_order": [
+     "trục và lưới log",
+     "đường thép (dốc rồi nằm ngang từ 10⁶)",
+     "đường nhôm (dốc mãi)",
+     "điểm thí nghiệm rải quanh đường"
+    ],
+    "lod": {
+     "<80px": "một đường dốc xuống rồi nằm ngang",
+     "80-400px": "hai đường thép/nhôm, đánh dấu 10³, 10⁶, 10⁸",
+     ">400px": "dải tán xạ điểm thí nghiệm, nhãn Se ≈ 0,5 Sut, mặt gãy mỏi với beach marks đồng tâm quanh điểm khởi nứt"
+    },
+    "motion": "Con trỏ chạy dọc đường S–N: nâng biên độ ứng suất một chút thì số chu kỳ nhảy lùi theo luỹ thừa (thang log). Chi tiết dao động: bộ đếm chu kỳ tăng, vết nứt mỏi lan từng nấc, mỗi lần dừng để lại một vòng beach mark.",
+    "colors": "đường thép xám đậm, đường nhôm xám bạc nhạt; vùng gãy cuối (quá tải) thô và sáng hơn vùng mỏi mịn",
+    "pitfalls": [
+     "Trục N luôn log; vẽ trục tuyến tính sẽ sai dạng đường",
+     "Nhôm không có đoạn nằm ngang",
+     "Beach marks đồng tâm quanh điểm KHỞI NỨT (thường ở bề mặt, góc lượn, lỗ), không quanh tâm trục"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/miner_rule",
+    "core/law/paris_law",
+    "core/law/stress_intensity",
+    "core/law/hookes_law"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/resonance_failure"
+   ],
+   "sources": [
+    "efunda_fatigue_strain_life",
+    "wpi_me3320_fatigue_lect14",
+    "libretexts_roylance_fatigue"
+   ],
+   "tags": [
+    "mỏi",
+    "mỏi kim loại",
+    "đường cong mỏi",
+    "giới hạn mỏi",
+    "S-N",
+    "Wöhler",
+    "Basquin",
+    "fatigue",
+    "endurance limit",
+    "fatigue life"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/bernoulli",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "phương trình Bernoulli",
+    "en": "Bernoulli's equation"
+   },
+   "summary": {
+    "vi": "Dọc một đường dòng của dòng chảy dừng, không nhớt, không nén được: p + ½ρV² = p_t = hằng số — tốc độ tăng thì áp suất tĩnh giảm. Đây là bảo toàn năng lượng cho chất lưu; dùng cho ống thu hẹp, ống Pitot, áp suất trên bề mặt cánh.",
+    "en": "Along a streamline of steady, inviscid, incompressible flow, static plus dynamic pressure (p + ½ρV²) is constant, so pressure falls where speed rises."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "p_s + ½·ρ·V² = p_t (hằng số dọc đường dòng)",
+     "unit": "Pa",
+     "src": "nasa_glenn_bernoulli"
+    },
+    {
+     "key": "dynamic_pressure",
+     "value": "q = ½·ρ·V²",
+     "unit": "Pa",
+     "src": "nasa_glenn_bernoulli",
+     "note": "cùng số hạng trong phương trình lực cản"
+    },
+    {
+     "key": "conditions",
+     "value": "không nhớt, không nén được, dừng, không cấp nhiệt/công, chênh cao nhỏ",
+     "src": "nasa_glenn_bernoulli",
+     "note": "Chênh cao lớn: thêm ρ·g·h. Dùng cho dòng siêu âm sẽ sai."
+    },
+    {
+     "key": "example_dynamic_pressure_30ms",
+     "value": 553,
+     "unit": "Pa",
+     "derived": true,
+     "note": "q = ½·1,23·30² ≈ 553 Pa (ρ không khí ≈ 1,23 kg/m³ suy từ p = ρRT ở 101 325 Pa, 15 °C — xem core/law/ideal_gas)."
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc ống Venturi: thành ống gạch 45°, dòng chảy để trắng với đường dòng; gắn các ống áp kế đứng.",
+    "parts_order": [
+     "thành ống",
+     "đường dòng",
+     "mũi tên vận tốc",
+     "cột áp kế"
+    ],
+    "lod": {
+     "<80px": "ống thắt + hai mũi tên dài ngắn",
+     "80-400px": "đường dòng dồn sát nhau ở chỗ hẹp, 3 cột áp kế: thấp nhất ở cổ",
+     ">400px": "ống Pitot: lỗ mũi đo p_t, lỗ thành đo p_s, chênh lệch cột chất lỏng = ½ρV²"
+    },
+    "motion": "Hạt lưu chất tăng tốc khi vào cổ hẹp, giảm tốc khi ra; cột áp kế hạ tại cổ đúng lúc vận tốc tăng (Δp = ½ρ(V₂² − V₁²)). Áp suất toàn phần (tổng) giữ nguyên.",
+    "colors": "chất lưu xanh nhạt; áp suất cao đậm hơn, áp suất thấp nhạt hơn (không dùng cam/xanh nhiệt)",
+    "pitfalls": [
+     "Không dùng giải thích 'quãng đường bằng nhau' cho lực nâng cánh — Bernoulli đúng nhưng hai hạt trên/dưới không gặp lại nhau ở mép sau",
+     "Chỉ đúng dọc một đường dòng; không áp cho dòng qua bơm/quạt (có cấp công)",
+     "Đường dòng dồn sát = vận tốc cao"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/conservation_of_mass_continuity",
+    "core/law/conservation_of_energy",
+    "core/law/drag_equation",
+    "core/law/lift_equation"
+   ],
+   "failures": [
+    "core/failure/cavitation"
+   ],
+   "sources": [
+    "nasa_glenn_bernoulli"
+   ],
+   "tags": [
+    "Bernoulli",
+    "áp suất động",
+    "áp suất tĩnh",
+    "ống Venturi",
+    "ống Pitot",
+    "dynamic pressure",
+    "static pressure",
+    "Venturi",
+    "Pitot tube"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/carnot_efficiency",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "hiệu suất Carnot",
+    "en": "Carnot efficiency"
+   },
+   "summary": {
+    "vi": "Không máy nhiệt nào chạy giữa nguồn nóng T_h và nguồn lạnh T_c (kelvin) có hiệu suất vượt η = 1 − T_c/T_h. Giới hạn đạt bởi chu trình thuận nghịch lý tưởng gồm hai quá trình đẳng nhiệt và hai đoạn nhiệt; máy thật thường chỉ đạt khoảng 0,7 lần giới hạn.",
+    "en": "The maximum efficiency of any heat engine between hot and cold reservoirs is η = 1 − Tc/Th (kelvin); real plants reach roughly 0.7 of it."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "η_C = 1 − T_c/T_h",
+     "src": "openstax_carnot_engine",
+     "note": "nhiệt độ bằng kelvin (hyperphysics_carnot cũng nhấn mạnh)"
+    },
+    {
+     "key": "cycle_steps",
+     "value": "giãn đẳng nhiệt (T_h) → giãn đoạn nhiệt → nén đẳng nhiệt (T_c) → nén đoạn nhiệt",
+     "src": "openstax_carnot_engine"
+    },
+    {
+     "key": "example_nuclear_Th",
+     "value": 573,
+     "unit": "K",
+     "src": "openstax_carnot_engine",
+     "note": "300 °C"
+    },
+    {
+     "key": "example_nuclear_Tc",
+     "value": 300,
+     "unit": "K",
+     "src": "openstax_carnot_engine",
+     "note": "27 °C"
+    },
+    {
+     "key": "example_nuclear_carnot",
+     "value": 0.476,
+     "src": "openstax_carnot_engine"
+    },
+    {
+     "key": "real_nuclear_plant_efficiency",
+     "value": 0.35,
+     "src": "openstax_carnot_engine",
+     "note": "điển hình"
+    },
+    {
+     "key": "real_fossil_plant_efficiency",
+     "value": 0.42,
+     "src": "openstax_carnot_engine",
+     "note": "than/dầu/khí, lò hơi nóng hơn"
+    },
+    {
+     "key": "real_to_carnot_ratio",
+     "value": 0.7,
+     "src": "openstax_carnot_engine",
+     "note": "máy thật ≈ 0,7 giới hạn Carnot"
+    },
+    {
+     "key": "carnot_power",
+     "value": "0 (truyền nhiệt đẳng nhiệt vô cùng chậm)",
+     "src": "hyperphysics_carnot"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "Sơ đồ khối: bể nóng trên, bể lạnh dưới, máy ở giữa; mũi tên Q_h vào (dày), W ra bên cạnh, Q_c xuống (vẫn dày). Kèm giản đồ p–V 4 đoạn.",
+    "parts_order": [
+     "bể nóng T_h",
+     "máy nhiệt",
+     "bể lạnh T_c",
+     "mũi tên Q_h, W, Q_c"
+    ],
+    "lod": {
+     "<80px": "hai khối nóng/lạnh + mũi tên",
+     "80-400px": "sơ đồ dòng năng lượng có bề rộng mũi tên tỉ lệ (Sankey)",
+     ">400px": "giản đồ p–V: hai đường đẳng nhiệt (thoải) + hai đường đoạn nhiệt (dốc hơn), vùng kín = công"
+    },
+    "motion": "Thanh trượt T_h tăng → phần W của mũi tên rộng ra theo 1 − T_c/T_h (không tuyến tính theo °C). Vòng p–V chạy theo chiều kim đồng hồ.",
+    "colors": "bể nóng cam, bể lạnh xanh (khí/nhiệt); máy kim loại xám",
+    "pitfalls": [
+     "Dùng °C trong công thức là sai (phải kelvin)",
+     "Mũi tên Q_c không bao giờ bằng 0 — luôn có nhiệt thải",
+     "Hiệu suất thực (35–42%) vẽ nhỏ hơn rõ rệt giới hạn Carnot"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/conservation_of_energy",
+    "core/law/ideal_gas",
+    "core/law/otto_cycle",
+    "core/law/adiabatic_compression"
+   ],
+   "failures": [],
+   "sources": [
+    "openstax_carnot_engine",
+    "hyperphysics_carnot"
+   ],
+   "tags": [
+    "Carnot",
+    "hiệu suất nhiệt",
+    "giới hạn hiệu suất",
+    "máy nhiệt",
+    "định luật 2 nhiệt động",
+    "heat engine",
+    "thermal efficiency",
+    "second law"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/compression_ratio",
+   "type": "law",
+   "name": {
+    "vi": "tỉ số nén",
+    "en": "compression ratio"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "CR = (Vd + Vc)/Vc. Ở mặt cắt 2D cùng bề ngang, khoảng hở ở ĐCT = hành trình/(CR − 1)."
+   },
+   "facts": [
+    {
+     "key": "formula",
+     "value": "CR = (Vd + Vc) / Vc",
+     "src": "compression_ratio"
+    },
+    {
+     "key": "clearance_height",
+     "value": "h_c = s / (CR − 1)",
+     "derived": true
+    },
+    {
+     "key": "na_gasoline_practical_limit",
+     "value": "≈ 11:1",
+     "src": "compression_ratio"
+    }
+   ],
+   "sources": [
+    "compression_ratio",
+    "nasa_otto_cycle"
+   ],
+   "related": [
+    "core/law/adiabatic_compression",
+    "automotive/mechanism/four_stroke_cycle"
+   ],
+   "tags": [
+    "xi lanh"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/law/conservation_of_energy",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "bảo toàn năng lượng (định luật 1 nhiệt động)",
+    "en": "conservation of energy (first law of thermodynamics)"
+   },
+   "summary": {
+    "vi": "Trong một hệ khảo sát, tổng năng lượng không đổi: năng lượng chỉ đổi dạng (nhiệt, công, nội năng, động năng…), không tự sinh hay mất. Với khí: Δe = q − w. Máy thật luôn có phần 'mất' thành nhiệt, nên phần có ích nhỏ hơn đầu vào.",
+    "en": "Energy in a closed domain is constant—only converted between forms; for a gas Δe = q − w. Real machines lose much of the input as heat."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "first_law",
+     "value": "e₂ − e₁ = q − w",
+     "unit": "J/kg",
+     "src": "nasa_glenn_first_law",
+     "note": "theo đơn vị khối lượng; w = w_sh + p₂v₂ − p₁v₁"
+    },
+    {
+     "key": "enthalpy_form",
+     "value": "h₂ − h₁ = q − w_sh; h = e + p·v",
+     "unit": "J/kg",
+     "src": "nasa_glenn_first_law"
+    },
+    {
+     "key": "engine_special_cases",
+     "value": "kỳ nén/kỳ nổ: q = 0; cháy: w_sh = 0",
+     "src": "nasa_glenn_first_law"
+    },
+    {
+     "key": "car_fuel_energy_to_wheels",
+     "range": [
+      0.12,
+      0.3
+     ],
+     "src": "fueleconomy_energy",
+     "note": "xe xăng, tuỳ chu trình lái; số có thể đổi theo năm"
+    },
+    {
+     "key": "example_winch_input",
+     "value": 2300,
+     "unit": "W",
+     "src": "openstax_electric_power",
+     "note": "tời DC 20 A × 115 V"
+    },
+    {
+     "key": "example_winch_lift_power",
+     "value": 1633,
+     "unit": "W",
+     "src": "openstax_electric_power",
+     "note": "nâng 4900 N ở 0,33 m/s"
+    },
+    {
+     "key": "example_winch_heat",
+     "value": 667,
+     "unit": "W",
+     "src": "openstax_electric_power",
+     "note": "phần còn lại thành nhiệt (2300 − 1633)"
+    },
+    {
+     "key": "mechanical_heat_equivalence",
+     "value": "Joule chứng minh cơ năng, điện năng, nhiệt là một dạng và chuyển đổi được",
+     "src": "britannica_joules_law"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "Sơ đồ Sankey: một băng đầu vào tách thành các nhánh; bề rộng băng tỉ lệ công suất.",
+    "parts_order": [
+     "nguồn năng lượng",
+     "bộ biến đổi (máy)",
+     "nhánh có ích",
+     "nhánh nhiệt thải"
+    ],
+    "lod": {
+     "<80px": "một mũi tên vào, hai mũi tên ra (có ích / nhiệt)",
+     "80-400px": "Sankey 3–5 nhánh với % ",
+     ">400px": "Sankey chi tiết như xe xăng: tổn thất động cơ, truyền động, phụ tải, tới bánh"
+    },
+    "motion": "Các 'hạt năng lượng' chảy trong băng; tổng số hạt ở đầu vào luôn bằng tổng ở mọi đầu ra (không hạt nào biến mất).",
+    "colors": "nhánh nhiệt thải cam, nhánh có ích màu trung tính/xanh lá; không dùng xanh lam cho nhánh có ích để tránh lẫn 'lạnh'",
+    "pitfalls": [
+     "Tổng các nhánh phải bằng đầu vào",
+     "Không vẽ máy chuyển động vĩnh cửu",
+     "Nhiệt thải thường là nhánh lớn nhất trong máy nhiệt"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/carnot_efficiency",
+    "core/law/bernoulli",
+    "core/law/joule_heating",
+    "core/law/otto_cycle",
+    "automotive/system/vehicle_energy_losses"
+   ],
+   "failures": [],
+   "sources": [
+    "nasa_glenn_first_law",
+    "fueleconomy_energy",
+    "openstax_electric_power",
+    "britannica_joules_law"
+   ],
+   "tags": [
+    "bảo toàn năng lượng",
+    "định luật 1",
+    "nhiệt động lực học",
+    "tổn thất năng lượng",
+    "Sankey",
+    "conservation of energy",
+    "first law",
+    "energy balance"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/conservation_of_mass_continuity",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "phương trình liên tục (bảo toàn khối lượng)",
+    "en": "continuity equation (conservation of mass)"
+   },
+   "summary": {
+    "vi": "Khối lượng không tự sinh hay mất trong dòng chảy dừng, nên lưu lượng khối ρ·A·V như nhau ở mọi tiết diện của ống. Với chất lỏng (ρ không đổi), A·V không đổi: chỗ hẹp chảy nhanh, chỗ rộng chảy chậm.",
+    "en": "In steady flow, mass flow rate ρ·A·V is the same at every cross-section; for incompressible flow A·V is constant, so flow speeds up where the duct narrows."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "ṁ = ρ·A·V = hằng số",
+     "unit": "kg/s",
+     "src": "nasa_glenn_conservation_of_mass"
+    },
+    {
+     "key": "incompressible_form",
+     "value": "A₁·V₁ = A₂·V₂",
+     "unit": "m³/s",
+     "src": "nasa_glenn_conservation_of_mass",
+     "note": "khi ρ không đổi"
+    },
+    {
+     "key": "example_half_area",
+     "value": 2,
+     "unit": "× vận tốc",
+     "src": "nasa_glenn_conservation_of_mass",
+     "note": "tiết diện còn một nửa → vận tốc gấp đôi"
+    },
+    {
+     "key": "half_diameter_speed_factor",
+     "value": 4,
+     "unit": "× vận tốc",
+     "derived": true,
+     "note": "A ∝ d², nên đường kính còn ½ → A còn ¼ → V gấp 4."
+    },
+    {
+     "key": "compressible_limit",
+     "value": "tốc độ tiến gần tốc độ âm thanh → ρ thay đổi, phải dùng dạng nén được",
+     "src": "nasa_glenn_conservation_of_mass"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "Cắt dọc ống thay đổi tiết diện; thành gạch 45°; lòng ống trắng/xanh nhạt với các 'gói' chất lỏng.",
+    "parts_order": [
+     "thành ống",
+     "gói chất lỏng",
+     "mũi tên vận tốc"
+    ],
+    "lod": {
+     "<80px": "ống thắt, mũi tên dài ở cổ",
+     "80-400px": "các gói cùng thể tích: ở chỗ hẹp kéo dài theo trục",
+     ">400px": "nhãn A₁, V₁, A₂, V₂; đường dòng dồn khít ở chỗ hẹp"
+    },
+    "motion": "Các gói chất lỏng có thể tích bằng nhau; khi vào chỗ hẹp, gói thon dài ra và tịnh tiến nhanh hơn đúng theo tỉ lệ A₁/A₂; số gói đi qua mỗi tiết diện mỗi giây như nhau.",
+    "colors": "nước xanh trong; khí không tô màu nhiệt trừ khi có đổi nhiệt",
+    "pitfalls": [
+     "Đường kính giảm một nửa thì vận tốc tăng 4 lần, không phải 2",
+     "Không vẽ chất lỏng 'dồn ứ' trước chỗ hẹp trong dòng dừng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/bernoulli",
+    "core/law/drag_equation",
+    "chemical_process/component/piping"
+   ],
+   "failures": [],
+   "sources": [
+    "nasa_glenn_conservation_of_mass"
+   ],
+   "tags": [
+    "phương trình liên tục",
+    "bảo toàn khối lượng",
+    "lưu lượng",
+    "ống thắt",
+    "continuity equation",
+    "mass flow rate",
+    "conservation of mass",
+    "flow rate"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/drag_equation",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "phương trình lực cản",
+    "en": "drag equation"
+   },
+   "summary": {
+    "vi": "Lực cản khí động/thuỷ động D = Cd·½ρV²·A: tỉ lệ khối lượng riêng chất lưu, bình phương vận tốc và diện tích tham chiếu; Cd gom ảnh hưởng hình dạng, độ nhớt, tính nén và gần như luôn đo trong hầm gió. Vì công suất để thắng lực cản là D·V nên tăng tốc độ tốn năng lượng theo luỹ thừa ba.",
+    "en": "Drag D = Cd·½ρV²·A; drag coefficient Cd lumps shape, viscosity and compressibility effects and is measured experimentally."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "D = Cd·ρ·V²·A/2",
+     "unit": "N",
+     "src": "nasa_glenn_drag_equation"
+    },
+    {
+     "key": "reference_area",
+     "value": "tuỳ chọn (đón gió, bề mặt, diện tích cánh); phải ghi rõ, đổi A thì đổi Cd",
+     "src": "nasa_glenn_drag_equation"
+    },
+    {
+     "key": "Cd_flat_plate",
+     "value": 1.28,
+     "src": "nasa_glenn_shape_drag",
+     "note": "tấm phẳng vuông góc dòng, hầm gió tốc độ thấp, diện tích đón gió"
+    },
+    {
+     "key": "Cd_wedge_prism",
+     "value": 1.14,
+     "src": "nasa_glenn_shape_drag"
+    },
+    {
+     "key": "Cd_sphere",
+     "range": [
+      0.07,
+      0.5
+     ],
+     "src": "nasa_glenn_shape_drag",
+     "note": "tuỳ số Reynolds"
+    },
+    {
+     "key": "Cd_bullet",
+     "value": 0.295,
+     "src": "nasa_glenn_shape_drag"
+    },
+    {
+     "key": "Cd_airfoil",
+     "value": 0.045,
+     "src": "nasa_glenn_shape_drag",
+     "note": "profin cánh điển hình"
+    },
+    {
+     "key": "Cd_model_rocket",
+     "value": 0.75,
+     "src": "nasa_glenn_shape_drag",
+     "note": "theo diện tích mặt cắt ngang"
+    },
+    {
+     "key": "power_to_overcome_drag",
+     "value": "P = D·V ∝ V³",
+     "unit": "W",
+     "derived": true,
+     "note": "Từ D ∝ V²: gấp đôi tốc độ → lực cản ×4, công suất ×8."
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "Không cắt; nhìn ngang vật trong dòng, đường dòng bao quanh, vùng xoáy phía sau.",
+    "parts_order": [
+     "vật",
+     "đường dòng",
+     "vết xoáy (wake)",
+     "mũi tên lực cản"
+    ],
+    "lod": {
+     "<80px": "vật + một mũi tên ngược chiều chuyển động",
+     "80-400px": "đường dòng tách khỏi vật, vùng xoáy sau vật rộng/hẹp theo hình dạng",
+     ">400px": "so sánh tấm phẳng (Cd 1,28, xoáy rộng) với profin (0,045, wake mảnh)"
+    },
+    "motion": "Tăng tốc độ: mũi tên lực cản dài theo V² (gấp đôi tốc độ → dài gấp 4); vết xoáy dao động/bong theo nhịp.",
+    "colors": "đường dòng trắng/xám nhạt trên nền; không dùng cam/xanh trừ khi có nhiệt",
+    "pitfalls": [
+     "Mũi tên lực cản song song và ngược chiều vận tốc tương đối, không vuông góc",
+     "Vật thuôn có wake rất hẹp; vật cùn có wake rộng gần bằng bề ngang vật",
+     "Không so sánh Cd khi diện tích tham chiếu khác nhau"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/bernoulli",
+    "core/law/lift_equation",
+    "core/law/conservation_of_mass_continuity",
+    "core/law/newton_second_law"
+   ],
+   "failures": [
+    "civil/incident/aeroelastic_flutter"
+   ],
+   "sources": [
+    "nasa_glenn_drag_equation",
+    "nasa_glenn_shape_drag"
+   ],
+   "tags": [
+    "lực cản",
+    "lực cản không khí",
+    "hệ số cản",
+    "Cd",
+    "khí động học",
+    "drag",
+    "drag coefficient",
+    "air resistance",
+    "aerodynamics"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/euler_buckling",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "oằn Euler",
+    "en": "Euler buckling"
+   },
+   "summary": {
+    "vi": "Thanh mảnh chịu nén dọc trục đột ngột cong ngang (oằn) khi tải vượt P_cr = π²EI/(K·L)², dù ứng suất còn dưới giới hạn chảy. Tải tới hạn phụ thuộc độ cứng E, mô-men quán tính nhỏ nhất I và chiều dài hiệu dụng K·L (do liên kết hai đầu), không phụ thuộc độ bền vật liệu; cột ngắn thì chảy trước khi oằn.",
+    "en": "A slender column under axial compression buckles sideways at P_cr = π²EI/(KL)², set by stiffness, minimum second moment of area and end conditions, not by strength."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "P_cr = π²·E·I/(K·L)²",
+     "unit": "N",
+     "src": "uw_me354_columns",
+     "note": "I là mô-men quán tính nhỏ nhất của tiết diện"
+    },
+    {
+     "key": "K_pinned_pinned",
+     "value": 1.0,
+     "src": "uw_me354_columns"
+    },
+    {
+     "key": "K_fixed_free",
+     "value": 2.0,
+     "src": "uw_me354_columns",
+     "note": "cột công-xôn: P_cr = π²EI/(4L²)"
+    },
+    {
+     "key": "K_fixed_pinned",
+     "value": 0.7,
+     "src": "uw_me354_columns",
+     "note": "P_cr = 2,046·π²EI/L² → K ≈ 0,699"
+    },
+    {
+     "key": "K_fixed_fixed",
+     "value": 0.5,
+     "src": "uw_me354_columns",
+     "note": "P_cr = 4π²EI/L²"
+    },
+    {
+     "key": "critical_stress",
+     "value": "σ_cr = π²·E/(L_e/k)², k = √(I/A)",
+     "unit": "Pa",
+     "src": "uw_me354_columns",
+     "note": "L_e/k là độ mảnh"
+    },
+    {
+     "key": "euler_validity",
+     "value": "L_e/k > π·√(2E/σ_o)",
+     "src": "uw_me354_columns",
+     "note": "dưới mức này dùng parabol Johnson; tài liệu có chỗ ghi π√(E/σ_o) — không nhất quán, chọn dạng 2E khớp parabol"
+    },
+    {
+     "key": "independent_of_strength",
+     "value": "P_cr không phụ thuộc độ bền vật liệu",
+     "src": "uw_me354_columns"
+    },
+    {
+     "key": "fixed_fixed_vs_pinned",
+     "value": 4,
+     "unit": "× P_cr",
+     "derived": true,
+     "note": "K 0,5 so với 1,0 → (1/0,5)² = 4."
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "Không cần cắt; kèm hình tiết diện nhỏ chỉ trục yếu (I nhỏ nhất).",
+    "parts_order": [
+     "gối/ngàm hai đầu",
+     "thanh",
+     "mũi tên tải dọc trục",
+     "đường biến dạng"
+    ],
+    "lod": {
+     "<80px": "thanh thẳng → thanh cong một nửa sóng",
+     "80-400px": "bốn kiểu liên kết cạnh nhau với dạng oằn tương ứng",
+     ">400px": "điểm uốn (nét đứt) và chiều dài hiệu dụng K·L ghi kích thước"
+    },
+    "motion": "Tải tăng chậm, thanh vẫn thẳng; tới P_cr thanh bật cong ngang đột ngột (mất ổn định, không phải cong dần tuyến tính). Dạng oằn: khớp–khớp nửa sóng sin; ngàm–tự do một phần tư sóng; ngàm–ngàm sóng đủ có hai điểm uốn ở L/4.",
+    "colors": "thép xám; tô vùng nén đỏ nhạt chỉ nếu cần chú thích ứng suất (không dùng cam/xanh nhiệt)",
+    "pitfalls": [
+     "Thanh oằn về phía trục yếu (cạnh mỏng), không theo hướng ngẫu nhiên",
+     "Đầu ngàm giữ tiếp tuyến thẳng đứng — đường cong phải vào ngàm vuông góc",
+     "Cột ngắn mập không oằn kiểu Euler mà bị nén bẹp/chảy"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/hookes_law",
+    "core/law/stress_intensity",
+    "civil/structure/truss_bridge",
+    "civil/structure/high_rise"
+   ],
+   "failures": [
+    "core/failure/buckling"
+   ],
+   "sources": [
+    "uw_me354_columns"
+   ],
+   "tags": [
+    "oằn",
+    "mất ổn định",
+    "cột chịu nén",
+    "tải tới hạn",
+    "độ mảnh",
+    "buckling",
+    "Euler buckling",
+    "critical load",
+    "slenderness ratio",
+    "column"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/faraday_induction",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật cảm ứng Faraday",
+    "en": "Faraday's law of induction"
+   },
+   "summary": {
+    "vi": "Từ thông qua một cuộn dây biến thiên thì sinh ra suất điện động ε = −N·dΦ/dt. Dấu trừ (định luật Lenz) nghĩa là dòng cảm ứng tạo từ trường chống lại sự thay đổi. Đây là nguyên lý của máy phát, máy biến áp, bếp từ và phanh điện từ.",
+    "en": "A changing magnetic flux through a coil induces an emf ε = −N·dΦ/dt; Lenz's law gives the opposing direction."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "ε = −N·dΦ_m/dt",
+     "unit": "V",
+     "src": "openstax_faraday"
+    },
+    {
+     "key": "flux",
+     "value": "Φ_m = ∫B·n̂ dA; 1 Wb = 1 T·m²",
+     "unit": "Wb",
+     "src": "openstax_faraday"
+    },
+    {
+     "key": "lenz",
+     "value": "từ trường cảm ứng chống lại sự thay đổi từ thông",
+     "src": "hyperphysics_faraday"
+    },
+    {
+     "key": "ways_to_change_flux",
+     "value": "đổi B; đưa nam châm lại gần/ra xa; đưa cuộn vào/ra từ trường; quay cuộn",
+     "src": "hyperphysics_faraday"
+    },
+    {
+     "key": "example_emf",
+     "value": 0.5,
+     "unit": "V",
+     "src": "openstax_faraday",
+     "note": "200 vòng, cạnh 0,25 m, dB/dt = 0,040 T/s"
+    },
+    {
+     "key": "example_current",
+     "value": 0.1,
+     "unit": "A",
+     "src": "openstax_faraday",
+     "note": "qua 5,0 Ω"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "Cuộn dây cắt dọc thể hiện các vòng (chấm/chéo cho chiều dòng); lõi sắt gạch 45°.",
+    "parts_order": [
+     "nam châm/lõi",
+     "đường sức từ",
+     "cuộn dây",
+     "dây ra",
+     "đồng hồ/bóng đèn"
+    ],
+    "lod": {
+     "<80px": "nam châm + cuộn + kim đồng hồ lệch",
+     "80-400px": "đường sức xuyên cuộn, mũi tên dòng cảm ứng theo Lenz",
+     ">400px": "số vòng N đếm được, ký hiệu ⊙/⊗ chiều dòng trong mặt cắt"
+    },
+    "motion": "Nam châm đưa vào: kim lệch một phía; đứng yên: kim về 0; rút ra: kim lệch ngược. Suất điện động tỉ lệ TỐC ĐỘ thay đổi, không phải độ lớn từ trường. Cuộn quay đều trong từ trường → điện áp hình sin.",
+    "colors": "dây đồng màu đồng; nam châm cực N đỏ, S xanh/xám (quy ước, không phải màu nhiệt); lõi thép xám",
+    "pitfalls": [
+     "Không có điện khi nam châm đứng yên trong cuộn",
+     "Chiều dòng cảm ứng phải tạo cực cùng tên đối diện nam châm đang tiến lại (đẩy)",
+     "Đường sức từ khép kín từ N sang S bên ngoài"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/lorentz_force",
+    "core/law/ohms_law",
+    "core/law/joule_heating",
+    "electrical_power/machine/synchronous_generator",
+    "electrical_power/component/transformer"
+   ],
+   "failures": [],
+   "sources": [
+    "openstax_faraday",
+    "hyperphysics_faraday"
+   ],
+   "tags": [
+    "cảm ứng điện từ",
+    "Faraday",
+    "Lenz",
+    "suất điện động",
+    "từ thông",
+    "máy phát điện",
+    "induction",
+    "emf",
+    "magnetic flux",
+    "generator"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/fourier_conduction",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật dẫn nhiệt Fourier",
+    "en": "Fourier's law of heat conduction"
+   },
+   "summary": {
+    "vi": "Dòng nhiệt dẫn qua vật tỉ lệ hệ số dẫn nhiệt k, diện tích A và gradient nhiệt độ: q = k·A·ΔT/d với vách dày d. Kim loại dẫn nhiệt tốt (đồng ~390 W/m·K), vật liệu xốp chứa khí dẫn kém (bông khoáng ~0,04), nên vách mỏng bằng kim loại truyền nhiệt nhanh hơn vách cách nhiệt hàng nghìn lần.",
+    "en": "Conductive heat flow is proportional to conductivity, area and temperature gradient: q = k·A·ΔT/d."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "Q/t = k·A·(T_nóng − T_lạnh)/d",
+     "unit": "W",
+     "src": "hyperphysics_heat_conduction"
+    },
+    {
+     "key": "k_copper",
+     "value": 390,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity_metals",
+     "note": "đồng điện phân ETP, 0–25 °C"
+    },
+    {
+     "key": "k_aluminium",
+     "value": 236,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity_metals",
+     "note": "nhôm nguyên chất 0 °C; trang vật liệu chung dùng 215 trong ví dụ"
+    },
+    {
+     "key": "k_brass",
+     "value": 111,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity_metals",
+     "note": "70Cu/30Zn, 20 °C"
+    },
+    {
+     "key": "k_cast_iron",
+     "value": 52,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity_metals",
+     "note": "20 °C"
+    },
+    {
+     "key": "k_carbon_steel",
+     "value": 43,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity_metals",
+     "note": "1% C, 20 °C"
+    },
+    {
+     "key": "k_stainless_304",
+     "value": 14.4,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity_metals",
+     "note": "20 °C"
+    },
+    {
+     "key": "k_glass",
+     "value": 1.05,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity"
+    },
+    {
+     "key": "k_dense_concrete",
+     "range": [
+      1.0,
+      1.8
+     ],
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity"
+    },
+    {
+     "key": "k_water",
+     "value": 0.606,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity"
+    },
+    {
+     "key": "k_softwood",
+     "value": 0.12,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity"
+    },
+    {
+     "key": "k_mineral_wool",
+     "value": 0.04,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity"
+    },
+    {
+     "key": "k_eps_foam",
+     "value": 0.03,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity"
+    },
+    {
+     "key": "k_air",
+     "value": 0.0262,
+     "unit": "W/(m·K)",
+     "src": "engtoolbox_thermal_conductivity",
+     "note": "25 °C"
+    },
+    {
+     "key": "copper_vs_stainless",
+     "value": 27,
+     "unit": "×",
+     "derived": true,
+     "note": "390/14,4 ≈ 27: cùng vách, đồng truyền nhiệt gấp ~27 lần inox."
+    }
+   ],
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "Cắt ngang vách: mặt nóng bên trái, mặt lạnh bên phải; vật liệu gạch theo quy ước (kim loại 45°, cách nhiệt gợn sóng).",
+    "parts_order": [
+     "môi trường nóng",
+     "vách (có thể nhiều lớp)",
+     "môi trường lạnh",
+     "mũi tên dòng nhiệt"
+    ],
+    "lod": {
+     "<80px": "tấm + mũi tên nhiệt từ cam sang xanh",
+     "80-400px": "dải màu gradient cam→xanh trong vách; mũi tên q dày/mảnh theo k",
+     ">400px": "vách nhiều lớp: biểu đồ nhiệt độ gãy khúc, đoạn dốc nhất nằm ở lớp cách nhiệt"
+    },
+    "motion": "Nhiệt lan từ mặt nóng; ở trạng thái dừng, nhiệt độ giảm TUYẾN TÍNH qua một lớp đồng chất. Tăng gấp đôi bề dày → dòng nhiệt còn một nửa.",
+    "colors": "nóng=cam, lạnh=xanh (cho nhiệt); vách giữ màu vật liệu (đồng, thép, gạch, bông vàng)",
+    "pitfalls": [
+     "Gradient nhiệt dốc nhất ở lớp dẫn kém nhất, không phải lớp kim loại",
+     "Không vẽ nhiệt chảy từ lạnh sang nóng",
+     "Kim loại sờ thấy 'lạnh hơn' gỗ cùng nhiệt độ vì k lớn — không phải vì lạnh hơn"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/newton_cooling",
+    "core/law/stefan_boltzmann",
+    "core/law/thermal_expansion",
+    "core/law/joule_heating"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/thermal_shock"
+   ],
+   "sources": [
+    "hyperphysics_heat_conduction",
+    "engtoolbox_thermal_conductivity",
+    "engtoolbox_thermal_conductivity_metals"
+   ],
+   "tags": [
+    "dẫn nhiệt",
+    "hệ số dẫn nhiệt",
+    "cách nhiệt",
+    "truyền nhiệt",
+    "Fourier",
+    "heat conduction",
+    "thermal conductivity",
+    "insulation",
+    "heat transfer"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/gear_ratio",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "tỉ số truyền",
+    "en": "gear ratio"
+   },
+   "summary": {
+    "vi": "Hai bánh răng ăn khớp có vòng lăn tiếp xúc, nên vận tốc dài bằng nhau: tốc độ quay tỉ lệ nghịch số răng (ω_ra/ω_vào = z_vào/z_ra), còn mô-men tỉ lệ thuận (bỏ qua ma sát, công suất τ·ω không đổi). Hệ nhiều cấp có tỉ số tổng bằng tích các cấp; bánh trung gian chỉ đổi chiều quay.",
+    "en": "Meshing gears share pitch-line speed, so speed ratio is the inverse of tooth ratio and torque scales the other way; multi-stage ratios multiply and idlers only reverse direction."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "speed_ratio",
+     "value": "ω_ra/ω_vào = r_vào/r_ra = z_vào/z_ra",
+     "src": "ucsd_gear_ratios"
+    },
+    {
+     "key": "torque_ratio",
+     "value": "τ_ra/τ_vào = z_ra/z_vào (lý tưởng)",
+     "src": "ucsd_gear_ratios",
+     "note": "τ·ω vào = τ·ω ra khi bỏ qua ma sát"
+    },
+    {
+     "key": "compound_train",
+     "value": "i_tổng = ∏ z_bị dẫn / ∏ z_dẫn",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "ví dụ 16, 38, 92 răng → 5,747:1"
+    },
+    {
+     "key": "idler_effect",
+     "value": "không đổi tỉ số; số bánh thẳng nối tiếp lẻ → cùng chiều, chẵn → ngược chiều",
+     "src": "wpi_rbe1001_transmissions"
+    },
+    {
+     "key": "efficiency_spur_mesh",
+     "range": [
+      0.95,
+      0.98
+     ],
+     "src": "wpi_rbe1001_transmissions"
+    },
+    {
+     "key": "efficiency_worm",
+     "range": [
+      0.25,
+      0.75
+     ],
+     "src": "wpi_rbe1001_transmissions"
+    },
+    {
+     "key": "worm_ratio_max",
+     "value": 300,
+     "unit": ":1",
+     "src": "wpi_rbe1001_transmissions",
+     "note": "tỉ số = số răng bánh vít / số đầu mối vít"
+    },
+    {
+     "key": "practical_single_stage_max",
+     "value": 10,
+     "unit": ":1",
+     "src": "uark_gearing_systems",
+     "note": "trên ~1:10 thường chuyển sang hệ nhiều cấp (gợi ý, không phải tiêu chuẩn)"
+    },
+    {
+     "key": "example_in_out",
+     "value": "1800 vg/ph·10 N·m → 60 vg/ph·300 N·m (1:30, 1885 W)",
+     "src": "uark_gearing_systems",
+     "note": "hai cấp 20→100 (1:5) và 20→120 (1:6)"
+    },
+    {
+     "key": "loss_range_drives",
+     "range": [
+      0.05,
+      0.8
+     ],
+     "src": "ucsd_gear_ratios",
+     "note": "tổn hao từ đai phẳng (~5%) tới hộp số nhiều cấp (tới 80%)"
+    },
+    {
+     "key": "module_from_example",
+     "value": 2,
+     "unit": "mm",
+     "derived": true,
+     "note": "m = d/z = 40 mm / 20 răng (ví dụ uark_gearing_systems)."
+    },
+    {
+     "key": "center_distance",
+     "value": "a = m·(z₁ + z₂)/2",
+     "unit": "mm",
+     "derived": true,
+     "note": "Kiểm với ví dụ: 2·(20+600)/2 = 620 mm, khớp số trong uark_gearing_systems."
+    }
+   ],
+   "proportions": {
+    "diameter_ratio_equals_tooth_ratio": {
+     "default": 1.0,
+     "unit": "d₂/d₁ ÷ z₂/z₁",
+     "derived": true,
+     "basis": "industry_range",
+     "note": "Cùng mô-đun nên d = m·z: tỉ lệ đường kính vòng lăn đúng bằng tỉ lệ số răng (=1 khi chia cho nhau). Dùng để vẽ: chọn z rồi d = m·z."
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "Nhìn dọc trục (front) thấy vòng lăn tiếp xúc; mặt cắt qua trục cho hộp số: bánh răng gạch 45°, trục không gạch khi cắt dọc.",
+    "parts_order": [
+     "vỏ hộp",
+     "trục",
+     "ổ",
+     "bánh dẫn",
+     "bánh bị dẫn",
+     "vòng lăn (nét chấm gạch)"
+    ],
+    "lod": {
+     "<80px": "hai đĩa tròn tiếp xúc, mũi tên chiều quay ngược nhau",
+     "80-400px": "đủ số răng đúng tỉ lệ đường kính, vòng lăn tiếp tuyến",
+     ">400px": "biên dạng thân khai, mô-đun đồng nhất giữa hai bánh, khe hở chân răng"
+    },
+    "motion": "Hai bánh ngoài quay ngược chiều; bánh nhỏ z₁ quay z₂/z₁ vòng cho mỗi vòng bánh lớn; một răng ra khớp đúng lúc răng kế vào khớp (không trượt, không xuyên). Bánh trung gian đổi chiều, không đổi tốc độ cuối.",
+    "colors": "thép xám; bánh vít đồng thau/đồng thanh; dầu nâu trong suốt nếu cắt hộp",
+    "pitfalls": [
+     "Hai bánh ăn khớp phải cùng mô-đun (răng cùng cỡ) — đường kính tỉ lệ đúng với số răng",
+     "Khoảng cách tâm = tổng bán kính vòng lăn; vẽ chồng hoặc hở là sai",
+     "Tốc độ góc vẽ trong animation phải đúng tỉ lệ z, nếu không răng sẽ 'trượt' xuyên nhau",
+     "Bánh răng trong (vành răng) quay CÙNG chiều bánh nhỏ"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/torque_power",
+    "mechanical/mechanism/gear_train",
+    "mechanical/mechanism/planetary_gear",
+    "mechanical/mechanism/belt_chain_drive",
+    "automotive/system/transmission",
+    "robotics_control/component/harmonic_drive"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "ucsd_gear_ratios",
+    "wpi_rbe1001_transmissions",
+    "uark_gearing_systems"
+   ],
+   "tags": [
+    "tỉ số truyền",
+    "bánh răng",
+    "hộp số",
+    "giảm tốc",
+    "bánh răng trung gian",
+    "trục vít bánh vít",
+    "gear ratio",
+    "gear train",
+    "speed reduction",
+    "idler gear",
+    "worm gear"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/hookes_law",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật Hooke",
+    "en": "Hooke's law"
+   },
+   "summary": {
+    "vi": "Trong miền đàn hồi, ứng suất tỉ lệ biến dạng: σ = E·ε (E mô-đun Young); với lò xo hay thanh, lực tỉ lệ độ giãn F = k·x. Bỏ tải thì vật trở về hình dạng ban đầu; vượt giới hạn chảy thì quan hệ tuyến tính không còn đúng và để lại biến dạng dư.",
+    "en": "Within the elastic range stress is proportional to strain (σ = E·ε), or force to extension (F = k·x); beyond yield the linear relation fails."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "σ = E·ε",
+     "unit": "Pa",
+     "src": "hyperphysics_elastic_moduli",
+     "note": "đúng khi ứng suất dưới giới hạn chảy"
+    },
+    {
+     "key": "spring_form",
+     "value": "F = k·x, với thanh k = E·A/L",
+     "unit": "N",
+     "derived": true,
+     "note": "Từ σ = F/A, ε = x/L thay vào σ = E·ε."
+    },
+    {
+     "key": "E_structural_steel",
+     "value": 200,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli",
+     "note": "ASTM A36"
+    },
+    {
+     "key": "E_aluminium",
+     "value": 70,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli"
+    },
+    {
+     "key": "E_glass",
+     "value": 65,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli"
+    },
+    {
+     "key": "E_high_strength_concrete",
+     "value": 30,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli"
+    },
+    {
+     "key": "E_douglas_fir",
+     "value": 13,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli"
+    },
+    {
+     "key": "E_bone_compression",
+     "value": 9,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli"
+    },
+    {
+     "key": "E_polystyrene",
+     "value": 3,
+     "unit": "GPa",
+     "src": "hyperphysics_elastic_moduli"
+    },
+    {
+     "key": "steel_vs_aluminium_stretch",
+     "value": 2.9,
+     "unit": "×",
+     "derived": true,
+     "note": "Cùng kích thước và tải: nhôm giãn gấp 200/70 ≈ 2,9 lần thép."
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "Không cần cắt; kèm biểu đồ σ–ε (đoạn thẳng đàn hồi rồi cong khi chảy).",
+    "parts_order": [
+     "giá treo",
+     "lò xo/thanh",
+     "tải",
+     "thước đo độ giãn"
+    ],
+    "lod": {
+     "<80px": "lò xo + quả nặng, giãn thêm khi thêm nặng",
+     "80-400px": "thước đo: mỗi quả nặng thêm một nấc bằng nhau",
+     ">400px": "biểu đồ σ–ε kèm: đoạn thẳng độ dốc E, điểm chảy, biến dạng dư khi bỏ tải"
+    },
+    "motion": "Thêm từng quả nặng bằng nhau → độ giãn tăng các bước bằng nhau (tuyến tính); bỏ tải → về đúng chiều dài cũ. Lò xo dao động quanh vị trí cân bằng (điều hoà) nếu buông.",
+    "colors": "thép lò xo xám xanh đậm; quả nặng gang đen xám",
+    "pitfalls": [
+     "Biến dạng kim loại thật rất nhỏ (thép ở 200 MPa chỉ giãn 0,1%) — cần phóng đại và ghi chú phóng đại",
+     "Lò xo bị kéo quá giới hạn không co lại đủ",
+     "Các vòng lò xo cách đều khi giãn"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/euler_buckling",
+    "core/law/basquin_sn",
+    "core/law/resonance",
+    "core/law/thermal_expansion",
+    "mechanical/component/spring"
+   ],
+   "failures": [
+    "core/failure/ductile_overload"
+   ],
+   "sources": [
+    "hyperphysics_elastic_moduli"
+   ],
+   "tags": [
+    "định luật Hooke",
+    "đàn hồi",
+    "mô-đun Young",
+    "độ cứng lò xo",
+    "ứng suất",
+    "biến dạng",
+    "Hooke's law",
+    "Young's modulus",
+    "elasticity",
+    "spring constant"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/ideal_gas",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "phương trình khí lý tưởng",
+    "en": "ideal gas law"
+   },
+   "summary": {
+    "vi": "Áp suất, thể tích và nhiệt độ tuyệt đối của khí liên hệ qua pV = nRT (hay p = ρRT theo khối lượng riêng). Nén khí ở nhiệt độ không đổi thì áp suất tăng; đốt nóng trong thể tích kín thì áp suất tăng theo nhiệt độ kelvin. Đúng tốt cho không khí ở điều kiện thường; sai lệch khi khí rất đặc hoặc gần hoá lỏng.",
+    "en": "pV = nRT (or p = ρRT) relates pressure, volume and absolute temperature of a gas."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "p·V = n·R·T; p = ρ·R_riêng·T",
+     "src": "nasa_glenn_ideal_gas",
+     "note": "T tuyệt đối (K)"
+    },
+    {
+     "key": "R_universal",
+     "value": 8.314462618,
+     "unit": "J/(mol·K)",
+     "src": "nist_teqp_gas_constant",
+     "note": "= N_A·k_B, chính xác theo SI 2019"
+    },
+    {
+     "key": "R_air",
+     "value": 286,
+     "unit": "J/(kg·K)",
+     "src": "nasa_glenn_ideal_gas",
+     "note": "NASA ghi 0,286 kJ/(kg·K); nhiều tài liệu dùng 287"
+    },
+    {
+     "key": "absolute_temperature",
+     "value": "phải dùng K hoặc °R, không dùng °C/°F",
+     "src": "nasa_glenn_ideal_gas"
+    },
+    {
+     "key": "air_density_sea_level_15C",
+     "value": 1.23,
+     "unit": "kg/m³",
+     "derived": true,
+     "note": "ρ = p/(R·T) = 101325/(286·288,15) ≈ 1,23 (với R = 287 → 1,225)."
+    },
+    {
+     "key": "molar_volume_0C_1atm",
+     "value": 22.4,
+     "unit": "L/mol",
+     "derived": true,
+     "note": "V = R·T/p = 8,314·273,15/101325 ≈ 0,0224 m³."
+    }
+   ],
+   "draw": {
+    "views": [
+     "section"
+    ],
+    "section": "Cắt dọc xi lanh–piston hoặc bình kín: thành gạch 45°, khí bên trong là các chấm phân tử.",
+    "parts_order": [
+     "thành bình/xi lanh",
+     "piston",
+     "phân tử khí",
+     "đồng hồ áp suất, nhiệt kế"
+    ],
+    "lod": {
+     "<80px": "xi lanh + piston + đồng hồ áp",
+     "80-400px": "chấm phân tử, mật độ chấm tăng khi nén",
+     ">400px": "giản đồ p–V kèm: đường đẳng nhiệt hyperbol"
+    },
+    "motion": "Nén piston (T giữ nguyên): mật độ chấm tăng, kim áp suất tăng tỉ lệ nghịch thể tích (½ V → 2 p). Đốt nóng bình kín: chấm chạy nhanh hơn, màu chuyển xanh→cam, áp suất tăng tỉ lệ T(K).",
+    "colors": "nóng=cam, lạnh=xanh chỉ cho khí/nhiệt; thành xi lanh gang/thép xám",
+    "pitfalls": [
+     "Gấp đôi nhiệt độ °C (20→40 °C) KHÔNG gấp đôi áp suất — chỉ tăng ~7%",
+     "Phân tử phân bố đều khắp bình, không dồn đáy",
+     "Nén nhanh (đoạn nhiệt) làm khí nóng lên — khác nén đẳng nhiệt"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/adiabatic_compression",
+    "core/law/compression_ratio",
+    "core/law/otto_cycle",
+    "core/law/carnot_efficiency",
+    "core/law/conservation_of_energy"
+   ],
+   "failures": [
+    "hvac_thermal/incident/boiler_explosion",
+    "chemical_process/incident/bleve"
+   ],
+   "sources": [
+    "nasa_glenn_ideal_gas",
+    "nist_teqp_gas_constant"
+   ],
+   "tags": [
+    "khí lý tưởng",
+    "pV=nRT",
+    "phương trình trạng thái",
+    "hằng số khí",
+    "áp suất khí",
+    "ideal gas",
+    "equation of state",
+    "gas constant",
+    "Boyle",
+    "Charles"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/joule_heating",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "hiệu ứng Joule (tỏa nhiệt điện trở)",
+    "en": "Joule heating (Joule's first law)"
+   },
+   "summary": {
+    "vi": "Dòng điện qua vật dẫn có điện trở sinh nhiệt với công suất P = I²R = V²/R: điện tử được điện trường tăng tốc rồi va chạm với mạng tinh thể, trao năng lượng thành dao động nhiệt. Vì tỉ lệ bình phương dòng, lưới điện truyền tải ở điện áp cao để giảm dòng và giảm tổn hao; cũng là nguyên lý của bếp điện, cầu chì, bóng đèn sợi đốt.",
+    "en": "Current through a resistance dissipates heat at P = I²R = V²/R; because losses scale with I², power is transmitted at high voltage."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "P = I²·R = V²/R",
+     "unit": "W",
+     "src": "openstax_electric_power",
+     "note": "P = I·V cho mọi thiết bị"
+    },
+    {
+     "key": "discovered",
+     "value": "J. P. Joule, 1840",
+     "src": "britannica_joules_law"
+    },
+    {
+     "key": "mechanism",
+     "value": "điện tử va chạm ion mạng → thế năng điện thành nhiệt",
+     "src": "openstax_electric_power"
+    },
+    {
+     "key": "example_bulb_double_voltage",
+     "value": "bóng 25 W ở gấp đôi điện áp → ~100 W và cháy",
+     "src": "openstax_electric_power"
+    },
+    {
+     "key": "us_td_losses",
+     "value": 0.05,
+     "src": "eia_td_losses",
+     "note": "trung bình 2018–2022; gồm cả tổn hao khác ngoài I²R"
+    },
+    {
+     "key": "loss_vs_voltage",
+     "value": "cùng công suất, điện áp ×10 → dòng ÷10 → tổn hao I²R ÷100",
+     "derived": true,
+     "note": "Từ P_truyền = V·I và P_tổn = I²R."
+    },
+    {
+     "key": "current_double_heat",
+     "value": 4,
+     "unit": "× nhiệt",
+     "derived": true,
+     "note": "I gấp đôi → I² gấp 4."
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "Cắt ngang dây dẫn: lõi đồng (không gạch hoặc gạch kim loại), lớp cách điện bao ngoài.",
+    "parts_order": [
+     "cách điện",
+     "lõi dẫn",
+     "điện tử (chấm)",
+     "ion mạng (lưới)"
+    ],
+    "lod": {
+     "<80px": "dây đỏ rực/ phát sáng, sóng nhiệt bốc lên",
+     "80-400px": "dây chuyển màu theo dòng: tối → đỏ thẫm → cam → vàng",
+     ">400px": "phóng to mạng: điện tử chạy giật cục va vào ion, ion rung mạnh dần"
+    },
+    "motion": "Tăng dòng: độ sáng/nhiệt tăng theo bình phương (gấp đôi dòng → 4 lần nhiệt). Điện tử trôi chậm theo một chiều, dao động nhiệt của ion tăng.",
+    "colors": "lõi đồng màu đồng; vật nóng phát sáng đỏ thẫm→cam→vàng theo nhiệt độ; khí nóng quanh dây cam nhạt",
+    "pitfalls": [
+     "Gấp đôi dòng không phải gấp đôi nhiệt mà gấp 4",
+     "Dây nối điện trở thấp nóng ít, phần tử điện trở cao (sợi đốt, dây mayso) nóng nhiều khi mắc nối tiếp",
+     "Điện tử không 'cháy' — nhiệt sinh ở toàn khối dây"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/law/ohms_law",
+    "core/law/conservation_of_energy",
+    "core/law/fourier_conduction",
+    "core/law/faraday_induction"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/electrical_short",
+    "core/failure/insulation_breakdown",
+    "electrical_power/incident/transformer_fire"
+   ],
+   "sources": [
+    "openstax_electric_power",
+    "britannica_joules_law",
+    "eia_td_losses"
+   ],
+   "tags": [
+    "hiệu ứng Joule",
+    "tỏa nhiệt",
+    "I²R",
+    "tổn hao điện",
+    "nhiệt điện trở",
+    "dây mayso",
+    "Joule heating",
+    "resistive heating",
+    "ohmic heating",
+    "I2R loss"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "core/law/lift_equation",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "phương trình lực nâng",
+    "en": "lift equation"
+   },
+   "summary": {
+    "vi": "L = Cl·(ρV²/2)·A: lực nâng tỉ lệ khối lượng riêng không khí, bình phương vận tốc, diện tích cánh và hệ số nâng Cl. Cl gom ảnh hưởng của hình dạng, góc tấn, độ nhớt, độ nén; tăng gần tuyến tính theo góc tấn đến khoảng ±10° rồi thất tốc.",
+    "en": "L = Cl·(ρV²/2)·A; the lift coefficient captures shape, angle of attack, viscosity and compressibility, rising almost linearly with angle until stall."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "L = Cl · ρ · V² / 2 · A",
+     "note": "L lực nâng (N), ρ khối lượng riêng khí (kg/m³), V vận tốc (m/s), A diện tích cánh (m²), Cl không thứ nguyên",
+     "src": "nasa_glenn_lift_equation"
+    },
+    {
+     "key": "dynamic_pressure",
+     "value": "q = ρ·V²/2",
+     "unit": "Pa",
+     "note": "cùng số hạng trong phương trình Bernoulli",
+     "src": "nasa_glenn_lift_equation"
+    },
+    {
+     "key": "lift_coefficient_definition",
+     "value": "Cl = 2L / (ρ·V²·A)",
+     "note": "đo trong hầm gió rồi dùng dự báo; cánh 3D có Cl nhỏ hơn tiết diện 2D do xoáy đầu cánh",
+     "src": "nasa_glenn_lift_coefficient"
+    },
+    {
+     "key": "linear_range_angle_of_attack",
+     "range": [
+      -10,
+      10
+     ],
+     "unit": "deg",
+     "note": "lực nâng gần tuyến tính với góc tấn trong dải này",
+     "src": "nasa_glenn_inclination_lift"
+    },
+    {
+     "key": "thin_airfoil_slope",
+     "value": 6.283,
+     "unit": "1/rad",
+     "note": "Cl ≈ 2π·α (α radian), cánh mỏng dưới âm",
+     "src": "nasa_glenn_inclination_lift"
+    },
+    {
+     "key": "thin_airfoil_slope_per_degree",
+     "value": 0.11,
+     "unit": "1/deg",
+     "derived": true,
+     "note": "2π/57,3 ≈ 0,11 mỗi độ"
+    },
+    {
+     "key": "stall_example",
+     "value": "ở 20° cánh trong hình đã thất tốc, ở 10° chưa",
+     "note": "góc thất tốc phải đo thực nghiệm, không có giá trị chung",
+     "src": "nasa_glenn_inclination_lift"
+    },
+    {
+     "key": "compressibility_negligible_below",
+     "value": 89,
+     "unit": "m/s",
+     "derived": true,
+     "note": "trang nêu ~200 dặm/giờ; 200 × 0,447 ≈ 89 m/s. Nhanh hơn phải khớp số Mach",
+     "src": "nasa_glenn_lift_coefficient"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "tiết diện cánh (airfoil) cắt ngang sải cánh; không gạch, tô đặc hoặc viền dày",
+    "parts_order": [
+     "dòng khí tới",
+     "tiết diện cánh",
+     "mũi tên lực nâng L vuông góc dòng tới",
+     "mũi tên lực cản D song song dòng tới"
+    ],
+    "lod": {
+     "<80px": "cánh một nét cong, một mũi tên L hướng lên",
+     "80-400px": "tiết diện cánh, đường dòng uốn xuống phía sau (downwash), L và D",
+     ">400px": "phân bố áp suất (mặt trên thấp = xanh, mặt dưới cao), góc tấn ghi rõ, tách dòng khi thất tốc"
+    },
+    "motion": "độ dài mũi tên L ∝ V²: vận tốc gấp đôi → mũi tên dài gấp bốn; tăng góc tấn → L tăng tuyến tính đến ~10° rồi dòng tách ở mặt trên và L sụt đột ngột",
+    "colors": "không khí trong suốt, đường dòng xám mảnh; vùng áp thấp xanh nhạt, áp cao cam nhạt chỉ khi giải thích áp suất; cánh nhôm xám bạc",
+    "pitfalls": [
+     "vẽ L thẳng đứng theo trọng lực thay vì vuông góc với dòng tới",
+     "giải thích bằng 'thời gian đi bằng nhau' ở hai mặt cánh (sai)",
+     "cho L tăng mãi theo góc tấn, quên thất tốc",
+     "để L tỉ lệ bậc nhất với V"
+    ]
+   },
+   "related": [
+    "core/law/drag_equation",
+    "core/law/bernoulli",
+    "core/law/newton_second_law",
+    "aerospace/component/wing",
+    "aerospace/component/flaps_slats"
+   ],
+   "failures": [
+    "aerospace/incident/icing"
+   ],
+   "sources": [
+    "nasa_glenn_lift_equation",
+    "nasa_glenn_lift_coefficient",
+    "nasa_glenn_inclination_lift"
+   ],
+   "tags": [
+    "lực nâng",
+    "lift",
+    "cánh máy bay",
+    "góc tấn",
+    "angle of attack",
+    "thất tốc",
+    "stall",
+    "hệ số nâng",
+    "áp suất động",
+    "dynamic pressure"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/lorentz_force",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "lực Lorentz",
+    "en": "Lorentz force"
+   },
+   "summary": {
+    "vi": "Điện tích chuyển động trong từ trường chịu lực F = q·v×B, vuông góc cả vận tốc và từ trường; dây dẫn mang dòng chịu F = I·L×B. Đây là nguyên lý của động cơ điện, loa, bơm điện từ; cùng với lực điện qE tạo thành lực Lorentz đầy đủ.",
+    "en": "A moving charge feels F = q·v×B and a current-carrying wire F = I·L×B, perpendicular to both; the basis of motors and loudspeakers."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula_full",
+     "value": "F = q·E + q·v×B",
+     "note": "trang gọi đây là luật lực Lorentz, định nghĩa cả E và B (công thức hiển thị dạng ảnh)",
+     "src": "hyperphysics_magnetic_force"
+    },
+    {
+     "key": "formula_charge",
+     "value": "F = q·v×B; |F| = q·v·B·sinθ",
+     "note": "bằng 0 nếu điện tích đứng yên hoặc chạy song song B (HyperPhysics)",
+     "src": "gatech_physicsbook_magnetic_force"
+    },
+    {
+     "key": "formula_wire",
+     "value": "F = I·L×B; |F| = B·I·L·sinθ",
+     "src": "gatech_physicsbook_magnetic_force"
+    },
+    {
+     "key": "cyclotron_radius",
+     "value": "r = m·v/(|q|·B)",
+     "note": "hạt chạy tròn trong B đều; có thành phần dọc B thì thành xoắn ốc",
+     "src": "gatech_physicsbook_magnetic_force"
+    },
+    {
+     "key": "tesla_definition",
+     "value": "1 T = 1 N/(A·m) = 10000 G",
+     "src": "hyperphysics_magnetic_force"
+    },
+    {
+     "key": "earth_field_surface",
+     "value": 5e-05,
+     "unit": "T",
+     "note": "cỡ nửa gauss",
+     "src": "hyperphysics_magnetic_force"
+    },
+    {
+     "key": "elementary_charge",
+     "value": 1.602176634e-19,
+     "unit": "C",
+     "note": "chính xác theo SI 2019",
+     "src": "nist_codata_2022_constants"
+    },
+    {
+     "key": "example_wire_force",
+     "value": 100,
+     "unit": "N",
+     "derived": true,
+     "note": "dây 1 m, 100 A, B = 1 T vuông góc: F = BIL = 100 N"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "top",
+     "section"
+    ],
+    "section": "mặt cắt dây dẫn: chấm (dòng đi ra) hoặc dấu × (dòng đi vào) trong vòng tròn",
+    "parts_order": [
+     "nam châm N–S",
+     "đường sức B",
+     "dây dẫn / điện tích",
+     "mũi tên I hoặc v",
+     "mũi tên F"
+    ],
+    "lod": {
+     "<80px": "dây giữa hai cực, một mũi tên F",
+     "80-400px": "ba mũi tên vuông góc nhau I, B, F theo quy tắc bàn tay phải",
+     ">400px": "đường sức cong quanh dây cộng với từ trường ngoài: phía dày đặc đẩy dây sang phía thưa"
+    },
+    "motion": "lực luôn vuông góc v nên chỉ bẻ hướng, không đổi tốc: hạt đi cung tròn bán kính r = mv/(qB); dây bị đẩy ngang; đảo dòng thì lực đảo chiều",
+    "colors": "cực N đỏ, cực S xanh dương (quy ước phổ thông); dây đồng màu đồng; mũi tên F đậm nhất",
+    "pitfalls": [
+     "vẽ lực dọc theo đường sức từ (sai, phải vuông góc)",
+     "vẽ hạt tăng tốc do lực từ",
+     "dùng tay trái cho điện tích dương / quên đảo chiều với electron",
+     "vẽ lực lên dây song song B (khi đó F = 0)"
+    ]
+   },
+   "related": [
+    "core/law/faraday_induction",
+    "core/law/ohms_law",
+    "electrical_power/machine/dc_motor",
+    "electrical_power/machine/induction_motor",
+    "biomedical/machine/mri_scanner"
+   ],
+   "sources": [
+    "hyperphysics_magnetic_force",
+    "gatech_physicsbook_magnetic_force",
+    "nist_codata_2022_constants"
+   ],
+   "tags": [
+    "lực Lorentz",
+    "lực từ",
+    "Lorentz force",
+    "quy tắc bàn tay phải",
+    "right-hand rule",
+    "động cơ điện",
+    "tesla",
+    "từ trường",
+    "F = BIL"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/miner_rule",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "quy tắc Palmgren–Miner (cộng dồn hư hại tuyến tính)",
+    "en": "Palmgren–Miner rule (Miner's rule)"
+   },
+   "summary": {
+    "vi": "Cộng dồn hư hại mỏi từ nhiều mức tải: mỗi mức ứng suất đóng góp tỉ số chu kỳ n/N (n số chu kỳ đã chịu, N số chu kỳ đến hỏng ở mức đó lấy từ đường S–N); tổng D = Σ nᵢ/Nᵢ đạt 1 thì dự báo hỏng. Quy tắc bỏ qua thứ tự tải; thực nghiệm cho tổng nhỏ hơn 1 khi tải cao đến trước tải thấp và lớn hơn 1 khi ngược lại, nên D = 1 chỉ là ước lượng. Dùng trong thiết kế tuổi thọ an toàn (safe life) cho máy bay, trực thăng.",
+    "en": "Linear fatigue damage summation D = Σ nᵢ/Nᵢ using S–N data; failure predicted when D reaches 1, ignoring load sequence (high-then-low gives sum < 1, low-then-high > 1)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "D = Σ nᵢ / Nᵢ",
+     "src": "nasa_ntrs_tm102757_palmgren_miner",
+     "note": "nᵢ số chu kỳ đã chịu ở mức ứng suất i; Nᵢ số chu kỳ đến hỏng ở mức đó, lấy từ đường S–N (xem core/law/basquin_sn) ở cùng tỉ số ứng suất R sau hiệu chỉnh Goodman"
+    },
+    {
+     "key": "failure_criterion",
+     "value": 1,
+     "unit": "",
+     "src": "nasa_ntrs_tm102757_palmgren_miner",
+     "note": "giả định hỏng mỏi khi tổng n/N của mọi mức tải bằng 1"
+    },
+    {
+     "key": "fatigue_life_of_spectrum",
+     "value": "Tuổi thọ = [1 / Σ(nᵢ/Nᵢ)] × số chu kỳ mỗi lượt phổ tải",
+     "src": "nasa_ntrs_tm102757_palmgren_miner",
+     "note": "Σ tính cho một lượt phổ tải"
+    },
+    {
+     "key": "damage_line_slope_angle",
+     "value": 45,
+     "unit": "°",
+     "src": "nasa_ntrs_tm87325_cumulative_damage",
+     "note": "khi chuẩn hoá theo tuổi thọ, hư hại D tăng theo đường thẳng 45° từ 0 đến D = 1 tại n/N = 1"
+    },
+    {
+     "key": "sequence_effect",
+     "value": "tải cao trước, thấp sau: tổng n/N < 1 (thiên về không an toàn); thấp trước, cao sau: tổng > 1",
+     "src": "nasa_ntrs_tm87325_cumulative_damage",
+     "note": "quy tắc tuyến tính coi như không phụ thuộc thứ tự"
+    },
+    {
+     "key": "six_nines_reliability",
+     "value": "xác suất hỏng một phần triệu (độ tin cậy 'sáu số chín')",
+     "src": "nasa_ntrs_tm102757_palmgren_miner",
+     "note": "yêu cầu Quân đội Mỹ cho rôto; ví dụ bối cảnh dùng P–M trong safe life"
+    },
+    {
+     "key": "origin",
+     "value": "Palmgren đề xuất đầu tiên; Langer và Miner đề xuất độc lập sau đó",
+     "src": "nasa_ntrs_tm87325_cumulative_damage"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không áp dụng; thể hiện bằng đồ thị",
+    "parts_order": [
+     "đường S–N log–log",
+     "các khối tải nᵢ ở mỗi mức ứng suất",
+     "thanh đo hư hại D từ 0 đến 1",
+     "chi tiết song song với vết nứt lớn dần"
+    ],
+    "lod": {
+     "<80px": "thanh tiến độ D đầy dần",
+     "80-400px": "đồ thị S–N với 2–3 mức ứng suất và phần đóng góp n/N cộng vào thanh D",
+     ">400px": "thêm biểu đồ phổ tải (histogram), thanh D hai phiên bản cao–thấp và thấp–cao để thấy lệch khỏi 1, vết nứt lớn dần trên chi tiết song song"
+    },
+    "motion": "thanh D tăng theo từng khối tải; khối ứng suất cao làm D nhảy nhanh dù ít chu kỳ (n/N lớn vì N nhỏ); đủ D = 1 thì chi tiết hỏng",
+    "colors": "thanh D chuyển từ xanh lá sang cam rồi đỏ khi gần 1",
+    "pitfalls": [
+     "vẽ hư hại như vết nứt nhìn thấy ngay từ đầu (phần lớn tuổi thọ chưa có vết nứt thấy được)",
+     "coi D = 1 là ngưỡng chính xác (thực nghiệm lệch quanh 1 theo thứ tự tải)",
+     "cộng ứng suất thay vì cộng tỉ số chu kỳ n/N",
+     "quên hiệu chỉnh Goodman khi tải có ứng suất trung bình khác với thử nghiệm S–N"
+    ]
+   },
+   "related": [
+    "core/law/basquin_sn",
+    "core/law/paris_law",
+    "core/law/stress_intensity"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "nasa_ntrs_tm102757_palmgren_miner",
+    "nasa_ntrs_tm87325_cumulative_damage"
+   ],
+   "tags": [
+    "quy tắc Miner",
+    "Miner's rule",
+    "Palmgren-Miner",
+    "cộng dồn hư hại",
+    "cumulative damage",
+    "mỏi",
+    "fatigue",
+    "S-N",
+    "safe life",
+    "tuổi thọ an toàn"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "core/law/newton_cooling",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật làm nguội Newton (truyền nhiệt đối lưu)",
+    "en": "Newton's law of cooling"
+   },
+   "summary": {
+    "vi": "Dòng nhiệt đối lưu q = h·A·(T − T∞) tỉ lệ chênh nhiệt bề mặt – chất lưu và hệ số truyền nhiệt h. Vật nhỏ, dẫn nhiệt tốt (số Biot ≪ 1) nguội theo hàm mũ với hằng số thời gian τ = ρVc/(hA).",
+    "en": "Convective heat flow q = h·A·ΔT; a small, well-conducting body cools exponentially with time constant τ = ρVc/(hA)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "q = h·A·(Ts − T∞)",
+     "unit": "W",
+     "note": "h W/(m²·K), A m², ΔT K",
+     "src": "engineeringtoolbox_convective_heat_transfer"
+    },
+    {
+     "key": "h_free_convection_gas",
+     "range": [
+      2,
+      25
+     ],
+     "unit": "W/(m²·K)",
+     "note": "Incropera; Engineering ToolBox ghi rộng hơn 0,5–1000 → chọn Incropera",
+     "src": "mtu_typical_heat_transfer_coefficients"
+    },
+    {
+     "key": "h_free_convection_liquid",
+     "range": [
+      50,
+      1000
+     ],
+     "unit": "W/(m²·K)",
+     "src": "mtu_typical_heat_transfer_coefficients"
+    },
+    {
+     "key": "h_forced_convection_gas",
+     "range": [
+      25,
+      250
+     ],
+     "unit": "W/(m²·K)",
+     "note": "Engineering ToolBox: 10–1000",
+     "src": "mtu_typical_heat_transfer_coefficients"
+    },
+    {
+     "key": "h_forced_convection_liquid",
+     "range": [
+      100,
+      20000
+     ],
+     "unit": "W/(m²·K)",
+     "note": "Engineering ToolBox: 50–10 000",
+     "src": "mtu_typical_heat_transfer_coefficients"
+    },
+    {
+     "key": "h_boiling_condensation",
+     "range": [
+      2500,
+      100000
+     ],
+     "unit": "W/(m²·K)",
+     "src": "mtu_typical_heat_transfer_coefficients"
+    },
+    {
+     "key": "transient_solution",
+     "value": "(T − T∞)/(Ti − T∞) = exp(−t/τ)",
+     "src": "mit_unified_transient_cooling"
+    },
+    {
+     "key": "time_constant",
+     "value": "τ = ρ·V·c / (h·A)",
+     "unit": "s",
+     "src": "mit_unified_transient_cooling"
+    },
+    {
+     "key": "validity",
+     "value": "Bi = h·L/k ≪ 1",
+     "note": "nhiệt độ bên trong vật coi như đồng đều",
+     "src": "mit_unified_transient_cooling"
+    },
+    {
+     "key": "remaining_fraction_after_tau",
+     "value": 0.37,
+     "derived": true,
+     "note": "e^−1 ≈ 0,37; sau 3τ còn e^−3 ≈ 0,05"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "mặt cắt vật nóng với lớp biên chất lưu mỏng quanh bề mặt",
+    "parts_order": [
+     "chất lưu xung quanh",
+     "lớp biên",
+     "bề mặt vật",
+     "lõi vật"
+    ],
+    "lod": {
+     "<80px": "vật đổi màu cam → xám dần",
+     "80-400px": "mũi tên nhiệt từ bề mặt ra chất lưu, dày hơn khi có quạt/nước chảy",
+     ">400px": "đồ thị T(t) hàm mũ kèm vạch τ, 3τ"
+    },
+    "motion": "nhiệt độ giảm nhanh lúc đầu rồi chậm dần (hàm mũ), tiệm cận nhiệt độ môi trường, không bao giờ xuống dưới; thổi gió/nhúng nước làm τ ngắn lại hàng chục lần",
+    "colors": "nóng = cam/đỏ, môi trường lạnh = xanh; chỉ tô cho khí/nhiệt, kim loại giữ màu vật liệu",
+    "pitfalls": [
+     "vẽ nhiệt độ giảm tuyến tính theo thời gian",
+     "cho vật nguội xuống dưới nhiệt độ môi trường",
+     "nhầm h của không khí tĩnh (vài chục) với nước chảy (hàng nghìn)"
+    ]
+   },
+   "related": [
+    "core/law/fourier_conduction",
+    "core/law/stefan_boltzmann",
+    "automotive/component/radiator",
+    "chemical_process/component/heat_exchanger",
+    "hvac_thermal/component/cooling_tower"
+   ],
+   "failures": [
+    "core/failure/overheating",
+    "core/failure/thermal_shock"
+   ],
+   "sources": [
+    "engineeringtoolbox_convective_heat_transfer",
+    "mtu_typical_heat_transfer_coefficients",
+    "mit_unified_transient_cooling"
+   ],
+   "tags": [
+    "làm nguội Newton",
+    "Newton's law of cooling",
+    "đối lưu",
+    "convection",
+    "hệ số truyền nhiệt",
+    "heat transfer coefficient",
+    "tản nhiệt",
+    "hằng số thời gian"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/newton_second_law",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật II Newton",
+    "en": "Newton's second law"
+   },
+   "summary": {
+    "vi": "Lực tổng bằng tốc độ biến thiên động lượng, F = d(mv)/dt; khi khối lượng không đổi F = m·a. Là phương trình vectơ, áp dụng từng phương; cơ sở để tính mọi chuyển động trong cảnh (xe tăng tốc, piston, máy bay).",
+    "en": "Net force equals rate of change of momentum; for constant mass F = m·a, a vector equation applied per component."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula_momentum",
+     "value": "F = d(m·v)/dt",
+     "src": "nasa_glenn_newton2"
+    },
+    {
+     "key": "formula_constant_mass",
+     "value": "F = m·a",
+     "note": "F N, m kg, a m/s²; chỉ đúng khi m không đổi (tên lửa mất khối lượng phải dùng dạng động lượng)",
+     "src": "nasa_glenn_newton2"
+    },
+    {
+     "key": "finite_difference",
+     "value": "F = m·(v1 − v0)/(t1 − t0)",
+     "src": "nasa_glenn_newton2"
+    },
+    {
+     "key": "vector_nature",
+     "value": "lực, vận tốc, gia tốc, động lượng là vectơ; viết riêng cho từng phương",
+     "src": "nasa_glenn_newton2"
+    },
+    {
+     "key": "published",
+     "value": "Principia, 1686",
+     "src": "nasa_glenn_newton2"
+    },
+    {
+     "key": "standard_gravity",
+     "value": 9.80665,
+     "unit": "m/s²",
+     "note": "giá trị chuẩn, chính xác",
+     "src": "nist_codata_2022_constants"
+    },
+    {
+     "key": "weight_of_1kg",
+     "value": 9.80665,
+     "unit": "N",
+     "derived": true,
+     "note": "W = m·g với m = 1 kg"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không áp dụng; sơ đồ vật tự do (free-body diagram)",
+    "parts_order": [
+     "vật",
+     "các mũi tên lực riêng",
+     "mũi tên lực tổng",
+     "mũi tên gia tốc (khác màu)"
+    ],
+    "lod": {
+     "<80px": "một mũi tên lực, vật chuyển động",
+     "80-400px": "sơ đồ vật tự do: trọng lực, phản lực, lực kéo, ma sát",
+     ">400px": "thêm vectơ gia tốc và các thành phần x/y"
+    },
+    "motion": "gia tốc cùng hướng lực tổng, tỉ lệ thuận lực, tỉ lệ nghịch khối lượng: lực không đổi → vận tốc tăng đều (khoảng cách giữa các khung hình tăng dần); hết lực tổng → chuyển động thẳng đều, không dừng lại",
+    "colors": "mũi tên lực một màu đậm, mũi tên gia tốc màu khác, không dùng cam/xanh nhiệt",
+    "pitfalls": [
+     "vẽ vật dừng lại ngay khi hết lực đẩy (bỏ qua quán tính)",
+     "vẽ gia tốc theo hướng vận tốc thay vì hướng lực tổng",
+     "vật nặng và nhẹ cùng gia tốc dưới cùng lực đẩy"
+    ]
+   },
+   "related": [
+    "core/law/torque_power",
+    "core/law/conservation_of_energy",
+    "core/law/lift_equation",
+    "core/law/drag_equation",
+    "core/law/pascal_hydraulics"
+   ],
+   "sources": [
+    "nasa_glenn_newton2",
+    "nist_codata_2022_constants"
+   ],
+   "tags": [
+    "định luật II Newton",
+    "Newton's second law",
+    "F = ma",
+    "gia tốc",
+    "acceleration",
+    "động lượng",
+    "momentum",
+    "lực",
+    "quán tính"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/ohms_law",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật Ohm",
+    "en": "Ohm's law"
+   },
+   "summary": {
+    "vi": "U = I·R: với vật dẫn có điện trở không đổi, dòng điện tỉ lệ điện áp. Điện trở dây R = ρ·L/A phụ thuộc vật liệu (điện trở suất), chiều dài, tiết diện và tăng theo nhiệt độ với kim loại.",
+    "en": "V = I·R for ohmic conductors; wire resistance R = ρL/A depends on material, length, cross-section and temperature."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "U = I·R (R = U/I)",
+     "note": "U V, I A, R Ω; dùng được khi R không đổi trên dải điện áp đáng kể",
+     "src": "hyperphysics_resistance"
+    },
+    {
+     "key": "wire_resistance",
+     "value": "R = ρ·L/A",
+     "note": "dòng đều trên tiết diện chỉ đúng cho DC; AC có hiệu ứng bề mặt",
+     "src": "hyperphysics_resistance"
+    },
+    {
+     "key": "resistivity_copper",
+     "value": 1.68e-08,
+     "unit": "Ω·m",
+     "note": "20 °C; đồng ủ 1,72×10⁻⁸; trang khác cùng site ghi 1,724×10⁻⁸",
+     "src": "hyperphysics_resistivity_table"
+    },
+    {
+     "key": "resistivity_aluminum",
+     "value": 2.65e-08,
+     "unit": "Ω·m",
+     "note": "20 °C",
+     "src": "hyperphysics_resistivity_table"
+    },
+    {
+     "key": "resistivity_nichrome",
+     "value": 1e-06,
+     "unit": "Ω·m",
+     "note": "dây nung; gấp ~60 lần đồng",
+     "src": "hyperphysics_resistivity_table"
+    },
+    {
+     "key": "resistivity_tungsten",
+     "value": 5.6e-08,
+     "unit": "Ω·m",
+     "note": "dây tóc bóng đèn",
+     "src": "hyperphysics_resistivity_table"
+    },
+    {
+     "key": "temp_coeff_copper",
+     "value": 0.00386,
+     "unit": "1/°C",
+     "src": "hyperphysics_resistivity_table"
+    },
+    {
+     "key": "temp_coeff_tungsten",
+     "value": 0.0045,
+     "unit": "1/°C",
+     "src": "hyperphysics_resistivity_table"
+    },
+    {
+     "key": "copper_wire_1m_1mm2",
+     "value": 0.0168,
+     "unit": "Ω",
+     "derived": true,
+     "note": "R = 1,68×10⁻⁸ × 1 / 10⁻⁶"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front"
+    ],
+    "section": "mặt cắt dây: lõi đồng + vỏ cách điện; ký hiệu điện trở theo sơ đồ mạch",
+    "parts_order": [
+     "nguồn",
+     "dây dẫn",
+     "điện trở",
+     "đồng hồ đo"
+    ],
+    "lod": {
+     "<80px": "ký hiệu mạch: pin, điện trở, mũi tên dòng",
+     "80-400px": "dây dài/mảnh vẽ 'hẹp' hơn → ít hạt điện tích chạy qua",
+     ">400px": "phép so sánh ống nước: áp suất = điện áp, lưu lượng = dòng, đoạn ống hẹp = điện trở"
+    },
+    "motion": "hạt điện tích chạy đều, tốc độ dòng tỉ lệ U; tăng R → chậm lại; dây nóng lên làm R tăng (kim loại)",
+    "colors": "đồng màu đồng, nhôm xám bạc, nichrome đỏ cam khi nóng; dòng điện vàng hoặc trắng",
+    "pitfalls": [
+     "áp dụng U = IR cho diode, đèn LED, hồ quang (không ohmic)",
+     "vẽ điện tích 'hết dần' dọc dây (dòng như nhau mọi điểm nối tiếp)",
+     "bỏ qua tăng điện trở theo nhiệt ở dây tóc"
+    ]
+   },
+   "related": [
+    "core/law/joule_heating",
+    "core/law/lorentz_force",
+    "core/law/faraday_induction",
+    "electronics/component/resistor",
+    "electrical_power/component/transmission_line"
+   ],
+   "failures": [
+    "core/failure/electrical_short",
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "hyperphysics_resistance",
+    "hyperphysics_resistivity_table"
+   ],
+   "tags": [
+    "định luật Ohm",
+    "Ohm's law",
+    "điện trở",
+    "resistance",
+    "điện trở suất",
+    "resistivity",
+    "U = IR",
+    "V = IR",
+    "dòng điện",
+    "điện áp"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/otto_cycle",
+   "type": "law",
+   "name": {
+    "vi": "chu trình Otto",
+    "en": "Otto cycle"
+   },
+   "status": "verified",
+   "checked": "2026-11-28",
+   "summary": {
+    "vi": "Chu trình lý tưởng 6 giai đoạn của động cơ 4 kỳ: nạp, nén đoạn nhiệt, cháy đẳng tích, giãn đoạn nhiệt, thải nhiệt, xả. Diện tích vòng p–V = công một xi lanh."
+   },
+   "facts": [
+    {
+     "key": "work",
+     "value": "W = cv·[(T4−T3) − (T5−T2)]",
+     "src": "nasa_otto_cycle"
+    },
+    {
+     "key": "developed",
+     "value": "N. A. Otto, 1876",
+     "src": "nasa_engine_stages"
+    }
+   ],
+   "sources": [
+    "nasa_otto_cycle",
+    "nasa_engine_stages"
+   ],
+   "related": [
+    "automotive/mechanism/four_stroke_cycle"
+   ],
+   "field": null
+  },
+  {
+   "id": "core/law/paris_law",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật Paris (lan vết nứt mỏi)",
+    "en": "Paris' law (Paris–Erdogan)"
+   },
+   "summary": {
+    "vi": "Tốc độ lan vết nứt mỏi mỗi chu kỳ da/dN = C·(ΔK)^m, với ΔK là biên độ hệ số cường độ ứng suất. Đúng ở vùng giữa (đường thẳng trên đồ thị log–log); dưới ngưỡng ΔKth vết nứt gần như không lan, gần KIc thì lan bùng nổ.",
+    "en": "Fatigue crack growth per cycle da/dN = C·ΔK^m in the mid-range regime, between a threshold ΔKth and fast fracture near KIc."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "da/dN = C·(ΔK)^m; ΔK = Y·Δσ·√(π·a)",
+     "note": "MIT ký hiệu A và Q thay cho C và Y",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "exponent_m_metals",
+     "range": [
+      2,
+      12
+     ],
+     "note": "điển hình m ≈ 4",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "exponent_m_typical",
+     "value": 4,
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "paris_regime_rate",
+     "range": [
+      1e-08,
+      1e-05
+     ],
+     "unit": "m/cycle",
+     "note": "vùng B; dưới là vùng ngưỡng, trên là vùng phá huỷ nhanh",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "delta_K_threshold",
+     "range": [
+      2,
+      10
+     ],
+     "unit": "MPa·√m",
+     "note": "nhiều kim loại; định nghĩa ở 10⁻¹⁰ m/chu kỳ. ASTM E647 dùng 10⁻⁷ mm/chu kỳ, ISO 12108 dùng 10⁻⁸ mm/chu kỳ (TWI)",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "al_2024_T3_constants",
+     "value": "m = 2,28; C = 6,1×10⁻⁷ (ΔK 10–20 MPa√m)",
+     "note": "da/dN theo mm/chu kỳ theo ghi chú bảng (bản OCR, cần kiểm đơn vị); dải ΔK khác cho m 1,8–12,8",
+     "src": "dtic_sinclair_1988_fatigue_fracture"
+    },
+    {
+     "key": "al_7075_T6_constants",
+     "value": "m = 2,26; C = 3,2×10⁻⁶ (ΔK 10–16 MPa√m)",
+     "note": "như trên",
+     "src": "dtic_sinclair_1988_fatigue_fracture"
+    },
+    {
+     "key": "life_integration",
+     "value": "N = ∫ da / [C·(Y·Δσ·√(πa))^m] từ a_i đến a_c",
+     "note": "với m > 2 tuổi thọ phụ thuộc chủ yếu vết nứt ban đầu a_i; tăng độ dai ít tác dụng",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "mặt gãy nhìn thẳng: vùng mỏi phẳng mịn có vân sóng (beach marks) đồng tâm quanh điểm khởi nứt, vùng gãy cuối thô",
+    "parts_order": [
+     "chi tiết",
+     "điểm khởi nứt",
+     "vùng lan mỏi có vân sóng",
+     "vùng gãy cuối"
+    ],
+    "lod": {
+     "<80px": "vết nứt dài dần trên chi tiết",
+     "80-400px": "đồ thị log da/dN – log ΔK hình chữ S ba vùng",
+     ">400px": "mặt gãy với vân sóng, khoảng cách vân giãn dần khi vết nứt lớn"
+    },
+    "motion": "vết nứt dài ra chậm rồi nhanh dần (tốc độ tăng theo a^(m/2)); khi a đạt a_c thì gãy tức thì",
+    "colors": "thép xám; vùng mỏi sáng mịn, vùng gãy cuối xám thô sần; không dùng cam/xanh",
+    "pitfalls": [
+     "vẽ vết nứt lan đều tốc độ",
+     "vẽ vân sóng đồng tâm quanh vùng gãy cuối thay vì quanh điểm khởi nứt",
+     "cho mặt gãy mỏi biến dạng dẻo lớn"
+    ]
+   },
+   "related": [
+    "core/law/stress_intensity",
+    "core/law/miner_rule",
+    "core/law/basquin_sn"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/brittle_fracture"
+   ],
+   "sources": [
+    "mit_ocw_2002_fatigue_crack_growth",
+    "dtic_sinclair_1988_fatigue_fracture",
+    "twi_fatigue_crack_growth_testing"
+   ],
+   "tags": [
+    "định luật Paris",
+    "Paris law",
+    "lan vết nứt mỏi",
+    "fatigue crack growth",
+    "da/dN",
+    "ΔK",
+    "vân sóng",
+    "beach marks",
+    "damage tolerance"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/pascal_hydraulics",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật Pascal (nguyên lý thuỷ lực)",
+    "en": "Pascal's law (Pascal's principle)"
+   },
+   "summary": {
+    "vi": "Áp suất tăng ở một điểm của chất lỏng kín truyền nguyên vẹn đến mọi điểm. Vì p = F/A, piston lớn nhận lực gấp A2/A1 lần nhưng đi quãng ngắn hơn đúng chừng ấy (thể tích bảo toàn) — nền của kích, phanh, máy ép, máy công trình.",
+    "en": "Pressure applied to a confined fluid is transmitted undiminished; F2 = F1·A2/A1 with the travel reduced by the same ratio."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "statement",
+     "value": "Δp ở một điểm = Δp ở mọi điểm của chất lỏng kín",
+     "src": "nasa_glenn_pascal_principle"
+    },
+    {
+     "key": "force_ratio",
+     "value": "F2 = F1·A2/A1",
+     "src": "nasa_glenn_pascal_principle"
+    },
+    {
+     "key": "travel_ratio",
+     "value": "A1·D1 = A2·D2; IMA = D1/D2 = A2/A1",
+     "src": "nasa_glenn_pascal_principle"
+    },
+    {
+     "key": "example_lift",
+     "value": "1 lb trên 1 in² nâng 10 lb trên 10 in²; piston nhỏ đi 10 in, piston lớn lên 1 in",
+     "src": "nasa_glenn_pascal_principle"
+    },
+    {
+     "key": "mobile_hydraulics_avg_pressure",
+     "value": 350,
+     "unit": "bar",
+     "note": "trung bình thiết bị di động từ đầu 1990s; bài 2007 dự báo ~450 bar",
+     "src": "machinerylubrication_mobile_hydraulic_pressure"
+    },
+    {
+     "key": "force_100mm_cylinder_350bar",
+     "value": 275,
+     "unit": "kN",
+     "derived": true,
+     "note": "F = p·πd²/4 = 35 MPa × π×0,1²/4 ≈ 275 kN (≈ 28 tấn lực)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "cắt dọc hai xi lanh nối ống; chất lỏng tô một màu đều, không gạch; thành xi lanh gạch kim loại 45°",
+    "parts_order": [
+     "thân xi lanh",
+     "piston/cần",
+     "phớt",
+     "dầu thuỷ lực",
+     "ống nối"
+    ],
+    "lod": {
+     "<80px": "hai piston khác cỡ, mũi tên lực to nhỏ",
+     "80-400px": "mặt cắt, mũi tên áp suất bằng nhau mọi hướng trên thành",
+     ">400px": "phớt, van một chiều của kích, đồng hồ áp suất cùng chỉ số ở mọi nhánh"
+    },
+    "motion": "piston nhỏ đi nhiều lần, piston lớn nhích ít (tỉ lệ A2/A1); áp suất như nhau khắp nơi kể cả ở nhánh ống cong",
+    "colors": "dầu thuỷ lực hổ phách/vàng nâu; thép xám; không tô cam/xanh nhiệt",
+    "pitfalls": [
+     "vẽ piston lớn đi cùng quãng đường với piston nhỏ (vi phạm bảo toàn năng lượng)",
+     "vẽ áp suất lớn hơn ở xi lanh lớn",
+     "cho bọt khí trong dầu mà hệ vẫn cứng"
+    ]
+   },
+   "related": [
+    "core/law/newton_second_law",
+    "core/law/conservation_of_energy",
+    "fluid_power/component/hydraulic_cylinder",
+    "fluid_power/component/hydraulic_pump",
+    "fluid_power/system/hydraulic_press",
+    "mechanical/component/brake"
+   ],
+   "failures": [
+    "core/failure/seal_failure",
+    "fluid_power/incident/water_hammer"
+   ],
+   "sources": [
+    "nasa_glenn_pascal_principle",
+    "machinerylubrication_mobile_hydraulic_pressure"
+   ],
+   "tags": [
+    "định luật Pascal",
+    "Pascal's law",
+    "thuỷ lực",
+    "thủy lực",
+    "hydraulics",
+    "kích thuỷ lực",
+    "hydraulic jack",
+    "máy ép",
+    "áp suất",
+    "pressure"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/resonance",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "cộng hưởng",
+    "en": "resonance"
+   },
+   "summary": {
+    "vi": "Khi tần số kích thích gần tần số riêng ω0 của hệ, biên độ dao động khuếch đại khoảng Q lần (Q = hệ số phẩm chất, nghịch với giảm chấn). Đỉnh cộng hưởng càng cao và hẹp khi giảm chấn càng nhỏ; pha lệch 90° tại cộng hưởng.",
+    "en": "Driving near the natural frequency amplifies response by about Q (inverse of damping); peak height ∝ Q, width ∝ 1/Q, phase lag 90°."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "amplitude_response",
+     "value": "x̂ = ω0²·X̂ / √[(ω0² − ω²)² + ν²·ω²]",
+     "note": "ν hằng số giảm chấn (1/s), X̂ biên độ kích thích",
+     "src": "utexas_driven_damped_oscillator"
+    },
+    {
+     "key": "peak_amplification",
+     "value": "x̂/X̂ = ω0/ν = Q tại ω = ω0",
+     "src": "utexas_driven_damped_oscillator"
+    },
+    {
+     "key": "bandwidth",
+     "value": "Δω/ω0 = 1/Q",
+     "note": "mép đỉnh nơi biên độ còn 1/√2",
+     "src": "utexas_driven_damped_oscillator"
+    },
+    {
+     "key": "phase",
+     "value": "≈0° dưới cộng hưởng, 90° tại cộng hưởng, ≈180° trên cộng hưởng",
+     "src": "utexas_driven_damped_oscillator"
+    },
+    {
+     "key": "millennium_bridge_lateral_modes",
+     "value": "0,49 Hz (nhịp giữa) và 0,77 Hz (nhịp nam)",
+     "unit": "Hz",
+     "note": "khánh thành 10/6/2000, đến 2000 người cùng lúc",
+     "src": "ingenia_millennium_bridge"
+    },
+    {
+     "key": "walking_lateral_frequency_max",
+     "value": 1.3,
+     "unit": "Hz",
+     "note": "tần số bước ngang tối đa của người đi bình thường; mode dưới 1,3 Hz có thể bị kích",
+     "src": "ingenia_millennium_bridge"
+    },
+    {
+     "key": "millennium_bridge_fix",
+     "value": "37 giảm chấn nhớt chất lỏng + giảm chấn khối lượng điều hưởng cho mode đứng",
+     "src": "ingenia_millennium_bridge"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "không áp dụng; sơ đồ khối lượng–lò xo–giảm chấn và đồ thị biên độ/tần số",
+    "parts_order": [
+     "nguồn kích thích",
+     "lò xo",
+     "giảm chấn",
+     "khối lượng",
+     "đồ thị đáp ứng"
+    ],
+    "lod": {
+     "<80px": "vật lắc mạnh dần",
+     "80-400px": "lò xo–khối lượng với mũi tên kích thích tuần hoàn, đồ thị đỉnh nhọn",
+     ">400px": "họ đường cong nhiều mức giảm chấn, vạch ω0, chỉ số pha"
+    },
+    "motion": "đúng tần số riêng: biên độ lớn dần qua nhiều chu kỳ (không bật ngay) đến mức bão hoà khoảng Q × biên độ kích; lệch tần số: rung nhỏ; thêm giảm chấn: đỉnh thấp, rộng",
+    "colors": "kết cấu theo vật liệu; vùng biên độ lớn có thể nhấn bằng nét mờ chuyển động, không dùng cam/xanh nhiệt",
+    "pitfalls": [
+     "gọi sập cầu Tacoma Narrows 1940 là cộng hưởng cưỡng bức đơn giản (thực ra là flutter khí đàn hồi, xem civil/incident/aeroelastic_flutter)",
+     "cho biên độ nhảy cực đại ngay chu kỳ đầu",
+     "vẽ biên độ vô hạn (luôn có giảm chấn)",
+     "nhầm tần số kích thích với tần số đáp ứng ở trạng thái ổn định (chúng bằng nhau)"
+    ]
+   },
+   "related": [
+    "core/law/wave_speed",
+    "core/law/hookes_law",
+    "core/law/newton_second_law",
+    "civil/structure/suspension_bridge"
+   ],
+   "failures": [
+    "core/failure/resonance_failure",
+    "core/failure/fatigue",
+    "civil/incident/aeroelastic_flutter"
+   ],
+   "sources": [
+    "utexas_driven_damped_oscillator",
+    "ingenia_millennium_bridge"
+   ],
+   "tags": [
+    "cộng hưởng",
+    "resonance",
+    "tần số riêng",
+    "natural frequency",
+    "giảm chấn",
+    "damping",
+    "hệ số phẩm chất",
+    "Q factor",
+    "rung",
+    "vibration",
+    "cầu Millennium"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/stefan_boltzmann",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "định luật Stefan–Boltzmann",
+    "en": "Stefan–Boltzmann law"
+   },
+   "summary": {
+    "vi": "Công suất bức xạ nhiệt của bề mặt P = e·σ·A·T⁴, tỉ lệ luỹ thừa bốn nhiệt độ tuyệt đối; trao đổi ròng với môi trường dùng hiệu T⁴ − Tmt⁴. Bức xạ chiếm ưu thế ở nhiệt độ cao (lò, động cơ phản lực, tàu vũ trụ).",
+    "en": "Radiated power P = e·σ·A·T⁴; net exchange uses T⁴ − Tsurr⁴; dominant at high temperatures."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "P = e·σ·A·T⁴",
+     "note": "T tính bằng K; e = 1 với vật đen lý tưởng",
+     "src": "hyperphysics_stefan_boltzmann"
+    },
+    {
+     "key": "net_exchange",
+     "value": "P_net = e·σ·A·(T⁴ − Tc⁴)",
+     "note": "âm nếu môi trường nóng hơn",
+     "src": "hyperphysics_stefan_boltzmann"
+    },
+    {
+     "key": "sigma",
+     "value": 5.670374419e-08,
+     "unit": "W/(m²·K⁴)",
+     "note": "chính xác (CODATA 2022)",
+     "src": "nist_codata_2022_constants"
+    },
+    {
+     "key": "wien_constant",
+     "value": 0.002897771955,
+     "unit": "m·K",
+     "note": "λmax = b/T",
+     "src": "nist_codata_2022_constants"
+    },
+    {
+     "key": "emissivity_skin_ir",
+     "value": 0.97,
+     "note": "da gần như vật đen trong hồng ngoại",
+     "src": "hyperphysics_body_radiation"
+    },
+    {
+     "key": "sun_surface_temperature",
+     "value": 5800,
+     "unit": "K",
+     "src": "hyperphysics_stefan_boltzmann"
+    },
+    {
+     "key": "blackbody_flux_1000K",
+     "value": 56.7,
+     "unit": "kW/m²",
+     "derived": true,
+     "note": "σ·1000⁴ = 5,67×10⁴ W/m²; gấp đôi T → gấp 16 lần"
+    },
+    {
+     "key": "peak_wavelength_1000K",
+     "value": 2.9,
+     "unit": "µm",
+     "derived": true,
+     "note": "b/1000 K: hồng ngoại; vật 1000 K chỉ đỏ sẫm do đuôi phổ"
+    },
+    {
+     "key": "peak_wavelength_sun",
+     "value": 500,
+     "unit": "nm",
+     "derived": true,
+     "note": "b/5800 K ≈ 500 nm (vùng nhìn thấy)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không áp dụng",
+    "parts_order": [
+     "vật nóng",
+     "sóng/tia bức xạ toả mọi hướng",
+     "bề mặt nhận"
+    ],
+    "lod": {
+     "<80px": "vật phát sáng với vầng toả",
+     "80-400px": "tia bức xạ dạng sóng lượn toả ra, mật độ tia ∝ T⁴",
+     ">400px": "đồ thị phổ Planck nhiều nhiệt độ, đỉnh dịch sang trái khi nóng hơn"
+    },
+    "motion": "tăng nhiệt độ: độ sáng/bức xạ tăng rất nhanh (×16 khi T gấp đôi) và màu dịch từ đỏ sẫm → cam → vàng → trắng",
+    "colors": "thép nóng: đỏ sẫm → cam → vàng → trắng theo nhiệt độ tăng; bức xạ hồng ngoại vô hình nên dùng sóng mờ cam; vật lạnh xanh",
+    "pitfalls": [
+     "dùng °C thay cho K trong T⁴",
+     "cho vật ở vài trăm °C phát sáng rõ (chủ yếu hồng ngoại vô hình)",
+     "vẽ bức xạ cần môi chất (bức xạ truyền được trong chân không)"
+    ]
+   },
+   "related": [
+    "core/law/newton_cooling",
+    "core/law/fourier_conduction",
+    "core/law/wave_speed"
+   ],
+   "failures": [
+    "core/failure/overheating"
+   ],
+   "sources": [
+    "hyperphysics_stefan_boltzmann",
+    "hyperphysics_body_radiation",
+    "nist_codata_2022_constants"
+   ],
+   "tags": [
+    "Stefan-Boltzmann",
+    "bức xạ nhiệt",
+    "thermal radiation",
+    "độ phát xạ",
+    "emissivity",
+    "vật đen",
+    "blackbody",
+    "T mũ 4",
+    "Wien"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/stress_intensity",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "hệ số cường độ ứng suất",
+    "en": "stress intensity factor"
+   },
+   "summary": {
+    "vi": "K = Y·σ·√(πa) đo mức tập trung ứng suất ở đầu vết nứt dài a dưới ứng suất σ (Y là hệ số hình học). Khi K đạt độ dai phá huỷ KIc của vật liệu, vết nứt lan nhanh và chi tiết gãy; từ đó suy kích thước vết nứt tới hạn a_c.",
+    "en": "K = Y·σ·√(πa) characterises the crack-tip field; fracture occurs when K reaches the material toughness KIc."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "K_I = Y·σ·√(π·a)",
+     "unit": "MPa·√m",
+     "note": "MIT ký hiệu Q cho hệ số hình học; Y ≈ 1 cho vết nứt giữa tấm rộng",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "critical_crack_size",
+     "value": "a_c = (1/π)·(KIc/(Y·σmax))²",
+     "src": "mit_ocw_2002_fatigue_crack_growth"
+    },
+    {
+     "key": "KIc_al_7075_T651",
+     "value": 22.5,
+     "unit": "MPa·√m",
+     "note": "bảng khác cùng tài liệu: 30,3; trạng thái T7351: 31–35,9",
+     "src": "nist_liu_asm_aluminum_fracture"
+    },
+    {
+     "key": "KIc_al_6061_T651",
+     "value": 29.1,
+     "unit": "MPa·√m",
+     "note": "Sinclair 1988: 23,6–33,5",
+     "src": "nist_liu_asm_aluminum_fracture"
+    },
+    {
+     "key": "KIc_al_2024_T851",
+     "value": 22.3,
+     "unit": "MPa·√m",
+     "src": "nist_liu_asm_aluminum_fracture"
+    },
+    {
+     "key": "KIc_steel_4340",
+     "range": [
+      37.6,
+      116.2
+     ],
+     "unit": "MPa·√m",
+     "note": "tuỳ nhiệt luyện / độ bền",
+     "src": "dtic_sinclair_1988_fatigue_fracture"
+    },
+    {
+     "key": "KIc_ti_6al_4v",
+     "range": [
+      92.9,
+      124
+     ],
+     "unit": "MPa·√m",
+     "note": "giá trị ví dụ từ hai nhóm gia công; không phải dải đầy đủ",
+     "src": "dtic_sinclair_1988_fatigue_fracture"
+    },
+    {
+     "key": "KIc_soda_lime_glass",
+     "range": [
+      0.7,
+      0.8
+     ],
+     "unit": "MPa·√m",
+     "note": "nguồn tier 4 (bản sao Wikipedia) — cần nguồn tốt hơn",
+     "src": "chemeurope_fracture_toughness"
+    },
+    {
+     "key": "KIc_concrete",
+     "range": [
+      0.2,
+      1.4
+     ],
+     "unit": "MPa·√m",
+     "note": "nguồn tier 4",
+     "src": "chemeurope_fracture_toughness"
+    },
+    {
+     "key": "example_ac_7075_200MPa",
+     "value": 4.0,
+     "unit": "mm",
+     "derived": true,
+     "note": "a_c = (1/π)(22,5/200)² ≈ 0,0040 m với Y = 1"
+    }
+   ],
+   "draw": {
+    "views": [
+     "front",
+     "section"
+    ],
+    "section": "tấm có vết nứt: vẽ đường đồng mức ứng suất dày đặc tại đầu nứt",
+    "parts_order": [
+     "tấm",
+     "vết nứt dài 2a hoặc a ở mép",
+     "mũi tên tải σ",
+     "vùng ứng suất cao ở đầu nứt"
+    ],
+    "lod": {
+     "<80px": "tấm bị kéo với khe nứt",
+     "80-400px": "đường sức ứng suất dồn quanh đầu nứt",
+     ">400px": "vùng dẻo nhỏ ở đầu nứt, so sánh vết nứt ngắn/dài cùng tải"
+    },
+    "motion": "tăng tải hoặc vết nứt dài ra → vùng đỏ ở đầu nứt lớn dần; khi K = KIc vết nứt chạy qua tấm gần như tức thì",
+    "colors": "kim loại theo vật liệu; bản đồ ứng suất dùng thang riêng (không dùng cam/xanh nhiệt)",
+    "pitfalls": [
+     "coi vết nứt nhỏ là vô hại bất kể vật liệu giòn",
+     "dùng hệ số tập trung ứng suất Kt thay cho K (khác đơn vị, khác khái niệm)",
+     "vẽ đầu nứt tròn tù"
+    ]
+   },
+   "related": [
+    "core/law/paris_law",
+    "core/law/miner_rule",
+    "core/law/hookes_law"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/fatigue",
+    "core/failure/stress_corrosion_cracking",
+    "core/failure/hydrogen_embrittlement"
+   ],
+   "sources": [
+    "mit_ocw_2002_fatigue_crack_growth",
+    "nist_liu_asm_aluminum_fracture",
+    "dtic_sinclair_1988_fatigue_fracture",
+    "chemeurope_fracture_toughness"
+   ],
+   "tags": [
+    "hệ số cường độ ứng suất",
+    "stress intensity factor",
+    "độ dai phá huỷ",
+    "fracture toughness",
+    "KIc",
+    "cơ học phá huỷ",
+    "fracture mechanics",
+    "vết nứt tới hạn",
+    "critical crack"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/thermal_expansion",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "giãn nở nhiệt",
+    "en": "thermal expansion"
+   },
+   "summary": {
+    "vi": "Vật dài L nóng thêm ΔT thì dài thêm ΔL = α·L·ΔT. Nếu bị chặn không cho giãn, ứng suất nhiệt σ = E·α·ΔT xuất hiện — với thép khoảng 2–3 MPa mỗi độ, đủ làm ray oằn, nứt men gốm, sinh ứng suất dư ở mối hàn.",
+    "en": "ΔL = α·L·ΔT; if restrained, thermal stress σ = E·α·ΔT (≈2–3 MPa/K for steel)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula_free",
+     "value": "ΔL = α·L0·ΔT",
+     "src": "openlearn_thermal_stress"
+    },
+    {
+     "key": "formula_restrained",
+     "value": "σ = E·α·ΔT",
+     "src": "openlearn_thermal_stress"
+    },
+    {
+     "key": "alpha_steel",
+     "value": 1.3e-05,
+     "unit": "1/K",
+     "note": "sắt 12×10⁻⁶; OpenLearn dùng 11×10⁻⁶ cho thép trong bài tập",
+     "src": "hyperphysics_thermal_expansion_table"
+    },
+    {
+     "key": "alpha_aluminum",
+     "value": 2.4e-05,
+     "unit": "1/K",
+     "src": "hyperphysics_thermal_expansion_table"
+    },
+    {
+     "key": "alpha_copper",
+     "value": 1.7e-05,
+     "unit": "1/K",
+     "src": "hyperphysics_thermal_expansion_table"
+    },
+    {
+     "key": "alpha_brass",
+     "value": 1.9e-05,
+     "unit": "1/K",
+     "src": "hyperphysics_thermal_expansion_table"
+    },
+    {
+     "key": "alpha_glass_ordinary",
+     "value": 9e-06,
+     "unit": "1/K",
+     "note": "Pyrex 4×10⁻⁶; thạch anh nóng chảy 0,59×10⁻⁶",
+     "src": "hyperphysics_thermal_expansion_table"
+    },
+    {
+     "key": "weld_residual_stress_example",
+     "value": "+308 MPa kéo / −154 MPa nén",
+     "note": "ΔT = −200 K, α = 11×10⁻⁶, E = 210 GPa; cỡ giới hạn chảy nhiều loại thép",
+     "src": "openlearn_thermal_stress"
+    },
+    {
+     "key": "steel_stress_per_kelvin",
+     "range": [
+      2.3,
+      2.7
+     ],
+     "unit": "MPa/K",
+     "derived": true,
+     "note": "E·α = 210 GPa × (11–13)×10⁻⁶"
+    },
+    {
+     "key": "steel_bar_1m_50K",
+     "value": 0.65,
+     "unit": "mm",
+     "derived": true,
+     "note": "13×10⁻⁶ × 1000 mm × 50 K"
+    },
+    {
+     "key": "steel_span_100m_40K",
+     "value": 52,
+     "unit": "mm",
+     "derived": true,
+     "note": "13×10⁻⁶ × 100 m × 40 K — cỡ khe khe co giãn cầu"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "băng kép: hai lớp gạch khác hướng; khe co giãn cầu: răng lược nhìn từ trên",
+    "parts_order": [
+     "thanh/kết cấu",
+     "gối hoặc ngàm chặn",
+     "khe co giãn"
+    ],
+    "lod": {
+     "<80px": "thanh dài ra (phóng đại)",
+     "80-400px": "ray oằn ngang khi bị chặn, băng kép cong về phía α nhỏ",
+     ">400px": "khe co giãn răng lược đóng/mở theo mùa, gối lăn cầu"
+    },
+    "motion": "nóng → dài ra đều mọi phương (phải phóng đại hàng trăm lần mới thấy); bị chặn → không dài mà oằn/cong; băng kép cong về phía kim loại nở ít",
+    "colors": "thanh nóng viền cam, lạnh viền xanh; kim loại giữ màu vật liệu (thép xám, đồng thau vàng, nhôm bạc)",
+    "pitfalls": [
+     "không ghi chú phóng đại: ΔL thật chỉ cỡ mm trên mét",
+     "vẽ lỗ trong tấm co lại khi nóng (thực ra lỗ cũng nở)",
+     "cho băng kép cong về phía kim loại nở nhiều"
+    ]
+   },
+   "related": [
+    "core/law/hookes_law",
+    "core/law/euler_buckling",
+    "civil/component/expansion_joint",
+    "civil/component/bearing_pad",
+    "rail/component/rail_track"
+   ],
+   "failures": [
+    "core/failure/thermal_shock",
+    "core/failure/buckling"
+   ],
+   "sources": [
+    "hyperphysics_thermal_expansion_table",
+    "openlearn_thermal_stress"
+   ],
+   "tags": [
+    "giãn nở nhiệt",
+    "thermal expansion",
+    "hệ số giãn nở",
+    "ứng suất nhiệt",
+    "thermal stress",
+    "khe co giãn",
+    "expansion joint",
+    "băng kép",
+    "bimetal",
+    "oằn ray"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/torque_power",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "mô-men xoắn và công suất",
+    "en": "torque and power"
+   },
+   "summary": {
+    "vi": "Công suất trục bằng mô-men xoắn nhân tốc độ góc, P = T·ω (ω = 2π·n/60). Cùng công suất, quay chậm thì mô-men lớn và ngược lại — hộp số đổi tốc độ lấy mô-men. Hệ Anh: hp = lb·ft × rpm/5252.",
+    "en": "Shaft power P = T·ω; gearing trades speed for torque at constant power; hp = lb·ft × rpm / 5252."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "P = T·ω = T·π·n/30",
+     "note": "P W, T N·m, ω rad/s, n vòng/phút",
+     "src": "engineeringtoolbox_power_torque"
+    },
+    {
+     "key": "formula_imperial",
+     "value": "P(hp) = T(lb·ft) × n / 5252",
+     "src": "engineeringtoolbox_power_torque"
+    },
+    {
+     "key": "hp_definition",
+     "value": "1 hp = 550 ft·lb/s",
+     "note": "đường hp và mô-men (lb·ft) cắt nhau ở 5252 rpm",
+     "src": "utoronto_harrison_engine_power"
+    },
+    {
+     "key": "motor_example",
+     "value": "2000 W ở 3600 rpm → T ≈ 5,3 N·m",
+     "src": "engineeringtoolbox_power_torque"
+    },
+    {
+     "key": "toyota_20_max_power",
+     "value": "126 kW / 6600 rpm",
+     "note": "Dynamic Force 2.0 bản thường; bản hybrid 107 kW / 6000 rpm (trang Toyota, chưa có trong thẻ cũ)",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "toyota_20_max_torque",
+     "value": "205 N·m / 4800 rpm",
+     "note": "hybrid 180 N·m / 4400 rpm",
+     "src": "toyota_dynamic_force"
+    },
+    {
+     "key": "toyota_power_at_peak_torque",
+     "value": 103,
+     "unit": "kW",
+     "derived": true,
+     "note": "205 × π × 4800/30 ≈ 103 kW < 126 kW: công suất cực đại ở vòng tua cao hơn điểm mô-men cực đại"
+    },
+    {
+     "key": "toyota_torque_at_peak_power",
+     "value": 182,
+     "unit": "N·m",
+     "derived": true,
+     "note": "126 000 × 30/(π × 6600) ≈ 182 N·m"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "front"
+    ],
+    "section": "mặt cắt trục: tròn đặc, gạch 45°",
+    "parts_order": [
+     "trục",
+     "tay đòn / bánh răng",
+     "mũi tên lực tiếp tuyến",
+     "mũi tên cong mô-men"
+    ],
+    "lod": {
+     "<80px": "trục quay với mũi tên cong",
+     "80-400px": "cờ lê/tay đòn: lực × cánh tay; đồng hồ vòng tua",
+     ">400px": "đồ thị mô-men và công suất theo vòng tua: mô-men đỉnh trước, công suất đỉnh sau"
+    },
+    "motion": "bánh răng nhỏ quay nhanh mô-men nhỏ dẫn bánh lớn quay chậm mô-men lớn; công suất (không tính tổn hao) như nhau",
+    "colors": "trục thép xám; mũi tên mô-men một màu đậm; không dùng cam/xanh nhiệt",
+    "pitfalls": [
+     "cho đỉnh mô-men và đỉnh công suất trùng vòng tua",
+     "dùng rpm trực tiếp trong P = T·ω mà không đổi sang rad/s",
+     "vẽ hộp số tăng cả tốc độ lẫn mô-men"
+    ]
+   },
+   "related": [
+    "core/law/gear_ratio",
+    "core/law/newton_second_law",
+    "core/law/conservation_of_energy",
+    "automotive/system/transmission",
+    "automotive/machine/toyota_m20a",
+    "mechanical/mechanism/gear_train"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "Toyota",
+     "model": "Dynamic Force 2.0 L (M20A)",
+     "src": "toyota_dynamic_force"
+    }
+   ],
+   "sources": [
+    "engineeringtoolbox_power_torque",
+    "utoronto_harrison_engine_power",
+    "toyota_dynamic_force"
+   ],
+   "tags": [
+    "mô-men xoắn",
+    "torque",
+    "công suất",
+    "power",
+    "mã lực",
+    "horsepower",
+    "vòng tua",
+    "rpm",
+    "P = Tω",
+    "5252"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2027-11-28"
+  },
+  {
+   "id": "core/law/wave_speed",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "tốc độ sóng",
+    "en": "wave speed"
+   },
+   "summary": {
+    "vi": "Mọi sóng tuần hoàn có v = f·λ: tốc độ lan bằng tần số nhân bước sóng. Tốc độ do môi trường quyết định (âm trong khí a = √(γRT), trong thép gần 5900 m/s; sóng điện từ trong chân không c = 299 792 458 m/s); đổi tần số thì đổi bước sóng chứ không đổi tốc độ.",
+    "en": "v = f·λ; the medium sets the speed (sound in gas a = √(γRT), ~5900 m/s in steel, c in vacuum), so frequency changes wavelength."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "v = f·λ",
+     "derived": true,
+     "note": "theo định nghĩa: sóng đi một bước sóng trong một chu kỳ T = 1/f; Olympus technotes nêu quan hệ vận tốc–tần số–bước sóng–chu kỳ"
+    },
+    {
+     "key": "sound_speed_gas",
+     "value": "a = √(γ·R·T)",
+     "note": "T tuyệt đối; tỉ lệ căn bậc hai nhiệt độ nên giảm theo độ cao tầng đối lưu",
+     "src": "nasa_glenn_speed_of_sound"
+    },
+    {
+     "key": "gamma_air",
+     "value": 1.4,
+     "note": "điều kiện tiêu chuẩn",
+     "src": "nasa_glenn_specific_heat"
+    },
+    {
+     "key": "speed_of_light",
+     "value": 299792458,
+     "unit": "m/s",
+     "note": "chính xác",
+     "src": "nist_codata_2022_constants"
+    },
+    {
+     "key": "sound_water_20C",
+     "value": 1480,
+     "unit": "m/s",
+     "src": "evident_material_sound_velocities"
+    },
+    {
+     "key": "sound_steel_1020_longitudinal",
+     "value": 5890,
+     "unit": "m/s",
+     "src": "evident_material_sound_velocities"
+    },
+    {
+     "key": "sound_steel_1020_shear",
+     "value": 3240,
+     "unit": "m/s",
+     "src": "olympus_ut_technotes"
+    },
+    {
+     "key": "sound_aluminum_longitudinal",
+     "value": 6320,
+     "unit": "m/s",
+     "note": "sóng ngang 3130 m/s (technotes)",
+     "src": "evident_material_sound_velocities"
+    },
+    {
+     "key": "sound_copper",
+     "value": 4660,
+     "unit": "m/s",
+     "src": "evident_material_sound_velocities"
+    },
+    {
+     "key": "sound_cast_iron",
+     "range": [
+      3500,
+      5600
+     ],
+     "unit": "m/s",
+     "note": "gang mềm – gang cứng; bảng chỉ là hướng dẫn chung",
+     "src": "evident_material_sound_velocities"
+    },
+    {
+     "key": "ut_wavelength_steel_5MHz",
+     "value": 1.18,
+     "unit": "mm",
+     "derived": true,
+     "note": "5890 / 5×10⁶"
+    },
+    {
+     "key": "radio_wavelength_100MHz",
+     "value": 3.0,
+     "unit": "m",
+     "derived": true,
+     "note": "c / 10⁸ Hz"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "sóng dọc: dải nén/giãn (chấm dày/thưa); sóng ngang: đường sin",
+    "parts_order": [
+     "nguồn",
+     "môi trường",
+     "đỉnh/nén",
+     "bước sóng λ đánh dấu"
+    ],
+    "lod": {
+     "<80px": "vòng sóng lan ra",
+     "80-400px": "đường sin có ghi λ, mũi tên v",
+     ">400px": "so sánh cùng tần số trong khí và thép: bước sóng trong thép dài hơn ~17 lần"
+    },
+    "motion": "mặt sóng đi với tốc độ v cố định theo môi trường; hạt môi trường chỉ dao động tại chỗ (dọc với sóng âm, ngang với sóng ngang), không trôi theo sóng",
+    "colors": "âm/áp suất: vùng nén đậm, giãn nhạt cùng một màu; sóng điện từ: vàng/trắng; không dùng cam/xanh trừ sóng nhiệt",
+    "pitfalls": [
+     "cho hạt môi trường chạy theo sóng",
+     "đổi tốc độ khi đổi tần số (thực ra đổi bước sóng)",
+     "vẽ âm truyền trong chân không",
+     "cho âm nhanh hơn trong khí so với kim loại"
+    ]
+   },
+   "related": [
+    "core/law/resonance",
+    "core/law/stefan_boltzmann",
+    "core/law/ideal_gas",
+    "fluid_power/incident/water_hammer",
+    "telecom/component/antenna"
+   ],
+   "sources": [
+    "nasa_glenn_speed_of_sound",
+    "nasa_glenn_specific_heat",
+    "nist_codata_2022_constants",
+    "evident_material_sound_velocities",
+    "olympus_ut_technotes"
+   ],
+   "tags": [
+    "tốc độ sóng",
+    "wave speed",
+    "bước sóng",
+    "wavelength",
+    "tần số",
+    "frequency",
+    "tốc độ âm",
+    "speed of sound",
+    "siêu âm",
+    "ultrasound",
+    "tốc độ ánh sáng"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "core/law/wiebe_function",
+   "type": "law",
+   "field": null,
+   "name": {
+    "vi": "hàm cháy Wiebe",
+    "en": "Wiebe function"
+   },
+   "summary": {
+    "vi": "Hàm bán thực nghiệm (Ivan Wiebe, thập niên 1950) mô tả phần khối lượng nhiên liệu đã cháy x_b theo góc trục khuỷu: đường chữ S tăng từ 0 lúc bắt đầu cháy θ0 đến gần 1 sau khoảng cháy Δθ. Với xăng thường dùng a = 5, m = 2. Dùng trong mô phỏng động cơ để tạo đường toả nhiệt và áp suất xi lanh; hạn chế là không tự tính đến điều kiện vận hành nên phải hiệu chỉnh theo số đo.",
+    "en": "Semi-empirical S-shaped mass-fraction-burned curve versus crank angle; common gasoline values a = 5, m = 2; used in engine cycle simulation."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "formula",
+     "value": "x_b(θ) = 1 − exp[−a·((θ − θ0)/Δθ)^(m+1)]",
+     "src": "ku_alam_2021_wiebe_function",
+     "note": "θ0 góc bắt đầu cháy, Δθ khoảng cháy, a hệ số hiệu suất (độ đầy), m hệ số hình dạng"
+    },
+    {
+     "key": "heat_release_rate",
+     "value": "dx_b/dθ = a·(m+1)/Δθ · ((θ − θ0)/Δθ)^m · exp[−a·((θ − θ0)/Δθ)^(m+1)]",
+     "src": "ku_alam_2021_wiebe_function",
+     "note": "đường hình chuông"
+    },
+    {
+     "key": "a_gasoline",
+     "value": 5,
+     "unit": "",
+     "src": "ku_alam_2021_wiebe_function",
+     "note": "giá trị thường dùng cho xăng; chỉ là điểm xuất phát, phải hiệu chỉnh theo số đo của máy"
+    },
+    {
+     "key": "m_gasoline",
+     "value": 2,
+     "unit": "",
+     "src": "ku_alam_2021_wiebe_function",
+     "note": "giá trị thường dùng cho xăng; bài tổng hợp ghi một số mô hình mê-tan có m từ 2.0 đến 2.4"
+    },
+    {
+     "key": "burn_duration_natural_gas_deg",
+     "range": [
+      30,
+      51
+     ],
+     "unit": "° trục khuỷu",
+     "src": "ku_alam_2021_wiebe_function",
+     "note": "Δθ trong các mô hình a = 5, m = 2 và 4.9/2.0 cho khí thiên nhiên (30°, 37°–41°, ≈ 51°); không phải số của xăng"
+    },
+    {
+     "key": "burn_angles_fast_gasoline_engine",
+     "value": "0–10% ≈ 15°, 0–50% ≈ 25°, 0–90% ≈ 35° trục khuỷu",
+     "src": "mit_ocw_261_lec9_si_combustion",
+     "note": "máy xăng cháy nhanh hiện đại, tốc độ trung bình, tải một phần; dùng để chọn Δθ cho hình vẽ"
+    },
+    {
+     "key": "a_from_burn_fraction",
+     "value": "a = −ln(1 − x) khi định nghĩa Δθ là góc đạt phần cháy x",
+     "derived": true,
+     "note": "suy từ công thức: x = 90% cho a ≈ 2.30; a = 5 nghĩa x_b ≈ 99.3% tại θ0 + Δθ (1 − e^−5), tức Δθ gần bằng toàn bộ thời gian cháy. Kiểm tra: a = 5, m = 2 cho 0–10 : 0–50 : 0–90% tại 0.28 : 0.52 : 0.77 của Δθ; nếu 0–90% = 35° thì Δθ ≈ 45°, 0–50% ≈ 23°, 0–10% ≈ 12° — khớp 25° và 15° của MIT 2.61 trong khoảng ±3°"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không áp dụng; đồ thị x_b theo góc trục khuỷu đặt cạnh mặt cắt buồng đốt",
+    "parts_order": [
+     "trục góc khuỷu (°CA) có ĐCT",
+     "đường S x_b",
+     "đường tốc độ toả nhiệt dx_b/dθ hình chuông"
+    ],
+    "lod": {
+     "<80px": "đường S đơn giản",
+     "80-400px": "đường S + chuông toả nhiệt, đánh dấu θ0 trước ĐCT (ví dụ đánh lửa 30° trước ĐCT)",
+     ">400px": "đồng bộ với hình buồng đốt: mặt lửa lan từ bugi, vùng đã cháy tô cam theo x_b"
+    },
+    "motion": "mặt lửa lan từ bugi ra thành xi lanh; diện tích vùng đã cháy theo x_b của góc khuỷu hiện tại; với a = 5, m = 2 đỉnh chuông toả nhiệt nằm ở khoảng 0.5 Δθ sau θ0 (tự tính: ((m/(a(m+1)))^(1/(m+1)) = 0.51)",
+    "colors": "khí đã cháy cam/đỏ, hỗn hợp chưa cháy xanh nhạt",
+    "pitfalls": [
+     "vẽ cháy tức thời tại ĐCT như chu trình Otto lý tưởng",
+     "cho mặt lửa bắt đầu ở tâm buồng thay vì tại bugi",
+     "vẽ đường S đối xứng hoàn toàn (đuôi cháy cuối kéo dài hơn, nhất là với a = 5)",
+     "dùng Δθ của khí thiên nhiên cho động cơ xăng mà không đổi"
+    ]
+   },
+   "related": [
+    "core/law/otto_cycle",
+    "core/law/compression_ratio",
+    "automotive/mechanism/four_stroke_cycle",
+    "automotive/component/spark_plug"
+   ],
+   "failures": [
+    "automotive/incident/knock_detonation"
+   ],
+   "sources": [
+    "ku_alam_2021_wiebe_function",
+    "mit_ocw_261_lec9_si_combustion"
+   ],
+   "tags": [
+    "hàm Wiebe",
+    "Wiebe function",
+    "phần nhiên liệu đã cháy",
+    "mass fraction burned",
+    "tốc độ toả nhiệt",
+    "heat release",
+    "góc trục khuỷu",
+    "crank angle",
+    "mô phỏng động cơ"
+   ],
+   "checked": "2026-11-30"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": "1",
+  "id": "demo-short",
+  "lang": "en",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 24.0,
+  "palette": {
+    "background": "#E9ECEE",
+    "ink": "#1F2328",
+    "accent": "#E0643A",
+    "paper": "#F6F1E4"
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 3.0,
+      "text": "Four strokes. One spark.",
+      "chunks": [
+        {
+          "text": "*Four* strokes.",
+          "start": 0.0,
+          "end": 1.5
+        },
+        {
+          "text": "One spark.",
+          "start": 1.5,
+          "end": 3.0
+        }
+      ],
+      "speaker": "why"
+    },
+    {
+      "id": "s2",
+      "start": 3.0,
+      "end": 7.0,
+      "text": "Intake, compression, power, exhaust. Same four jobs, every cycle.",
+      "chunks": [
+        {
+          "text": "Intake, compression,",
+          "start": 3.0,
+          "end": 4.333
+        },
+        {
+          "text": "power, exhaust.",
+          "start": 4.333,
+          "end": 5.667
+        },
+        {
+          "text": "Same four jobs.",
+          "start": 5.667,
+          "end": 7.0
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s3",
+      "start": 7.0,
+      "end": 10.0,
+      "text": "Heat does the pushing. The piston only follows.",
+      "chunks": [
+        {
+          "text": "*Heat* does the pushing.",
+          "start": 7.0,
+          "end": 8.5
+        },
+        {
+          "text": "The piston only follows.",
+          "start": 8.5,
+          "end": 10.0
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s4",
+      "start": 10.0,
+      "end": 12.5,
+      "text": "Thousands of times a minute.",
+      "chunks": [
+        {
+          "text": "*Thousands* of times",
+          "start": 10.0,
+          "end": 11.25
+        },
+        {
+          "text": "a minute.",
+          "start": 11.25,
+          "end": 12.5
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s5",
+      "start": 12.5,
+      "end": 16.5,
+      "text": "So why did the two-stroke win the chainsaw?",
+      "chunks": [
+        {
+          "text": "So why did the",
+          "start": 12.5,
+          "end": 13.833
+        },
+        {
+          "text": "*two-stroke*",
+          "start": 13.833,
+          "end": 15.167
+        },
+        {
+          "text": "win the chainsaw?",
+          "start": 15.167,
+          "end": 16.5
+        }
+      ],
+      "speaker": "why"
+    },
+    {
+      "id": "s6",
+      "start": 16.5,
+      "end": 20.0,
+      "text": "A chainsaw works upside down, in any position.",
+      "chunks": [
+        {
+          "text": "A chainsaw works *upside down*,",
+          "start": 16.5,
+          "end": 18.25
+        },
+        {
+          "text": "in any position.",
+          "start": 18.25,
+          "end": 20.0
+        }
+      ],
+      "speaker": "how"
+    },
+    {
+      "id": "s7",
+      "start": 20.0,
+      "end": 24.0,
+      "text": "Because it skips two of the four jobs.",
+      "chunks": [
+        {
+          "text": "Because it skips",
+          "start": 20.0,
+          "end": 22.0
+        },
+        {
+          "text": "*two* of the four jobs.",
+          "start": 22.0,
+          "end": 24.0
+        }
+      ],
+      "speaker": "why"
+    }
+  ],
+  "shots": [
+    {
+      "id": "sh1",
+      "start": 0.0,
+      "end": 3.0,
+      "sents": [
+        "s1"
+      ],
+      "kind": "title",
+      "purpose": "Hook: nêu con số bốn kỳ ngay giây đầu.",
+      "layers": [
+        {
+          "type": "title",
+          "text": "*4* strokes. 1 spark.",
+          "y": 520,
+          "size": 150
+        }
+      ]
+    },
+    {
+      "id": "sh2",
+      "start": 3.0,
+      "end": 7.0,
+      "sents": [
+        "s2"
+      ],
+      "kind": "characters",
+      "purpose": "HOW kể bốn việc của một chu kỳ.",
+      "layers": [
+        {
+          "type": "character",
+          "who": "how",
+          "x": 540,
+          "y": 1480,
+          "height_px": 900,
+          "view": "front",
+          "needle": 0.7,
+          "lamps": 1,
+          "armR": "point"
+        }
+      ]
+    },
+    {
+      "id": "sh3",
+      "start": 7.0,
+      "end": 10.0,
+      "sents": [
+        "s3"
+      ],
+      "kind": "photo",
+      "purpose": "Ảnh làm trục cho ý nhiệt đẩy piston.",
+      "layers": [
+        {
+          "type": "photo",
+          "file": "in/photo-demo.jpg",
+          "rights_id": "photo-demo",
+          "credit": "Ảnh mẫu tổng hợp",
+          "zoom_from": 1.0,
+          "zoom_to": 1.15
+        }
+      ]
+    },
+    {
+      "id": "sh4",
+      "start": 10.0,
+      "end": 12.5,
+      "sents": [
+        "s4"
+      ],
+      "kind": "number",
+      "purpose": "Con số: hàng nghìn chu kỳ mỗi phút.",
+      "layers": [
+        {
+          "type": "number",
+          "from": 0,
+          "to": 3000,
+          "label": "power strokes per minute (6000 rpm)",
+          "y": 640
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Ví dụ: 6000 vòng/phút cho 3000 kỳ nổ mỗi phút ở động cơ 4 kỳ.",
+          "status": "verified",
+          "source_url": "https://example.invalid/demo"
+        }
+      ]
+    },
+    {
+      "id": "sh5",
+      "start": 12.5,
+      "end": 16.5,
+      "sents": [
+        "s5"
+      ],
+      "kind": "characters",
+      "purpose": "WHY đặt câu hỏi.",
+      "layers": [
+        {
+          "type": "character",
+          "who": "why",
+          "x": 540,
+          "y": 1500,
+          "height_px": 1100,
+          "view": "front",
+          "iris": 6,
+          "tilt": 8,
+          "pendulum": 0.4,
+          "year": 1908,
+          "armR": "raise"
+        }
+      ]
+    },
+    {
+      "id": "sh6",
+      "start": 16.5,
+      "end": 20.0,
+      "sents": [
+        "s6"
+      ],
+      "kind": "photo",
+      "purpose": "Cho thấy lý do: cưa phải chạy mọi tư thế.",
+      "layers": [
+        {
+          "type": "photo",
+          "file": "in/photo-demo.jpg",
+          "rights_id": "photo-demo",
+          "credit": "Ảnh mẫu tổng hợp",
+          "zoom_from": 1.2,
+          "zoom_to": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sh7",
+      "start": 20.0,
+      "end": 24.0,
+      "sents": [
+        "s7"
+      ],
+      "kind": "title",
+      "purpose": "Chốt: hai kỳ bỏ hai việc.",
+      "layers": [
+        {
+          "type": "title",
+          "text": "Skip *two* jobs.",
+          "y": 560,
+          "size": 140
+        }
+      ]
+    }
+  ]
+}

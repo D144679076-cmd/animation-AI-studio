@@ -1,0 +1,1642 @@
+{
+ "group": "fields/materials_manufacturing",
+ "entries": [
+  {
+   "id": "materials_manufacturing/field",
+   "type": "field",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "Vật liệu – chế tạo",
+    "en": "Materials and manufacturing"
+   },
+   "summary": {
+    "vi": "Gói ngành Vật liệu – chế tạo."
+   },
+   "status": "draft",
+   "symbols": "ISO 2553 (ký hiệu hàn)",
+   "trusted_sources": [
+    "ASM International",
+    "giáo trình công nghệ chế tạo"
+   ],
+   "trusted_sources_status": "chưa kiểm từng nguồn",
+   "facts": [],
+   "sources": [],
+   "related": [],
+   "tags": []
+  },
+  {
+   "id": "materials_manufacturing/process/additive_manufacturing",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "sản xuất bồi đắp (in 3D)",
+    "en": "additive manufacturing"
+   },
+   "summary": {
+    "vi": "Tạo chi tiết bằng cách đắp vật liệu từng lớp mỏng theo mô hình CAD thay vì cắt gọt. ISO/ASTM 52900 chia 7 nhóm; với kim loại phổ biến nhất là nung chảy lớp bột bằng laser (LPBF): dao gạt trải lớp bột 20–50 µm, laser quét làm chảy tiết diện, bàn hạ xuống một lớp rồi lặp lại hàng nghìn lần.",
+    "en": "Builds parts layer by layer from a CAD model; in laser powder bed fusion a recoater spreads a 20–50 µm powder layer, a galvo-steered laser melts the slice, and the plate drops one layer."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "process_categories",
+     "value": 7,
+     "unit": "nhóm",
+     "src": "padt_astm_am_categories",
+     "note": "binder jetting, DED, material extrusion, material jetting, powder bed fusion, sheet lamination, vat photopolymerization"
+    },
+    {
+     "key": "lpbf_layer_thickness",
+     "range": [
+      20,
+      50
+     ],
+     "unit": "µm",
+     "src": "nist_ammt_lpbf"
+    },
+    {
+     "key": "lpbf_powder_particle_size",
+     "range": [
+      5,
+      60
+     ],
+     "unit": "µm",
+     "src": "nist_ammt_lpbf"
+    },
+    {
+     "key": "lpbf_laser_spot",
+     "range": [
+      30,
+      200
+     ],
+     "unit": "µm",
+     "src": "nist_ammt_lpbf"
+    },
+    {
+     "key": "lpbf_scan_speed",
+     "range": [
+      1,
+      4
+     ],
+     "unit": "m/s",
+     "src": "nist_ammt_lpbf",
+     "note": "máy EOS M 290 quét tới 7 m/s (tốc độ tối đa của gương, không phải tốc độ nung chảy thường dùng)"
+    },
+    {
+     "key": "lpbf_laser_power",
+     "range": [
+      50,
+      500
+     ],
+     "unit": "W",
+     "src": "nist_ammt_lpbf"
+    },
+    {
+     "key": "build_plate_preheat",
+     "range": [
+      100,
+      400
+     ],
+     "unit": "°C",
+     "src": "nist_ammt_lpbf",
+     "note": "NIST: từ dưới 100 °C đến trên 400 °C tuỳ máy"
+    },
+    {
+     "key": "eos_m290_build_volume",
+     "value": "250 × 250 × 325",
+     "unit": "mm",
+     "src": "eos_m290_datasheet"
+    },
+    {
+     "key": "eos_m290_laser_power",
+     "value": 400,
+     "unit": "W",
+     "src": "eos_m290_datasheet"
+    },
+    {
+     "key": "eos_m290_machine_size",
+     "value": "2500 × 1300 × 2190",
+     "unit": "mm (R×S×C)",
+     "src": "eos_m290_datasheet"
+    },
+    {
+     "key": "eos_m290_mass",
+     "value": 1250,
+     "unit": "kg",
+     "src": "eos_m290_datasheet"
+    }
+   ],
+   "proportions": {
+    "build_volume_height_to_width": {
+     "range": [
+      1.3,
+      1.3
+     ],
+     "default": 1.3,
+     "unit": "",
+     "src": "eos_m290_datasheet",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo EOS M 290, không phải dải chung: 325 / 250 = 1,3"
+    },
+    "machine_height_to_width": {
+     "range": [
+      0.88,
+      0.88
+     ],
+     "default": 0.88,
+     "unit": "",
+     "src": "eos_m290_datasheet",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo EOS M 290: 2190 / 2500 ≈ 0,88"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt đứng buồng in: bàn đế đi xuống trong giếng bột, phần đã in là khối đặc gạch chéo lẫn trong bột chấm nhỏ; dao gạt nằm ngang trên mặt bột; gương galvo và thấu kính trên nóc",
+    "parts_order": [
+     "vỏ máy và cửa kính",
+     "buồng in khí trơ (argon/nitơ)",
+     "gương quét galvo + thấu kính F-theta",
+     "dao gạt bột (recoater)",
+     "hộc cấp bột",
+     "bàn đế (build plate) trên piston hạ",
+     "chi tiết + giá đỡ (support)",
+     "hộc thu bột thừa"
+    ],
+    "lod": {
+     "<80px": "hộp máy có cửa kính, chấm sáng laser",
+     ">400px": "thấy lớp bột, đường quét laser dạng sọc, giá đỡ răng lược dưới chi tiết",
+     "80-400px": "mặt cắt buồng: giếng bột, chi tiết, dao gạt, tia laser"
+    },
+    "motion": "chu kỳ: dao gạt trượt ngang trải bột → tia laser (điểm sáng) chạy sọc theo tiết diện → bàn hạ đúng 1 lớp (20–50 µm, phóng đại khi vẽ) → lặp. Máy FDM để bàn: đầu đùn chạy XY, bàn hạ Z.",
+    "colors": "bột kim loại xám mờ hạt; vệt vừa nung chảy cam-trắng nguội dần sang xám bóng; khí trơ không màu",
+    "pitfalls": [
+     "vẽ tia laser từ dưới lên hoặc từ cánh tay robot — LPBF dùng gương quét cố định trên nóc",
+     "lớp quá dày: lớp thật mỏng hơn sợi tóc (20–50 µm) — ghi chú 'phóng đại'",
+     "quên giá đỡ dưới mặt treo",
+     "lẫn với máy FDM nhựa (đầu đùn nóng chảy sợi nhựa)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/casting",
+    "materials_manufacturing/process/machining_cnc",
+    "core/material/titanium_alloy"
+   ],
+   "failures": [
+    "core/failure/fatigue"
+   ],
+   "reference_products": [
+    {
+     "maker": "EOS",
+     "model": "EOS M 290",
+     "src": "eos_m290_datasheet"
+    }
+   ],
+   "sources": [
+    "nist_ammt_lpbf",
+    "eos_m290_datasheet",
+    "padt_astm_am_categories"
+   ],
+   "tags": [
+    "in 3D",
+    "in 3D kim loại",
+    "3D printing",
+    "additive manufacturing",
+    "LPBF",
+    "SLM",
+    "DMLS",
+    "powder bed fusion",
+    "FDM",
+    "SLA",
+    "bồi đắp"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/blast_furnace",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "lò cao (luyện gang)",
+    "en": "blast furnace"
+   },
+   "summary": {
+    "vi": "Lò đứng dạng trục chạy liên tục: nạp từ đỉnh các lớp quặng sắt, cốc, đá vôi; thổi gió nóng ~900–1.250 °C qua vòng mắt gió ở đáy. Cốc cháy tạo CO khử oxit sắt; gang lỏng (~4% C) và xỉ đọng ở nồi lò rồi được tháo định kỳ.",
+    "en": "A continuously operating shaft furnace: ore, coke and limestone charged at the top, hot blast blown through tuyeres near the bottom; CO reduces iron oxide and molten iron (~4% C) and slag collect in the hearth."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "height_overall",
+     "range": [
+      20,
+      110
+     ],
+     "unit": "m",
+     "src": "britannica_blast_furnace"
+    },
+    {
+     "key": "hearth_diameter",
+     "range": [
+      6,
+      15
+     ],
+     "unit": "m",
+     "src": "britannica_blast_furnace"
+    },
+    {
+     "key": "output",
+     "range": [
+      1000,
+      15000
+     ],
+     "unit": "t gang/ngày",
+     "src": "britannica_blast_furnace"
+    },
+    {
+     "key": "hot_blast_temperature",
+     "range": [
+      900,
+      1250
+     ],
+     "unit": "°C",
+     "src": "britannica_blast_furnace",
+     "note": "Ingenia ~1.200 °C; bảo tàng Steel Museum 1.400–2.100 °F (760–1.150 °C); chọn Britannica"
+    },
+    {
+     "key": "hottest_zone_temperature",
+     "value": 1650,
+     "unit": "°C",
+     "src": "britannica_blast_furnace",
+     "note": "Ingenia nêu khí trong lò ~2.200 °C (vùng trước mắt gió); hai số khác nhau vì đo vùng khác"
+    },
+    {
+     "key": "tuyere_count",
+     "range": [
+      12,
+      40
+     ],
+     "unit": "",
+     "src": "britannica_blast_furnace"
+    },
+    {
+     "key": "hot_metal_carbon",
+     "value": 4,
+     "unit": "% khối lượng",
+     "src": "ingenia_steelmaking"
+    },
+    {
+     "key": "tapping_interval",
+     "value": "khoảng mỗi giờ (lò hiện đại có nhiều lỗ ra gang luân phiên)",
+     "src": "steelmuseum_blast_furnace"
+    },
+    {
+     "key": "ref_tata_kpo_hearth_diameter",
+     "value": 13.9,
+     "unit": "m",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_tata_kpo_inner_volume",
+     "value": 4384,
+     "unit": "m³",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_tata_kpo_tuyeres",
+     "value": 38,
+     "unit": "",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_tata_kpo_tapholes",
+     "value": 4,
+     "unit": "",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_tata_kpo_output",
+     "value": 9150,
+     "unit": "t/ngày (trung bình)",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_tata_kpo_hot_stoves",
+     "value": 3,
+     "unit": "tháp",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_tata_kpo_top_pressure",
+     "value": 2.5,
+     "unit": "bar g",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "key": "ref_ssab_lulea_bf3_hearth",
+     "value": 11.4,
+     "unit": "m",
+     "src": "primetals_ssab_lulea_bf3",
+     "note": "32 mắt gió, 2 lỗ ra gang, 6.700 t/ngày"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "mặt cắt đứng đối xứng: miệng nạp → thân (stack) loe dần xuống → bụng (bosh) thu lại → nồi lò trụ; lót gạch chịu lửa dày gạch chéo, vỏ thép mỏng ngoài; bên trong các lớp cốc (đen) và quặng (nâu đỏ) xen kẽ",
+    "parts_order": [
+     "vỏ thép + vòng làm mát",
+     "lót gạch chịu lửa",
+     "miệng nạp và chuông/máng xoay",
+     "thân lò (stack)",
+     "bụng lò (bosh)",
+     "vòng mắt gió + ống gió vòng (bustle pipe)",
+     "nồi lò: gang lỏng dưới, xỉ nổi trên",
+     "lỗ ra gang, lỗ ra xỉ, máng",
+     "3–4 tháp lò gió nóng bên cạnh",
+     "ống khí lò đỉnh → lọc bụi"
+    ],
+    "lod": {
+     "<80px": "tháp cao có ống khói và các ống chéo, bên cạnh 3 tháp trụ đỉnh vòm",
+     "80-400px": "mặt cắt chóp đôi + vòng mắt gió + gang chảy ra máng",
+     ">400px": "lớp nạp xen kẽ, vùng nhiệt màu, giàn đỡ, xe goòng chở gang (torpedo car)"
+    },
+    "motion": "nạp liệu đi xuống chậm, khí đi lên (ngược chiều); gió nóng phụt vào từ mắt gió; gang lỏng chảy ra máng khi mở lỗ ra gang",
+    "colors": "vỏ thép xám đen; vùng mắt gió trắng-vàng, bụng lò cam, thân trên đỏ sẫm → xám (nhiệt giảm dần lên đỉnh); gang lỏng cam-trắng; xỉ cam đục",
+    "pitfalls": [
+     "vẽ lò hình trụ thẳng — thân phải loe xuống rồi bụng thu lại",
+     "đặt mắt gió ở giữa thân — mắt gió ở ngay trên nồi lò",
+     "khí và liệu cùng chiều — khí đi lên, liệu đi xuống",
+     "quên các tháp lò gió nóng"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/cast_iron",
+    "core/material/carbon_steel",
+    "materials_manufacturing/process/casting",
+    "materials_manufacturing/process/rolling_extrusion"
+   ],
+   "failures": [
+    "core/failure/thermal_shock",
+    "core/failure/erosion"
+   ],
+   "reference_products": [
+    {
+     "maker": "Tata Steel / Primetals",
+     "model": "Kalinganagar Blast Furnace No. 1",
+     "src": "primetals_tata_kalinganagar_bf1"
+    },
+    {
+     "maker": "SSAB / Primetals",
+     "model": "Luleå Blast Furnace No. 3",
+     "src": "primetals_ssab_lulea_bf3"
+    }
+   ],
+   "sources": [
+    "britannica_blast_furnace",
+    "primetals_tata_kalinganagar_bf1",
+    "primetals_ssab_lulea_bf3",
+    "ingenia_steelmaking",
+    "steelmuseum_blast_furnace"
+   ],
+   "tags": [
+    "lò cao",
+    "luyện gang",
+    "blast furnace",
+    "gang lỏng",
+    "pig iron",
+    "hot metal",
+    "mắt gió",
+    "tuyere",
+    "cốc",
+    "coke",
+    "lò gió nóng",
+    "hot stove"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/casting",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "đúc kim loại",
+    "en": "metal casting"
+   },
+   "summary": {
+    "vi": "Rót kim loại lỏng vào lòng khuôn có hình chi tiết, để đông đặc rồi phá/mở khuôn. Đúc khuôn cát rẻ, cho chi tiết lớn nhưng thô (dung sai 0,7–2 mm); đúc áp lực trong khuôn thép cho chi tiết chính xác hơn. Mẫu phải làm to hơn vì kim loại co ngót khi nguội.",
+    "en": "Pouring molten metal into a shaped mould cavity and letting it solidify; patterns are oversized to allow for shrinkage."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "shrinkage_allowance_aluminium",
+     "value": 13,
+     "unit": "mm/m",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "shrinkage_allowance_grey_iron",
+     "range": [
+      8,
+      13
+     ],
+     "unit": "mm/m",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "shrinkage_allowance_carbon_steel",
+     "range": [
+      16,
+      21
+     ],
+     "unit": "mm/m",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "shrinkage_allowance_zinc",
+     "value": 26,
+     "unit": "mm/m",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "chvorinov_rule",
+     "value": "t = C·(V/A)^n; n ≈ 2 khuôn cát, n ≈ 1 khuôn kim loại",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "tolerance_sand",
+     "range": [
+      0.7,
+      2
+     ],
+     "unit": "mm",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "tolerance_investment",
+     "range": [
+      0.08,
+      0.2
+     ],
+     "unit": "mm",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "tolerance_die_casting",
+     "range": [
+      0.02,
+      0.6
+     ],
+     "unit": "mm",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "tooling_lead_time_sand",
+     "range": [
+      2,
+      10
+     ],
+     "unit": "tuần",
+     "src": "mit_2008_casting"
+    },
+    {
+     "key": "tooling_lead_time_die",
+     "range": [
+      12,
+      20
+     ],
+     "unit": "tuần",
+     "src": "mit_2008_casting"
+    }
+   ],
+   "draw": {
+    "views": [
+     "section",
+     "side"
+    ],
+    "section": "mặt cắt hòm khuôn: cát chấm hạt, lòng khuôn trắng (trước rót) hoặc kim loại cam (sau rót); hòm khuôn khung thép; lõi cát đặt trên gối lõi",
+    "parts_order": [
+     "hòm trên (cope)",
+     "hòm dưới (drag)",
+     "mặt phân khuôn",
+     "cốc rót + ống rót (sprue)",
+     "rãnh dẫn (runner)",
+     "cửa rót (gate)",
+     "lòng khuôn",
+     "lõi (core)",
+     "đậu ngót / đậu hơi (riser)"
+    ],
+    "lod": {
+     "<80px": "gầu rót nghiêng, dòng kim loại cam đổ vào hộp",
+     "80-400px": "mặt cắt hai hòm khuôn với ống rót và đậu ngót",
+     ">400px": "dòng chảy trong rãnh, mặt đông đặc tiến từ thành khuôn vào giữa, lõm co ngót ở đậu ngót"
+    },
+    "motion": "kim loại chảy xuống ống rót, qua rãnh vào lòng khuôn từ dưới lên; đông đặc từ thành khuôn vào tâm (màu cam → đỏ sẫm → xám); phần cuối đông là đậu ngót (lõm xuống)",
+    "colors": "thép/gang lỏng cam-vàng sáng, nhôm lỏng bạc sáng ánh cam nhạt; cát khuôn nâu xám hạt; vật đúc thô xám mờ sần",
+    "pitfalls": [
+     "đậu ngót thấp hơn chi tiết — đậu ngót phải cao/đông sau cùng",
+     "rót thẳng vào lòng khuôn không qua ống rót",
+     "chi tiết đúc bóng loáng ngay — vật đúc cát thô, còn ống rót và đậu dính kèm cần cắt"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/blast_furnace",
+    "materials_manufacturing/process/injection_moulding",
+    "materials_manufacturing/process/forging",
+    "core/material/cast_iron",
+    "core/material/aluminium_alloy"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/fatigue"
+   ],
+   "sources": [
+    "mit_2008_casting"
+   ],
+   "tags": [
+    "đúc",
+    "đúc khuôn cát",
+    "đúc áp lực",
+    "đúc mẫu chảy",
+    "casting",
+    "sand casting",
+    "die casting",
+    "investment casting",
+    "co ngót",
+    "đậu ngót",
+    "riser",
+    "sprue"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/forging",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "rèn (rèn khuôn)",
+    "en": "forging"
+   },
+   "summary": {
+    "vi": "Nung phôi kim loại tới vùng dẻo rồi ép hoặc đập giữa hai nửa khuôn để tạo hình. Rèn nóng thép ở 760–1.200 °C; thớ kim loại chạy theo hình chi tiết nên bền mỏi tốt (trục, tay biên, trục khuỷu). Rèn khuôn kín có bavia tràn ra mặt phân khuôn, sau đó cắt bỏ.",
+    "en": "Shaping heated metal by pressing or hammering between dies; hot steel forging at 760–1200 °C with flash squeezed out at the parting line."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "forging_temp_carbon_alloy_steel",
+     "range": [
+      760,
+      1200
+     ],
+     "unit": "°C",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "forging_temp_stainless",
+     "range": [
+      930,
+      1180
+     ],
+     "unit": "°C",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "forging_temp_aluminium",
+     "range": [
+      310,
+      450
+     ],
+     "unit": "°C",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "forging_temp_titanium",
+     "range": [
+      825,
+      900
+     ],
+     "unit": "°C",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "recrystallisation_threshold",
+     "value": 0.6,
+     "unit": "× Tm (K)",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "mechanical_press_capacity",
+     "range": [
+      500,
+      14000
+     ],
+     "unit": "tấn",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "hydraulic_press_capacity",
+     "range": [
+      750,
+      65000
+     ],
+     "unit": "tấn",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "production_rate_crank_press",
+     "range": [
+      300,
+      600
+     ],
+     "unit": "chi tiết/giờ",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "die_life_steel",
+     "range": [
+      10000,
+      15000
+     ],
+     "unit": "chi tiết",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "draft_angle_flash_forging",
+     "range": [
+      2,
+      5
+     ],
+     "unit": "°",
+     "src": "openlearn_hot_forging_closed_die"
+    },
+    {
+     "key": "draft_angle_flashless",
+     "range": [
+      0.5,
+      2
+     ],
+     "unit": "°",
+     "src": "openlearn_hot_forging_closed_die"
+    }
+   ],
+   "proportions": {
+    "draft_angle": {
+     "range": [
+      2,
+      5
+     ],
+     "default": 3,
+     "unit": "°",
+     "src": "openlearn_hot_forging_closed_die",
+     "basis": "industry_range",
+     "note": "rèn có bavia trên máy ép trục khuỷu; vẽ thành khuôn hơi nghiêng chứ không thẳng đứng"
+    }
+   },
+   "draw": {
+    "views": [
+     "section",
+     "front"
+    ],
+    "section": "cắt qua tâm hai nửa khuôn (thép khuôn gạch chéo một chiều), phôi nóng gạch chiều ngược; rãnh bavia quanh lòng khuôn",
+    "parts_order": [
+     "đầu búa/đầu trượt máy ép",
+     "nửa khuôn trên",
+     "phôi nóng",
+     "rãnh và cầu bavia",
+     "nửa khuôn dưới",
+     "đe/bàn máy"
+    ],
+    "lod": {
+     "<80px": "khối đỏ cam giữa hai khối thép, tia lửa",
+     "80-400px": "mặt cắt khuôn, phôi bị ép tràn bavia",
+     ">400px": "dòng thớ kim loại uốn theo hình chi tiết, vảy oxit bong"
+    },
+    "motion": "phôi tròn đặt vào khuôn dưới → khuôn trên đi xuống (búa: rơi nhanh, nảy; máy ép: chậm đều) → kim loại chảy lấp lòng khuôn, dư tràn thành bavia mỏng → nâng khuôn, gắp chi tiết, cắt bavia",
+    "colors": "phôi 1.100–1.200 °C vàng-cam, nguội dần đỏ sẫm rồi xám đen có vảy oxit; khuôn thép xám đậm",
+    "pitfalls": [
+     "vẽ kim loại chảy lỏng như đúc — rèn là biến dạng dẻo ở thể rắn",
+     "quên bavia ở mặt phân khuôn",
+     "thành khuôn thẳng đứng — cần góc thoát 2–5°"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/casting",
+    "materials_manufacturing/process/heat_treatment",
+    "materials_manufacturing/process/rolling_extrusion",
+    "mechanical/component/connecting_rod",
+    "automotive/component/crankshaft"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/brittle_fracture"
+   ],
+   "sources": [
+    "openlearn_hot_forging_closed_die"
+   ],
+   "tags": [
+    "rèn",
+    "rèn nóng",
+    "rèn khuôn",
+    "dập nóng",
+    "forging",
+    "closed die forging",
+    "drop forging",
+    "bavia",
+    "flash",
+    "búa máy"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/heat_treatment",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "nhiệt luyện thép (tôi, ram, ủ, thường hoá)",
+    "en": "heat treatment of steel"
+   },
+   "summary": {
+    "vi": "Nung thép lên vùng austenit (thường ~790–850 °C với thép cacbon/dụng cụ), giữ nhiệt rồi làm nguội với tốc độ chọn trước: nguội nhanh trong nước/dầu (tôi) cho martensit rất cứng nhưng giòn; ram lại ở 150–500 °C để giảm giòn; nguội chậm trong lò (ủ) hoặc ngoài không khí (thường hoá) cho thép mềm, dẻo.",
+    "en": "Heating steel into the austenite range, holding, then cooling at a chosen rate: quench for hardness, temper to restore toughness, anneal or normalise to soften."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "austenitize_1045",
+     "value": 850,
+     "unit": "°C",
+     "src": "openoregon_heat_treating",
+     "note": "nguồn ghi 1.562 °F, giữ ~1 giờ, tôi nước"
+    },
+    {
+     "key": "harden_o1_tool_steel",
+     "range": [
+      790,
+      815
+     ],
+     "unit": "°C",
+     "src": "openoregon_heat_treating",
+     "derived": true,
+     "note": "đổi từ 1.450–1.500 °F; tôi dầu"
+    },
+    {
+     "key": "temper_o1",
+     "value": 190,
+     "unit": "°C",
+     "src": "openoregon_heat_treating",
+     "note": "375 °F, 2 giờ → khoảng 60 HRC"
+    },
+    {
+     "key": "temper_range_1045",
+     "range": [
+      200,
+      500
+     ],
+     "unit": "°C",
+     "src": "openoregon_heat_treating",
+     "derived": true,
+     "note": "đổi từ 392–932 °F"
+    },
+    {
+     "key": "anneal_cooling_1045",
+     "value": "nguội trong lò 850 → 700 °C trong 10 giờ",
+     "src": "openoregon_heat_treating"
+    },
+    {
+     "key": "hardness_after_temper_o1",
+     "value": 60,
+     "unit": "HRC",
+     "src": "openoregon_heat_treating"
+    },
+    {
+     "key": "soak_time_thin_part",
+     "range": [
+      0.12,
+      0.25
+     ],
+     "unit": "giờ",
+     "src": "openoregon_heat_treating_soak_table",
+     "note": "bảng Open Oregon: chi tiết dày tới 1/8 in giữ 0,12–0,25 giờ; chi tiết 5–8 in giữ 1–1,50 giờ (nung lên 3,50–3,75 giờ)"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side"
+    ],
+    "section": "không cần mặt cắt; có thể vẽ biểu đồ nhiệt độ–thời gian bên cạnh lò",
+    "parts_order": [
+     "lò nung (buồng gạch, cửa nâng)",
+     "chi tiết trên kẹp",
+     "bể tôi (nước/dầu)",
+     "lò ram"
+    ],
+    "lod": {
+     "<80px": "chi tiết đỏ cam nhúng vào bể, bốc hơi",
+     "80-400px": "lò → kẹp → bể dầu bốc lửa nhỏ/hơi nước → lò ram",
+     ">400px": "đồ thị T–t: lên nhiệt, giữ, rơi dốc (tôi) so với dốc thoải (ủ); thớ martensit hình kim"
+    },
+    "motion": "chi tiết nung đổi màu dần xám → đỏ sẫm → đỏ anh đào → cam; nhúng nhanh vào bể (hơi nước bùng lên, dầu có thể bắt lửa trên mặt); ram: màu oxit bề mặt vàng rơm → xanh",
+    "colors": "nhiệt màu thép: ~800–850 °C đỏ anh đào sáng; bể nước xanh-xám có bọt hơi; dầu tôi nâu sẫm; chi tiết sau tôi xám đen có vảy",
+    "pitfalls": [
+     "tôi thép bằng cách để nguội ngoài trời — đó là thường hoá",
+     "nhầm ram với ủ — ram làm sau tôi ở nhiệt thấp hơn nhiều",
+     "vẽ chi tiết sáng trắng — 850 °C chỉ đỏ anh đào/cam"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "core/material/carbon_steel",
+    "materials_manufacturing/process/forging",
+    "core/law/newton_cooling"
+   ],
+   "failures": [
+    "core/failure/brittle_fracture",
+    "core/failure/thermal_shock",
+    "core/failure/hydrogen_embrittlement"
+   ],
+   "sources": [
+    "openoregon_heat_treating",
+    "openoregon_heat_treating_soak_table"
+   ],
+   "tags": [
+    "nhiệt luyện",
+    "tôi thép",
+    "ram",
+    "ủ",
+    "thường hoá",
+    "heat treatment",
+    "quenching",
+    "tempering",
+    "annealing",
+    "normalizing",
+    "martensite",
+    "độ cứng HRC"
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "materials_manufacturing/process/injection_moulding",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "ép phun nhựa",
+    "en": "injection moulding"
+   },
+   "summary": {
+    "vi": "Hạt nhựa từ phễu được trục vít trong xi lanh gia nhiệt làm chảy, rồi trục vít tiến như piston phun nhựa vào khuôn thép kín đang được kẹp chặt. Nhựa nguội đông trong khuôn (bước dài nhất của chu kỳ ~10–20 s), khuôn mở và chốt đẩy đẩy sản phẩm ra.",
+    "en": "A reciprocating screw melts plastic pellets and injects them into a clamped steel mould; cooling dominates a cycle of roughly 25–40 s."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "cycle_mold_close",
+     "range": [
+      1,
+      2
+     ],
+     "unit": "s",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "cycle_injection",
+     "range": [
+      2,
+      5
+     ],
+     "unit": "s",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "cycle_pack_hold",
+     "range": [
+      8,
+      10
+     ],
+     "unit": "s",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "cycle_cooling",
+     "range": [
+      10,
+      20
+     ],
+     "unit": "s",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "cycle_total",
+     "range": [
+      25,
+      40
+     ],
+     "unit": "s",
+     "derived": true,
+     "src": "mit_2008_injection_molding",
+     "note": "cộng các bước 1–2 + 2–5 + 8–10 + 10–20 + 2–5 (vít lùi chồng với làm nguội nên thực tế ngắn hơn) + 1 + 1; làm tròn"
+    },
+    {
+     "key": "melt_temp_pp_hdpe_ps",
+     "value": 177,
+     "unit": "°C",
+     "src": "mit_2008_injection_molding",
+     "derived": true,
+     "note": "350 °F"
+    },
+    {
+     "key": "melt_temp_abs",
+     "value": 204,
+     "unit": "°C",
+     "src": "mit_2008_injection_molding",
+     "derived": true,
+     "note": "400 °F"
+    },
+    {
+     "key": "melt_temp_pc",
+     "value": 288,
+     "unit": "°C",
+     "src": "mit_2008_injection_molding",
+     "derived": true,
+     "note": "550 °F"
+    },
+    {
+     "key": "cavity_pressure",
+     "range": [
+      1000,
+      5000
+     ],
+     "unit": "psi",
+     "src": "mit_2008_injection_molding",
+     "note": "≈ 7–35 MPa"
+    },
+    {
+     "key": "clamp_force_rule",
+     "range": [
+      4,
+      5
+     ],
+     "unit": "tấn/in² diện tích chiếu",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "shrinkage_pp",
+     "range": [
+      1,
+      3
+     ],
+     "unit": "%",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "shrinkage_abs",
+     "range": [
+      0.3,
+      0.8
+     ],
+     "unit": "%",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "draft_angle",
+     "range": [
+      1,
+      2
+     ],
+     "unit": "°",
+     "src": "mit_2008_injection_molding"
+    },
+    {
+     "key": "barrel_heater_zones",
+     "value": 3,
+     "unit": "vùng",
+     "src": "mit_2008_injection_molding"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt dọc xi lanh để thấy trục vít; cắt qua khuôn để thấy lòng khuôn, kênh dẫn nhựa và kênh nước làm mát (tròn nhỏ xanh)",
+    "parts_order": [
+     "phễu hạt nhựa",
+     "xi lanh + băng gia nhiệt 3 vùng",
+     "trục vít",
+     "vòi phun",
+     "tấm khuôn cố định (nửa khuôn A)",
+     "nửa khuôn di động (B) + chốt đẩy",
+     "tấm kẹp + cơ cấu khuỷu/xi lanh kẹp",
+     "thanh giằng 4 cột"
+    ],
+    "lod": {
+     "<80px": "máy nằm ngang dài: phễu phía sau, khối khuôn phía trước",
+     "80-400px": "trục vít, khuôn hai nửa, 4 thanh giằng",
+     ">400px": "dòng nhựa điền khuôn, kênh nguội, chốt đẩy, cuống rót (sprue) còn dính sản phẩm"
+    },
+    "motion": "vít quay lùi để nạp và làm chảy → tịnh tiến về trước phun → giữ áp → khuôn nguội → khuôn di động lùi ra, chốt đẩy đẩy sản phẩm rơi",
+    "colors": "nhựa chảy màu sản phẩm, sáng/hơi bóng; xi lanh thép có băng gia nhiệt đồng; khuôn thép bóng; kênh nước làm mát xanh",
+    "pitfalls": [
+     "vẽ khuôn hở khi phun — khuôn phải kẹp kín",
+     "quên thanh giằng giữa các tấm máy",
+     "vẽ nhựa đổ bằng trọng lực — nhựa bị phun với áp lực lớn"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/casting",
+    "core/material/polymer_plastic",
+    "materials_manufacturing/process/rolling_extrusion"
+   ],
+   "failures": [],
+   "sources": [
+    "mit_2008_injection_molding"
+   ],
+   "tags": [
+    "ép phun",
+    "đúc phun nhựa",
+    "injection molding",
+    "injection moulding",
+    "khuôn nhựa",
+    "bavia",
+    "sink mark",
+    "short shot",
+    "lực kẹp khuôn"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/machining_cnc",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "gia công CNC (phay, tiện điều khiển số)",
+    "en": "CNC machining"
+   },
+   "summary": {
+    "vi": "Máy cắt gọt (phay, tiện) mà chuyển động các trục do máy tính điều khiển theo chương trình G-code. Servo kéo vít me bi, có phản hồi vị trí vòng kín, định vị cỡ vài micromet; dao quay cắt bỏ phoi để còn lại chi tiết.",
+    "en": "Milling or turning in which a computer drives servo-and-ballscrew axes from a G-code program, removing chips to leave the part."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "program_language",
+     "value": "RS-274D (G-code / M-code)",
+     "src": "hsmworks_cnc_fundamentals"
+    },
+    {
+     "key": "axis_convention",
+     "value": "Z dọc trục chính; máy phay đứng: bàn chạy X–Y, trụ mang trục chính chạy Z",
+     "src": "hsmworks_cnc_fundamentals"
+    },
+    {
+     "key": "positioning_accuracy",
+     "value": 0.005,
+     "unit": "mm",
+     "src": "hsmworks_cnc_fundamentals",
+     "derived": true,
+     "note": "0,0002 in mỗi trục"
+    },
+    {
+     "key": "typical_tolerance",
+     "value": 0.13,
+     "unit": "mm",
+     "src": "hsmworks_cnc_fundamentals",
+     "derived": true,
+     "note": "dưới 0,005 in"
+    },
+    {
+     "key": "spindle_rpm_formula",
+     "value": "RPM = SFM × 3,82 / D(in)  (≈ 1000·v_c / (π·D_mm) với v_c m/phút)",
+     "src": "hsmworks_cnc_fundamentals"
+    },
+    {
+     "key": "feed_formula",
+     "value": "F = RPM × lượng ăn mỗi răng × số me",
+     "src": "hsmworks_cnc_fundamentals"
+    },
+    {
+     "key": "surface_speed_aluminium_carbide",
+     "value": 800,
+     "unit": "ft/phút",
+     "src": "hsmworks_cnc_fundamentals",
+     "note": "≈ 245 m/phút"
+    },
+    {
+     "key": "surface_speed_4140_carbide",
+     "value": 350,
+     "unit": "ft/phút",
+     "src": "hsmworks_cnc_fundamentals",
+     "note": "≈ 107 m/phút; HSS chỉ 70"
+    },
+    {
+     "key": "ref_haas_vf2_travels",
+     "value": "762 × 406 × 508",
+     "unit": "mm (X×Y×Z)",
+     "src": "directindustry_haas_vf2"
+    },
+    {
+     "key": "ref_haas_vf2_spindle",
+     "value": 8100,
+     "unit": "v/ph",
+     "src": "directindustry_haas_vf2"
+    },
+    {
+     "key": "ref_haas_vf2_power",
+     "value": 22.4,
+     "unit": "kW",
+     "src": "directindustry_haas_vf2"
+    },
+    {
+     "key": "ref_haas_vf2_tools",
+     "value": 20,
+     "unit": "dao",
+     "src": "directindustry_haas_vf2"
+    },
+    {
+     "key": "ref_haas_vf2_mass",
+     "value": 3539,
+     "unit": "kg",
+     "src": "directindustry_haas_vf2"
+    }
+   ],
+   "proportions": {
+    "travel_x_to_y": {
+     "range": [
+      1.88,
+      1.88
+     ],
+     "default": 1.88,
+     "unit": "",
+     "src": "directindustry_haas_vf2",
+     "basis": "reference_product",
+     "derived": true,
+     "note": "theo Haas VF-2, không phải dải chung: 762 / 406"
+    }
+   },
+   "draw": {
+    "views": [
+     "front",
+     "side"
+    ],
+    "section": "cắt dọc trục chính để thấy vít me bi + servo + encoder khi cần giải thích vòng kín",
+    "parts_order": [
+     "vỏ che chắn có cửa kính",
+     "trụ (column)",
+     "đầu trục chính + đầu kẹp dao côn 40",
+     "ổ dao dạng carousel",
+     "bàn máy + ê-tô",
+     "yên trượt (saddle) và băng dẫn",
+     "vít me bi + động cơ servo mỗi trục",
+     "bệ máy gang",
+     "tủ điều khiển + bảng điều khiển"
+    ],
+    "lod": {
+     "<80px": "hộp máy có cửa kính và màn hình bên",
+     "80-400px": "trụ, đầu trục chính, bàn, phôi trong ê-tô, ổ dao",
+     ">400px": "dao phay nhiều me, phoi xoắn bắn ra, tia dung dịch tưới nguội, mũi tên trục X/Y/Z"
+    },
+    "motion": "dao quay nhanh tại chỗ; bàn chạy X–Y, đầu trục chính lên xuống Z theo đường chạy dao; G0 nhanh không cắt, G1/G2 chậm có phoi; thay dao: ổ dao xoay, đổi dao trong ~4 s",
+    "colors": "vỏ máy sơn xám-trắng; phôi nhôm bạc sáng, thép xám; dung dịch tưới nguội trắng đục/xanh nhạt; phoi nhôm sáng xoắn, phoi thép xanh tím nếu nóng",
+    "pitfalls": [
+     "trục Z không dọc trục chính",
+     "dao đứng yên và phôi quay trên máy phay — phôi quay là máy tiện",
+     "phoi bay như bụi — phoi là dải xoắn hoặc mảnh cong"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/component/servo_motor",
+    "robotics_control/component/encoder",
+    "robotics_control/system/feedback_loop",
+    "mechanical/mechanism/screw_drive"
+   ],
+   "failures": [
+    "core/failure/wear",
+    "core/failure/resonance_failure"
+   ],
+   "reference_products": [
+    {
+     "maker": "Haas Automation",
+     "model": "VF-2",
+     "src": "directindustry_haas_vf2"
+    }
+   ],
+   "sources": [
+    "hsmworks_cnc_fundamentals",
+    "directindustry_haas_vf2"
+   ],
+   "tags": [
+    "CNC",
+    "gia công CNC",
+    "phay CNC",
+    "tiện CNC",
+    "máy phay",
+    "G-code",
+    "trung tâm gia công",
+    "VMC",
+    "machining center",
+    "CNC milling",
+    "chạy dao"
+   ],
+   "checked": "2026-11-28",
+   "review_by": "2028-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/rolling_extrusion",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "cán và đùn kim loại",
+    "en": "rolling and extrusion"
+   },
+   "summary": {
+    "vi": "Cán: phôi nóng đi qua khe giữa hai trục quay ngược chiều, dày giảm dần sau mỗi lượt để ra tấm, thanh, thép hình. Đùn: chày ép phôi nóng trong buồng kín cho kim loại chui qua lỗ khuôn, ra thanh có tiết diện bất kỳ (profile nhôm cửa, tản nhiệt).",
+    "en": "Rolling squeezes hot stock between counter-rotating rolls; extrusion pushes a heated billet through a shaped die to form constant-section profiles."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "hot_rolling_steel_temperature",
+     "value": 1300,
+     "unit": "°C",
+     "src": "openlearn_hot_rolling",
+     "note": "phôi thép (billet)"
+    },
+    {
+     "key": "reversing_mill_roll_diameter",
+     "range": [
+      0.8,
+      1.25
+     ],
+     "unit": "m",
+     "src": "openlearn_hot_rolling",
+     "note": "máy cán đảo chiều 2 hoặc 3 trục cho tấm"
+    },
+    {
+     "key": "extrusion_billet_temp_aluminium",
+     "range": [
+      400,
+      500
+     ],
+     "unit": "°C",
+     "src": "openlearn_hot_extrusion",
+     "note": "AEC: trên ~375 °C tới ~500 °C"
+    },
+    {
+     "key": "extrusion_billet_temp_steel",
+     "range": [
+      1100,
+      1250
+     ],
+     "unit": "°C",
+     "src": "openlearn_hot_extrusion"
+    },
+    {
+     "key": "extrusion_billet_temp_brass",
+     "value": 650,
+     "unit": "°C",
+     "src": "openlearn_hot_extrusion"
+    },
+    {
+     "key": "extrusion_press_force",
+     "range": [
+      100,
+      15000
+     ],
+     "unit": "tấn",
+     "src": "aec_extrusion_basics"
+    },
+    {
+     "key": "aluminium_billet_max_diameter",
+     "value": 0.56,
+     "unit": "m",
+     "src": "openlearn_hot_extrusion",
+     "note": "máy tới 3.000 tấn"
+    },
+    {
+     "key": "extrusion_speed_pure_al",
+     "value": 70,
+     "unit": "m/phút",
+     "src": "openlearn_hot_extrusion",
+     "note": "nhôm hợp kim nhiệt luyện chỉ ~1 m/phút"
+    },
+    {
+     "key": "aluminium_melting_point",
+     "value": 660,
+     "unit": "°C",
+     "src": "aec_extrusion_basics"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cán: nhìn cạnh, hai trục tròn, phôi dày vào bên trái → mỏng ra bên phải; đùn: cắt dọc buồng chứa, chày, phôi, khuôn và profile ra",
+    "parts_order": [
+     "cán: giá cán, trục làm việc (trên/dưới), trục đỡ (máy 4 trục), con lăn dẫn",
+     "đùn: xi lanh thuỷ lực → chày + đĩa đệm → buồng chứa (container) → phôi → khuôn (die) → profile → bàn nguội/kéo"
+    ],
+    "lod": {
+     "<80px": "hai trục tròn ép dải đỏ cam; hoặc thanh nhôm chui khỏi khuôn",
+     "80-400px": "khe trục, chiều dày giảm; chày đẩy phôi vào khuôn",
+     ">400px": "mặt khuôn có lỗ profile, thớ kim loại kéo dài theo chiều cán/đùn"
+    },
+    "motion": "cán: hai trục quay ngược chiều kéo phôi đi; tấm ra dài và nhanh hơn phôi vào (bảo toàn thể tích). Đùn: chày tiến chậm, profile chảy ra phía trước nhanh hơn chày nhiều lần",
+    "colors": "thép cán nóng cam-đỏ, có vảy đen; profile nhôm ra khuôn bạc mờ, hơi ám cam nhiệt; trục cán thép xám bóng",
+    "pitfalls": [
+     "hai trục quay cùng chiều",
+     "tấm ra cùng tốc độ với phôi vào — phải nhanh hơn vì mỏng hơn",
+     "nhôm đùn ở thể lỏng — phôi vẫn rắn (~400–500 °C, nhôm chảy 660 °C)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "materials_manufacturing/process/forging",
+    "materials_manufacturing/process/blast_furnace",
+    "core/law/conservation_of_mass_continuity",
+    "core/material/aluminium_alloy"
+   ],
+   "failures": [
+    "core/failure/wear"
+   ],
+   "sources": [
+    "openlearn_hot_rolling",
+    "openlearn_hot_extrusion",
+    "aec_extrusion_basics"
+   ],
+   "tags": [
+    "cán",
+    "cán nóng",
+    "cán thép",
+    "đùn",
+    "đùn nhôm",
+    "profile nhôm",
+    "rolling",
+    "hot rolling",
+    "extrusion",
+    "aluminium extrusion",
+    "trục cán",
+    "khuôn đùn"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "materials_manufacturing/process/welding_arc",
+   "type": "process",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "hàn hồ quang điện",
+    "en": "arc welding"
+   },
+   "summary": {
+    "vi": "Dòng điện lớn phóng qua khe khí giữa điện cực và vật hàn tạo hồ quang nóng hàng nghìn độ, làm chảy mép kim loại thành vũng hàn; khí bảo vệ hoặc thuốc bọc che vũng khỏi không khí, nguội thành mối hàn. Các kiểu chính: que hàn (SMAW), MIG/MAG (GMAW), TIG (GTAW).",
+    "en": "An electric arc between electrode and workpiece melts metal into a shielded weld pool that solidifies into the bead (SMAW, GMAW, GTAW)."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "arc_temperature",
+     "range": [
+      3300,
+      6100
+     ],
+     "unit": "°C",
+     "src": "openwa_welding_power",
+     "derived": true,
+     "note": "đổi từ 6.000–11.000 °F"
+    },
+    {
+     "key": "open_circuit_voltage_smaw",
+     "value": 80,
+     "unit": "V",
+     "src": "openwa_welding_power"
+    },
+    {
+     "key": "arc_voltage_smaw_gtaw",
+     "range": [
+      20,
+      40
+     ],
+     "unit": "V",
+     "src": "openwa_welding_power"
+    },
+    {
+     "key": "dcep_heat_to_electrode",
+     "value": 0.67,
+     "unit": "phần",
+     "src": "openwa_welding_power",
+     "note": "SMAW, GMAW, FCAW; DCEN ngược lại (GTAW)"
+    },
+    {
+     "key": "power_source_cc",
+     "value": "dòng không đổi: SMAW, GTAW",
+     "src": "openwa_welding_power"
+    },
+    {
+     "key": "power_source_cv",
+     "value": "áp không đổi: GMAW, FCAW",
+     "src": "openwa_welding_power"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "section"
+    ],
+    "section": "cắt ngang mối hàn: kim loại mối hàn (gạch khác), vùng ảnh hưởng nhiệt (HAZ) quanh, kim loại nền; vát mép chữ V",
+    "parts_order": [
+     "nguồn hàn",
+     "cáp + kìm hàn/súng hàn",
+     "điện cực (que bọc thuốc / dây MIG / điện cực tungsten)",
+     "hồ quang",
+     "khí bảo vệ / khói thuốc",
+     "vũng hàn",
+     "đường hàn đã nguội có vảy xỉ",
+     "kẹp mát nối vật hàn"
+    ],
+    "lod": {
+     "<80px": "chấm sáng trắng-xanh chói với tia lửa ở đầu que",
+     "80-400px": "que hơi nghiêng theo hướng hàn, vũng cam phía sau, đường hàn vảy cá",
+     ">400px": "mặt cắt: ngấu vào kim loại nền, HAZ, xỉ phủ trên"
+    },
+    "motion": "đầu điện cực tiến đều dọc mối ghép, hồ quang nhấp nháy, tia lửa bắn; vũng hàn nối dài phía sau rồi nguội cam → đỏ → xám; que hàn ngắn dần (SMAW)",
+    "colors": "hồ quang trắng-xanh tím rất chói (vẽ quầng sáng, che mặt nạ); vũng hàn cam-vàng; mối hàn nguội có vân màu rơm/xanh tím quanh (oxit nhiệt); xỉ xám nâu",
+    "pitfalls": [
+     "vẽ ngọn lửa như hàn khí — hồ quang là tia sáng ngắn không có ngọn lửa",
+     "thợ không đeo mặt nạ",
+     "quên kẹp mát (mạch điện phải khép kín)"
+    ]
+   },
+   "parts": [
+    "mechanical/component/weld_joint"
+   ],
+   "related": [
+    "mechanical/component/weld_joint",
+    "core/law/joule_heating",
+    "core/material/carbon_steel"
+   ],
+   "failures": [
+    "core/failure/fatigue",
+    "core/failure/hydrogen_embrittlement",
+    "core/failure/brittle_fracture"
+   ],
+   "sources": [
+    "openwa_welding_power"
+   ],
+   "tags": [
+    "hàn",
+    "hàn hồ quang",
+    "hàn que",
+    "hàn MIG",
+    "hàn TIG",
+    "arc welding",
+    "SMAW",
+    "GMAW",
+    "GTAW",
+    "MIG",
+    "TIG",
+    "vũng hàn",
+    "mối hàn"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "id": "materials_manufacturing/system/assembly_line",
+   "type": "system",
+   "field": "materials_manufacturing",
+   "name": {
+    "vi": "dây chuyền lắp ráp di động",
+    "en": "moving assembly line"
+   },
+   "summary": {
+    "vi": "Sản phẩm được băng tải/xích kéo đi qua chuỗi trạm cố định, mỗi công nhân lặp một vài thao tác; nhịp dây chuyền ép nhịp làm việc. Ford đưa vào Highland Park năm 1913: thời gian lắp một Model T giảm từ khoảng 12,5 giờ xuống 93 phút (đầu 1914).",
+    "en": "Products move past fixed stations on a conveyor; Ford's 1913–14 Highland Park line cut Model T assembly from about 12.5 h to 93 min."
+   },
+   "status": "verified",
+   "facts": [
+    {
+     "key": "first_moving_line",
+     "value": "tháng 4/1913, cụm magneto, nhà máy Highland Park (Michigan)",
+     "src": "thehenryford_assembly_line"
+    },
+    {
+     "key": "model_t_time_stationary",
+     "value": 12.5,
+     "unit": "giờ/xe",
+     "src": "thehenryford_assembly_line"
+    },
+    {
+     "key": "model_t_time_moving_line",
+     "value": 93,
+     "unit": "phút/xe",
+     "src": "thehenryford_assembly_line",
+     "note": "đầu 1914"
+    },
+    {
+     "key": "chassis_lines_1914",
+     "value": 3,
+     "unit": "dây chuyền song song",
+     "src": "thehenryford_assembly_line"
+    },
+    {
+     "key": "chassis_per_8h_1914",
+     "value": 1200,
+     "unit": "khung gầm",
+     "src": "thehenryford_assembly_line",
+     "note": "hơn 1.200"
+    },
+    {
+     "key": "model_t_price",
+     "range": [
+      260,
+      850
+     ],
+     "unit": "USD",
+     "src": "thehenryford_assembly_line",
+     "note": "giảm từ 850 (1908) xuống 260"
+    },
+    {
+     "key": "model_t_total_built",
+     "value": 15000000,
+     "unit": "xe",
+     "src": "thehenryford_assembly_line",
+     "note": "1908–1927, hơn 15 triệu"
+    },
+    {
+     "key": "wage_1914",
+     "value": 5,
+     "unit": "USD/ngày 8 giờ",
+     "src": "thehenryford_assembly_line"
+    }
+   ],
+   "draw": {
+    "views": [
+     "side",
+     "top"
+    ],
+    "section": "không áp dụng",
+    "parts_order": [
+     "xích kéo/băng tải sàn",
+     "khung gầm trên giá trượt",
+     "trạm làm việc dọc hai bên",
+     "giá cấp linh kiện",
+     "máng/băng tải cấp cụm từ trên cao (động cơ, thân xe)",
+     "cuối dây chuyền: xe chạy ra"
+    ],
+    "lod": {
+     "<80px": "hàng xe nối đuôi trong nhà xưởng",
+     "80-400px": "khung gầm nối tiếp trên xích, công nhân đứng hai bên mỗi người một việc",
+     ">400px": "thân xe hạ từ tầng trên xuống khung gầm (body drop), dây kéo"
+    },
+    "motion": "dây chuyền đi đều chậm; công nhân đứng tại chỗ, lặp thao tác ngắn; mỗi trạm thêm vài chi tiết nên sản phẩm 'lớn dần' từ đầu đến cuối dây chuyền",
+    "colors": "xưởng 1913: ánh sáng cửa sổ mái, sàn gỗ/bê tông, khung gầm đen; công nhân áo sơ mi, mũ vải",
+    "pitfalls": [
+     "vẽ robot hàn trong cảnh Ford 1913",
+     "công nhân đi theo xe — ý cốt lõi là xe đến với người",
+     "Model T nhiều màu — giai đoạn 1914–1925 Model T chủ yếu sơn đen (chưa có thẻ nguồn, cần kiểm nếu vẽ)"
+    ]
+   },
+   "parts": [],
+   "related": [
+    "robotics_control/machine/industrial_arm",
+    "automotive/machine/otto_1876"
+   ],
+   "failures": [],
+   "period_traits": [
+    "1913–1914: kéo bằng dây/xích, công nhân đẩy hoặc kéo xe giữa các trạm ở giai đoạn đầu",
+    "không có robot, không có máy hàn điểm tự động",
+    "nhà xưởng nhiều tầng Highland Park, cụm từ tầng trên thả xuống"
+   ],
+   "sources": [
+    "thehenryford_assembly_line"
+   ],
+   "tags": [
+    "dây chuyền lắp ráp",
+    "dây chuyền sản xuất",
+    "assembly line",
+    "Ford",
+    "Model T",
+    "Highland Park",
+    "sản xuất hàng loạt",
+    "mass production",
+    "băng tải"
+   ],
+   "checked": "2026-11-28"
+  }
+ ]
+}

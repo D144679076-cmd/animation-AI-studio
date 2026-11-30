@@ -1,0 +1,680 @@
+# vi	en	ghi chú (từ điển thuật ngữ; trạng thái draft, kiểm dần)
+tỉ số nén	compression ratio
+hành trình	stroke
+đường kính xi lanh	bore
+xi lanh	cylinder
+piston	piston
+xéc-măng	piston ring
+tay biên	connecting rod
+thanh truyền	connecting rod
+trục khuỷu	crankshaft
+chốt khuỷu	crankpin
+chốt piston	piston pin
+trục cam	camshaft
+van nấm	poppet valve
+van trượt	slide valve
+van nạp	intake valve
+van xả	exhaust valve
+phối khí	valve timing
+nắp máy	cylinder head
+buồng đốt	combustion chamber
+bugi	spark plug
+kim phun	fuel injector
+bộ chế hoà khí	carburetor
+bánh đà	flywheel
+két nước	radiator
+áo nước	water jacket
+tăng áp	turbocharger
+điểm chết trên	top dead centre
+điểm chết dưới	bottom dead centre
+kỳ nạp	intake stroke
+kỳ nén	compression stroke
+kỳ nổ	power stroke
+kỳ xả	exhaust stroke
+bốn kỳ	four-stroke
+hai kỳ	two-stroke
+kích nổ	knock
+tự cháy	autoignition
+hiệu suất nhiệt	thermal efficiency
+hiệu suất	efficiency
+đốt trong	internal combustion
+động cơ đốt trong	internal combustion engine
+máy hơi nước	steam engine
+nồi hơi	boiler
+tác dụng kép	double-acting
+nén đoạn nhiệt	adiabatic compression
+đoạn nhiệt	adiabatic
+đẳng tích	constant volume
+áp suất	pressure
+nhiệt độ	temperature
+thể tích	volume
+công suất	power
+mô-men	torque
+vòng tua	engine speed
+ma sát	friction
+bôi trơn	lubrication
+ổ lăn	rolling bearing
+ổ trượt	plain bearing
+bánh răng	gear
+tỉ số truyền	gear ratio
+hộp số	gearbox
+ly hợp	clutch
+phanh	brake
+lò xo	spring
+cơ cấu	mechanism
+khớp quay	revolute joint
+khớp trượt	prismatic joint
+cam	cam
+mặt cắt	section
+gạch mặt cắt	hatching
+hình chiếu	projection
+hình chiếu vuông góc	orthographic projection
+hình cắt lớp	cutaway
+hình tách rời	exploded view
+sơ đồ động học	kinematic diagram
+nét đậm	thick line
+nét mảnh	thin line
+đường chỉ	leader line
+nhãn	label
+tỉ lệ	scale
+kích thước	dimension
+ước lượng	estimate
+mỏi	fatigue
+vết nứt	crack
+gãy giòn	brittle fracture
+rão	creep
+ăn mòn	corrosion
+mòn	wear
+oằn	buckling
+cộng hưởng	resonance
+xâm thực	cavitation
+quá nhiệt	overheating
+sốc nhiệt	thermal shock
+ứng suất	stress
+biến dạng	strain
+độ bền	strength
+gang	cast iron
+thép	steel
+nhôm	aluminium
+đồng thau	brass
+titan	titanium
+bê tông	concrete
+bê tông cốt thép	reinforced concrete
+cầu treo	suspension bridge
+cầu dây văng	cable-stayed bridge
+cầu giàn	truss bridge
+cầu vòm	arch bridge
+đập nước	dam
+đường hầm	tunnel
+móng cọc	pile foundation
+động cơ phản lực	jet engine
+cánh quạt	propeller
+cánh tuabin	turbine blade
+tuabin	turbine
+máy nén	compressor
+lực nâng	lift
+lực cản	drag
+lực đẩy	thrust
+máy biến áp	transformer
+máy phát	generator
+động cơ điện	electric motor
+lưới điện	power grid
+ắc quy	battery
+pin lithium	lithium-ion battery
+tụ điện	capacitor
+điện trở	resistor
+mạch	circuit
+chập điện	short circuit
+đường ống	pipeline
+van an toàn	relief valve
+bơm	pump
+bồn chứa	storage tank
+tháp chưng cất	distillation column
+xi lanh thuỷ lực	hydraulic cylinder
+búa nước	water hammer
+thân tàu	hull
+chân vịt	propeller
+bánh lái	rudder
+lật tàu	capsizing
+đường ray	rail track
+trật bánh	derailment
+đầu máy	locomotive
+lò phản ứng	reactor
+thanh điều khiển	control rod
+tuabin gió	wind turbine
+pin mặt trời	solar cell
+thuỷ điện	hydropower
+đúc	casting
+rèn	forging
+hàn	welding
+nhiệt luyện	heat treatment
+máy lạnh	refrigerator
+bơm nhiệt	heat pump
+tay máy	robot arm
+điều khiển	control
+giàn khoan	drilling rig
+thiết bị chống phun	blowout preventer
+máy thở	ventilator
+ăng-ten	antenna
+cáp quang	optical fibre
+báo cáo điều tra	accident investigation report
+lực đẩy Archimedes	buoyant force
+tâm nổi	centre of buoyancy
+hệ số mòn	wear coefficient
+tốc độ mòn riêng	specific wear rate
+mòn dính	adhesive wear
+mòn hạt mài	abrasive wear
+đường cong mỏi	S–N curve
+giới hạn mỏi	endurance limit
+vết bãi biển (mặt gãy mỏi)	beach marks
+số mũ bền mỏi	fatigue strength exponent
+áp suất tĩnh	static pressure
+áp suất động	dynamic pressure
+áp suất toàn phần	total pressure
+đường dòng	streamline
+ống Pitot	Pitot tube
+hiệu suất Carnot	Carnot efficiency
+nguồn nóng	hot reservoir
+nguồn lạnh	cold reservoir
+đẳng nhiệt	isothermal
+nhiệt thải	waste heat
+bảo toàn năng lượng	conservation of energy
+nội năng	internal energy
+phương trình liên tục	continuity equation
+lưu lượng khối	mass flow rate
+hệ số cản	drag coefficient
+diện tích tham chiếu	reference area
+vết xoáy sau vật	wake
+tải tới hạn	critical load
+chiều dài hiệu dụng	effective length
+độ mảnh	slenderness ratio
+mô-men quán tính tiết diện	second moment of area
+cảm ứng điện từ	electromagnetic induction
+suất điện động	electromotive force
+từ thông	magnetic flux
+dẫn nhiệt	heat conduction
+hệ số dẫn nhiệt	thermal conductivity
+bánh răng trung gian	idler gear
+trục vít – bánh vít	worm gear
+mô-đun bánh răng	gear module
+vòng lăn	pitch circle
+khoảng cách tâm	centre distance
+mô-đun Young	Young's modulus
+miền đàn hồi	elastic region
+giới hạn chảy	yield strength
+khí lý tưởng	ideal gas
+hằng số khí	gas constant
+nhiệt độ tuyệt đối	absolute temperature
+hiệu ứng Joule	Joule heating
+tổn thất truyền tải	transmission and distribution losses
+hệ số nâng	lift coefficient
+góc tấn	angle of attack
+thất tốc	stall
+lực Lorentz	Lorentz force
+quy tắc bàn tay phải	right-hand rule
+cộng dồn hư hại	cumulative damage
+hệ số truyền nhiệt đối lưu	convective heat transfer coefficient
+hằng số thời gian	time constant
+số Biot	Biot number
+điện trở suất	resistivity
+hệ số nhiệt điện trở	temperature coefficient of resistance
+tốc độ lan vết nứt mỏi	fatigue crack growth rate
+ngưỡng lan vết nứt	fatigue crack growth threshold
+vân sóng mặt gãy mỏi	beach marks
+lợi thế cơ học	mechanical advantage
+tần số riêng	natural frequency
+hệ số phẩm chất	quality factor
+giảm chấn	damping
+giảm chấn khối lượng điều hưởng	tuned mass damper
+độ phát xạ	emissivity
+vật đen	blackbody
+hệ số cường độ ứng suất	stress intensity factor
+độ dai phá huỷ	fracture toughness
+kích thước vết nứt tới hạn	critical crack size
+hệ số giãn nở nhiệt	coefficient of thermal expansion
+ứng suất nhiệt	thermal stress
+băng kép	bimetallic strip
+tốc độ góc	angular velocity
+bước sóng	wavelength
+sóng dọc	longitudinal wave
+sóng ngang	shear wave
+phần nhiên liệu đã cháy	mass fraction burned
+lò cao	blast furnace
+mắt gió	tuyere
+nồi lò	hearth
+bụng lò	bosh
+lò gió nóng	hot blast stove
+gang lỏng	hot metal
+hòm khuôn trên	cope
+hòm khuôn dưới	drag
+ống rót	sprue
+đậu ngót	riser
+lõi khuôn	core
+mặt phân khuôn	parting line
+bavia	flash
+góc thoát khuôn	draft angle
+rèn khuôn kín	closed-die forging
+tôi	quenching
+ram	tempering
+ủ	annealing
+thường hoá	normalizing
+ép phun	injection moulding
+lực kẹp khuôn	clamp force
+vết lõm	sink mark
+thiếu liệu	short shot
+cán nóng	hot rolling
+đùn	extrusion
+phôi đùn	billet
+vũng hàn	weld pool
+vùng ảnh hưởng nhiệt	heat-affected zone
+dao gạt bột	recoater
+nung chảy lớp bột	powder bed fusion
+vít me bi	ball screw
+trục chính	spindle
+bộ mã hoá vị trí	encoder
+hộp số sóng	strain wave gear
+bộ tạo sóng	wave generator
+động cơ bước	stepper motor
+vòng kín	closed loop
+vòng hở	open loop
+điểm đặt	setpoint
+vọt lố	overshoot
+ổ cối	acetabular cup
+chuôi đùi	femoral stem
+dây điện cực	pacing lead
+quả lọc	dialyzer
+áp lực dương cuối thì thở ra	PEEP
+khí lưu thông	tidal volume
+cuộn gradient	gradient coil
+lớp vỏ sợi quang	cladding
+bộ phát đáp	transponder
+trạm lặp	repeater
+ăng-ten sector	sector antenna
+vòm che ra-đa	radome
+hợp kim nhôm	aluminium alloy
+đồng đỏ	copper
+thép cacbon	carbon steel
+thép không gỉ	stainless steel
+gang xám	grey cast iron
+nhựa cốt sợi cacbon	carbon fibre reinforced polymer
+siêu hợp kim niken	nickel superalloy
+gốm kỹ thuật	technical ceramic
+gỗ kết cấu	structural timber
+cao su	rubber
+chất đàn hồi	elastomer
+thuỷ tinh	glass
+nhựa nhiệt dẻo	thermoplastic
+nhựa nhiệt rắn	thermoset
+mô-đun đàn hồi	Young's modulus
+giới hạn bền kéo	ultimate tensile strength
+mô-đun phá huỷ	modulus of rupture
+dọc thớ	parallel to grain
+trực hướng	orthotropic
+tách lớp	delamination
+cốt thép	rebar
+lớp phủ chắn nhiệt	thermal barrier coating
+màu nhiệt	heat tint
+máy cắt điện	circuit breaker
+aptomat	miniature circuit breaker (MCB)
+dao cách ly	disconnect switch
+buồng dập hồ quang	arc-quenching chamber / interrupter
+sứ treo	suspension insulator
+chiều dài đường rò	leakage (creepage) distance
+sứ xuyên	bushing
+bình dầu phụ	conservator
+két tản nhiệt	radiator
+máy biến áp tăng áp	generator step-up transformer (GSU)
+dây nhôm lõi thép	aluminium conductor steel-reinforced (ACSR)
+dây phân pha	bundled conductor
+dây chống sét	shield wire / earth wire
+khoảng cột	span
+hành lang tuyến	right-of-way
+thanh cái	busbar
+chống sét van	surge arrester
+tách đảo	islanding
+sa thải phụ tải	load shedding
+điểm chớp cháy	flash point
+điểm cháy	fire point
+đơn vị cân bằng	balancing authority
+lưu trữ năng lượng bằng pin	battery energy storage system (BESS)
+bộ nghịch lưu	power conversion system / inverter
+cuộn điện cực	jelly roll
+màng ngăn	separator
+đĩa xả áp	vent disc
+thoát nhiệt	thermal runaway
+cổ góp	commutator
+chổi than	brush
+rô-to lồng sóc	squirrel-cage rotor
+độ trượt	slip
+phủ chống hàn	solder mask
+lỗ mạ xuyên lớp	via
+khối nặng (cảm biến MEMS)	proof mass
+ôxit cổng	gate oxide
+khổ đường sắt	track gauge
+khổ tiêu chuẩn	standard gauge
+khổ hẹp (khổ mét)	metre gauge
+bề rộng làn xe	lane width
+chiều cao sàn đến sàn	floor-to-floor height
+bề rộng thông thủy	clear width
+công-te-nơ cao (high cube)	high-cube container
+góc đúc công-te-nơ	corner casting
+chiều dài cơ sở	wheelbase
+đầu nhô	overhang
+sải cánh	wingspan
+vòng cách (ổ lăn)	cage
+tróc rỗ mỏi	spalling
+màng dầu	oil film
+xoáy dầu	oil whirl
+đĩa phanh	brake disc (rotor)
+cùm phanh	brake caliper
+má phanh	brake pad
+mất phanh do nhiệt	brake fade
+mâm ép	pressure plate
+lò xo đĩa	diaphragm spring
+bước ren	thread pitch
+bước tiến	lead
+cỡ miệng cờ lê	width across flats
+liên kết giáp mối	butt joint
+liên kết chữ T	tee joint
+then hoa	spline
+rãnh then	keyway / keyseat
+bước xích	chain pitch
+hiệu ứng dây cung	chordal action
+góc áp lực	pressure angle
+vòng chia	pitch circle
+bánh răng mặt trời	sun gear
+vành răng	ring gear (annulus)
+cần (bộ hành tinh)	planet carrier
+con cóc	pawl
+tự hãm	self-locking
+cơ cấu Man-tít	Geneva drive
+cơ cấu bốn khâu	four-bar linkage
+chiều cao nén (piston)	compression height
+bậc lửa (bậc đỉnh piston)	top land / fire land
+bậc xéc-măng	ring land
+rãnh xéc-măng	ring groove
+váy piston	piston skirt
+bệ chốt piston	pin boss
+xéc-măng dầu	oil control ring
+xéc-măng nén	compression ring
+khe hở miệng xéc-măng	ring end gap
+lọt khí xuống các-te	blow-by
+đĩa van	valve head
+thân van	valve stem
+bệ van	valve seat
+ống dẫn hướng van	valve guide
+hành trình nâng van	valve lift
+buồng đốt mái nhà	pent-roof combustion chamber
+vấu cam	cam lobe
+cổ trục chính	main journal
+cổ biên (chốt khuỷu)	crankpin
+đối trọng	counterweight
+vành răng khởi động	starter ring gear
+khí cuối	end gas
+tiền đánh lửa	pre-ignition
+chỉ số octan	octane number
+góc đánh lửa tối ưu MBT	maximum brake torque (MBT) timing
+van xả tắt (tăng áp)	wastegate
+két làm mát khí nạp	intercooler
+tuabin hình học thay đổi	variable geometry turbocharger (VGT)
+phun cửa nạp	port fuel injection (PFI)
+phun xăng trực tiếp	gasoline direct injection (GDI)
+ống phân phối áp cao	common rail
+phun bằng khí nén thổi	air-blast injection
+họng khuếch tán	venturi
+buồng phao	float bowl
+bướm ga	throttle plate
+quét khí	scavenging
+cửa quét	transfer (scavenge) port
+máy khí quyển	atmospheric engine
+piston tự do	free piston
+ly hợp một chiều	one-way (freewheel) clutch
+khí thắp sáng	illuminating gas (town gas)
+bộ điều tốc ly tâm	centrifugal governor
+bộ điều khiển công suất	power control unit (PCU)
+biến tần	inverter
+phanh tái sinh	regenerative braking
+bộ đồng tốc	synchronizer
+biến mô	torque converter
+hộp số vô cấp	continuously variable transmission (CVT)
+bánh răng hành tinh	planetary gear set
+vân mỏi (vi mô)	fatigue striations
+vết bậc (nhiều gốc nứt mỏi)	ratchet marks
+vết chữ V (mặt gãy giòn)	chevron marks
+vân sông (tách lớp)	river pattern
+môi trượt	shear lip
+mặt gãy chén–nón	cup-and-cone fracture
+thắt cổ	necking
+nhiệt độ chuyển tiếp dẻo–giòn	ductile-to-brittle transition temperature (DBTT)
+năng lượng va đập Charpy	Charpy impact energy
+tấm nút giàn	gusset plate
+chỉ số xâm thực	cavitation index
+vi tia	microjet
+ăn mòn rỗ	pitting corrosion
+ăn mòn theo biên hạt	intergranular corrosion
+ăn mòn tróc lớp	exfoliation corrosion
+ăn mòn dạng sợi	filiform corrosion
+ăn mòn galvanic	galvanic corrosion
+ăn mòn khe hở	crevice corrosion
+mỏi ăn mòn	corrosion fatigue
+nhiệt độ đồng đẳng	homologous temperature
+rão tam cấp	tertiary creep
+hồ quang điện	electric arc
+phóng điện cục bộ	partial discharge
+cây điện	electrical treeing
+vệt dẫn bề mặt	surface tracking
+độ bền điện môi	dielectric strength
+dao động xoáy cánh quạt	propeller whirl mode
+rung lắc khí đàn hồi	flutter
+vòng O	O-ring
+mòn cọ xát	chafing
+mòn rung	fretting
+giòn hydro	hydrogen embrittlement
+nứt ăn mòn ứng suất	stress corrosion cracking (SCC)
+bàn giao ca	shift handover
+sửa chữa sai	improper repair
+bánh công tác	impeller
+áo làm mát	cooling jacket
+đĩa nổ	rupture disk
+áp đặt (van an toàn)	set pressure
+quá áp	overpressure
+độ chênh đóng lại	blowdown
+ống chảy chuyền	downcomer
+gờ chảy tràn	weir
+nồi đun đáy tháp	reboiler
+hồi lưu	reflux
+vách ngăn (trao đổi nhiệt)	baffle
+mặt sàng ống	tubesheet
+mái nổi	floating roof
+đê bao	bund / dike
+tràn bồn	tank overfill
+quả cầu lửa	fireball
+nổ đám mây hơi	vapour cloud explosion
+phản ứng mất kiểm soát	runaway reaction
+ăn mòn sulfua hoá	sulfidation corrosion
+cracking hơi nước	steam cracking
+khử cốc	decoking
+ram cắt kín	blind shear ram
+van vành khuyên (BOP)	annular preventer
+xâm nhập vỉa (kick)	kick
+tời khoan	drawworks
+ròng rọc đỉnh	crown block
+ròng rọc động	traveling block
+bơm bùn	mud pump
+sàng rung	shale shaker
+cần nặng	drill collar
+đầu ngựa	horsehead
+dầm gật gù	walking beam
+cần hút	sucker rod
+neo nóc	roof bolt
+bục trụ	pillar burst / coal bump
+vỏ hầm lắp ghép	segmental lining
+bình tích áp	accumulator
+con trượt (van)	spool
+va đập thuỷ lực	hydraulic shock
+dầm đỉnh máy ép	crown (press)
+gối cầu	bridge bearing
+gối cao su cốt thép	steel-reinforced elastomeric bearing
+gối chậu	pot bearing
+gối trượt PTFE	PTFE sliding bearing
+gối cách chấn	seismic isolation bearing
+khe co giãn dải kín	strip seal expansion joint
+khe co giãn mô-đun	modular expansion joint
+khe co giãn răng lược	finger joint
+xói cục bộ	local scour
+xói thu hẹp	contraction scour
+xoáy móng ngựa	horseshoe vortex
+đá hộc bảo vệ	riprap
+móng nông	spread footing
+cọc khoan nhồi	drilled shaft
+đài cọc	pile cap
+giếng chìm	caisson
+flutter xoắn	torsional flutter
+tách xoáy	vortex shedding
+vòm có thanh giằng	tied arch
+mũi tên vòm	arch rise
+đá chêm	voussoir
+dây văng	stay cable
+dây treo (cầu treo)	suspender
+khối neo	anchorage
+yên ngựa đỉnh tháp	cable saddle
+giàn tăng cứng	stiffening truss
+thanh biên trên	top chord
+bản nút	gusset plate
+giàn Pratt	Pratt truss
+giàn Warren	Warren truss
+đập vòm trọng lực	arch-gravity dam
+đập vòm cong hai chiều	double-curvature arch dam
+áp lực đẩy nổi	uplift pressure
+kết cấu ống khung	framed tube
+giàn mũ	hat truss
+vỏ hầm đốt bê tông	segmental tunnel lining
+hầm dìm	immersed tube tunnel
+tà vẹt	sleeper / crosstie
+đá ba lát	track ballast
+lưỡi ghi	switch rail / point blade
+ray cơ bản	stock rail
+tâm ghi	frog / crossing
+ray hộ bánh	check rail / guard rail
+thanh giằng lưỡi ghi	stretcher bar
+khoá ghi	facing point lock
+số hiệu ghi	frog number
+mạch điện đường ray	track circuit
+khoá liên động	interlocking
+phân khu	block section
+kiểm soát tàu chủ động	positive train control (PTC)
+độ côn mặt lăn	tread conicity
+dao động lắc ngang (rắn bò)	hunting oscillation
+leo ray bằng gờ bánh	flange climb
+ống hãm	brake pipe
+van ba ngả	triple valve
+bình gió phụ	auxiliary reservoir
+xi lanh hãm	brake cylinder
+van góc	angle cock
+hãm điện động	dynamic braking
+động cơ kéo	traction motor
+máy diesel chính	prime mover
+hộp lửa	firebox
+hộp khói	smokebox
+ống thổi	blastpipe
+con trượt	crosshead
+thanh nối bánh	coupling rod
+dây tiếp xúc	contact wire
+dây chịu lực	messenger wire
+dải than tiếp xúc	carbon contact strip
+đoạn trung tính	neutral section
+buồng đốt hình khuyên	annular combustor
+ống lót buồng đốt	combustor liner
+tỉ số nhánh vòng	bypass ratio
+cánh tĩnh	stator vane
+lớp phủ cách nhiệt	thermal barrier coating
+làm mát màng	film cooling
+chân cánh hình cây thông	fir-tree root
+cánh tà Fowler	Fowler flap
+tấm phá lực nâng	spoiler
+tab cân chỉnh	trim tab
+trụ giảm chấn dầu–khí	oleo strut
+độ cao khoang	cabin altitude
+van xả khí khoang	outflow valve
+ủng phá băng	deicing boot
+hỏng động cơ văng mảnh	uncontained engine failure
+xung lực riêng	specific impulse
+làm mát tái sinh	regenerative cooling
+bơm tuabin	turbopump
+két dằn	ballast tank
+hiệu ứng mặt thoáng	free surface effect
+chiều cao tâm nghiêng	metacentric height
+tay đòn hồi phục	righting arm (GZ)
+quét khí thẳng dòng	uniflow scavenging
+máy lái	steering gear
+trục lái	rudder stock
+lắc tham số	parametric rolling
+khoá xoắn	twist-lock
+thùng lò áp lực	reactor pressure vessel
+nhà lò	containment building
+bó nhiên liệu	fuel assembly
+thanh nhiên liệu	fuel rod
+bình sinh hơi	steam generator
+bình điều áp	pressurizer
+nhiệt dư phân rã	decay heat
+sự cố mất chất tải nhiệt	loss-of-coolant accident
+lò nước áp lực	pressurized water reactor
+lò nước sôi	boiling water reactor
+phản ứng dây chuyền	chain reaction
+nơtron trễ	delayed neutron
+hệ làm mát vùng hoạt khẩn cấp	emergency core cooling system
+cánh tuabin gió	wind turbine blade
+vỏ máy tuabin gió	nacelle
+giới hạn Betz	Betz limit
+tuabin Pelton	Pelton wheel
+tuabin Francis	Francis turbine
+cánh hướng	wicket gate
+ống hút	draft tube
+thuỷ điện tích năng	pumped-storage hydropower
+nhà máy địa nhiệt	geothermal power plant
+trang trại điện mặt trời	solar farm
+tháp giải nhiệt	cooling tower
+van tiết lưu	expansion valve
+máy nén xoắn ốc	scroll compressor
+hệ số hiệu quả	coefficient of performance
+tấn lạnh	ton of refrigeration
+thông gió	ventilation
+nồi hơi ống lửa	fire-tube boiler
+nồi hơi ống nước	water-tube boiler
+nổ nồi hơi	boiler explosion
+vòng cơ sở	base circle
+bán kính cong	radius of curvature
+điểm đổi	change point
+tay quay–cần lắc	crank-rocker
+hai tay quay	double crank
+hai cần lắc	double rocker
+đĩa khóa	locking disc
+bánh cóc	ratchet wheel
+vít me ren thang	lead screw
+mô-đun	module
+bánh mặt trời	sun gear
+vành răng trong	ring gear
+cần hành tinh	planet carrier
+chỉ số lò xo	spring index
+tuổi thọ L10	L10 life
+mũi tâm ghi	frog
+bộ trục bánh	wheelset
+lò xo khí	air spring
+cần lấy điện	pantograph
+bình phụ	auxiliary reservoir
+mạch ray	track circuit
+khổ đường	gauge
+độ côn tương đương	equivalent conicity
+chỏm xương đùi nhân tạo	femoral head (implant)
+ổ cối nhân tạo	acetabular cup
+lót polyetylen liên kết ngang cao	highly cross-linked polyethylene (HXLPE) liner
+máy tạo nhịp không dây	leadless pacemaker
+cân nặng dự đoán	predicted body weight (PBW)
+áp suất bình nguyên	plateau pressure
+quả lọc thận	dialyzer
+thể tích mồi	priming volume
+bàn xoay (turntable)	turntable
+máy ép rèn	forging press
+máy bơm gật gù	pumpjack
+khiên đất cân bằng áp	EPB shield
+bục than	coal outburst
