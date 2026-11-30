@@ -16,6 +16,7 @@ const HEIGHT = 1920;
 const FILL_OPACITY = 0.55;
 const LABEL_SIZE = 30;
 const TITLE_BLOCK = { x: 600, y: 1470, w: 440, h: 90 };
+const HALO = `stroke="${BLUEPRINT.bg[1]}" stroke-width="6" stroke-linejoin="round" paint-order="stroke"`; // viền cùng màu nền để chữ không chìm vào nét vẽ
 const FONT = "'Courier Prime', 'Courier New', monospace";
 
 /** Thoát ký tự đặc biệt của XML: nhãn do người viết storyboard nhập, SVG được nhúng thẳng vào trang. */
@@ -76,7 +77,7 @@ function partMarkup(part: BlueprintPart, progress: number, seconds: number): str
     : tag;
   const motion = motionTransform(part.motion, seconds);
   const body = motion ? `<g transform="${motion}">${copies}</g>` : copies;
-  const label = part.label ? `<text x="${num(part.label.x)}" y="${num(part.label.y)}" font-family="${FONT}" font-size="${LABEL_SIZE}" fill="${BLUEPRINT.text.sub}" opacity="${num(progress)}">${escapeXml(part.label.text)}</text>` : "";
+  const label = part.label ? `<text x="${num(part.label.x)}" y="${num(part.label.y)}" ${HALO} font-family="${FONT}" font-size="${LABEL_SIZE}" fill="${BLUEPRINT.text.sub}" opacity="${num(progress)}">${escapeXml(part.label.text)}</text>` : "";
   return `${body}${label}`;
 }
 
@@ -84,7 +85,7 @@ function titleBlock(layer: BlueprintLayer): string {
   const { x, y, w, h } = TITLE_BLOCK;
   const rows = [layer.name, layer.scale ? `SCALE ${layer.scale}` : undefined].filter((v): v is string => Boolean(v));
   if (!rows.length) return "";
-  const text = rows.map((row, i) => `<text x="${x + 14}" y="${y + 36 + i * 34}" font-family="${FONT}" font-size="${i === 0 ? 30 : 24}" fill="${i === 0 ? BLUEPRINT.text.main : BLUEPRINT.text.sub}">${escapeXml(row)}</text>`).join("");
+  const text = rows.map((row, i) => `<text x="${x + 14}" y="${y + 36 + i * 34}" ${HALO} font-family="${FONT}" font-size="${i === 0 ? 30 : 24}" fill="${i === 0 ? BLUEPRINT.text.main : BLUEPRINT.text.sub}">${escapeXml(row)}</text>`).join("");
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${BLUEPRINT.line.color}" stroke-width="2"/>${text}`;
 }
 
@@ -94,7 +95,7 @@ export function blueprintSvg(layer: BlueprintLayer, progress: number, seconds = 
   const { grid, hatch } = BLUEPRINT;
   const defs = `<defs><linearGradient id="bp-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BLUEPRINT.bg[0]}"/><stop offset="1" stop-color="${BLUEPRINT.bg[1]}"/></linearGradient>`
     + `<pattern id="bp-hatch" width="${hatch.pitch}" height="${hatch.pitch}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${hatch.pitch}" stroke="${hatch.color}" stroke-opacity="${hatch.opacity}" stroke-width="${hatch.width}"/></pattern></defs>`;
-  const section = layer.section_label ? `<text x="60" y="1470" font-family="${FONT}" font-size="34" fill="${BLUEPRINT.text.sub}" opacity="${num(p)}">${escapeXml(layer.section_label)}</text>` : "";
+  const section = layer.section_label ? `<text x="60" y="1470" ${HALO} font-family="${FONT}" font-size="34" fill="${BLUEPRINT.text.sub}" opacity="${num(p)}">${escapeXml(layer.section_label)}</text>` : "";
   return `${defs}<rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bp-bg)"/>${gridLines(grid.minor, grid.minorOpacity, grid.minorWidth)}${gridLines(grid.major, grid.majorOpacity, grid.majorWidth)}`
     + `${layer.parts.map((part) => partMarkup(part, p, seconds)).join("")}${section}${titleBlock(layer)}`;
 }
